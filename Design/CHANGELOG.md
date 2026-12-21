@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.12.02 — Mathematical typography and annotation refinement
+
+Uses MathText vector glyphs for scientific notation and reorganizes ruler annotations without changing benchmark values or tab layout.
+
 ## v1.0.12.01 — Readable physical scale tabs
 
 Restores all 36 original benchmarks in full-width native tabs with narrow-screen variants and scoped sizing.

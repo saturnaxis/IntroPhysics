@@ -31,3 +31,7 @@ Figures 1.3–1.4 remain unchanged until their dedicated releases. These decisio
 ## Readability and content preservation
 
 Retain all educationally relevant donor examples unless a documented scientific or pedagogical reason warrants removal. Use selective native tabs for closely related diagrams when a combined figure compromises readability; keep a single native figure label and caption. Use opt-in `etamu-wide-figure` sizing rather than changing global image constraints. Check label sizes at actual content width, not SVG intrinsic dimensions; provide a narrow-screen layout where needed. Four-component corrective versions are minor releases, never chapter milestones.
+
+## Mathematical typography and annotation readability
+
+Use reliably raised mathematical exponents and readable minus signs in axis ticks and benchmark values. Prefer MathText vector paths or equivalent typesetting with accessible text equivalents. Protect tick labels from leader lines, keep annotations local and ordered, and inspect desktop and mobile variants for collisions. Check geometry programmatically where practical; visual inspection remains necessary.
