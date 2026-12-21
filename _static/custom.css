@@ -413,3 +413,73 @@ html[data-theme="dark"] figure figcaption p{
 }
 
 
+
+/* Main-text checkpoints: scoped separately from legacy margin checkpoints. */
+.admonition.etamu-checkpoint {
+  --cp-bg: #f5fbf7;
+  --cp-text: #173b28;
+  --cp-heading: #dcefe2;
+  --cp-accent: #276b45;
+  --cp-focus: #175b9c;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  border-left: 4px solid var(--cp-accent);
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .admonition.etamu-checkpoint {
+  --cp-bg: #192b22;
+  --cp-text: #e2f4e8;
+  --cp-heading: #294b37;
+  --cp-accent: #91d5a8;
+  --cp-focus: #a8d5ff;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .admonition.etamu-checkpoint {
+    --cp-bg: #192b22;
+    --cp-text: #e2f4e8;
+    --cp-heading: #294b37;
+    --cp-accent: #91d5a8;
+    --cp-focus: #a8d5ff;
+  }
+}
+.admonition.etamu-checkpoint > .admonition-title {
+  background: var(--cp-heading);
+  color: var(--cp-text);
+}
+.admonition.etamu-checkpoint > .admonition-title::before {
+  color: var(--cp-accent);
+}
+.admonition.etamu-checkpoint p { text-align: left; }
+.admonition.etamu-checkpoint details.etamu-checkpoint-answer {
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  border: 1px solid var(--cp-accent);
+  border-radius: .4rem;
+  margin: .75rem 0 0;
+  min-width: 0;
+  max-width: 100%;
+  box-shadow: none;
+}
+.admonition.etamu-checkpoint details.etamu-checkpoint-answer > summary {
+  background: var(--cp-heading);
+  color: var(--cp-text);
+  font-weight: 600;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: normal;
+}
+.admonition.etamu-checkpoint details.etamu-checkpoint-answer > summary:focus-visible {
+  outline: 3px solid var(--cp-focus);
+  outline-offset: -3px;
+}
+.admonition.etamu-checkpoint .sd-summary-content {
+  background: var(--cp-bg);
+  color: var(--cp-text);
+}
+.admonition.etamu-checkpoint mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+}

@@ -17,8 +17,8 @@ Each number below is the YY component of v1.0.YY.
 05 Source implementation complete: Chapter 1 copy pass; see CHAPTER01_COPY_PASS.md. Hosted verification pending.
 06 Source implementation complete: scale calculations and associated checkpoints corrected; hosted verification pending.
 07 Source implementation complete: SI standards and uncertainty; checkpoint policy adopted. Hosted verification pending.
-08 Check worked examples, Python and cross-references.
-09 Establish main-text checkpoint design, CSS and dropdown template.
+08 Source implementation complete: worked examples, Python and cross-references audited; hosted verification pending.
+09 Source implementation complete: scoped main-text checkpoint CSS and canonical dropdown template; hosted verification pending.
 10 Audit and convert Chapter 1 checkpoints.
 11 Establish figure conventions and review M51.
 12–14 Replace figures 1.2, 1.3 and 1.4 individually.
@@ -40,4 +40,4 @@ Follow the [Calculus Guide](https://github.com/saturnaxis/CalculusGuide/blob/mai
 
 ## Checkpoints
 
-Use main-text formative self-assessment: visible question, collapsed **Check your reasoning** answer with concise conceptual explanation. Target misconceptions; remove redundant prompts during chapter review. Maintain green identity, keyboard accessibility and light/dark contrast. Existing margin checkpoints remain until their chapter conversion; Chapter 1 infrastructure and conversion are separate releases. See `CHAPTER_REVISION_RULES.md`.
+Use main-text formative self-assessment: visible question, collapsed **Check your reasoning** answer with concise conceptual explanation. Target misconceptions; remove redundant prompts during chapter review. Maintain green identity, keyboard accessibility and light/dark contrast. Existing margin checkpoints remain until their chapter conversion; Chapter 1 infrastructure and conversion are separate releases. Use the canonical `tip etamu-checkpoint` and `etamu-checkpoint-answer` classes in `CHAPTER_REVISION_RULES.md`; native collapsed disclosure, explicit theme overrides, visible focus, no custom JavaScript.

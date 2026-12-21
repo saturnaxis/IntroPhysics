@@ -1,5 +1,13 @@
 # IntroPhysics revision history
 
+## v1.0.09 — Main-text checkpoint design infrastructure
+
+Adds scoped green checkpoint styling and a canonical native reasoning dropdown template, with responsive and explicit light/dark theme rules. Preserves all existing chapter checkpoints.
+
+## v1.0.08 — Worked examples and verification
+
+Standardizes four Chapter 1 worked solutions, verifies Python calculations and audits explicit references while preserving figures and checkpoints.
+
 ## v1.0.07 — SI standards and measurement uncertainty
 
 Updates SI definitions and prefixes, clarifies uncertainty estimates and numerical reporting, and adopts the main-text checkpoint policy with separate implementation releases.

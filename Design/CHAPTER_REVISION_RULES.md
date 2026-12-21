@@ -389,7 +389,26 @@ Figure rules:
 
 ## Phase 4: Checkpoint Question Pass
 
-Place formative checkpoints in the main text after the relevant concept. Keep the question visible and provide a collapsed **Check your reasoning** dropdown with a concise conceptual explanation. Use the green tip identity, accessible keyboard controls and light/dark contrast. Target misconceptions and remove redundant or low-value prompts. Do not hide the question or use margin placement. The final CSS and directive template will be established in v1.0.09; convert Chapter 1 in v1.0.10 and other chapters during their own revisions. Until conversion, preserve existing margin checkpoints.
+Place formative checkpoints in the main text after the relevant concept. Keep the question visible and provide a collapsed **Check your reasoning** dropdown with a concise conceptual explanation. Use the green tip identity, accessible keyboard controls and light/dark contrast. Target misconceptions and remove redundant or low-value prompts. Do not hide the question or use margin placement. The CSS and directive template are established in v1.0.09; convert Chapter 1 in v1.0.10 and other chapters during their own revisions. Until conversion, preserve existing margin checkpoints.
+
+
+### Canonical checkpoint template (v1.0.09)
+
+`````markdown
+````{admonition} Checkpoint
+:class: tip etamu-checkpoint
+
+[Visible conceptual question.]
+
+```{dropdown} Check your reasoning
+:class-container: etamu-checkpoint-answer
+
+[Concise answer and explanation of the reasoning.]
+```
+````
+`````
+
+Use native sphinx-design dropdowns without `:open:`. Do not add the legacy `margin` or `checkpoint` classes, or the gold worked-example dropdown class. Keep the question outside the dropdown. No custom JavaScript is required. Use longer outer fences if nested content requires them. Test keyboard Tab, Enter and Space, focus visibility, collapsed initial state, narrow viewport wrapping, and explicit light/dark themes before rendered acceptance. Existing margin checkpoints are unchanged until conversion.
 
 ## Phase 5: Video Suggestion Pass
 
