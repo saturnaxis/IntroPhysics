@@ -12,7 +12,9 @@ class TabFigure(SphinxDirective):
         figure["names"].append(nodes.fully_normalize_name(self.options["label"]))
         self.state.document.note_explicit_target(figure)
         self.state.nested_parse(self.content, self.content_offset, figure)
-        figure += nodes.caption("", self.options["caption"])
+        caption_nodes, messages = self.state.inline_text(self.options["caption"], self.lineno)
+        figure += nodes.caption("", "", *caption_nodes)
+        figure.extend(messages)
         return [figure]
 
 def setup(app):

@@ -35,3 +35,7 @@ Retain all educationally relevant donor examples unless a documented scientific 
 ## Mathematical typography and annotation readability
 
 Use reliably raised mathematical exponents and readable minus signs in axis ticks and benchmark values. Prefer MathText vector paths or equivalent typesetting with accessible text equivalents. Protect tick labels from leader lines, keep annotations local and ordered, and inspect desktop and mobile variants for collisions. Check geometry programmatically where practical; visual inspection remains necessary.
+
+## Audience and instructional simplicity
+
+Write for high-school seniors and college freshmen and sophomores. Preserve the author's voice, terminology, and established explanatory style. Introduce only the detail needed for the physical concept. Match numerical precision to the purpose of the figure: order-of-magnitude examples use the nearest power of ten (round the base-ten logarithm), with markers at integer exponents. Preserve educational breadth, not unnecessary precision. Keep necessary explanations and linked attribution in the native caption using the established Figure Credit style. Record advanced qualifications in development notes rather than student-facing digressions.

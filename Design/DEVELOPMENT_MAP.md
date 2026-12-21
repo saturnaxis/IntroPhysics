@@ -24,7 +24,9 @@ Each number below is the YY component of v1.0.YY.
 12 Source implementation complete: original SVG physical scale rulers; hosted verification pending.
 12.01 Correct Figure 1.2 readability, restore all original benchmarks, and introduce scoped wide figures; hosted verification pending.
 12.02 Refine mathematical typography and annotation routing; hosted verification pending.
-13–14 Replace figures 1.3 and 1.4 individually.
+13 Source implementation complete: four matched accuracy/precision maps; hosted verification pending.
+13.01 Simplify order-of-magnitude figures and captions; hosted verification pending.
+14 Replace Figure 1.4 with a compact significant-figures diagram.
 15 Add ruler and rounding diagrams if they clarify the text.
 16 Verify captions, accessible labels and layout.
 17–18 Implement Watch styling, then migrate the four videos.

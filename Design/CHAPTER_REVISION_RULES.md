@@ -527,3 +527,7 @@ Check that:
 - Videos use the established admonition + YouTube directive style.
 - Cross-chapter references are brief, direct, and useful.
 - The revised notebook builds without MyST syntax errors.
+
+## Audience and instructional simplicity
+
+Write for high-school seniors and college freshmen and sophomores. Preserve the author's voice, terminology, and established explanatory style. Introduce only the detail needed for the physical concept. Match numerical precision to the purpose of the figure: order-of-magnitude examples use the nearest power of ten (round the base-ten logarithm), with markers at integer exponents. Preserve educational breadth, not unnecessary precision. Keep necessary explanations and linked attribution in the native caption using the established Figure Credit style. Record advanced qualifications in development notes rather than student-facing digressions.

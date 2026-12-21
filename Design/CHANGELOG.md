@@ -1,5 +1,13 @@
 # IntroPhysics revision history
 
+## v1.0.13.01 — Instructional simplicity
+
+Rounds all 36 scale benchmarks to orders of magnitude, consolidates captions and simplifies selected Chapter 1 explanations.
+
+## v1.0.13 — Accuracy and precision maps
+
+Replaces Figure 1.3 with four matched restaurant-location maps showing independent bias and scatter, with responsive desktop and mobile artwork.
+
 ## v1.0.12.02 — Mathematical typography and annotation refinement
 
 Uses MathText vector glyphs for scientific notation and reorganizes ruler annotations without changing benchmark values or tab layout.
