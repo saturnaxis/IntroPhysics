@@ -32,3 +32,7 @@ Local v1.0.04 checks: all 14 active notebooks validated; retained cells and meta
 ## v1.0.05 — Chapter 1 copy corrections
 
 Compared against supplied archive overlaid with v1.0.02–04. Only Chapter 1 markdown source edited; other notebooks, code cells, outputs and metadata preserved. All 14 active chapters validated, 21 existing source candidates and zero new candidates; five unit tests passed. Hosted build and rendered checks pending. See CHAPTER01_COPY_PASS.md for exact edits and deferred issues.
+
+## v1.0.06 — Chapter 1 scale and numerical corrections
+
+Only Chapter 1 cells 5, 8 and 9 changed (zero-based indices). All other cells and notebook metadata preserved. Nearest logarithmic power uses upward ties; 250, 450 and 12345 give exponents 2, 3 and 4. One year gives exponent 7. Hydrogen atom diameter is approximately 10^-10 m, yielding 10^31 atoms across the assumed galactic diameter. Bacterial mass ratio estimates nucleons, not protons; computing estimate assumes sustained aggregate 10^17 FLOP/s. Executed light-year Python cell: 63115.2 AU/yr before rounding, 6.3e+04 AU/yr at two significant figures. Existing scale checkpoint answer remains 450; light-year checkpoint remains dimensionally valid. All 14 active chapters validated, 21 existing candidates, zero new; five unit tests passed. Hosted build and rendered checks pending. Figures unchanged; SI and uncertainty deferred.

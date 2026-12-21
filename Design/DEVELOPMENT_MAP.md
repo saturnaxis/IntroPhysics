@@ -15,7 +15,7 @@ Each number below is the YY component of v1.0.YY.
 03 Add build and link checks. Baseline source candidates; retain hosted build logs for subsequent warning comparison. Author confirmed v1.0.02 deployment.
 04 Source implementation complete: disable narration across Chapter01 through Chapter14. Hosted verification pending. Inventory each notebook, shared player scripts and notices. Preserve other audio and videos. Leave narration file deletion to Billy. Build without narration assets and verify zero player requests on all fourteen pages.
 05 Source implementation complete: Chapter 1 copy pass; see CHAPTER01_COPY_PASS.md. Hosted verification pending.
-06 Correct scale calculations and associated checkpoints.
+06 Source implementation complete: scale calculations and associated checkpoints corrected; hosted verification pending.
 07 Verify standards and uncertainty.
 08 Check worked examples, Python and cross-references.
 09 Establish figure conventions and review M51.

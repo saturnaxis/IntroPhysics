@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.06 — Chapter 1 scale and numerical corrections
+
+Corrects logarithmic rounding, scientific notation, atomic scale, bacterial nucleon estimates and assumed computing throughput. Verifies the scale checkpoint and refreshes the light-year Python output.
+
 ## v1.0.05 — Chapter 1 copy corrections
 
 Corrects surface grammar, spelling and punctuation in Chapter 1 while preserving scientific content, examples, figures and notebook structure. Records deferred technical issues.
