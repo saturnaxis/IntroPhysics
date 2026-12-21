@@ -28,3 +28,7 @@ The source baseline is the supplied archive overlaid with v1.0.02. All 14 active
 Local checks: run `python tools/check_book.py`, `python tools/release_version.py`, and `python -m unittest discover -s tools -p 'test_check_book.py'`. Hosted build and rendered link results remain pending for this release.
 
 Local v1.0.04 checks: all 14 active notebooks validated; retained cells and metadata compared against original archive; five unit tests passed; version and YAML checks passed; zero new source findings.
+
+## v1.0.05 — Chapter 1 copy corrections
+
+Compared against supplied archive overlaid with v1.0.02–04. Only Chapter 1 markdown source edited; other notebooks, code cells, outputs and metadata preserved. All 14 active chapters validated, 21 existing source candidates and zero new candidates; five unit tests passed. Hosted build and rendered checks pending. See CHAPTER01_COPY_PASS.md for exact edits and deferred issues.

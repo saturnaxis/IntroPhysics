@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.05 — Chapter 1 copy corrections
+
+Corrects surface grammar, spelling and punctuation in Chapter 1 while preserving scientific content, examples, figures and notebook structure. Records deferred technical issues.
+
 ## v1.0.04 — Disable course narration
 
 Removes standalone narration cells and notices, disables shared player assets, and adds source and rendered narration regression checks. Preserves unrelated content and leaves audio asset deletion to the author.
