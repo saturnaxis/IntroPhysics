@@ -1,5 +1,17 @@
 # IntroPhysics revision history
 
+## v1.0.12 — Independent physical scale rulers
+
+Replaces Figure 1.2 with original reproducible SVG logarithmic rulers for length, mass and time, preserving its native label and references.
+
+## v1.0.11 — Figure design standards and M51
+
+Establishes reusable figure and animation standards and improves the M51 caption and alternative text while retaining its scientific image and native label.
+
+## v1.0.10 — Chapter 1 formative checkpoints
+
+Converts all seven Chapter 1 margin checkpoints into visible main-text questions with collapsed reasoning answers; clarifies the uncertainty question and preserves other chapter content.
+
 ## v1.0.09 — Main-text checkpoint design infrastructure
 
 Adds scoped green checkpoint styling and a canonical native reasoning dropdown template, with responsive and explicit light/dark theme rules. Preserves all existing chapter checkpoints.

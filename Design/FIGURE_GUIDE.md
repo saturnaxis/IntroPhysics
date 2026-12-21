@@ -1,0 +1,29 @@
+# Figure and animation design standards
+
+Apply during each chapter's figure pass, not as a blanket rewrite. The goal is a reusable visual reference for students in later chapters and laboratories.
+
+## Design and reuse
+
+- Start with the physical situation and the specific reasoning task. Put the physical setup beside its abstraction in matching orientation where useful. Remove decoration that competes with the physics.
+- Use compact layouts, consistent scales for comparisons, direct labels, SI units, legible mathematical notation, and whitespace sufficient to distinguish objects. Use color plus line style, symbols or labels; never color alone. Check light and dark themes, phone width and projected readability.
+- Prefer vector SVG for original diagrams, PNG for raster plots and JPEG for photographs. Preserve aspect ratio, avoid cropping scientific content, and avoid unnecessary raster resolution or duplicate assets. Keep source scripts and deterministic parameters for generated figures.
+- Keep native `figure-md` labels and numbering; do not hard-code figure numbers. Captions should explain what to notice and why, with descriptive alt text and source/credit links. Keep problem-defining visuals visible outside solution dropdowns.
+- Consult [College Physics](https://saturnaxis.github.io/CollegePhysics/home.html) first for reusable diagrams. Record donor figure, source path, creator, license and changes; reuse only when geometry, notation, assumptions and permissions match. Adapt rather than duplicate unnecessarily. Retain OpenStax attribution for adaptations; do not credit original artwork as OpenStax unless derived from it.
+- Follow the [Calculus Guide](https://github.com/saturnaxis/CalculusGuide) and [SPOCK tutorial](https://saturnaxis.github.io/spock-tutorial/home.html) media conventions already recorded in DEVELOPMENT_MAP. Use static-first tabs only for equivalent representations, not unrelated content. Prefer oPhysics or custom interactives over PhET. Keep essential explanations available without scripts.
+
+## Manim and dynamic representations
+
+Use animation only when motion, a changing relationship or a sequence of reasoning benefits from time evolution. Define a prediction, observable change and interpretation before writing the scene. Match notebook parameters, coordinate signs, units and governing equations; distinguish illustrative timing from physical timing. Keep labels stationary where practical, avoid unnecessary camera motion, and provide pause/replay controls, a static poster or sequence, and a concise textual equivalent. No autoplay. Retain reproducible scene source and render settings; verify numerical behavior before rendering. Use compact responsive media with a direct fallback link. Preserve static figure numbering and avoid adding a second number for an equivalent animation.
+
+## Acceptance checklist
+
+Verify scientific content, label uniqueness, cross-references, attribution, asset existence, mobile and desktop sizing, theme contrast, keyboard operation for interactive media, and static fallback. Record source checks separately from actual rendered checks. Do not claim an observed layout without viewing it.
+
+## Chapter 1 decisions
+
+- 1.1 M51: retain the existing ESA/Webb scientific photograph and full field; improve descriptive alternative text, caption and direct image credit link. Keep responsive width and existing height constraint. Do not add an unverified angular or physical scale bar. External asset availability and image metadata require hosted review.
+- 1.2: three independent logarithmic rulers for length, mass and time; adapt the visual approach of [College Physics temperature scales](https://saturnaxis.github.io/CollegePhysics/Chapter13/temperature-gases.html#fig-temperatures-universe) using the donor’s horizontal logarithmic ruler, direct benchmark labels and familiar-to-extreme examples. Donor caption and alt text reviewed; artwork not directly inspected or copied. No shared dimensional axis. Implemented in v1.0.12; original SVG and standard-library generator.
+- 1.3: four equal-scale measurement panels distinguishing bias from scatter; consider a Manim sequence of repeated measurements and running mean.
+- 1.4: compact significant-digit examples with explicit labels for zeros and scientific notation where trailing zeros are ambiguous.
+
+Figures 1.3–1.4 remain unchanged until their dedicated releases. These decisions draw on the supplied Chapter 1 figure development plan and existing project media conventions; the external donor books were not independently re-audited in this pass.

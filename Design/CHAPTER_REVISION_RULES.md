@@ -360,7 +360,7 @@ else:
 
 ## Phase 3: Figure and Caption Pass
 
-The third phase checks figure blocks and restores or adds captions where needed.
+The third phase checks figure blocks and restores or adds captions where needed. Follow [FIGURE_GUIDE.md](FIGURE_GUIDE.md) for approved custom replacements, reuse, attribution and animation standards. The OpenStax URL and caption rules below apply to retained OpenStax figures, not original replacements.
 
 Use `figure-md` blocks for figures.
 

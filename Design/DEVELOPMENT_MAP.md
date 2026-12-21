@@ -19,9 +19,10 @@ Each number below is the YY component of v1.0.YY.
 07 Source implementation complete: SI standards and uncertainty; checkpoint policy adopted. Hosted verification pending.
 08 Source implementation complete: worked examples, Python and cross-references audited; hosted verification pending.
 09 Source implementation complete: scoped main-text checkpoint CSS and canonical dropdown template; hosted verification pending.
-10 Audit and convert Chapter 1 checkpoints.
-11 Establish figure conventions and review M51.
-12–14 Replace figures 1.2, 1.3 and 1.4 individually.
+10 Source implementation complete: all seven Chapter 1 checkpoints audited and converted; rendered verification pending.
+11 Source implementation complete: permanent figure conventions and M51 caption/alternative text optimized; hosted verification pending.
+12 Source implementation complete: original SVG physical scale rulers; hosted verification pending.
+13–14 Replace figures 1.3 and 1.4 individually.
 15 Add ruler and rounding diagrams if they clarify the text.
 16 Verify captions, accessible labels and layout.
 17–18 Implement Watch styling, then migrate the four videos.
@@ -35,6 +36,8 @@ Each number below is the YY component of v1.0.YY.
 After Chapter 1 acceptance, publish v1.1.00. Begin Chapter 2 at v1.1.01.
 
 ## Media conventions
+
+Follow [FIGURE_GUIDE.md](FIGURE_GUIDE.md) for all figure revisions and Manim development.
 
 Follow the [Calculus Guide](https://github.com/saturnaxis/CalculusGuide/blob/main/Design/DESIGN_PRINCIPLES.md) and [SPOCK tutorial](https://saturnaxis.github.io/spock-tutorial/home.html). Keep essential arguments in prose. Pair only equivalent representations in tabs. Preserve the numbered static figure first. Test iframe sizing after tab activation. Provide labeled keyboard controls, responsive layout, reset and a short exploration prompt. Link the creator in each Watch heading and include a direct video link.
 
