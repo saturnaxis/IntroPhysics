@@ -1,0 +1,8 @@
+# Pages migration — v1.0.02
+
+1. In GitHub Settings → Pages → Build and deployment, select **GitHub Actions** as the source.
+2. Inspect existing `.github/workflows/` on main. The supplied ZIP contains none; disable or remove old workflows that build/copy/deploy `docs/` or publish releases. Preserve unrelated workflows.
+3. Upload this patch at repository root. Verify the Actions build and deploy jobs and the milestone job's minor-version skip message.
+4. Verify the live home page, all chapter links and notebook launch links. Only after successful deployment, remove tracked `docs/` and `_build/` if present (e.g. `git rm -r --cached --ignore-unmatch docs _build` locally, then commit). Ignore rules do not untrack existing files. Do not remove source assets.
+
+The workflow deploys on main pushes and manual dispatch. A version ending `.00` with chapter count 1–14 is the author's milestone acceptance signal; do not set it until acceptance. Existing tags are never moved. Full-source release attachments exclude generated directories and common narration audio formats; GitHub's automatic source links are separate. The workflow preserves existing notebook execution settings, including allow_errors=true, pending the planned validation release. No narration is disabled in this release. Existing remote workflow contents and hosted execution have not been verified. The build dependencies are inferred from the supplied config and notebook imports; only Jupyter Book and NumPy constraints are pinned initially. The first hosted build may expose dependency or external resource issues.

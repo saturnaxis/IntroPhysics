@@ -1,0 +1,78 @@
+name: Build and deploy IntroPhysics
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: introphysics-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+      - run: python -m pip install -r requirements-build.txt
+      - name: Validate version
+        run: python tools/release_version.py
+      - uses: actions/configure-pages@v5
+      - name: Build book
+        env:
+          MPLBACKEND: Agg
+        run: jupyter-book build . --all
+      - name: Verify deployment entry points
+        run: |
+          test -s _build/html/index.html
+          test -s _build/html/home.html
+          python tools/release_version.py --check-html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _build/html
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+  milestone:
+    needs: deploy
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish accepted chapter milestone
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python tools/release_version.py)
+          if [[ ! "$version" =~ ^1\.([1-9]|1[0-4])\.00$ ]]; then
+            echo "Minor release: no tag or GitHub Release."
+            exit 0
+          fi
+          tag="v$version"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            test "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA" || { echo "Tag points to another commit; refusing to move it."; exit 1; }
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release already exists."
+            exit 0
+          fi
+          python tools/release_version.py --notes > /tmp/release-notes.md
+          git archive --format=zip --output="/tmp/IntroPhysics-$tag-source.zip" "$GITHUB_SHA" -- . ':!docs' ':!_build' ':!narration' ':!**/*.wav' ':!**/*.mp3' ':!**/*.m4a' ':!**/*.ogg' ':!**/*.flac' ':!tts_scripts'
+          gh release create "$tag" "/tmp/IntroPhysics-$tag-source.zip" --target "$GITHUB_SHA" --title "IntroPhysics $tag" --notes-file /tmp/release-notes.md

@@ -4,14 +4,14 @@ Keep Chapter 1 in its current single notebook and preserve its URL. Use Sol 6.2 
 
 ## Publication
 
-For each VERSION change on main, validate the book and deploy Pages. Minor versions receive only a changed-files ZIP for upload, with paths relative to the repository root. Record deletions separately. Only accepted chapter milestones v1.X.00 receive official GitHub Releases, tags and a full-source package. X counts completed chapters. Check the exact deployed commit before tagging. Retry safely without duplicate tags or releases.
+For each push to main, validate the book and deploy Pages directly from `_build/html` using the Pages artifact workflow. Never commit generated docs or build output. Every changelog entry must include a version, descriptive heading and short summary. Minor versions receive only a changed-files ZIP for upload, with paths relative to the repository root. Record deletions separately. Only accepted chapter milestones v1.X.00 receive official GitHub Releases, tags and a full-source package. X counts completed chapters. Check the exact deployed commit before tagging. Retry safely without duplicate tags or releases.
 
 ## Work queue
 
 Each number below is the YY component of v1.0.YY.
 
 01 Published audit and policy baseline.
-02 Inspect existing workflows, integrate Pages and milestone automation, verify a minor push skips publication of a GitHub Release.
+02 Introduce Pages artifact deployment and milestone automation. Existing workflows were omitted from the supplied archive; author must retire conflicting workflows and verify the first hosted run.
 03 Add build and link checks. Compare with pre-edit warnings.
 04 Disable narration across Chapter01 through Chapter14. Inventory each notebook, shared player scripts and notices. Preserve other audio and videos. Leave narration file deletion to Billy. Build without narration assets and verify zero player requests on all fourteen pages.
 05 Apply the copy pass.
