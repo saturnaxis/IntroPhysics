@@ -27,3 +27,7 @@ Verify scientific content, label uniqueness, cross-references, attribution, asse
 - 1.4: compact significant-digit examples with explicit labels for zeros and scientific notation where trailing zeros are ambiguous.
 
 Figures 1.3–1.4 remain unchanged until their dedicated releases. These decisions draw on the supplied Chapter 1 figure development plan and existing project media conventions; the external donor books were not independently re-audited in this pass.
+
+## Readability and content preservation
+
+Retain all educationally relevant donor examples unless a documented scientific or pedagogical reason warrants removal. Use selective native tabs for closely related diagrams when a combined figure compromises readability; keep a single native figure label and caption. Use opt-in `etamu-wide-figure` sizing rather than changing global image constraints. Check label sizes at actual content width, not SVG intrinsic dimensions; provide a narrow-screen layout where needed. Four-component corrective versions are minor releases, never chapter milestones.

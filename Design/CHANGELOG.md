@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.12.01 — Readable physical scale tabs
+
+Restores all 36 original benchmarks in full-width native tabs with narrow-screen variants and scoped sizing.
+
 ## v1.0.12 — Independent physical scale rulers
 
 Replaces Figure 1.2 with original reproducible SVG logarithmic rulers for length, mass and time, preserving its native label and references.

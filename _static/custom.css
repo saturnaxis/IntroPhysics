@@ -483,3 +483,20 @@ html[data-theme="dark"] .admonition.etamu-checkpoint {
   max-width: 100%;
   overflow-x: auto;
 }
+
+/* Opt-in wide scientific figures; do not alter default photo sizing. */
+.bd-content figure.etamu-wide-figure {
+  width: 100%; max-width: 100%; container-type: inline-size;
+}
+.bd-content figure.etamu-wide-figure img {
+  width: 100%; max-width: 100%; max-height: none; height: auto;
+}
+.etamu-wide-figure .sd-tab-content { padding: .25rem 0; min-width: 0; }
+.etamu-wide-figure img.etamu-scale-mobile { display: none; }
+.etamu-wide-figure .sd-tab-set > input:focus-visible + label {
+  outline: 2px solid currentColor; outline-offset: 2px;
+}
+@container (max-width: 740px) {
+  .etamu-wide-figure img.etamu-scale-desktop { display: none; }
+  .etamu-wide-figure img.etamu-scale-mobile { display: block; max-width: 480px; margin-inline: auto; }
+}

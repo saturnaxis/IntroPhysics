@@ -22,6 +22,7 @@ Each number below is the YY component of v1.0.YY.
 10 Source implementation complete: all seven Chapter 1 checkpoints audited and converted; rendered verification pending.
 11 Source implementation complete: permanent figure conventions and M51 caption/alternative text optimized; hosted verification pending.
 12 Source implementation complete: original SVG physical scale rulers; hosted verification pending.
+12.01 Correct Figure 1.2 readability, restore all original benchmarks, and introduce scoped wide figures; hosted verification pending.
 13–14 Replace figures 1.3 and 1.4 individually.
 15 Add ruler and rounding diagrams if they clarify the text.
 16 Verify captions, accessible labels and layout.
