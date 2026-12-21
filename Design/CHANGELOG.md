@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.04 — Disable course narration
+
+Removes standalone narration cells and notices, disables shared player assets, and adds source and rendered narration regression checks. Preserves unrelated content and leaves audio asset deletion to the author.
+
 ## v1.0.03 — Build validation and source regression checks
 
 Adds active notebook validation, legacy source-finding baselines, rendered local-link diagnostics and retained CI build logs. Records author-confirmed v1.0.02 deployment without changing chapter content.

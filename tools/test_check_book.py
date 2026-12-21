@@ -21,3 +21,8 @@ class Checks(unittest.TestCase):
     def test_missing_rendered_page(self):
         with patch.object(c, 'pages', return_value=['nonexistent-test-page']):
             with self.assertRaises(ValueError): c.rendered()
+
+    def test_narration_guard(self):
+        for text in ['<audio src="../_static/audio/Chapter01_example.mp3">', '<div class="audio-card">', 'This audio is AI-generated.']:
+            with self.assertRaises(ValueError): c.check_narration(text, 'test')
+        c.check_narration('<audio src="sound-wave.mp3"></audio><iframe src="video.html"></iframe>', 'test')

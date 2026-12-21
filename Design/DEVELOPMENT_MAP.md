@@ -13,7 +13,7 @@ Each number below is the YY component of v1.0.YY.
 01 Published audit and policy baseline.
 02 Introduce Pages artifact deployment and milestone automation. Existing workflows were omitted from the supplied archive; author must retire conflicting workflows and verify the first hosted run.
 03 Add build and link checks. Baseline source candidates; retain hosted build logs for subsequent warning comparison. Author confirmed v1.0.02 deployment.
-04 Disable narration across Chapter01 through Chapter14. Inventory each notebook, shared player scripts and notices. Preserve other audio and videos. Leave narration file deletion to Billy. Build without narration assets and verify zero player requests on all fourteen pages.
+04 Source implementation complete: disable narration across Chapter01 through Chapter14. Hosted verification pending. Inventory each notebook, shared player scripts and notices. Preserve other audio and videos. Leave narration file deletion to Billy. Build without narration assets and verify zero player requests on all fourteen pages.
 05 Apply the copy pass.
 06 Correct scale calculations and associated checkpoints.
 07 Verify standards and uncertainty.

@@ -32,6 +32,10 @@ def source_path(name):
         raise ValueError(f'Missing or ambiguous TOC source: {name}')
     return found[0]
 
+def check_narration(text, location):
+    if re.search(r'_static/audio/Chapter\d+_|class=["\']audio-card["\']|This narration is AI-generated from the course text|This audio is AI-generated', text, re.I):
+        raise ValueError(f'Course narration reintroduced: {location}')
+
 def inventory():
     findings = collections.Counter()
     labels = collections.Counter()
@@ -48,6 +52,7 @@ def inventory():
             text = '\n'.join(c.source for c in nb.cells if c.cell_type == 'markdown')
         else:
             text = p.read_text(encoding='utf-8')
+        if rel in chapters: check_narration(text, rel)
         for label in re.findall(r'^\s*`{3,}\{figure-md\}\s+([^\s]+)', text, re.M):
             labels[label] += 1
         for label in re.findall(r'^\s*\(([^\s()]+)\)=\s*$', text, re.M):
@@ -86,7 +91,9 @@ def rendered():
         p = root / Path(name).with_suffix('.html')
         if not p.is_file() or not p.stat().st_size:
             raise ValueError(f'Missing rendered page: {p}')
-        parser = Links(); parser.feed(p.read_text(encoding='utf-8'))
+        text = p.read_text(encoding='utf-8')
+        if re.match(r'Chapter\d+/', name): check_narration(text, name)
+        parser = Links(); parser.feed(text)
         for target in parser.targets:
             u = urlsplit(target)
             if u.scheme or u.netloc or u.path.startswith('/') or not u.path: continue
