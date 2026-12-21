@@ -21,16 +21,31 @@ jobs:
       - run: python -m pip install -r requirements-build.txt
       - name: Validate version
         run: python tools/release_version.py
+      - name: Validate active sources
+        run: python tools/check_book.py --report source-check.json
       - uses: actions/configure-pages@v5
       - name: Build book
         env:
           MPLBACKEND: Agg
-        run: jupyter-book build . --all
+        run: |
+          set -o pipefail
+          jupyter-book build . --all 2>&1 | tee build.log
       - name: Verify deployment entry points
         run: |
           test -s _build/html/index.html
           test -s _build/html/home.html
           python tools/release_version.py --check-html
+          python tools/check_book.py --html --report rendered-check.json
+      - name: Retain diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-validation
+          path: |
+            build.log
+            source-check.json
+            rendered-check.json
+          if-no-files-found: warn
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _build/html

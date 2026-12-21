@@ -1,0 +1,108 @@
+"""Check active book sources and rendered local links; baseline legacy source findings."""
+import argparse
+import collections
+import hashlib
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+import nbformat
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+BASE = ROOT / 'Design/source-regression.json'
+
+def pages():
+    toc = yaml.safe_load((ROOT / '_toc.yml').read_text())
+    def walk(node):
+        if 'file' in node:
+            yield node['file']
+        for key in ('parts', 'chapters', 'sections'):
+            for child in node.get(key, []):
+                yield from walk(child)
+    yield toc['root']
+    yield from walk(toc)
+
+def source_path(name):
+    p = ROOT / name
+    candidates = [p] if p.suffix else [p.with_suffix('.md'), p.with_suffix('.ipynb')]
+    found = [x for x in candidates if x.is_file()]
+    if len(found) != 1:
+        raise ValueError(f'Missing or ambiguous TOC source: {name}')
+    return found[0]
+
+def inventory():
+    findings = collections.Counter()
+    labels = collections.Counter()
+    refs = []
+    chapters = []
+    for name in pages():
+        p = source_path(name)
+        rel = p.relative_to(ROOT).as_posix()
+        if p.suffix == '.ipynb':
+            nb = nbformat.read(p, as_version=4)
+            nbformat.validate(nb)
+            if re.match(r'Chapter\d+/', rel):
+                chapters.append(rel)
+            text = '\n'.join(c.source for c in nb.cells if c.cell_type == 'markdown')
+        else:
+            text = p.read_text(encoding='utf-8')
+        for label in re.findall(r'^\s*`{3,}\{figure-md\}\s+([^\s]+)', text, re.M):
+            labels[label] += 1
+        for label in re.findall(r'^\s*\(([^\s()]+)\)=\s*$', text, re.M):
+            labels[label] += 1
+        for label in re.findall(r'^\s*:label:\s*(\S+)', text, re.M):
+            labels[label] += 1
+        for label in re.findall(r'\{(?:ref|numref)\}`([^`]+)`', text):
+            refs.append((rel, label.rsplit('<', 1)[-1].rstrip('>').strip()))
+        for target in re.findall(r'<(?:img|iframe|audio|source)\b[^>]*?\bsrc\s*=\s*["\']([^"\']+)', text, re.I):
+            u = urlsplit(target)
+            if not u.scheme and not u.netloc and u.path and not u.path.startswith('/') and not (p.parent / unquote(u.path)).exists():
+                findings[f'missing local media | {rel} | {target}'] += 1
+    if len(chapters) != 14 or {p.split('/')[0] for p in chapters} != {f'Chapter{i:02}' for i in range(1,15)}:
+        raise ValueError('Expected exactly one active notebook per chapter, 01–14')
+    for label, count in labels.items():
+        if count > 1:
+            findings[f'duplicate explicit label | {label}'] = count - 1
+    for rel, label in refs:
+        if label not in labels:
+            findings[f'unresolved explicit-label candidate | {rel} | {label}'] += 1
+    return dict(sorted(findings.items())), chapters
+
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.targets = []; self.ids = set()
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get('id'): self.ids.add(a['id'])
+        for key in ('href', 'src'):
+            if a.get(key): self.targets.append(a[key])
+
+def rendered():
+    root = ROOT / '_build/html'
+    issues = collections.Counter()
+    for name in pages():
+        p = root / Path(name).with_suffix('.html')
+        if not p.is_file() or not p.stat().st_size:
+            raise ValueError(f'Missing rendered page: {p}')
+        parser = Links(); parser.feed(p.read_text(encoding='utf-8'))
+        for target in parser.targets:
+            u = urlsplit(target)
+            if u.scheme or u.netloc or u.path.startswith('/') or not u.path: continue
+            dest = p.parent / unquote(u.path)
+            if not dest.exists(): issues[f'{p.relative_to(root)} | {target}'] += 1
+    return dict(sorted(issues.items()))
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument('--html', action='store_true'); ap.add_argument('--report', type=Path); args = ap.parse_args()
+    findings, chapters = inventory()
+    baseline = json.loads(BASE.read_text())
+    if chapters != baseline['chapters']: raise ValueError('Active chapter paths/order changed')
+    new = {k:v for k,v in findings.items() if v > baseline['findings'].get(k,0)}
+    report = {'source_findings': findings, 'new_source_findings': new, 'rendered_link_candidates': rendered() if args.html else None}
+    if args.report: args.report.write_text(json.dumps(report, indent=2)+'\n')
+    print(f'Validated {len(chapters)} active chapters; {sum(findings.values())} source candidates, {len(new)} new; rendered link candidates: {len(report["rendered_link_candidates"] or {}) if args.html else "not checked"}')
+    if new: raise SystemExit('New source regression candidates: '+json.dumps(new))
+
+if __name__ == '__main__': main()
