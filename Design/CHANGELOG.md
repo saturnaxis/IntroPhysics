@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.07 — SI standards and measurement uncertainty
+
+Updates SI definitions and prefixes, clarifies uncertainty estimates and numerical reporting, and adopts the main-text checkpoint policy with separate implementation releases.
+
 ## v1.0.06 — Chapter 1 scale and numerical corrections
 
 Corrects logarithmic rounding, scientific notation, atomic scale, bacterial nucleon estimates and assumed computing throughput. Verifies the scale checkpoint and refreshes the light-year Python output.

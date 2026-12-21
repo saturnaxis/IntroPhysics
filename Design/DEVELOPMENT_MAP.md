@@ -16,22 +16,28 @@ Each number below is the YY component of v1.0.YY.
 04 Source implementation complete: disable narration across Chapter01 through Chapter14. Hosted verification pending. Inventory each notebook, shared player scripts and notices. Preserve other audio and videos. Leave narration file deletion to Billy. Build without narration assets and verify zero player requests on all fourteen pages.
 05 Source implementation complete: Chapter 1 copy pass; see CHAPTER01_COPY_PASS.md. Hosted verification pending.
 06 Source implementation complete: scale calculations and associated checkpoints corrected; hosted verification pending.
-07 Verify standards and uncertainty.
+07 Source implementation complete: SI standards and uncertainty; checkpoint policy adopted. Hosted verification pending.
 08 Check worked examples, Python and cross-references.
-09 Establish figure conventions and review M51.
-10–12 Replace figures 1.2, 1.3 and 1.4 individually.
-13 Add ruler and rounding diagrams if they clarify the text.
-14 Verify captions, accessible labels and layout.
-15–16 Implement Watch styling, then migrate the four videos.
-17 Remove PhET and check oPhysics fit, embedding and direct links.
-18 Establish responsive Explore embeds and static-first tabs.
-19–26 Deliver one activity per pass in order of magnitude, model selection, prefixes, conversion, dimensions, precision, ruler reading and significant digits.
-27 Check desktop, tablet, phone, keyboard, dark and light themes.
-28 Recheck scientific accuracy, links and accessibility.
-29 Review outstanding issues and record rendered acceptance.
+09 Establish main-text checkpoint design, CSS and dropdown template.
+10 Audit and convert Chapter 1 checkpoints.
+11 Establish figure conventions and review M51.
+12–14 Replace figures 1.2, 1.3 and 1.4 individually.
+15 Add ruler and rounding diagrams if they clarify the text.
+16 Verify captions, accessible labels and layout.
+17–18 Implement Watch styling, then migrate the four videos.
+19 Remove PhET and check oPhysics fit, embedding and direct links.
+20 Establish responsive Explore embeds and static-first tabs.
+21–28 Deliver one activity per pass in order of magnitude, model selection, prefixes, conversion, dimensions, precision, ruler reading and significant digits.
+29 Check desktop, tablet, phone, keyboard, dark and light themes.
+30 Recheck scientific accuracy, links and accessibility.
+31 Review outstanding issues and record rendered acceptance.
 
 After Chapter 1 acceptance, publish v1.1.00. Begin Chapter 2 at v1.1.01.
 
 ## Media conventions
 
 Follow the [Calculus Guide](https://github.com/saturnaxis/CalculusGuide/blob/main/Design/DESIGN_PRINCIPLES.md) and [SPOCK tutorial](https://saturnaxis.github.io/spock-tutorial/home.html). Keep essential arguments in prose. Pair only equivalent representations in tabs. Preserve the numbered static figure first. Test iframe sizing after tab activation. Provide labeled keyboard controls, responsive layout, reset and a short exploration prompt. Link the creator in each Watch heading and include a direct video link.
+
+## Checkpoints
+
+Use main-text formative self-assessment: visible question, collapsed **Check your reasoning** answer with concise conceptual explanation. Target misconceptions; remove redundant prompts during chapter review. Maintain green identity, keyboard accessibility and light/dark contrast. Existing margin checkpoints remain until their chapter conversion; Chapter 1 infrastructure and conversion are separate releases. See `CHAPTER_REVISION_RULES.md`.

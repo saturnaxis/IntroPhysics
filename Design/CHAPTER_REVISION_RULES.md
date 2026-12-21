@@ -1,0 +1,510 @@
+# JupyterBook Chapter Revision Rules
+
+Use these rules when revising a full chapter of the IntroPhysics JupyterBook.
+
+These rules are organized into phases. Complete each phase in order. Do not combine phases unless explicitly instructed. The purpose is to avoid unnecessary rewriting, preserve the author's existing voice, and make improvements in a controlled way.
+
+---
+
+## Phase 0: Establish the Current Baseline
+
+Before editing, treat the user-provided chapter file as the current baseline.
+
+Requirements:
+
+- Preserve the current chapter structure unless the user explicitly requests reorganization.
+- Preserve existing section order, headings, figures, examples, exercises, and references unless they are broken or noncompliant.
+- Do not revert wording, labels, figure choices, captions, or formatting back to earlier assistant-generated versions.
+- If an output file is generated, append a local version number or descriptive suffix to the filename.
+- Do not provide a ZIP package unless explicitly requested.
+
+---
+
+## Phase 0.5: Chapter Roadmap Pass
+
+Each chapter should begin with a short `Chapter roadmap` admonition immediately after the chapter title and before the first major section.
+
+Required style:
+
+````markdown
+```{admonition} Chapter roadmap
+:class: tip
+
+[Opening paragraph that introduces the chapter's main conceptual purpose in 2–3 sentences.]
+
+As you read, focus on three questions:
+
+1. [Question about the first major conceptual task.]
+
+2. [Question about the second major conceptual task.]
+
+3. [Question about the third major conceptual task.]
+
+[Closing sentence that previews how the chapter's ideas will be used.]
+```
+````
+
+Roadmap rules:
+
+- Use the admonition title exactly as `Chapter roadmap`.
+- Use `:class: tip`.
+- Keep the roadmap short and student-facing.
+- Use one opening paragraph, a three-question numbered list, and one closing sentence.
+- The three questions should highlight the main reasoning habits students need in the chapter, not summarize every section.
+- Do not include equations unless absolutely necessary.
+- Do not include references, videos, figures, or links inside the roadmap.
+- Place the roadmap before the first numbered section.
+- Do not use the roadmap to introduce new technical definitions that are not explained later in the chapter.
+- Keep the tone consistent with previous IntroPhysics roadmap blocks.
+
+---
+
+## Phase 1: Main Text Typo Pass Only
+
+The first revision phase is a limited typo and surface-error pass on the main explanatory text.
+
+Allowed changes:
+
+- Correct spelling errors.
+- Correct obvious grammar errors.
+- Correct obvious punctuation errors.
+- Correct broken inline math formatting.
+- Correct clear typographical mistakes in units, symbols, or references.
+- Fix broken MyST syntax only when it prevents rendering.
+
+Not allowed:
+
+- Do not rewrite the main explanatory text for style.
+- Do not shorten, expand, or reorganize paragraphs.
+- Do not change the pedagogical framing.
+- Do not alter technical explanations unless there is a clear typo or error.
+- Do not add new examples, checkpoints, videos, or links in this phase.
+
+When uncertain whether something is a typo or a rewrite, leave it unchanged and flag it for review.
+
+---
+
+## Phase 2: Worked Example / etamu-exercise Pass
+
+The second phase updates worked problems using the canonical `etamu-exercise` style.
+
+All worked examples must use the full dropdown format:
+
+`````markdown
+````{exercise}
+:class: etamu-exercise
+
+**The Problem**
+
+> [Problem statement]
+
+```{dropdown} Show worked solution
+:color: secondary
+:icon: pencil
+:class-container: etamu-dropdown
+:class-title: etamu-dropdown-title
+:class-body: etamu-dropdown-body
+
+**The Model**
+
+...
+
+---
+
+**The Math**
+
+...
+
+---
+
+**The Conclusion**
+
+...
+
+---
+
+**The Verification**
+
+...
+
+```
+````
+`````
+
+
+### Fence Depth Rules
+
+Worked examples often include a Python code fence inside the Verification section. In that case, adjust the surrounding backtick fences so MyST can distinguish the exercise, dropdown, and Python code block.
+
+Required nesting when the Verification section contains executable Python code:
+
+- Use a five-backtick fence for the outer `{exercise}` directive.
+- Use a four-backtick fence for the `{dropdown}` directive.
+- Use a three-backtick fence for the Python code block.
+- Close the fences in reverse order: Python code fence, dropdown fence, exercise fence.
+
+Pattern:
+
+`````markdown
+`````{exercise}
+:class: etamu-exercise
+
+**The Problem**
+
+> [Problem statement]
+
+````{dropdown} Show worked solution
+:color: secondary
+:icon: pencil
+:class-container: etamu-dropdown
+:class-title: etamu-dropdown-title
+:class-body: etamu-dropdown-body
+
+**The Model**
+
+...
+
+---
+
+**The Math**
+
+...
+
+---
+
+**The Conclusion**
+
+...
+
+---
+
+**The Verification**
+
+[Verification explanation.]
+
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Define variables and perform calculations.
+
+print("The computed result confirms the analytical solution.")
+```
+
+````
+`````
+`````
+
+Later chapters are designed so students can execute example code themselves and see the output. Keep Verification code as executable Python wherever practical rather than converting it into static text or pseudocode.
+
+### Problem Statement Rules
+
+- Copy the problem statement as directly as possible.
+- All values, symbols, and vectors must be written in math mode using `$ $`.
+- Remove excess trailing zeros in given numerical values when they are not essential to the physics of the problem.
+  - Example: write `$100\ {\rm m}$` instead of `$100.0\ {\rm m}$`.
+  - Example: write `$25\ {\rm m/s}$` instead of `$25.00\ {\rm m/s}$`.
+- Preserve wording and structure.
+- Do not otherwise paraphrase.
+- Problem statements are precision-agnostic; significant figures are enforced in the solution.
+
+### Model Rules
+
+The Model is a narrative description of the physical system and assumptions.
+
+Requirements:
+
+- Identify the governing physical framework.
+- Describe assumptions and idealizations.
+- State the coordinate system and sign conventions.
+- Define vector directions explicitly using the chosen coordinate system.
+- State which direction each important force, velocity, acceleration, or constraint points.
+- Identify all forces and constraints.
+- Preserve any direct URL references already present in the problem or model unless they are broken.
+- Do not perform numerical substitution.
+- Do not include algebra.
+
+Useful direction-language pattern:
+
+> We choose $+\hat{i}$ to point [direction] and $+\hat{j}$ to point [direction]. With this coordinate choice, [force/vector] points in the $+\hat{i}$ direction, [force/vector] points in the $-\hat{i}$ direction, and [force/vector] points in the $+\hat{j}$ or $-\hat{j}$ direction.
+
+The Model must not:
+
+- Reference parts **(a)**, **(b)**, etc.
+- Include equations.
+- Include calculations.
+
+### Math Rules
+
+All derivations must follow a narrative-first structure.
+
+Sentence requirements:
+
+- Every equation must be introduced by a full declarative sentence.
+- Do not use fragments such as “Substituting values,” “Using equation...,” or “Solving...”
+- Avoid vague connector phrases such as:
+  - “Substituting values”
+  - “Substituting the given values”
+  - “Substituting the numerical values gives”
+- Use a sentence that names the physical quantity being evaluated and the equation or physical relationship being used.
+
+Preferred numerical-evaluation patterns:
+
+- The acceleration follows from the velocity-change expression:
+- The tension follows by reusing the force-balance equation:
+- The maximum static friction is determined by the normal force:
+- The terminal speed follows from the drag-weight balance:
+- The required centripetal force follows from $F_c = mv^2/r$:
+- The numerical value follows from the vertical force balance:
+- The drag force follows from Newton's second law along the direction of motion:
+
+Force setup requirements:
+
+- List all forces in words before equations.
+- Justify resolving forces into components.
+- Connect the component equations explicitly to Newton's second law.
+
+Formatting rules:
+
+- Inline math: `$...$`
+- Single displayed equation: `$$...$$`
+- Multi-line derivations: `align*`
+- Never use `\[ ... \]`.
+- Use `\,` or `\ ` spacing where needed in math mode.
+- Use `{\rm ...}` for units.
+- Use $\hat{i}$, $\hat{j}$, and $\hat{k}$ for unit vectors.
+
+Equation structure rules:
+
+- One physical idea per equation block.
+- Do not stack unrelated equations without explanation.
+- Combine multiple lines in a single `align*` block when they are purely algebraic manipulations of the same physical equation.
+- Do not combine steps that introduce a new physical assumption, a new force balance, or a new governing principle.
+
+Algebra rules:
+
+- Always state the goal before solving.
+- Always explain operations such as division, substitution, cancellation, or elimination.
+- Solve symbolically before numerical evaluation when practical.
+
+Numerical rules:
+
+- Use $g = 9.81\ {\rm m/s^2}$.
+- Scientific notation is used only if $|x| \ge 10^4$ or $|x| < 0.01$.
+- Correct significant figures are required in final results.
+- Intermediate steps should retain extra precision.
+
+Multi-part rules:
+
+- Label parts explicitly in bold: **(a)**, **(b)**, etc.
+- Use a short narrative sentence before each part's equations.
+- Derive the governing equation once.
+- Reuse equations across parts rather than re-deriving them.
+- Each part must end with a clearly evaluated numerical result including units.
+- For constant-speed or constant-velocity cases, explicitly state that constant speed implies $a=0$ before substitution.
+
+### Conclusion Rules
+
+Requirements:
+
+- State final numerical result(s).
+- Include correct units and significant figures.
+- Provide a brief physical interpretation.
+- Connect the result back to the model and assumptions.
+- Do not introduce new calculations.
+
+### Verification Rules
+
+The Verification provides computational confirmation using Python.
+
+Requirements:
+
+- Include a 2–3 sentence explanation of the method before the code.
+- The computational method must mirror the analytical method.
+- Do not introduce new physics.
+- Do not provide line-by-line code explanation.
+
+Output rules:
+
+- All printed outputs must be complete sentences.
+- Apply correct rounding before printing.
+- Do not print raw numerical output or raw arrays without explanation.
+
+Python rules:
+
+- Use NumPy and Matplotlib.
+- Prefer object-oriented plotting.
+- Do not use unnecessary plot titles.
+- Use concise inline comments.
+- Define important variables with inline comments that identify the physical quantity and units.
+
+Example:
+
+```python
+g = 9.81 # acceleration due to gravity (m/s^2)
+m = 15.0 # mass of the object (kg)
+```
+
+- If a NumPy or package function may vary across versions, use feature detection or a clear fallback when practical.
+
+Example:
+
+```python
+if hasattr(np, "trapezoid"):
+    h_numeric = np.trapezoid(integrand, v)
+else:
+    h_numeric = np.trapz(integrand, v)
+```
+
+---
+
+## Phase 3: Figure and Caption Pass
+
+The third phase checks figure blocks and restores or adds captions where needed.
+
+Use `figure-md` blocks for figures.
+
+Required style:
+
+````markdown
+```{figure-md} tension-problem-fig
+<img src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/e5808e660ad64c3be7985ff3bd220cfe3b484a75" alt="different tension problem" style="max-width:70%; height:auto;">
+
+A traffic light is suspended from two wires. (b) Some of the forces involved. (c) Only forces acting on the system are shown here. The free-body diagram for the traffic light is also shown. (d) The forces projected onto vertical and horizontal axes. The horizontal components of the tensions must cancel, and the sum of the vertical components of the tensions must equal the weight of the traffic light. (e) The free-body diagram shows the vertical and horizontal forces acting on the traffic light. Image Credit: OpenStax: [Solving Problems with Newton's Laws](https://openstax.org/books/university-physics-volume-1/pages/6-1-solving-problems-with-newtons-laws).
+```
+````
+
+Figure rules:
+
+- Use the original OpenStax image URL when available.
+- Preserve the relevant OpenStax figure content in the caption.
+- Include a concise instructional sentence when needed to connect the figure to the current example.
+- Always include image credit and a direct link to the relevant OpenStax University Physics Volume 1 section.
+- Use descriptive `alt` text.
+- Use responsive image sizing such as `style="max-width:70%; height:auto;"`, adjusted as needed for the figure.
+- Do not rewrite all figure captions for style during this phase unless the user explicitly requests a caption-polish pass.
+- If a figure was removed accidentally, restore the `figure-md` block in the appropriate location.
+
+---
+
+## Phase 4: Checkpoint Question Pass
+
+Place formative checkpoints in the main text after the relevant concept. Keep the question visible and provide a collapsed **Check your reasoning** dropdown with a concise conceptual explanation. Use the green tip identity, accessible keyboard controls and light/dark contrast. Target misconceptions and remove redundant or low-value prompts. Do not hide the question or use margin placement. The final CSS and directive template will be established in v1.0.09; convert Chapter 1 in v1.0.10 and other chapters during their own revisions. Until conversion, preserve existing margin checkpoints.
+
+## Phase 5: Video Suggestion Pass
+
+The fifth phase adds videos only where they directly support student learning.
+
+Preferred creators:
+
+- Khan Academy
+- The Organic Chemistry Tutor
+- CrashCourse
+- Dot Physics
+
+Video rules:
+
+- Use videos for step-by-step guidance, misconception correction, or conceptual reinforcement.
+- Do not overload the chapter with videos.
+- Prefer one video near a major conceptual transition rather than several videos in a row.
+- Place videos after the relevant idea has been introduced, not before students have the needed vocabulary.
+- Do not insert videos inside worked-example dropdowns.
+- Use the established JupyterBook video admonition style.
+
+Required style:
+
+`````markdown
+````{admonition} [**Creator Name**](creator-channel-url)
+:class: tip
+
+```{youtube} VIDEO_ID
+:width: 720
+:height: 405
+:align: center
+```
+
+Write one short paragraph explaining how students should use the video and what idea it reinforces.
+````
+`````
+
+Placement guidance:
+
+- Put a free-body-diagram video after the problem-solving strategy section.
+- Put a friction video after static and kinetic friction have been defined.
+- Put a centripetal-force video after centripetal acceleration and the inward-force misconception have been introduced.
+- Put a drag or terminal-speed video after the drag-force model has been introduced.
+- Avoid placing videos immediately before a worked example unless the video is meant as explicit preparation for that example.
+
+---
+
+## Phase 6: Previous-Chapter Connection Pass
+
+The final phase adds direct links to previous chapter material.
+
+Purpose:
+
+- Help students connect specific current ideas to earlier tools.
+- Do not summarize previous chapters.
+- Do not add long review paragraphs.
+- Use short parenthetical references or short notes only.
+
+Rules:
+
+- Add links only where the current topic directly depends on earlier material.
+- Use direct URLs to the live JupyterBook pages when possible.
+- Prefer links to the specific section or anchor rather than the homepage.
+- Keep references brief and parenthetical.
+
+Preferred style:
+
+```markdown
+This uses the same vector-component reasoning introduced in [Chapter 2](DIRECT_URL).
+```
+
+or
+
+```markdown
+The work calculation depends on the dot product between force and displacement (see [Chapter 2](DIRECT_URL)).
+```
+
+or
+
+```markdown
+Once Newton's second law gives the acceleration, the motion can be found using the kinematics tools from [Chapter 3](DIRECT_URL).
+```
+
+Examples of useful chapter connections:
+
+- Vector components → Chapter 2.
+- Dot products used in work and energy → Chapter 2.
+- Constant-acceleration kinematics → Chapter 3.
+- Projectile motion and vector acceleration → Chapter 4.
+- Circular motion and centripetal acceleration → Chapter 4.
+- Free-body diagrams and Newton's laws → Chapter 5.
+- Normal force, tension, and weight as common forces → Chapter 5.
+
+Do not add links merely because a word appears in an earlier chapter. Add a link only when it helps students recognize that a current method is reusing an earlier idea.
+
+---
+
+## Final Validation Pass
+
+After all phases are complete, perform a final validation check.
+
+Check that:
+
+- Main text was not rewritten beyond typo corrections unless explicitly requested.
+- All worked examples follow the canonical `etamu-exercise` format.
+- All worked examples have the required section order:
+  Problem → Model → Math → Conclusion → Verification.
+- All Math sections use complete narrative sentences before equations.
+- No Math section uses vague phrases such as “Substituting the numerical values gives.”
+- All Python outputs print complete sentences.
+- Backtick fence depths are adjusted correctly when Verification sections contain Python code.
+- Verification code remains executable wherever practical so students can run examples themselves.
+- Important Python variables include inline comments with physical meaning and units.
+- Figure blocks render with valid `figure-md` syntax.
+- Converted checkpoints use main-text visible questions and collapsed reasoning answers; legacy margin checkpoints are allowed only pending their scheduled conversion.
+- Videos use the established admonition + YouTube directive style.
+- Cross-chapter references are brief, direct, and useful.
+- The revised notebook builds without MyST syntax errors.
