@@ -31,8 +31,8 @@ Each number below is the YY component of v1.0.YY.
 16 Static figure source audit complete; caption and ruler sizing corrected. Hosted rendering, numbering, external image and theme verification pending.
 17 Source implementation complete: scoped Watch styling and titled responsive player; browser verification pending.
 18 Source implementation complete: four Chapter 1 videos migrated to Watch; hosted playback and presentation verification pending.
-19 Remove PhET and check oPhysics fit, embedding and direct links.
-20 Establish responsive Explore embeds and static-first tabs.
+19 Source implementation complete: Chapter 1 PhET removed; remaining dependencies inventoried and oPhysics candidates evaluated in CHAPTER01_SIMULATION_AUDIT.md. No replacement embedded; browser checks pending.
+20 Source infrastructure complete: scoped Explore styling, local iframe bridge and canonical templates; browser verification pending.
 21–28 Deliver one activity per pass in order of magnitude, model selection, prefixes, conversion, dimensions, precision, ruler reading and significant digits.
 29 Check desktop, tablet, phone, keyboard, dark and light themes.
 30 Recheck scientific accuracy, links and accessibility.
@@ -53,3 +53,7 @@ Use main-text formative self-assessment: visible question, collapsed **Check you
 ## Watch presentation
 
 Use the canonical Watch template in `CHAPTER_REVISION_RULES.md`: distinctive purple play identity, linked creator, concise instructional context, descriptive iframe title and direct video link. Reuse the responsive video extension, preserve aspect ratio, support keyboard focus and both themes, and keep essential instruction in the text. No autoplay or additional JavaScript. Verify captions and playback during chapter migration. Legacy videos remain unchanged until migrated.
+
+## Explore presentation
+
+Follow the canonical Explore template and interactive standards in CHAPTER_REVISION_RULES.md. Amber identity, local same-origin activities, compact controls, reset, direct link and static-first tabs only for equivalent representations.

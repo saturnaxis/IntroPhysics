@@ -566,3 +566,28 @@ html[data-theme="dark"] .bd-content .admonition.etamu-watch {
   height: 100% !important;
   border: 0;
 }
+
+
+/* Explore: scoped local demonstrations, independent of legacy video/PhET. */
+.bd-content .admonition.etamu-explore {
+  --explore-bg: #fff9ed; --explore-heading: #f7e7c3;
+  --explore-text: #39280e; --explore-accent: #80520c;
+  background: var(--explore-bg); color: var(--explore-text);
+  border-left: 4px solid var(--explore-accent); min-width: 0;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .bd-content .admonition.etamu-explore {
+  --explore-bg: #30271a; --explore-heading: #49371e;
+  --explore-text: #fff1d5; --explore-accent: #f5c66c;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content .admonition.etamu-explore {
+    --explore-bg: #30271a; --explore-heading: #49371e;
+    --explore-text: #fff1d5; --explore-accent: #f5c66c;
+  }
+}
+.bd-content .etamu-explore > .admonition-title { background: var(--explore-heading); color: var(--explore-text); }
+.bd-content .etamu-explore > .admonition-title::before { content: "\25C7"; font-family: inherit; color: var(--explore-accent); }
+.bd-content .etamu-explore a { color: var(--explore-accent); text-decoration: underline; }
+.bd-content .etamu-explore :is(a, iframe):focus-visible { outline: 3px solid var(--explore-accent); outline-offset: 2px; }
+.bd-content iframe.etamu-interactive { display: block; width: 100%; max-width: 100%; height: 640px; border: 0; }

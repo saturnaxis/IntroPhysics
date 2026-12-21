@@ -1,5 +1,13 @@
 # IntroPhysics revision history
 
+## v1.0.20 — Responsive Explore infrastructure
+
+Adds scoped Explore styling, local iframe resizing and theme bridge, and canonical interactive templates without changing chapter content.
+
+## v1.0.19 — PhET removal and simulation review
+
+Removes the Chapter 1 hydrogen simulation and inventories remaining PhET dependencies; evaluates oPhysics and recommends focused custom activities.
+
 ## v1.0.18 — Chapter 1 Watch videos
 
 Migrates the four existing videos to the responsive Watch template with descriptive player titles and direct links.

@@ -534,3 +534,26 @@ Check that:
 ## Audience and instructional simplicity
 
 Write for high-school seniors and college freshmen and sophomores. Preserve the author's voice, terminology, and established explanatory style. Introduce only the detail needed for the physical concept. Match numerical precision to the purpose of the figure: order-of-magnitude examples use the nearest power of ten (round the base-ten logarithm), with markers at integer exponents. Preserve educational breadth, not unnecessary precision. Keep necessary explanations and linked attribution in the native caption using the established Figure Credit style. Record advanced qualifications in development notes rather than student-facing digressions.
+
+
+## Explore demonstrations
+
+Use a short prompt and a local, self-contained activity only when interaction improves understanding. Use native controls with labels, keyboard operation, visible focus, a Reset button restoring the initial state, and readable output. Keep controls compact and place them beside the visual on wide screens and below it on narrow screens. Avoid unnecessary complexity; keep essential explanations in the notebook. No autoplay or kernel requirement. Use the shared bridge for resizing and theme synchronization; direct opening must also work. Local HTML and assets belong under `_static/interactives/`. Use relative URLs appropriate to the chapter depth.
+
+Canonical standalone template (replace example path and title):
+
+````markdown
+```{admonition} Explore: Activity title
+:class: etamu-explore
+
+Try changing the indicated quantity and observe what happens.
+
+<iframe class="etamu-interactive" src="../_static/interactives/activity.html" title="Activity title" loading="lazy"></iframe>
+
+[Open the activity directly](../_static/interactives/activity.html).
+```
+````
+
+For a directly related static figure and activity, use the existing `etamu-tab-figure` wrapper with its stable label and caption, a native `tab-set`, static `tab-item` first and interactive `tab-item` second. Nest the Explore block inside the second tab with appropriately longer outer fences. Do not group unrelated activities or duplicate figure numbering. Verify resizing after tab activation, direct links, keyboard operation, reset, mobile layout and both themes in a built book.
+
+Activity HTML includes `<script src="bridge.js" defer></script>` (adjust relative path) and wraps all visible content in `id="etamu-activity"`. Avoid viewport-height-dependent content sizing to prevent resize feedback. Use CSS `color-scheme` and explicit theme selectors with a system-theme fallback. The bridge does not implement activity-specific reset or controls; each activity must supply them.
