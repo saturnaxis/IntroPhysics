@@ -1,5 +1,13 @@
 # IntroPhysics revision history
 
+## v1.0.15 — Reading a ruler
+
+Adds a compact ruler illustration of half-division rounding uncertainty; avoids redundant rounding and scatter diagrams.
+
+## v1.0.14 — Significant figures
+
+Replaces Figure 1.4 with responsive digit annotations and scientific notation examples, preserving the original examples and native label.
+
 ## v1.0.13.01 — Instructional simplicity
 
 Rounds all 36 scale benchmarks to orders of magnitude, consolidates captions and simplifies selected Chapter 1 explanations.
