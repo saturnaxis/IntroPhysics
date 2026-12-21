@@ -1,5 +1,17 @@
 # IntroPhysics revision history
 
+## v1.0.18 — Chapter 1 Watch videos
+
+Migrates the four existing videos to the responsive Watch template with descriptive player titles and direct links.
+
+## v1.0.17 — Watch video presentation
+
+Adds scoped Watch styling, optional descriptive iframe titles and a canonical video template; existing videos remain unchanged.
+
+## v1.0.16 — Static figure audit
+
+Standardizes the galaxy caption and applies existing wide-figure sizing to the ruler; audits all five figures without changing artwork.
+
 ## v1.0.15 — Reading a ruler
 
 Adds a compact ruler illustration of half-division rounding uncertainty; avoids redundant rounding and scatter diagrams.

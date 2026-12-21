@@ -16,6 +16,7 @@ class VideoDirective(Directive):
     has_content = False
 
     option_spec = {
+        "title": directives.unchanged,
         "caption": directives.unchanged,
         "ratio": directives.unchanged,
         "max-width": directives.unchanged,
@@ -57,6 +58,9 @@ class VideoDirective(Directive):
         if start is not None and start > 0:
             src += f"?start={start}"
 
+        title = self.options.get("title", "").strip()
+        title_attr = f' title="{html_lib.escape(title, quote=True)}"' if title else ""
+
         # 4. Construct HTML
         html = []
         # Open Outer Wrapper
@@ -64,7 +68,7 @@ class VideoDirective(Directive):
         
         # Video Container
         html.append(f'  <div class="video-container" style="{container_style}">')
-        html.append(f'    <iframe src="{src}" allowfullscreen style="width:100%; height:100%; position:absolute; left:0; top:0; border:0;" loading="lazy"></iframe>')
+        html.append(f'    <iframe src="{src}"{title_attr} allowfullscreen style="width:100%; height:100%; position:absolute; left:0; top:0; border:0;" loading="lazy"></iframe>')
         html.append(f'  </div>')
 
         # Caption (Inside Wrapper)

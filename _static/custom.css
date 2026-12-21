@@ -500,3 +500,69 @@ html[data-theme="dark"] .admonition.etamu-checkpoint {
   .etamu-wide-figure img.etamu-scale-desktop { display: none; }
   .etamu-wide-figure img.etamu-scale-mobile { display: block; max-width: 480px; margin-inline: auto; }
 }
+
+/* Watch: opt-in video presentation; legacy embeds remain unchanged. */
+.bd-content .admonition.etamu-watch {
+  --watch-bg: #faf7fd;
+  --watch-heading: #eee3f7;
+  --watch-text: #30213f;
+  --watch-accent: #70429a;
+  --watch-link: #62358a;
+  background: var(--watch-bg);
+  color: var(--watch-text);
+  border-left: 4px solid var(--watch-accent);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .bd-content .admonition.etamu-watch {
+  --watch-bg: #282033;
+  --watch-heading: #403052;
+  --watch-text: #f4eafa;
+  --watch-accent: #d6b3fa;
+  --watch-link: #e2c5ff;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content .admonition.etamu-watch {
+    --watch-bg: #282033;
+    --watch-heading: #403052;
+    --watch-text: #f4eafa;
+    --watch-accent: #d6b3fa;
+    --watch-link: #e2c5ff;
+  }
+}
+.bd-content .admonition.etamu-watch > .admonition-title {
+  background: var(--watch-heading);
+  color: var(--watch-text);
+}
+.bd-content .admonition.etamu-watch > .admonition-title::before {
+  content: "\25B6";
+  font-family: inherit;
+  color: var(--watch-accent);
+}
+.bd-content .admonition.etamu-watch a {
+  color: var(--watch-link);
+  text-decoration: underline;
+}
+.bd-content .admonition.etamu-watch :is(a, iframe):focus-visible {
+  outline: 3px solid var(--watch-accent);
+  outline-offset: 2px;
+}
+.bd-content .admonition.etamu-watch p { text-align: left; }
+.bd-content .admonition.etamu-watch .video-wrapper {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.bd-content .admonition.etamu-watch .video-container {
+  margin: .75rem auto;
+  min-width: 0;
+}
+/* Override legacy !important height:auto on YouTube iframes only here. */
+.bd-content .admonition.etamu-watch .video-container iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  border: 0;
+}

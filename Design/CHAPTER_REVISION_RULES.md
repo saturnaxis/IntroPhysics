@@ -428,21 +428,24 @@ Video rules:
 - Prefer one video near a major conceptual transition rather than several videos in a row.
 - Place videos after the relevant idea has been introduced, not before students have the needed vocabulary.
 - Do not insert videos inside worked-example dropdowns.
-- Use the established JupyterBook video admonition style.
+- Use the Watch style for new or migrated videos; leave legacy embeds until their chapter migration.
+- Keep the creator link in the heading, a descriptive player title, a direct video link, and a brief explanation in the author's established voice.
+- Prefer captioned videos; verify playback, captions and links before accepting the chapter. Essential explanations belong in the book, not exclusively in a video.
 
 Required style:
 
 `````markdown
-````{admonition} [**Creator Name**](creator-channel-url)
-:class: tip
+````{admonition} Watch: [**Creator Name**](creator-channel-url)
+:class: etamu-watch
 
-```{youtube} VIDEO_ID
-:width: 720
-:height: 405
-:align: center
+Write one short sentence explaining what the video reinforces.
+
+```{etamu-video} VIDEO_ID
+:title: Descriptive video title
+:ratio: 16:9
 ```
 
-Write one short paragraph explaining how students should use the video and what idea it reinforces.
+[Watch on YouTube](https://www.youtube.com/watch?v=VIDEO_ID)
 ````
 `````
 
@@ -524,7 +527,7 @@ Check that:
 - Important Python variables include inline comments with physical meaning and units.
 - Figure blocks render with valid `figure-md` syntax.
 - Converted checkpoints use main-text visible questions and collapsed reasoning answers; legacy margin checkpoints are allowed only pending their scheduled conversion.
-- Videos use the established admonition + YouTube directive style.
+- New or migrated videos use the canonical Watch admonition, titled responsive player and direct link.
 - Cross-chapter references are brief, direct, and useful.
 - The revised notebook builds without MyST syntax errors.
 
