@@ -15,7 +15,7 @@ Requirements:
 - Preserve the current chapter structure unless the user explicitly requests reorganization.
 - Preserve existing section order, headings, figures, examples, exercises, and references unless they are broken or noncompliant.
 - Do not revert wording, labels, figure choices, captions, or formatting back to earlier assistant-generated versions.
-- If an output file is generated, append a local version number or descriptive suffix to the filename.
+- For a standalone revision, append a local version number or descriptive suffix to the output filename. For an IntroPhysics repository release, retain canonical source paths and identify the version in the changed-files ZIP and VERSION instead.
 - Do not provide a ZIP package unless explicitly requested.
 
 ---
@@ -449,11 +449,10 @@ Check that:
 
 - Main text was not rewritten beyond typo corrections unless explicitly requested.
 - All worked examples follow the canonical `etamu-exercise` format.
-- All worked examples have the required section order:
-  Problem → Model → Math → Conclusion → Verification.
+- Quantitative chapter worked examples have the required section order: Problem → Model → Math → Conclusion → Verification. Conceptual examples may use Problem → Conclusion. The visible, annotated methodological demonstrations in the Preamble and Section 1.6 serve as student-facing references rather than additional chapter exercise dropdowns.
 - All Math equations form grammatical parts of the narrative with appropriate punctuation; each new relationship has substantive reasoning. The narrative is proportionate, avoids repetitive definitions and procedural filler, and groups routine algebra where practical.
 - General equations precede numerical evaluation; the symbolic solution is suitable for focused exam practice.
-- Direct students to the homework template on D2L only, without a public template asset or Drive URL. Advise using it on the first few assignments, then reusing copies of their own prior assignments and updating all content.
+- Direct students to the homework template on D2L only, without a public template asset or Drive URL. Advise using it on the first few assignments, then reusing copies of their own prior assignments and updating all content. Refer to the Preamble Preparing Your Homework guide for annotated examples, Colab workflow, technical primer links and submission guidance; avoid duplicating it across chapters.
 - Homework examples model complete scientific communication and verification; focused exam practice may stop after a checked symbolic solution, with selected problems evaluated numerically.
 - No Math section uses vague phrases such as “Substituting the numerical values gives.”
 - All Python outputs print complete sentences.
@@ -465,6 +464,7 @@ Check that:
 - New or migrated videos use the canonical Watch admonition, titled responsive player and direct link.
 - Cross-chapter references are brief, direct, and useful.
 - The revised notebook builds without MyST syntax errors.
+- At each accepted chapter milestone, record author acceptance and actual rendered checks or explicitly accepted exceptions, update DEVELOPMENT_NARRATIVE.md with the major decisions, alternatives and lessons, reconcile affected Design documents, then prepare the milestone version. Do not mark a chapter accepted merely because local source and numerical checks pass.
 
 ## Audience and instructional simplicity
 

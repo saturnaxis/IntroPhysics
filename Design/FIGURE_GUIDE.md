@@ -19,14 +19,14 @@ Use animation only when motion, a changing relationship or a sequence of reasoni
 
 Verify scientific content, label uniqueness, cross-references, attribution, asset existence, mobile and desktop sizing, theme contrast, keyboard operation for interactive media, and static fallback. Record source checks separately from actual rendered checks. Do not claim an observed layout without viewing it.
 
-## Chapter 1 decisions
+## Chapter 1 initial design decisions (v1.0.11 plan)
 
 - 1.1 M51: retain the existing ESA/Webb scientific photograph and full field; improve descriptive alternative text, caption and direct image credit link. Keep responsive width and existing height constraint. Do not add an unverified angular or physical scale bar. External asset availability and image metadata require hosted review.
 - 1.2: three independent logarithmic rulers for length, mass and time; adapt the visual approach of [College Physics temperature scales](https://saturnaxis.github.io/CollegePhysics/Chapter13/temperature-gases.html#fig-temperatures-universe) using the donor’s horizontal logarithmic ruler, direct benchmark labels and familiar-to-extreme examples. Donor caption and alt text reviewed; artwork not directly inspected or copied. No shared dimensional axis. Implemented in v1.0.12; original SVG and standard-library generator.
 - 1.3: four equal-scale measurement panels distinguishing bias from scatter; consider a Manim sequence of repeated measurements and running mean.
 - 1.4: compact significant-digit examples with explicit labels for zeros and scientific notation where trailing zeros are ambiguous.
 
-Figures 1.3–1.4 remain unchanged until their dedicated releases. These decisions draw on the supplied Chapter 1 figure development plan and existing project media conventions; the external donor books were not independently re-audited in this pass.
+At the time of this initial plan, Figures 1.3–1.4 were deferred to dedicated releases. They were subsequently revised, and the ruler-reading Figure 1.5 was added. The static-first interactive integrations and publication hotfixes are described below and in [DEVELOPMENT_NARRATIVE.md](DEVELOPMENT_NARRATIVE.md); current rendered acceptance remains pending. The original design decisions drew on the supplied Chapter 1 figure development plan and existing project media conventions; the external donor books were not independently re-audited in that pass.
 
 ## Readability and content preservation
 

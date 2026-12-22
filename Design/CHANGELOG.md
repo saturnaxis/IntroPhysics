@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.31.06 — Preamble homework guide and development narrative
+
+Add an unnumbered Preparing Your Homework notebook with annotated solutions, Colab workflow, primer links, exam and submission guidance. Cross-reference Section 1.6 without publishing the private template. Establish the enduring development narrative and milestone update requirements; reconcile design and acceptance documentation.
+
 ## v1.0.31.05 — Streamlined homework workflow
 
 Enlarge and shorten the Python practice margin note, clarify that Colab edits are personal, and direct students to the D2L-only homework template for the first few assignments before reusing their own notebooks. Keep the revised template separate from the published book.

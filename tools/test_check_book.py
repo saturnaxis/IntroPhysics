@@ -9,6 +9,31 @@ class Checks(unittest.TestCase):
         findings, chapters = c.inventory()
         self.assertEqual(len(chapters), 14)
         self.assertFalse(any('-old' in p for p in chapters))
+    def test_preamble_homework_navigation(self):
+        import nbformat
+        import yaml
+        toc = yaml.safe_load((c.ROOT / '_toc.yml').read_text())
+        preamble = [part for part in toc['parts'] if part['caption'] == 'Preamble'][0]
+        self.assertFalse(preamble.get('numbered', False))
+        self.assertIn('Preamble/preparing-homework.ipynb', [page['file'] for page in preamble['chapters']])
+
+        def markdown(path):
+            return '\n'.join(cell.source for cell in nbformat.read(c.ROOT / path, as_version=4).cells if cell.cell_type == 'markdown')
+
+        guide = markdown('Preamble/preparing-homework.ipynb')
+        chapter = markdown('Chapter01/units-and-measurement.ipynb')
+        primer = (c.ROOT / 'Preamble/computational-writing-primer.md').read_text()
+        for label, target, referring in [
+            ('preparing-homework', guide, chapter),
+            ('sec-solving-problems-physics', chapter, guide),
+            *((label, primer, guide) for label in ('primer-colab', 'primer-python', 'primer-markdown', 'primer-math')),
+        ]:
+            with self.subTest(label=label):
+                self.assertEqual(target.count(f'({label})='), 1)
+                self.assertIn(f'<{label}>', referring)
+        self.assertIn('D2L', guide)
+        self.assertNotIn('drive.google.com', guide)
+
     def test_missing_source(self):
         with self.assertRaises(ValueError):
             c.source_path('nonexistent-test-page')

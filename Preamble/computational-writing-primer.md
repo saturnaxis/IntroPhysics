@@ -4,6 +4,7 @@ This short primer introduces the tools you will use throughout this course to wr
 
 You should return to this chapter whenever you need a refresher.
 
+(primer-colab)=
 ## Working in Google Colab
 
 ### What Is a Jupyter Notebook?
@@ -38,6 +39,7 @@ Open any chapter in Google Colab and run one existing code cell.
 If the code cell executes without errors and produces output, the notebook is running correctly in the Colab environment.
 ````
 
+(primer-python)=
 ## Python Basics for Physics
 
 ### Variables
@@ -183,6 +185,7 @@ def speed(distance, time):
 ```
 ````
 
+(primer-markdown)=
 ## Writing in Markdown
 
 Markdown cells are used for **clear scientific writing**, not for computation.
@@ -220,6 +223,7 @@ Create a Markdown cell with a heading and a bulleted list describing a problem-s
 
 Use backticks to refer to code inside text, such as `np.sqrt()`.
 
+(primer-math)=
 ## Mathematics with LaTeX
 
 LaTeX is used to typeset mathematical expressions.

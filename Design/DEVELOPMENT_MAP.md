@@ -4,7 +4,7 @@ Keep Chapter 1 in its current single notebook and preserve its URL. Use Sol 6.2 
 
 ## Publication
 
-For each push to main, validate the book and deploy Pages directly from `_build/html` using the Pages artifact workflow. Never commit generated docs or build output. Every changelog entry must include a version, descriptive heading and short summary. Minor versions receive only a changed-files ZIP for upload, with paths relative to the repository root. Record deletions separately. Only accepted chapter milestones v1.X.00 receive official GitHub Releases, tags and a full-source package. X counts completed chapters. Check the exact deployed commit before tagging. Retry safely without duplicate tags or releases.
+For each push to main, validate the book and deploy Pages directly from `_build/html` using the Pages artifact workflow. Never commit generated docs or build output. Every changelog entry must include a version, descriptive heading and short summary. Minor versions receive only a changed-files ZIP for upload, with paths relative to the repository root. Record deletions separately. Only accepted chapter milestones v1.X.00 receive official GitHub Releases, tags and a full-source package. X counts completed chapters. Check the exact deployed commit before tagging. Retry safely without duplicate tags or releases. After author acceptance and before publishing each milestone, update [DEVELOPMENT_NARRATIVE.md](DEVELOPMENT_NARRATIVE.md) with acceptance evidence, significant design choices, alternatives and lessons; reconcile the governing Design documents.
 
 ## Work queue
 
@@ -60,7 +60,11 @@ Each number below is the YY component of v1.0.YY.
 
 31.05 Polish the Python practice margin note and Section 1.6 homework workflow. Direct students to the D2L-only template, encourage reuse of their own completed notebooks, and keep the private streamlined template outside the book. Hosted acceptance remains pending.
 
-After Chapter 1 acceptance, publish v1.1.00. Begin Chapter 2 at v1.1.01.
+31.06 Establish the Preamble Preparing Your Homework guide, direct links to sections of the existing computational/writing primer, reciprocal Section 1.6 navigation, and the enduring development narrative. Source implementation completed; hosted verification and author acceptance remain pending.
+
+32 Final rendered acceptance and regression audit of the current Chapter 1 and Preamble guide. Correct verified issues only; record author acceptance or unresolved blockers.
+
+After Chapter 1 acceptance, record the accepted milestone in DEVELOPMENT_NARRATIVE.md and publish v1.1.00. Begin Chapter 2 at v1.1.01.
 
 ## Media conventions
 
