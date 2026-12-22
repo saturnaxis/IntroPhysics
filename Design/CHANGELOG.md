@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.03.02 — Introductory plotting and Ladybug verification
+
+Teach explicit annotate endpoints, open arrows, equal Cartesian scaling and cumulative positions; execute and save both revised figures. Replace duplicate static template with visible executable source.
+
 ## v1.1.03.01 — Ladybug analytical revision
 
 Preserve problem data and code; introduce symbolic signed-component sum and final-position relation before substitution, clarify conclusion and verification narrative, and establish four worked-example subreleases.
