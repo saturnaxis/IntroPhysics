@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.03.01 — Ladybug analytical revision
+
+Preserve problem data and code; introduce symbolic signed-component sum and final-position relation before substitution, clarify conclusion and verification narrative, and establish four worked-example subreleases.
+
 ## v1.1.02.04 — Complete Chapter 2 scientific copy pass
 
 Clarify assignment wording and reference restrictions without changing numerical data or scope. Record author-confirmed restored figure visibility. Adopt Chapter 5 open-arrow styling and single-line Python formatting; defer code revisions to worked-example releases.

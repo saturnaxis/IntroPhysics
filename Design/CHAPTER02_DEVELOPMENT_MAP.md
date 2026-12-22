@@ -21,12 +21,19 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 | 1.1.15 | Comprehensive scientific, numerical, accessibility, layout and publication audit; corrective subreleases as needed |
 | 1.2.00 | Author-accepted milestone; narrative, full source and cumulative changed-files archives |
 
-## Current release: 1.1.02
+## Completed release: 1.1.02
 
 - 1.1.02.01: Scalars, vectors and displacement — source copy pass completed; rendered verification pending.
 - 1.1.02.02: Coordinate systems and components — source copy pass completed; rendered verification pending.
 - 1.1.02.03: Vector algebra and products — source copy pass completed; rendered verification pending.
 - 1.1.02.04: Reference material, assignments and regression checks — source copy pass complete; rendered verification pending. Next: 1.1.03.01 Ladybug example analytical review.
+
+## Current release: 1.1.03
+
+- 1.1.03.01: Ladybug analytical reasoning — complete; code and outputs preserved.
+- 1.1.03.02: Progressive Python plotting exposition and Ladybug verification; use Chapter 5 open arrows, execute and inspect output, explain schematic offsets.
+- 1.1.03.03: Geometric construction example reasoning and computational verification.
+- 1.1.03.04: Final numerical, source and output regression checks; document hosted acceptance pending where unavailable.
 
 For example releases, separate analytical reasoning, native verification, numerical accuracy and regression checks. For figure releases, separate donor/rights review, scientific design, asset generation and responsive/accessibility verification.
 
