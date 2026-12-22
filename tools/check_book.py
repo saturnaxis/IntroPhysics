@@ -122,8 +122,75 @@ def check_chapter1_media(parser, page):
     for a in links:
         if a.get('target') != '_blank' or 'download' in a or not {'noopener', 'noreferrer'} <= set(a.get('rel', '').split()):
             raise ValueError('Chapter 1 activity link is not safe new-tab navigation')
-        if not (page.parent / a['href']).is_file():
-            raise ValueError(f"Missing published activity: {a['href']}")
+        check_activity_publication(page.parent / a['href'])
+
+
+def check_activity_publication(destination):
+    """Check the activity document and its executable/static dependencies, not just its link."""
+    source = ROOT / '_static/interactives' / destination.name
+    if not source.is_file():
+        raise ValueError(f'Missing source activity: {source}')
+    parser = Links()
+    parser.feed(source.read_text(encoding='utf-8'))
+    dependencies = {
+        a['src'] for tag, a in parser.elements if tag == 'script' and a.get('src')
+    } | {
+        a['href'] for tag, a in parser.elements
+        if tag == 'link' and 'stylesheet' in a.get('rel', '').split() and a.get('href')
+    }
+    required = {source.with_suffix('.js').name, 'bridge.js', 'layout.css'}
+    if not required <= dependencies:
+        raise ValueError(f'Missing source activity dependency reference: {source.name}: {sorted(required - dependencies)}')
+    assets = [(source, destination)]
+    for url in sorted(dependencies):
+        u = urlsplit(url)
+        if u.scheme or u.netloc or not u.path or u.path.startswith('/'):
+            raise ValueError(f'Expected local activity dependency: {source.name}: {url}')
+        path = Path(unquote(u.path))
+        assets.append((source.parent / path, destination.parent / path))
+    for original, published in assets:
+        if not original.is_file():
+            raise ValueError(f'Missing source activity asset: {original} ({source.name})')
+        if not published.is_file():
+            raise ValueError(f'Missing published activity asset: {published} ({source.name})')
+        if published.read_bytes() != original.read_bytes():
+            raise ValueError(f'Published activity asset differs from source: {published} ({source.name})')
+
+
+def check_homework_navigation(root):
+    """Require the rendered guide, chapter and primer links to reach real targets."""
+    guide = root / 'Preamble/preparing-homework.html'
+    chapter = root / 'Chapter01/units-and-measurement.html'
+    primer = root / 'Preamble/computational-writing-primer.html'
+    faq = root / 'Preamble/course-faq.html'
+
+    def parse(page):
+        if not page.is_file():
+            raise ValueError(f'Missing rendered homework page: {page}')
+        parsed = Links()
+        parsed.feed(page.read_text(encoding='utf-8'))
+        return parsed
+
+    def require_link(start, target, anchors=None):
+        source_parser = parse(start)
+        target_parser = parse(target)
+        for tag, attrs in source_parser.elements:
+            if tag != 'a' or not attrs.get('href'):
+                continue
+            u = urlsplit(attrs['href'])
+            if u.scheme or u.netloc:
+                continue
+            actual = (start.parent / unquote(u.path)).resolve() if u.path else start.resolve()
+            fragment = unquote(u.fragment)
+            if actual == target.resolve() and (anchors is None or fragment in anchors and fragment in target_parser.ids):
+                return
+        raise ValueError(f'Missing rendered homework navigation: {start.name} -> {target.name} ({anchors or "page"})')
+
+    require_link(chapter, guide, {'preparing-homework', 'preparing-your-homework'})
+    require_link(guide, chapter, {'sec-solving-problems-physics', 'solving-problems-in-physics'})
+    for label, heading in [('primer-colab', 'working-in-google-colab'), ('primer-python', 'python-basics-for-physics'), ('primer-markdown', 'writing-in-markdown'), ('primer-math', 'mathematics-with-latex')]:
+        require_link(guide, primer, {label, heading})
+    require_link(guide, faq)
 
 
 def rendered():
@@ -142,6 +209,8 @@ def rendered():
             if u.scheme or u.netloc or u.path.startswith('/') or not u.path: continue
             dest = p.parent / unquote(u.path)
             if not dest.exists(): issues[f'{p.relative_to(root)} | {target}'] += 1
+    if any(Path(name).with_suffix('').as_posix() == 'Preamble/preparing-homework' for name in pages()):
+        check_homework_navigation(root)
     return dict(sorted(issues.items()))
 
 def main():

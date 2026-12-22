@@ -26,7 +26,7 @@ Verify scientific content, label uniqueness, cross-references, attribution, asse
 - 1.3: four equal-scale measurement panels distinguishing bias from scatter; consider a Manim sequence of repeated measurements and running mean.
 - 1.4: compact significant-digit examples with explicit labels for zeros and scientific notation where trailing zeros are ambiguous.
 
-At the time of this initial plan, Figures 1.3–1.4 were deferred to dedicated releases. They were subsequently revised, and the ruler-reading Figure 1.5 was added. The static-first interactive integrations and publication hotfixes are described below and in [DEVELOPMENT_NARRATIVE.md](DEVELOPMENT_NARRATIVE.md); current rendered acceptance remains pending. The original design decisions drew on the supplied Chapter 1 figure development plan and existing project media conventions; the external donor books were not independently re-audited in that pass.
+At the time of this initial plan, Figures 1.3–1.4 were deferred to dedicated releases. They were subsequently revised, and the ruler-reading Figure 1.5 was added. The static-first interactive integrations and publication hotfixes are described below and in [DEVELOPMENT_NARRATIVE.md](DEVELOPMENT_NARRATIVE.md); rendered acceptance was subsequently confirmed by the author on 2026-12-22. The original design decisions drew on the supplied Chapter 1 figure development plan and existing project media conventions; the external donor books were not independently re-audited in that pass.
 
 ## Readability and content preservation
 
@@ -52,3 +52,5 @@ For Chapter 1 tabbed SVGs use `etamu-figure-image` with a source-root path, alt 
 ## Compact interactive containment
 
 Use shared border-box sizing, symmetrical insets and visible focus rings. Center standalone activities within 960 px (800 px for comparison-heavy activities), cap desktop controls at 280 px, prioritize visualization at roughly 65/35, stack at 600 px, and retain 44 px coarse-pointer controls. Use a filled theme-aware Explore diamond. Resize embedded frames to content including borders, not viewport height. Test standalone and parent-container layouts independently; retain strict media gates.
+
+For a published notebook-generated static plot, use the supported MyST-NB cell image alt metadata when applicable, describing the quantities and main pattern; do not alter the original code or add duplicate figures merely to supply alt text. Link a photograph credit to the original publisher’s record when available and use that record’s stated attribution. Verify actual rendered alt text during acceptance.

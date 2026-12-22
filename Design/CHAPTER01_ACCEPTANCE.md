@@ -68,3 +68,18 @@ Author reported duplicate Search controls on the main page and a colored Chapter
 ## v1.0.32.02 — Desktop header follow-up
 
 The author's screenshot and an actual live homepage inspection confirmed the duplicate remains with v1.0.32.01 stylesheet applied. Its top search-only header is 64 CSS px high at the observed desktop size; the legacy checkbox does not exist, so the previous rule matched nothing. The corrected selector matches precisely the top header in the live markup, not the sidebar or the search form. It removes the full strip on desktop when the sidebar search is available, supporting hidden/squeezed states and an optional older-theme checkbox. Confirm after deploying v1.0.32.02 that the redundant strip and its blank space disappear, the under-logo search, Ctrl+K dialog, right Contents and article toolbar remain, and the header fallback works on mobile or collapsed/absent sidebar. The new CSS has not yet been verified in a deployed build; the current sidebar toggle did not visibly change state during the live inspection. Keep the previous acceptance requirements.
+
+## Final author acceptance — 2026-12-22
+
+**Accepted baseline: v1.0.32.02. Milestone: v1.1.00.** The author explicitly confirmed all eight final rendered criteria:
+
+1. GitHub Actions deployment succeeds.
+2. Duplicate top search bar is gone.
+3. Section 1.6 and Homework headings have normal backgrounds.
+4. All five figures and eight interactives display and function correctly.
+5. Static-first tabs, direct links and responsive layouts work correctly.
+6. Watch videos, checkpoints and worked examples render acceptably.
+7. Preamble homework guide, primer links and Colab workflow work correctly.
+8. Light/dark themes, keyboard access and mobile layouts are acceptable.
+
+Earlier pending entries are historical. This closes the author acceptance gate; it does not claim independent verification of every external URL, video caption, exact hosted commit or complete WCAG conformance. No new hosted browser audit was performed during milestone packaging. The milestone commit must pass the unchanged deployment gates before publication.

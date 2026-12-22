@@ -1,0 +1,78 @@
+# Chapter 2 · Vectors
+
+PHYS 2425 figure development plan · [Published chapter](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html)
+
+## Development priority
+
+Build the campsite route and component triangle first (2.5–6, 2.10). Keep their compass, arrowheads and sign conventions when constructing the wrench diagram (2.20).
+
+## Figure-by-figure decisions
+
+21 numbered figures and 14 additional instructional visuals. Figure numbers link to the current placement. The source column identifies the displayed asset or its published credit. College numbers link to the proposed donor figure.
+
+| Current figure | Source | Development decision | College Physics |
+|---|---|---|---|
+| [2.1](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#car-fig) · car | upload.wikimedia.org | Retain the car only as the opening scene for a route. Add start and finish markers and an odometer inset so the car has a measurement role. | — |
+| [2.2](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#stick-push) · stick push | stickmanphysics.com | Replace the pushing GIF with two stills of the same box. Label the horizontal push and the distance traveled so the reader can see how newtons times meters gives joules. | — |
+| [2.3](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#victor-vector-fig) · Victor Vector | static.wikia.nocookie.net | Retire the character illustration. Use its space for a single displacement arrow across a physical grid with a scale and compass. | Adapt [College 2.3](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-city-vector-diagram) |
+| [2.4](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#vector-relations-fig) · vector relations | OpenStax | Redraw the comparison strip on equal-scale grids. Translate an arrow without rotating it, then reverse it in a separate panel. | Reuse artwork [College 2.8](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#negative-vec-fig) · OpenStax |
+| [2.5](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#displacement-path-fig) · displacement path | OpenStax | Keep the campsite map and label both endpoints. Fade the trail behind the straight displacement and make the caption compare the two lengths. | — |
+| [2.6](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#displacement-example-fig) · displacement example | OpenStax | Use the same map orientation for all three fishing trips. Place the stop at C on the route and ask which panels share an endpoint displacement. | — |
+| [2.7](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#parallelogram-example) · parallelogram example | OpenStax | Build the parallelogram from the two measured directions. Distinguish translated sides with dashes and draw the resultant from the common tail. | — |
+| [2.8](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#geometric-construction-example) · geometric example | OpenStax | Adapt the animated construction. Preserve vector order and use the last frame as a printable head-to-tail construction. | Adapt [College 2.6](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#animated-vector-addition) |
+| [2.9](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#geometric-construction-problem) · geometric problem | OpenStax | Retain the supplied problem vectors on a scale grid. Keep the resultant out of the prompt and put construction lines in the worked view. | — |
+| [2.10](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#direction-angle-example) · direction angle | OpenStax | Redraw the component triangle with signed projections on the chapter axes. Mark the reference axis for the angle. | Adapt [College 2.10](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-vector-components) |
+| [2.11](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#quadrant-example) · direction angle | OpenStax | Keep all four quadrants at one scale. Ask students to infer component signs before revealing coordinate labels. | — |
+| [2.12](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#polar-example) · polar coords | OpenStax | Add a compass inset to the polar axes. Show local radial and transverse directions at the tip and measure the angle from the fixed reference axis. | — |
+| [2.13](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#d-cartesian-example) · 3D coords | OpenStax | Use a right-handed tripod with a ground-plane grid. Mark the positive ends and keep this orientation for the next diagram. | — |
+| [2.14](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#d-components-example) · 3D comps | OpenStax | Build a transparent box to the point and show the three signed steps edge by edge. Use dashed projection lines for depth. | — |
+| [2.15](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#dog-pull-problem) · dog pull | OpenStax | Keep the dogs as agents and isolate the toy in a top-down inset. Label each pull by dog and preserve its supplied angle. | — |
+| [2.16](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#dogs-stick-fig) · precision examples | OpenStax | Show the dogs and stick, then select the two vector directions used in the text. Mark the included angle with a single arc. | — |
+| [2.17](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#cross-product-fig) · cross product | OpenStax | Move the two vectors into a lightly shaded plane and show the product normal to it. Add an edge-on inset with a dot/cross legend. | — |
+| [2.18](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#right-hand-rule) · right hand rule | upload.wikimedia.org | Retain the hand cue beside a wrench with the same rotation sense. Label first vector, second vector and thumb. | — |
+| [2.19](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#cross-unit-vectors) · cross unit vectors | OpenStax | Condense the cyclic mnemonic into a reversible three-axis diagram. Show one forward and one reversed product. | — |
+| [2.20](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#torque-product-fig) · torque product | OpenStax | Reuse the wrench as the course torque reference. Mark the bolt, radius vector, line of action and shortest perpendicular distance. | — |
+| [2.21](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#vector-problems-fig) · vector problems | OpenStax | Keep the exact assigned arrows and axes. Replace the credit-only caption with the origin, vector labels and angle convention. | — |
+
+## Unnumbered diagrams, verification plots and interactive figures
+
+Locations follow the published reading order. An asset link opens the plotted output directly when the book provides an image file.
+
+1. [2.1.3. What is a vector?](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#what-is-a-vector) · [image](https://saturnaxis.github.io/IntroPhysics/_images/96fb626f680631fc97eb3bcc301d0eec827142b0b5ab2c8c2a9e877315c1392c.png) — Keep the chessboard sequence. Outline the piece’s initial and final squares in each panel and mark the direction of travel.
+2. [2.1.3. What is a vector?](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#what-is-a-vector) · [image](https://saturnaxis.github.io/IntroPhysics/_images/8cf556b37e378901aee099f65111450c411a3e5e975dfc0af51763a8f1751062.png) — Label the vector’s tail and head on the grid. State the horizontal distance represented by one grid interval.
+3. [2.1.4. Algebra of Vectors in 1D](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#algebra-of-vectors-in-1d) · [image](https://saturnaxis.github.io/IntroPhysics/_images/05914f38ab116f90e7f94176839e1f1ba43538f641e8ad8b7a5b1954ef9e1715.png) — Keep the first number-plane construction as the baseline arrow. Make the origin and units legible at phone width.
+4. [2.1.4. Algebra of Vectors in 1D](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#algebra-of-vectors-in-1d) · [image](https://saturnaxis.github.io/IntroPhysics/_images/0734c8f12af56f97cd4e9d95f37dce001ea74a564b51ebce92acf18d1cf2001d.png) — Overlay the second vector with a different line style and label its direction at the tip.
+5. [2.1.4. Algebra of Vectors in 1D](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#algebra-of-vectors-in-1d) · [image](https://saturnaxis.github.io/IntroPhysics/_images/d973542ee35daf1f9fb26f5a60a539a6aadfe6f474082d1b6281db455dfc2e4c.png) — Show the reversed or scaled arrow against the original on the same grid. Label the operation in words above the panel.
+6. [2.1.4. Algebra of Vectors in 1D](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#algebra-of-vectors-in-1d) · [image](https://saturnaxis.github.io/IntroPhysics/_images/d76efe4540631134d289717edb7eb9602af3be674f95d3b9aefdb6c85969de6a.png) — Gather the successive construction steps on consistent axes and use the last panel for the completed comparison.
+7. [2.1.5.1. Example Problem: Ladybug walking on a stick](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#example-problem-ladybug-walking-on-a-stick) · [image](https://saturnaxis.github.io/IntroPhysics/_images/ca3436ba6a3fdc2b4c01f8ee325165dd9444d1f6b03ba32b91203bf75168cda6.png) — Keep the ladybug track as a signed number line. Label the chronological order and use a separate row for net displacement.
+8. [2.1.6. Algebra of Vectors in 2D](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#algebra-of-vectors-in-2d) · [image](https://saturnaxis.github.io/IntroPhysics/_images/4e16ce48886ceeee48dbd723c091c8f101b6805c2a72ffbaf2c51fe86b483ec6.png) — Keep the alternative 2D constructions together. Mark which translated arrows preserve magnitude and direction.
+9. [2.1.6.1. Example Problem: Geometric Construction of the Resultant](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#example-problem-geometric-construction-of-the-resultant) · [image](https://saturnaxis.github.io/IntroPhysics/_images/09d68c5b023d6e95319f6034ae553f116e7a13166fb7e7de8f7979d2dd3e8956.png) — Match the resultants to the lettered inputs in Fig. 2.9. Use the same arrow scale in all solution panels.
+10. [2.2.1.1. Example Problem: Mouse pointer displacement](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#example-problem-mouse-pointer-displacement) · [image](https://saturnaxis.github.io/IntroPhysics/_images/668412256ad46512d24d6053802f2eae86392b3a75f33db22246df69b110676e.png) — Keep the mouse-pointer displacement triangle. Label start and finish in screen coordinates and identify the y-axis convention.
+11. [2.2.2. Determining vector magnitude and direction](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#determining-vector-magnitude-and-direction) · [image](https://saturnaxis.github.io/IntroPhysics/_images/de3552ce3a5b0314d70b347e432c04ff68a73ea446d4eb27c70c442ff37e0199.png) — Retain the trigonometry sketch as a reference inset. Mark which angle sets the adjacent and opposite sides.
+12. [2.2.2.1. Example Problem: Mouse pointer magnitude and direction](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#example-problem-mouse-pointer-magnitude-and-direction) · [image](https://saturnaxis.github.io/IntroPhysics/_images/8d51d1e5877f5116a38af2c0c4205cf48138e6590f24500454855946b247f6c0.png) — Use the same mouse-pointer triangle as the first example. Add the direction-angle arc to the verification copy.
+13. [2.3.2. Analytical vector addition](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#analytical-vector-addition) · [image](https://saturnaxis.github.io/IntroPhysics/_images/ea8d2b9458467f24ee9a13b982455fe06e59459563848fd557eeb82ed267c2e4.png) — Use one canonical vector-triplet diagram for both occurrences. Align all arrow labels with the component table.
+14. [2.3.2.1. Example Problem: Vector addition component-wise](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#example-problem-vector-addition-component-wise) · [image](https://saturnaxis.github.io/IntroPhysics/_images/ea8d2b9458467f24ee9a13b982455fe06e59459563848fd557eeb82ed267c2e4.png) — Reference the preceding vector-triplet asset here. Keep the labeled prompt visible when its solution is collapsed.
+
+## Additional College Physics reuse
+
+The treasure-map sequence is a ready-made second example for component addition. Keep the campsite as the single primary reference. [College 2.12](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-jim-treasure-vectors) · [College 2.13](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-jim-treasure-components) · [College 2.14](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-jim-treasure-resultant) · [College 2.15](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-jim-treasure-animation)
+
+## Manim storyboard · From a walked trail to a vector sum
+
+Trace the trip from camp to water with a moving hiker. Pause at the rest stop and translate the second leg tip to tail. Reveal the direct displacement and its signed projections.
+
+Ask what would change if the hiker took a detour between the same endpoints. The poster retains the route, the endpoints and the component triangle.
+
+## Proposed caption for Figure 2.5
+
+The winding trail records where the hiker walked. The straight arrow starts at camp and ends at the water, so its direction and length depend only on those two locations.
+
+## Where students will use this again
+
+Reuse the construction in 4.11 for frame addition and the wrench in 10.20 and 12.1. Link back to 2.10 whenever a force or momentum vector is first resolved on new axes.
+
+## Implementation and review
+
+1. Resolve the linked donor first. “Reuse artwork” means the visual can carry over with a PHYS 2425 caption. “Adapt” calls for the specific change in the row. Preserve the original creator, source figure and any adaptation credit when moving an asset between books. Keep existing Intro Physics figure labels so later references resolve.
+2. Put the physical setup beside its model in the same orientation. Use a short caption to tell the reader what to compare. Check the smallest labels on a phone and a projected slide. Give arrows, curves and states direct labels or distinct line styles as well as color. Keep problem-defining figures visible before the solution is opened.
+3. Use a controllable animation with a labeled poster and a static sequence that conveys the prediction and outcome. Match its geometry, signs, units and example parameters to the notebook. Verify the predicted behavior above against the calculation, then check figure links, credits, poster and playback in the built book.

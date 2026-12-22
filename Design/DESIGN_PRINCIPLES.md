@@ -12,7 +12,7 @@ Use the instructor’s Chapter 2 homework solution format as the pedagogical ref
 
 Purely conceptual questions may use Problem and Conclusion only, as in the instructor’s homework. Quantitative worked examples retain all five sections. Dimensional checks may use symbolic dimension exponents instead of arbitrary numerical inputs. Use NumPy and Matplotlib when useful, not as mandatory imports for elementary arithmetic. Keep the verification explanation inside the worked-solution dropdown; place the native Python cell immediately after it, with visible code and output. Reuse an existing matching code cell rather than duplicate it; do not also include the code as a fenced Markdown block. Keep encouragement to experiment with the executable examples separate from Verification summaries, preferably in a concise margin note near the homework methodology or where appropriate. Encourage students to predict an input change, then open the page in Colab and edit and run their own copy without changing the published book. Keep the margin note short, readable, and visually distinct from the worked verification. The published book shows precomputed output; the notebook is the executable version.
 
-Apply this standard to Chapter 1 before milestone acceptance and to later chapters during their individual revision passes. See [chapter revision rules](CHAPTER_REVISION_RULES.md) and [figure and interactive standards](FIGURE_GUIDE.md).
+Chapter 1 is the accepted reference implementation as of v1.1.00; apply this standard to later chapters during their individual revision passes. See [chapter revision rules](CHAPTER_REVISION_RULES.md) and [figure and interactive standards](FIGURE_GUIDE.md).
 
 ## Purposeful practice and exam preparation
 

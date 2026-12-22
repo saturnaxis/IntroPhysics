@@ -1,6 +1,6 @@
 # IntroPhysics development narrative
 
-**Working record through v1.0.32.02 — Chapter 1 and Preamble source revised; final hosted verification and milestone acceptance pending.** This is the story of how the book is being developed and why the design has evolved. It is not a substitute for the release history, the current work queue, or testing evidence. An accepted milestone is recorded only after the author has accepted the rendered book and outstanding issues have been resolved or explicitly dispositioned.
+**Accepted milestone v1.1.00 — Chapter 1 and Preamble accepted by the author on December 22, 2026.** This is the story of how the book is being developed and why the design has evolved. It is not a substitute for the release history, the current work queue, or testing evidence. An accepted milestone is recorded only after the author has accepted the rendered book and outstanding issues have been resolved or explicitly dispositioned.
 
 ## Purpose and audience
 
@@ -56,7 +56,7 @@ The Chapter 1 hotfixes exposed the difference between a source asset existing an
 
 ## What Chapter 1 establishes and what remains open
 
-The current source contains five figures (eleven local SVG variants for the revised tabbed figures), eight activities, four Watch admonitions, seven checkpoints and four canonical worked examples, plus the Section 1.6 methodology illustration. The final science and layout audits document numerical correctness, source inventory and isolated browser fixture results. They do not establish complete hosted accessibility, video playback, external asset availability or rendered mathematical accuracy. The author has not yet accepted Chapter 1 as v1.1.00. The remaining acceptance checks, including the Preamble guide, are tracked in [CHAPTER01_ACCEPTANCE.md](CHAPTER01_ACCEPTANCE.md) and the [development map](DEVELOPMENT_MAP.md).
+The current source contains five figures (eleven local SVG variants for the revised tabbed figures), eight activities, four Watch admonitions, seven checkpoints and four canonical worked examples, plus the Section 1.6 methodology illustration. The final science and layout audits document numerical correctness, source inventory and isolated browser fixture results. They do not establish complete hosted accessibility, video playback, external asset availability or rendered mathematical accuracy. Before milestone acceptance, the remaining checks, including the Preamble guide, were tracked in [CHAPTER01_ACCEPTANCE.md](CHAPTER01_ACCEPTANCE.md) and the [development map](DEVELOPMENT_MAP.md).
 
 The v1.0.32 acceptance review illustrates why figures, direct links and numerical tests alone are insufficient: the live significant-figures HTML opened correctly but its JavaScript was missing, so the activity was blank. Publication validation now includes every activity document and its executable and style dependencies, as well as the homework guide navigation and fragment targets. The live Section 1.6 heading also exposed a theme specificity issue that a source-only check missed. The author’s full Figure Credit format and useful alternative text extend to source photographs, Preamble screenshots and notebook-generated plots. Provide a direct Colab link when a launch menu is absent. Distinguish the observed older hosted version from the current source, and resolve or explicitly disposition the outstanding rendered checks before recording acceptance.
 
@@ -77,6 +77,12 @@ Use [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) for permanent policy, [CHAPTER_
 
 ### Accepted milestones
 
-None recorded yet. Complete the Chapter 1 rendered acceptance audit and record author acceptance before writing the v1.1.00 milestone entry.
+### v1.1.00 — Units and Measurement (2026-12-22)
 
-The follow-up screenshot showed why testing a legacy theme fixture alone was insufficient: the current deployed theme no longer supplies the checkbox used by the first search rule. The second fix was grounded in its actual search-only top header and modern sidebar classes, preserving search beneath the logo and avoiding an empty full-width strip. Keep the layout regression fixture aligned with the real theme markup; verify the final deployed behavior before acceptance.
+The author explicitly accepted v1.0.32.02 and all eight rendered criteria, including successful deployment, search and heading corrections, figures and activities, tabs and responsive layouts, instructional media and worked examples, homework guide and Colab workflow, and accessibility. This is author-confirmed acceptance, not a new independent hosted browser test. The milestone retains the accepted source unchanged.
+
+Chapter 1 establishes the model-first, symbolic-first approach with substantive mathematical narratives and executable verification, supported by a public homework guide and private D2L template. The major lesson is to keep physical reasoning central: use static figures first, add interactive controls only when they illuminate a relationship, and test publication and actual layout rather than relying on source existence. Theme-specific fixes should be grounded in real markup. Future chapters reuse these conventions and focus on scientific and instructional improvements rather than infrastructure churn.
+
+The milestone reconstruction passed the source gate, eight Python tests and 6,653 scientific assertions plus the control fixtures. Exact hosted commit, independent full video/caption and external-link verification, and a fresh local rendered build were not established. The unchanged deployment workflow must pass for the milestone commit before tagging. See CHAPTER01_ACCEPTANCE.md and VERIFICATION.md.
+
+The follow-up screenshot showed why testing a legacy theme fixture alone was insufficient: the current deployed theme no longer supplies the checkbox used by the first search rule. The second fix was grounded in its actual search-only top header and modern sidebar classes, preserving search beneath the logo and avoiding an empty full-width strip. Keep the layout regression fixture aligned with the real theme markup; the author subsequently confirmed the final rendered behavior at acceptance.

@@ -27,7 +27,7 @@ A Jupyter notebook is used to combine written explanations, mathematical equatio
 
 ### Opening the Book in Google Colab
 
-Each chapter of this book can be opened directly in **Google Colab** by clicking the rocket icon at the top of the page and selecting *Google Colab*. This opens a copy of the notebook in your browser without requiring any local software installation.
+Each chapter notebook can be opened in **Google Colab** using the Colab link or the launch menu on its book page. For example, [open Chapter 1 in Colab](https://colab.research.google.com/github/saturnaxis/IntroPhysics/blob/main/Chapter01/units-and-measurement.ipynb). This opens the notebook in your browser without requiring any local software installation. Save a copy in Drive before making changes to keep your own work.
 
 #### Mini Exercise
 

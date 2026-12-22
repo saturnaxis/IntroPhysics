@@ -31,7 +31,7 @@ The structure of the notebooks is intentionally designed so students can export 
   - traditional lecture courses,
   - studio or hybrid formats,
   - or computationally enhanced physics sequences.
-- Exercises are written in a consistent **Model → Math → Conclusion → Verification** structure that can be reused or reassigned.
+- Exercises are written in a consistent **Problem → Model → Math → Conclusion → Verification** structure that can be reused or reassigned.
 
 ---
 

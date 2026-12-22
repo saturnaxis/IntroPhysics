@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.00 — Chapter 1 accepted milestone
+
+Consolidate the author-accepted Chapter 1 and Preamble, record acceptance and development lessons, and establish the Chapter 2 handoff. Preserve instructional content and deployment gates.
+
 ## v1.0.32.02 — Remove redundant top search strip
 
 Correct the desktop header selector against the actual deployed PyData markup (which lacks the old sidebar checkbox). Suppress the whole redundant search-only top header when the under-logo search is available, preserving mobile/collapsed-sidebar access.

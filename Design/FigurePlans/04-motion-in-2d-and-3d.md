@@ -1,0 +1,64 @@
+# Chapter 4 · Motion in 2D and 3D
+
+PHYS 2425 figure development plan · [Published chapter](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html)
+
+## Development priority
+
+Keep 4.4 as the two-object comparison and distinguish it from the single-projectile component view in 4.7. Give 4.10–13 one frame-index convention. Add a circular-motion diagram in §4.3 if using the existing video alone leaves no printable reference.
+
+## Figure-by-figure decisions
+
+14 numbered figures and 7 additional instructional visuals. Figure numbers link to the current placement. The source column identifies the displayed asset or its published credit. College numbers link to the proposed donor figure.
+
+| Current figure | Source | Development decision | College Physics |
+|---|---|---|---|
+| [4.1](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#d-position-fig) · Position Vector | OpenStax | Set the coordinate origin at a physical landmark. Show a particle above the ground plane and drop a dashed perpendicular to it. | — |
+| [4.2](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#d-displacement-fig) · Displacement Vector | OpenStax | Retain both position arrows from the common origin. Translate their difference to run directly between the endpoints. | — |
+| [4.3](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#d-path-fig) · Path Difference Vector | OpenStax | Draw consecutive positions on a curved path, then shorten the chord and label the limiting tangent velocity. | — |
+| [4.4](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#independent-path-fig) · Independent motion | Course asset | Keep the synchronized two-ball demonstration. Use equal-time crossbars and a printable frame series. | Already shared [College 2.4](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#independent-path-fig) |
+| [4.5](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#skier-fig) · skier problem | OpenStax | Retain the lodge as origin and the downhill direction as a separate arrow. Project acceleration onto the chapter’s chosen axes. | — |
+| [4.6](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#soccer-ball-fig) · soccer ball problem | OpenStax | Keep the soccer kick as the context panel. Reuse the College trajectory diagram beside it and match the launch origin and component labels. | Reuse artwork [College 2.16](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-projectile-displacement) |
+| [4.7](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#projectile-components-fig) · projectile components | OpenStax | Use the existing component animation with equal-time vertical guides. At the apex, keep the horizontal velocity visible. | Reuse artwork [College 2.17](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-projectile-components-animation) |
+| [4.8](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#fireworks-fig) · fireworks problem | OpenStax | Place a fuse marker at the apex, label the height datum and mark the nonzero horizontal speed there. | — |
+| [4.9](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#air-resistance-fig) · air resistance | OpenStax | Split speed, angle and drag comparisons into distinct panels with shared axis limits within each comparison. Identify the level-landing assumption. | — |
+| [4.10](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#subscripts-fig) · subscripts | OpenStax | Typeset the subscript chain beside a vehicle and its two observers. Trace the intermediate frame through both terms in reading order. | — |
+| [4.11](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#fig-vector-2d) · fig vector 2d | Course asset | Keep the two origins and endpoint. Label each arrow with its observer and close the position triangle tip to tail. | — |
+| [4.12](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#car-truck-relative-velocity-fig) · car truck relative velocity | Course asset | Keep the intersection plan view. Add a truck-fixed inset that subtracts the same truck velocity from both vehicles. | — |
+| [4.13](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#plane-wind-fig) · Plane flying in wind | OpenStax | Adapt the wind triangle with the actual wind direction, desired ground track and problem speeds. | Adapt [College 2.21](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-example-3-7-airplane-wind) · OpenStax |
+| [4.14](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#pebble-beach-displacement-fig) · pebble beach displacement | Course asset | Keep the photo/schematic pair. Register the tee and two endpoints on both panels and place the scale only on the plan view. | — |
+
+## Unnumbered diagrams, verification plots and interactive figures
+
+Locations follow the published reading order. An asset link opens the plotted output directly when the book provides an image file.
+
+1. [4.1.1. Displacement Vector](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#displacement-vector) · [image](https://saturnaxis.github.io/IntroPhysics/_images/6a5e9000664c4eb10e4a515f22b2c105694ea77b133c4011c757e91d94b378fa.png) — Retain the 3D displacement example and add a fixed xy projection beneath it for students reading on paper.
+2. [4.1.1.1. Example Problem: Polar Orbiting Satellite](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#example-problem-polar-orbiting-satellite) · [image](https://saturnaxis.github.io/IntroPhysics/_images/ff70d9d18426b77999a0715018493280a763cc73c850ad9d5c90dc41a054f244.png) — Place the polar-orbit satellite’s start and finish on the same Earth-centered axes. Label the plane of the supplied coordinates.
+3. [4.2.2.1. Example Problem: A Skier](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#example-problem-a-skier) · [image](https://saturnaxis.github.io/IntroPhysics/_images/1e25f995a13b010953eb60934115bb64cbb6d62d77d054ca8c6f1f0d4d208f88.png) — Align the skier trajectory plot with the downhill direction in Fig. 4.5. Give the time color scale explicit units.
+4. [4.2.4.3. Range](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#range) · [image](https://saturnaxis.github.io/IntroPhysics/_images/c99adff210f7875478ee1ffe8edf5a74e234b0df95607a471c225c00758c4415.png) — Keep the angle sweep. Mark the maximizing angle for the plotted assumptions and distinguish range from height.
+5. [4.4.3. Relative Velocity in 2D](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#relative-velocity-in-2d) · [image](https://saturnaxis.github.io/IntroPhysics/_images/2bf9054908022bdf5bce0463e484a6f67a298c450a541f78dda53f3c7fbf14c4.png) — Use one origin and frame notation across this computed triangle and Fig. 4.11. Remove a duplicate rendering if identical.
+6. [4.4.3.2. Example Problem: Flying a Plane in a Wind](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#example-problem-flying-a-plane-in-a-wind) · [image](https://saturnaxis.github.io/IntroPhysics/_images/99ea0eb51a3e2b69706daa92b4b3e859d5e9e0bbbbaf773fe2052b3134845861.png) — Label each wind-triangle arrow with its two frame indices and read the resulting ground track against north.
+7. [Finding a particle acceleration · 3D interactive](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html#example-problem-finding-a-particle-acceleration) — Keep rotation of the view optional. Add a fixed projection and mark the instant one velocity component reverses even though the particle continues moving in 3D.
+
+## Additional College Physics reuse
+
+Use the dropped-coin illustration as the storyboard starting point for the two-observer scene. [College 2.23](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-example-3-8-dropped-coin)
+
+## Manim storyboard · Two observers watch the same projectile
+
+On a steadily moving cart, release a ball from rest relative to the cart in still air with drag neglected. Show simultaneous cart and ground views. Track the same release, midpoint and landing events. Reveal a vertical path in the cart frame and a parabola in the ground frame.
+
+Ask which velocity component changes between the frames. Use three time-stamped pairs as the poster. The vertical coordinate and elapsed time must agree throughout.
+
+## Proposed caption for Figure 4.4
+
+At each marked instant the two balls have fallen through the same height. The launched ball also travels horizontally, so its path is longer even though the fall takes the same time.
+
+## Where students will use this again
+
+Reference the same-time guide lines in 6.8 when drag is added. Reuse the circular-motion tangent and inward acceleration in Chapters 6, 10 and 13.
+
+## Implementation and review
+
+1. Resolve the linked donor first. “Reuse artwork” means the visual can carry over with a PHYS 2425 caption. “Adapt” calls for the specific change in the row. Preserve the original creator, source figure and any adaptation credit when moving an asset between books. Keep existing Intro Physics figure labels so later references resolve.
+2. Put the physical setup beside its model in the same orientation. Use a short caption to tell the reader what to compare. Check the smallest labels on a phone and a projected slide. Give arrows, curves and states direct labels or distinct line styles as well as color. Keep problem-defining figures visible before the solution is opened.
+3. Use a controllable animation with a labeled poster and a static sequence that conveys the prediction and outcome. Match its geometry, signs, units and example parameters to the notebook. Verify the predicted behavior above against the calculation, then check figure links, credits, poster and playback in the built book.

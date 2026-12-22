@@ -502,3 +502,11 @@ Load the shared `_static/interactives/layout.css` after activity-specific styles
 ## Compact interactive containment
 
 Use shared border-box sizing, symmetrical insets and visible focus rings. Center standalone activities within 960 px (800 px for comparison-heavy activities), cap desktop controls at 280 px, prioritize visualization at roughly 65/35, stack at 600 px, and retain 44 px coarse-pointer controls. Use a filled theme-aware Explore diamond. Resize embedded frames to content including borders, not viewport height. Test standalone and parent-container layouts independently; retain strict media gates.
+
+### Rendered acceptance and publication dependencies
+
+Validate each activity HTML document and its declared local JavaScript and stylesheet dependencies, including shared files, for source existence, publication and byte identity. Open the actual activity and test initialized output, selection and reset in both embedded and standalone contexts. Check actual rendered cross-reference targets and native heading styling after fragment navigation. Use descriptive alternative text for notebook-generated static figures via MyST-NB image metadata where supported; provide direct Colab navigation rather than relying only on launch-menu availability. Record source checks, synthetic fixtures, actual local builds and hosted observations separately; require current deployment evidence and author acceptance at chapter milestones.
+
+## Accepted reference implementation
+
+Use Chapter 1 at v1.1.00 as the reference for subsequent revisions. Historical audit pending notes are superseded by the final author acceptance record, not by a claim of independent hosted testing. Follow CHAPTER02_HANDOFF.md for the next bounded revision cycle.

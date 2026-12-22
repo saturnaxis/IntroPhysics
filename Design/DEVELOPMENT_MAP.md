@@ -68,7 +68,7 @@ Each number below is the YY component of v1.0.YY.
 
 32.02 Diagnose the still-visible desktop search strip against the actual deployed HTML; correct the selector for modern sidebar state and remove the full empty header space. Recheck the new deployment and mobile/collapsed-sidebar fallback.
 
-After Chapter 1 acceptance, record the accepted milestone in DEVELOPMENT_NARRATIVE.md and publish v1.1.00. Begin Chapter 2 at v1.1.01.
+Chapter 1 accepted by the author on 2026-12-22. v1.1.00 source milestone prepared; publication awaits successful deployment of the milestone commit. Earlier pending notes above are historical. Begin Chapter 2 at v1.1.01 using [CHAPTER02_HANDOFF.md](CHAPTER02_HANDOFF.md).
 
 ## Media conventions
 

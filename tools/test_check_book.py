@@ -63,9 +63,27 @@ class Checks(unittest.TestCase):
             for name in re.findall(r'\{etamu-figure-image\} /Chapter01/([\w]+\.svg)', text):
                 (page.parent / name).write_bytes((source.parent / name).read_bytes()); html += f'<img src="{name}">'
             for url in re.findall(r'<iframe class="etamu-interactive" src="([^"]+)"', text):
-                dest = page.parent / url; dest.parent.mkdir(parents=True, exist_ok=True); dest.touch()
+                dest = page.parent / url; dest.parent.mkdir(parents=True, exist_ok=True)
+                for asset in (c.ROOT / '_static/interactives').iterdir():
+                    if asset.is_file():
+                        (dest.parent / asset.name).write_bytes(asset.read_bytes())
                 html += f'<iframe class="etamu-interactive" src="{url}"></iframe><a class="etamu-activity-link" href="{url}" target="_blank" rel="noopener noreferrer">Open</a>'
             parser = c.Links(); parser.feed(html); c.check_chapter1_media(parser, page)
+            script = root / '_static/interactives/significant-figures.js'
+            original = script.read_bytes()
+            script.unlink()
+            with self.assertRaisesRegex(ValueError, 'Missing published activity asset.*significant-figures.js'):
+                c.check_chapter1_media(parser, page)
+            script.write_bytes(b'// stale JavaScript')
+            with self.assertRaisesRegex(ValueError, 'Published activity asset differs from source.*significant-figures.js'):
+                c.check_chapter1_media(parser, page)
+            script.write_bytes(original)
+            style = root / '_static/interactives/layout.css'
+            original = style.read_bytes()
+            style.unlink()
+            with self.assertRaisesRegex(ValueError, 'Missing published activity asset.*layout.css'):
+                c.check_chapter1_media(parser, page)
+            style.write_bytes(original)
             parser = c.Links(); parser.feed(html.replace('target="_blank"', 'download'))
             with self.assertRaises(ValueError): c.check_chapter1_media(parser, page)
             (page.parent / 'accuracy_precision.svg').unlink()
@@ -74,3 +92,23 @@ class Checks(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'missing published asset'): c.check_chapter1_media(parser, page)
             parser = c.Links(); parser.feed(html.replace('<img src="accuracy_precision.svg">', ''))
             with self.assertRaisesRegex(ValueError, 'missing rendered reference'): c.check_chapter1_media(parser, page)
+
+    def test_homework_rendered_navigation_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            preamble = root / 'Preamble'; preamble.mkdir()
+            chapter_dir = root / 'Chapter01'; chapter_dir.mkdir()
+            chapter = chapter_dir / 'units-and-measurement.html'
+            guide = preamble / 'preparing-homework.html'
+            primer = preamble / 'computational-writing-primer.html'
+            faq = preamble / 'course-faq.html'
+            chapter.write_text('<section id="sec-solving-problems-physics"><a href="../Preamble/preparing-homework.html#preparing-homework">Guide</a></section>')
+            labels = ['primer-colab', 'primer-python', 'primer-markdown', 'primer-math']
+            primer_text = ''.join(f'<section id="{label}"></section>' for label in labels)
+            primer.write_text(primer_text)
+            faq.write_text('<h1>Course FAQ</h1>')
+            guide.write_text('<h1 id="preparing-homework">Guide</h1><a href="../Chapter01/units-and-measurement.html#sec-solving-problems-physics">Chapter</a><a href="course-faq.html">FAQ</a>' + ''.join(f'<a href="computational-writing-primer.html#{label}">Primer</a>' for label in labels))
+            c.check_homework_navigation(root)
+            primer.write_text(primer_text.replace('id="primer-math"', 'id="other"'))
+            with self.assertRaisesRegex(ValueError, 'Missing rendered homework navigation.*primer-math'):
+                c.check_homework_navigation(root)
