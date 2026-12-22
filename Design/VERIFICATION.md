@@ -164,3 +164,11 @@ All eleven source SVGs exist. The previous gate conflated missing references and
 ## v1.0.28.04
 
 Shared CSS and bridge changes only; no instructional or SVG edits. Chromium inline standalone and srcdoc parent fixtures passed 128 layout combinations (8 activities, 4 widths: 320/600/800/1920, 2 themes, 2 contexts), checking document horizontal overflow and main width. HTTP navigation was blocked by browser policy; srcdoc does not verify same-origin messaging or real iframe height, tab activation, focus traversal or hosted theme synchronization. Hosted JupyterBook acceptance remains required.
+
+## v1.0.29
+
+See CHAPTER01_LAYOUT_AUDIT.md for measured fixture results, source review and outstanding hosted checks. Six regression tests passed; 14 chapters, zero new source candidates.
+
+## v1.0.30
+
+See CHAPTER01_SCIENCE_AUDIT.md. Node science assertions: 6653 passed; six Python regression tests passed; 14 active chapters, zero new source candidates. External DNS unavailable; hosted rendering and link acceptance pending.

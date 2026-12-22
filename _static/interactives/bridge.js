@@ -5,10 +5,10 @@
     const root = document.getElementById('etamu-activity');
     if (!root) return;
     const report = () => {
-      if (window.parent !== window) window.parent.postMessage({type:'etamu:height', height: Math.ceil(root.getBoundingClientRect().height + root.getBoundingClientRect().top + window.scrollY)}, location.origin);
+      if (window.parent !== window && location.origin !== "null") window.parent.postMessage({type:'etamu:height', height: Math.ceil(root.getBoundingClientRect().height + root.getBoundingClientRect().top + window.scrollY)}, location.origin);
     };
     window.addEventListener('message', e => {
-      if (e.origin !== location.origin || e.source !== window.parent || e.data?.type !== 'etamu:layout') return;
+      if (location.origin === "null" || e.origin !== location.origin || e.source !== window.parent || e.data?.type !== 'etamu:layout') return;
       if (['light','dark'].includes(e.data.theme)) document.documentElement.dataset.theme = e.data.theme;
       requestAnimationFrame(report);
     });

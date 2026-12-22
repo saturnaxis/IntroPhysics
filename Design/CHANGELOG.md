@@ -1,4 +1,12 @@
 # IntroPhysics revision history
+## v1.0.30 — Scientific accuracy and link audit
+
+Correct measurement and significant-figure wording; add reusable numerical checks and record outstanding external verification.
+
+## v1.0.29 — Responsive layout and accessibility audit
+
+Audit Chapter 1 source and isolated browser layouts; guard opaque-origin bridge messages and retain hosted verification requirements.
+
 ## v1.0.28.04 — Compact embedded and standalone layouts
 
 Bound activity widths, inset frames, fill Explore diamond and size frames from content.

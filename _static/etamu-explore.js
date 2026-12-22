@@ -2,12 +2,13 @@
 (() => {
   const frames = () => [...document.querySelectorAll('iframe.etamu-interactive')];
   const sync = frame => {
+    if (location.origin === "null") return;
     if (!frame.getClientRects().length || !frame.clientWidth) return;
     const theme = document.documentElement.dataset.theme;
     frame.contentWindow?.postMessage({type: 'etamu:layout', theme: theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light'}, location.origin);
   };
   window.addEventListener('message', event => {
-    if (event.origin !== location.origin || event.data?.type !== 'etamu:height') return;
+    if (location.origin === "null" || event.origin !== location.origin || event.data?.type !== 'etamu:height') return;
     const frame = frames().find(f => f.contentWindow === event.source);
     const h = event.data.height;
     if (frame && Number.isFinite(h) && h > 0 && frame.clientWidth) {

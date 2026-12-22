@@ -46,8 +46,8 @@ Each number below is the YY component of v1.0.YY.
 28.02 Completed: refine interactive layout, compact controls and mathematical presentation.
 28.03 Completed: explicit SVG publication and diagnostic gate.
 28.04 Completed: compact embedded and standalone layouts; hosted verification pending.
-29 Check desktop, tablet, phone, keyboard, dark and light themes.
-30 Recheck scientific accuracy, links and accessibility.
+29 Source and isolated browser audit complete; hosted rendering and full accessibility verification remain open (CHAPTER01_LAYOUT_AUDIT.md).
+30 Source scientific audit and numerical checks complete; external links and hosted acceptance pending (CHAPTER01_SCIENCE_AUDIT.md).
 31 Review outstanding issues and record rendered acceptance.
 
 After Chapter 1 acceptance, publish v1.1.00. Begin Chapter 2 at v1.1.01.
