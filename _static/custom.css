@@ -646,3 +646,21 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
   line-height: 1.45;
   text-align: left;
 }
+
+/* Give display equations vertical ink clearance inside horizontal scroll boxes.
+   Keep overflow local so long equations remain scrollable on narrow screens. */
+.bd-content div.math,
+.bd-content mjx-container[display="true"],
+.bd-content .MathJax_Display {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-block: 0.45em;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* When MathJax is nested in the math wrapper, only the wrapper scrolls. */
+.bd-content div.math mjx-container[display="true"],
+.bd-content div.math .MathJax_Display {
+  max-width: none;
+  overflow: visible;
+}

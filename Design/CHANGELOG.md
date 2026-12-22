@@ -1,5 +1,25 @@
 # IntroPhysics revision history
 
+## v1.1.04.05 — Cumulative acceptance candidate
+
+Audit four worked examples and refine crowded plot labels; execute and save four corrected figures. Verify local CSS scroll-container behavior and package cumulative changes relative to v1.1.03. Hosted acceptance pending.
+
+## v1.1.04.04 — Drone takeoff and display equation clearance
+
+Revise symbolic-first 3D displacement solution and add executed native 3D quiver verification with equal physical axis scales. Add vertical padding to display math scroll containers to address reported clipping; hosted visual confirmation pending.
+
+## v1.1.04.03 — Coins near a well
+
+Correct silver eastward rounding to 18.8 m; clarify polar and rectangular answers, symbolic conversion and physical interpretation. Add executed equal-aspect open-arrow position and component diagram.
+
+## v1.1.04.02 — Mouse pointer computational verification
+
+Replace both mouse pointer plots with open annotate arrows, explicit tail-to-head coordinates, equal aspect and a direction arc. Execute and save both numerical and graphical outputs.
+
+## v1.1.04.01 — Mouse pointer analytical revision
+
+Revise the two mouse pointer examples with symbolic component relations, explicit units, quadrant and axis guidance, and explanatory verification. Preserve problem data, code and saved outputs; plotting changes deferred to 1.1.04.02.
+
 ## v1.1.03 — Consolidated Ladybug and geometric construction
 
 Consolidate 1.1.03.01–04 without instructional changes. Record all six author-confirmed hosted acceptance checks; retain executed plotting outputs and approved Chapter 5 styling. Next: mouse pointer, coins and drone examples in 1.1.04. Minor release only; no milestone tag or GitHub Release.

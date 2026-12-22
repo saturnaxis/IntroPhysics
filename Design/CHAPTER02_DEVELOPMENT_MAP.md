@@ -37,11 +37,11 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 
 ## Next release: 1.1.04
 
-- 1.1.04.01: Mouse pointer displacement and magnitude/direction pair — coordinate conventions, symbolic-first reasoning, numerical agreement and quadrant interpretation.
-- 1.1.04.02: Mouse pointer computational verification — reusable annotate diagrams, execute and inspect outputs, preserve problem data.
-- 1.1.04.03: Coins near a well — analytical reasoning and executed component/position verification.
-- 1.1.04.04: Drone takeoff — three-dimensional displacement, numerical verification and appropriate graphical representation.
-- 1.1.04.05: Cumulative numerical, instructional and computational regression audit; hosted acceptance before consolidation.
+- 1.1.04.01: Complete — Mouse pointer displacement and magnitude/direction pair — coordinate conventions, symbolic-first reasoning, numerical agreement and quadrant interpretation.
+- 1.1.04.02: Complete locally — both mouse pointer annotate diagrams executed and inspected; signed components, equal aspect and direction arc verified. Hosted acceptance deferred to cumulative 1.1.04.05.
+- 1.1.04.03: Complete locally — Coins near a well; corrected silver rounding, symbolic conversion, executed position and component diagram inspected.
+- 1.1.04.04: Complete locally — Drone takeoff symbolic-first reasoning, executed 3D quiver verification and display equation clearance CSS.
+- 1.1.04.05: Complete locally; hosted acceptance pending. Cumulative numerical, instructional and computational regression audit; cumulative changed-files ZIP relative to consolidated 1.1.03 for hosted acceptance before consolidation. Check equation tops, fractions and accents in dropdowns and main text, both themes and mobile horizontal scrolling.
 
 Retain equation-free Models, symbolic-first Math, contextual Conclusions, explanatory Verification, visible outputs and single-line Python formatting. Use Chapter 5 open arrows for individual 2D vectors; select appropriate 3D methods without implying that 2D annotate is a 3D plotting primitive. Preserve unrelated examples and assignments.
 
