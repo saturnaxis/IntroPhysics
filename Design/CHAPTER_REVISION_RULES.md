@@ -550,10 +550,16 @@ Try changing the indicated quantity and observe what happens.
 
 <iframe class="etamu-interactive" src="../_static/interactives/activity.html" title="Activity title" loading="lazy"></iframe>
 
-[Open the activity directly](../_static/interactives/activity.html).
+<a class="etamu-activity-link" href="../_static/interactives/activity.html" target="_blank" rel="noopener noreferrer">Open interactive in a new tab <span aria-hidden="true">↗</span></a>
 ```
 ````
 
-For a directly related static figure and activity, use the existing `etamu-tab-figure` wrapper with its stable label and caption, a native `tab-set`, static `tab-item` first and interactive `tab-item` second. Nest the Explore block inside the second tab with appropriately longer outer fences. Do not group unrelated activities or duplicate figure numbering. Verify resizing after tab activation, direct links, keyboard operation, reset, mobile layout and both themes in a built book.
+For a static figure and activity with substantially the same instructional topic and scope, always use the existing `etamu-tab-figure` wrapper with its stable label and caption, a native `tab-set`, static `tab-item` first and interactive `tab-item` last. If multiple static tabs already exist, append the interactive to that flat tab-set rather than nesting tabs. Keep the single caption and label outside the tab-set. Reserve standalone Explore blocks for activities without a closely related figure. Nest the Explore block inside the interactive tab with appropriately longer outer fences. Do not group unrelated activities or duplicate figure numbering. Verify resizing after tab activation, direct links, keyboard operation, reset, mobile layout and both themes in a built book.
 
 Activity HTML includes `<script src="bridge.js" defer></script>` (adjust relative path) and wraps all visible content in `id="etamu-activity"`. Avoid viewport-height-dependent content sizing to prevent resize feedback. Use CSS `color-scheme` and explicit theme selectors with a system-theme fallback. The bridge does not implement activity-specific reset or controls; each activity must supply them.
+
+Use a literal HTML anchor for direct activity navigation, not a MyST local-file link or download role. Match its relative URL to the iframe; require target="_blank", rel="noopener noreferrer", and no download attribute. Keep assets in the published static directory. For nested tabbed images use Sphinx source-root paths (e.g. `/Chapter01/accuracy_precision.svg`) in image directives, not raw image HTML. Validate generated image URLs and activity links before deployment. Custom Watch and Explore title glyphs replace the theme glyph; checkpoints retain the theme glyph.
+
+### Interactive layout and notation
+
+Load the shared `_static/interactives/layout.css` after activity-specific styles. Use zero-minimum grid tracks and shrinkable controls, consistent inset padding, compact intrinsic-width action buttons and a visualization-first single column at 600 px or below. Keep a visible focus indicator and native labels. Use true superscripts, upright unit symbols, and fractions only where division is meaningful; do not display a measured quantity over one. Explain cancellation once and preserve non-color cues. Keep the activity surface distinct but visually integrated with Explore in both themes. Test all activities at narrow and wide iframe widths, including long selections and reset behavior. These conventions follow the established CalculusGuide compact-control approach.

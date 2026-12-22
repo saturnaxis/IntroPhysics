@@ -20,7 +20,6 @@ if(typeof document!=='undefined'){
  unit('given-unit',e.from,!bad);unit('num-unit',bad?e.from:e.to,false);unit('den-unit',bad?e.to:e.from,!bad);
  get('result').textContent=fmt(r.value)+' '+(bad?e.from+'²/'+e.to:e.to);
  get('feedback').textContent=bad?`The factor still equals one, but ${e.from} does not cancel. Invert the factor to leave ${e.to}.`:`The ${e.from} units cancel, leaving ${e.to}. The factor equals one, so the physical quantity is unchanged.`;
- get('cancel-note').textContent=bad?'No units cancel.':`Crossed-out ${e.from} units cancel.`;
  }
  choice.addEventListener('change',render);invert.addEventListener('change',render);get('reset').addEventListener('click',()=>{choice.value='0';invert.checked=false;render();});render();
 }

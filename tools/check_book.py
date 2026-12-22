@@ -77,12 +77,34 @@ def inventory():
 
 class Links(HTMLParser):
     def __init__(self):
-        super().__init__(); self.targets = []; self.ids = set()
+        super().__init__(); self.targets = []; self.ids = set(); self.elements = []
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        self.elements.append((tag, a))
         if a.get('id'): self.ids.add(a['id'])
         for key in ('href', 'src'):
             if a.get(key): self.targets.append(a[key])
+
+def check_chapter1_media(parser, page):
+    """Fail deployment for missing revised figure assets or broken activity navigation."""
+    source = ROOT / 'Chapter01/units-and-measurement.ipynb'
+    text = '\n'.join(c.source for c in nbformat.read(source, as_version=4).cells if c.cell_type == 'markdown')
+    expected = set(re.findall(r'\{image\} /Chapter01/([\w]+\.svg)', text))
+    images = {Path(unquote(urlsplit(a.get('src', '')).path)).name: a.get('src', '') for tag, a in parser.elements if tag == 'img'}
+    for name in expected:
+        url = images.get(name, '')
+        if not url or not (page.parent / unquote(urlsplit(url).path)).is_file():
+            raise ValueError(f'Chapter 1 missing rendered figure asset: {name}')
+    frames = [a.get('src') for tag, a in parser.elements if tag == 'iframe' and 'etamu-interactive' in a.get('class', '').split()]
+    links = [a for tag, a in parser.elements if tag == 'a' and 'etamu-activity-link' in a.get('class', '').split()]
+    if len(frames) != 8 or len(set(frames)) != 8 or len(links) != 8 or set(frames) != {a.get('href') for a in links}:
+        raise ValueError('Chapter 1 activity links must match all eight iframe URLs')
+    for a in links:
+        if a.get('target') != '_blank' or 'download' in a or not {'noopener', 'noreferrer'} <= set(a.get('rel', '').split()):
+            raise ValueError('Chapter 1 activity link is not safe new-tab navigation')
+        if not (page.parent / a['href']).is_file():
+            raise ValueError(f"Missing published activity: {a['href']}")
+
 
 def rendered():
     root = ROOT / '_build/html'
@@ -94,6 +116,7 @@ def rendered():
         text = p.read_text(encoding='utf-8')
         if re.match(r'Chapter\d+/', name): check_narration(text, name)
         parser = Links(); parser.feed(text)
+        if Path(name).with_suffix("").as_posix() == "Chapter01/units-and-measurement": check_chapter1_media(parser, p)
         for target in parser.targets:
             u = urlsplit(target)
             if u.scheme or u.netloc or u.path.startswith('/') or not u.path: continue

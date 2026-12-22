@@ -1,4 +1,19 @@
 # IntroPhysics revision history
+## v1.0.28.02 — Compact interactive layouts
+
+Share responsive layout rules across eight activities, simplify conversion notation and feedback, and refine Explore framing.
+
+## v1.0.28.01 — Figure assets and activity navigation
+
+Use explicit source-root image paths, direct new-tab activity anchors and single admonition icons; gate deployment on Chapter 1 media checks.
+
+## v1.0.28 — Significant figures interactive
+
+Pairs Figure 1.4 with selectable written measurements and explicit digit classifications.
+
+## v1.0.27 — Ruler reading interactive
+
+Pairs Figure 1.5 with adjustable paper length, ruler divisions and rounding uncertainty.
 
 ## v1.0.26 — Accuracy and precision interactive
 

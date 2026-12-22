@@ -39,3 +39,10 @@ Use reliably raised mathematical exponents and readable minus signs in axis tick
 ## Audience and instructional simplicity
 
 Write for high-school seniors and college freshmen and sophomores. Preserve the author's voice, terminology, and established explanatory style. Introduce only the detail needed for the physical concept. Match numerical precision to the purpose of the figure: order-of-magnitude examples use the nearest power of ten (round the base-ten logarithm), with markers at integer exponents. Preserve educational breadth, not unnecessary precision. Keep necessary explanations and linked attribution in the native caption using the established Figure Credit style. Record advanced qualifications in development notes rather than student-facing digressions.
+
+
+## Static-first figure and interactive integration
+
+Combine a figure and an activity whenever their instructional topic and scope substantially overlap. Use one native numbered `etamu-tab-figure` wrapper, with static tabs first and Interactive last. Preserve artwork, stable label, caption and attribution outside the tabs. Avoid nested navigation and duplicate explanations. Use standalone Explore only when no closely related figure exists. Verify iframe resizing after tab activation in the rendered book.
+
+Use source-root image directive paths inside tabbed figures (e.g. `/Chapter01/accuracy_precision.svg`) so nested parsing does not depend on the current directory. Verify all rendered image URLs resolve to published files, including hidden mobile variants. Preserve alternative text and native captions.

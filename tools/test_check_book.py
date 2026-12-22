@@ -26,3 +26,23 @@ class Checks(unittest.TestCase):
         for text in ['<audio src="../_static/audio/Chapter01_example.mp3">', '<div class="audio-card">', 'This audio is AI-generated.']:
             with self.assertRaises(ValueError): c.check_narration(text, 'test')
         c.check_narration('<audio src="sound-wave.mp3"></audio><iframe src="video.html"></iframe>', 'test')
+
+    def test_chapter1_media_gate(self):
+        import re
+        import nbformat
+        source = c.ROOT / 'Chapter01/units-and-measurement.ipynb'
+        text = '\n'.join(x.source for x in nbformat.read(source, as_version=4).cells if x.cell_type == 'markdown')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp); page = root / 'Chapter01/page.html'; page.parent.mkdir()
+            html = ''
+            for name in re.findall(r'\{image\} /Chapter01/([\w]+\.svg)', text):
+                (page.parent / name).touch(); html += f'<img src="{name}">'
+            for url in re.findall(r'<iframe class="etamu-interactive" src="([^"]+)"', text):
+                dest = page.parent / url; dest.parent.mkdir(parents=True, exist_ok=True); dest.touch()
+                html += f'<iframe class="etamu-interactive" src="{url}"></iframe><a class="etamu-activity-link" href="{url}" target="_blank" rel="noopener noreferrer">Open</a>'
+            parser = c.Links(); parser.feed(html); c.check_chapter1_media(parser, page)
+            parser = c.Links(); parser.feed(html.replace('target="_blank"', 'download'))
+            with self.assertRaises(ValueError): c.check_chapter1_media(parser, page)
+            (page.parent / 'accuracy_precision.svg').unlink()
+            parser = c.Links(); parser.feed(html)
+            with self.assertRaises(ValueError): c.check_chapter1_media(parser, page)
