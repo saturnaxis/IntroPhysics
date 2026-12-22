@@ -28,12 +28,22 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 - 1.1.02.03: Vector algebra and products — source copy pass completed; rendered verification pending.
 - 1.1.02.04: Reference material, assignments and regression checks — source copy pass complete; rendered verification pending. Next: 1.1.03.01 Ladybug example analytical review.
 
-## Current release: 1.1.03
+## Completed release: 1.1.03
 
 - 1.1.03.01: Ladybug analytical reasoning — complete; code and outputs preserved.
 - 1.1.03.02: Complete — Progressive Python plotting exposition and Ladybug verification; use Chapter 5 open arrows, execute and inspect output, explain schematic offsets.
 - 1.1.03.03: Complete — Geometric construction reasoning, corrected estimates and visible executed three-panel verification.
-- 1.1.03.04: Final numerical, source and output regression checks; document hosted acceptance pending where unavailable.
+- 1.1.03.04: Complete — cumulative numerical, source and output audit; 12 PNG outputs regenerated in memory, revised plots inspected, endpoint and formatting checks passed. All six hosted acceptance checks author-confirmed on 2026-12-22; consolidated as 1.1.03.
+
+## Next release: 1.1.04
+
+- 1.1.04.01: Mouse pointer displacement and magnitude/direction pair — coordinate conventions, symbolic-first reasoning, numerical agreement and quadrant interpretation.
+- 1.1.04.02: Mouse pointer computational verification — reusable annotate diagrams, execute and inspect outputs, preserve problem data.
+- 1.1.04.03: Coins near a well — analytical reasoning and executed component/position verification.
+- 1.1.04.04: Drone takeoff — three-dimensional displacement, numerical verification and appropriate graphical representation.
+- 1.1.04.05: Cumulative numerical, instructional and computational regression audit; hosted acceptance before consolidation.
+
+Retain equation-free Models, symbolic-first Math, contextual Conclusions, explanatory Verification, visible outputs and single-line Python formatting. Use Chapter 5 open arrows for individual 2D vectors; select appropriate 3D methods without implying that 2D annotate is a 3D plotting primitive. Preserve unrelated examples and assignments.
 
 For example releases, separate analytical reasoning, native verification, numerical accuracy and regression checks. For figure releases, separate donor/rights review, scientific design, asset generation and responsive/accessibility verification.
 

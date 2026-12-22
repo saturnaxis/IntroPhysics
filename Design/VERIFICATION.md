@@ -327,3 +327,20 @@ Reconstructed 1.1.03.01 from milestone and incremental overlays. Changed only no
 ## v1.1.03.03 — Geometric construction
 
 Reconstructed 1.1.03.02 from milestone and incremental overlays. Changed only notebook cells 27 and 28; all other 65 cells and notebook metadata unchanged. Original problem and figure directive preserved. Selected 1:5 paper scale and corrected approximate ruler/protractor results; these are expected measurements, not claims of physical measurement. Independent complex-number calculation gives magnitudes 5.8582176, 16.2382661, 36.9570824 cm and directions 351.7354428, 49.3152915, 52.8818441 degrees. Fresh kernel execution of revised cell produced matching printed results and one PNG with three equal-aspect panels, visually inspected. Replaced hidden four-panel helper-heavy code with visible three-panel tail-to-head loop; open arrows, lw=2, explicit endpoints, no wrapped calls or dictionaries. Source validation: 14 chapters, 21 inherited candidates, zero new; version validation, 10 Python tests and three JS suites passed (6653 science assertions). Full notebook execution and hosted HTML/mobile acceptance not performed. No agentic handoff.
+
+## v1.1.03.04 — Cumulative worked-example audit
+
+Reconstructed v1.1.03.03 from milestone and incremental overlays. Full Chapter 2 notebook executed in memory with default backend and allow_errors; 12 PNG outputs, one inherited local error in cell 48 (myst_nb unavailable). Cells 10, 23 and 28 produced one PNG each, visually inspected: readable labels, open arrows, categorical Ladybug rows and equal Cartesian scaling in the other plots. Artist endpoint checks and AST single-line call/dictionary checks passed for all three revised cells. Independent complex arithmetic confirms 5.8582176 cm at 351.7354428 degrees, 16.2382661 cm at 49.3152915 degrees, 36.9570824 cm at 52.8818441 degrees; Ladybug cumulative positions 100, 115, 59, 62, 87, 68 cm. No instructional changes necessary; original saved outputs preserved. Source validation: 14 chapters, 21 inherited candidates, zero new; 10 Python tests and three JS suites passed (6653 science assertions). Hosted HTML, mobile scrolling, visual acceptance and pinned-environment execution remain pending; Jupyter Book CLI unavailable. No agentic handoff.
+
+## v1.1.03 — Consolidated acceptance
+
+Author explicitly confirmed all six hosted checks on 2026-12-22 for v1.1.03.04:
+
+- Introductory vector code and figure are visible.
+- Ladybug diagram and numerical results are visible.
+- All three geometric construction panels render correctly.
+- Arrow styling is consistent with Chapter 5.
+- Long Python code lines scroll horizontally rather than wrap.
+- GitHub Actions passes all deployment gates.
+
+This is author-confirmed hosted acceptance, not an independent browser or hosted log audit. Reconstructed both v1.1.02.04 and v1.1.03.04 from the accepted milestone and ordered incremental archives. Cumulative comparison: five changed files, 178 unchanged, no deletions; notebook metadata and 60 of 67 cells unchanged (changed zero-based indices 9, 10, 11, 22, 23, 27, 28). Consolidation changes only documentation and VERSION relative to v1.1.03.04; notebook and saved outputs preserved byte-for-byte. Version validation passed; source validation 14 chapters, 21 inherited candidates, zero new; 10 Python tests and three JS suites passed, including 6653 science assertions. No new notebook execution or HTML build performed during consolidation; previous local myst_nb limitation remains. Hosted acceptance applies to v1.1.03.04; consolidated deployment itself not independently checked. No official tag or release created; no agentic handoff.

@@ -1,5 +1,13 @@
 # IntroPhysics revision history
 
+## v1.1.03 — Consolidated Ladybug and geometric construction
+
+Consolidate 1.1.03.01–04 without instructional changes. Record all six author-confirmed hosted acceptance checks; retain executed plotting outputs and approved Chapter 5 styling. Next: mouse pointer, coins and drone examples in 1.1.04. Minor release only; no milestone tag or GitHub Release.
+
+## v1.1.03.04 — Cumulative worked-example audit
+
+Execute Chapter 2 in memory, verify the three revised plots, numerical results, endpoints and Python formatting; preserve instructional sources and saved outputs. Hosted acceptance remains pending.
+
 ## v1.1.03.03 — Geometric construction
 
 Correct geometric estimates and direction of A+B; retain ruler-and-protractor problem and add visible executed three-panel annotate verification with explicit cumulative endpoints.
