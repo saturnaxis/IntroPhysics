@@ -19,7 +19,8 @@ if(typeof document!=='undefined'){
  get('num').textContent=fmt(bad?e.a:e.b);get('den').textContent=fmt(bad?e.b:e.a);
  unit('given-unit',e.from,!bad);unit('num-unit',bad?e.from:e.to,false);unit('den-unit',bad?e.to:e.from,!bad);
  get('result').textContent=fmt(r.value)+' '+(bad?e.from+'²/'+e.to:e.to);
- get('feedback').textContent=bad?`The factor still equals one, but ${e.from} does not cancel. Invert the factor to leave ${e.to}.`:`The ${e.from} units cancel, leaving ${e.to}. The factor equals one, so the physical quantity is unchanged.`;
+ const expected=e.b>e.a?'The target unit is smaller, so more pieces are needed and the numerical value increases.':e.b<e.a?'The target unit is larger, so fewer pieces are needed and the numerical value decreases.':'The units have equal size, so the numerical value is unchanged.';
+ get('feedback').textContent=bad?`The factor still equals one, but ${e.from} does not cancel. Reverse the fraction so ${e.from} is in the denominator.`:`The ${e.from} units cancel, leaving ${e.to}. ${expected} The physical quantity is unchanged.`;
  }
  choice.addEventListener('change',render);invert.addEventListener('change',render);get('reset').addEventListener('click',()=>{choice.value='0';invert.checked=false;render();});render();
 }

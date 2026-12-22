@@ -56,6 +56,8 @@ Each number below is the YY component of v1.0.YY.
 
 31.03 Refine mathematical narratives in all four Chapter 1 worked examples and Section 1.6. Establish grammatical equation integration, proportionate explanations, avoidance of repetition, and separate native executable verification cells with visible outputs and no duplicate code as permanent standards. Hosted acceptance remains pending.
 
+31.04 Clarify the SI-prefix example selector and reinforce the connection between unit conversion and dimensional analysis, including a magnitude sanity-check warning. Separate Python experimentation guidance from Verification summaries; justify new functions/packages and compare numerical results with analytical solutions. Hosted acceptance remains pending.
+
 After Chapter 1 acceptance, publish v1.1.00. Begin Chapter 2 at v1.1.01.
 
 ## Media conventions

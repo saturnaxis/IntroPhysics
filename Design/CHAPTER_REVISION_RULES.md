@@ -182,7 +182,7 @@ The Model must not:
 
 All derivations must follow a narrative-first structure. The equations are part of the narrative, not isolated blocks preceded by procedural announcements.
 
-- Explain why a governing relationship applies, how it follows from the Model, and why it leads to the next meaningful mathematical step or general solution. For conversions, explain the orientation and cancellation of factors; for dimensional checks, connect dimensions to the physical quantity. For mechanics, explain coordinate choices, constraints, and force balances as appropriate.
+- Explain why a governing relationship applies, how it follows from the Model, and why it leads to the next meaningful mathematical step or general solution. For conversions, use fractions equal to one, explain the orientation and cancellation of units in their numerators and denominators, and check whether a conversion to a larger or smaller unit changes the numerical magnitude in the expected direction (consider compound units separately). Connect this bookkeeping to dimensional analysis; for dimensional checks, connect dimensions to the physical quantity. For mechanics, explain coordinate choices, constraints, and force balances as appropriate.
 - Integrate every inline or displayed equation grammatically into a sentence. An equation may complete a sentence or continue into a clause (e.g., a comma followed by "where" to define a variable, or "which" to interpret a dimensional result). Use punctuation on the final line of a display equation as required by the sentence. Do not require a sentence to end immediately before each display.
 - Do not substitute generic announcements such as "Using the equation," "Solving for the variable," or "Substituting the values gives" for the reasoning that connects the mathematics. Prefer context-specific explanations and transitions.
 - Explain each new physical or mathematical idea once. Avoid repeating the Model in the Math, repeating the same relationship before and after an equation, describing arithmetic that is already apparent from the expression, or merely restating the final answer in the Conclusion.
@@ -245,12 +245,13 @@ Requirements:
 
 ### Verification Rules
 
-The Verification provides computational confirmation using Python.
+The Verification provides computational confirmation using Python; reserve it for the actual computational method and comparison with the analytical solution, not generic encouragement to run code.
 
 Requirements:
 
-- Include a 2–3 sentence explanation of the numerical method and expected comparison inside the dropdown; execute the separate native code cell during development, compare the result, and retain its visible output.
-- Use a single native code cell per verified example (reuse an existing matching cell); do not duplicate it in the Markdown. Encourage students to vary inputs and check predictions wherever appropriate.
+- Include a 2–3 sentence explanation of how the code performs the numerical method and how its computed result agrees with (or differs from) the analytical solution inside the dropdown. Execute the separate native code cell during development, compare the result, and retain its visible output. If agreement is not exact, explain why (e.g., numerical resolution or rounding).
+- When a new Python function or package is introduced, give a concise one-sentence justification of why it is needed for the calculation, grouping closely related functions when practical. Do not repeatedly explain established functions or include unused imports. Add a sentence when necessary rather than omit essential reasoning.
+- Use a single native code cell per verified example (reuse an existing matching cell); do not duplicate it in the Markdown. Use a separate, concise margin note for encouragement to vary inputs and check predictions, not a repeated instruction in each Verification summary.
 - The computational method must mirror the analytical method.
 - Do not introduce new physics.
 - Do not provide line-by-line code explanation.

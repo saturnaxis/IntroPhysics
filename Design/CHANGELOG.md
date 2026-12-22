@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.31.04 — Conversion reasoning and metric-prefix controls
+
+Make metric-prefix presets immediate and concise, reinforce fraction-based unit cancellation and dimensional analysis, and add a physical magnitude sanity check in the unit-conversion text and activity. Move Python experimentation guidance to a margin note and refine verification summaries to explain the computation, analytical comparison, and purpose of new functions/packages.
+
 ## v1.0.31.03 — Integrated mathematical narrative
 
 Refine Chapter 1 worked examples and Section 1.6 so equations are grammatical parts of meaningful, nonrepetitive explanations. Publish each Chapter 1 example’s verification as a single native Python cell with visible output; reuse existing cells. Establish narrative, punctuation and executable-verification standards for later chapters.
