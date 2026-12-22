@@ -625,3 +625,11 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
 .bd-main .bd-content .bd-article-container .bd-article section:target > :is(h1, h2, h3, h4, h5, h6) {
   background-color: transparent;
 }
+
+/* Keep the native Python practice margin note readable, without restyling other margins. */
+.bd-content .etamu-python-practice,
+.bd-content .margin:has(.etamu-python-practice) p {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-align: left;
+}

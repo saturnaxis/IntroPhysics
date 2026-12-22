@@ -251,7 +251,7 @@ Requirements:
 
 - Include a 2–3 sentence explanation of how the code performs the numerical method and how its computed result agrees with (or differs from) the analytical solution inside the dropdown. Execute the separate native code cell during development, compare the result, and retain its visible output. If agreement is not exact, explain why (e.g., numerical resolution or rounding).
 - When a new Python function or package is introduced, give a concise one-sentence justification of why it is needed for the calculation, grouping closely related functions when practical. Do not repeatedly explain established functions or include unused imports. Add a sentence when necessary rather than omit essential reasoning.
-- Use a single native code cell per verified example (reuse an existing matching cell); do not duplicate it in the Markdown. Use a separate, concise margin note for encouragement to vary inputs and check predictions, not a repeated instruction in each Verification summary.
+- Use a single native code cell per verified example (reuse an existing matching cell); do not duplicate it in the Markdown. Use a separate, concise and comfortably readable margin note to encourage opening the page in Colab, predicting an input change, and editing/running a personal copy without changing the published book; do not repeat this instruction in each Verification summary.
 - The computational method must mirror the analytical method.
 - Do not introduce new physics.
 - Do not provide line-by-line code explanation.
@@ -453,6 +453,7 @@ Check that:
   Problem → Model → Math → Conclusion → Verification.
 - All Math equations form grammatical parts of the narrative with appropriate punctuation; each new relationship has substantive reasoning. The narrative is proportionate, avoids repetitive definitions and procedural filler, and groups routine algebra where practical.
 - General equations precede numerical evaluation; the symbolic solution is suitable for focused exam practice.
+- Direct students to the homework template on D2L only, without a public template asset or Drive URL. Advise using it on the first few assignments, then reusing copies of their own prior assignments and updating all content.
 - Homework examples model complete scientific communication and verification; focused exam practice may stop after a checked symbolic solution, with selected problems evaluated numerically.
 - No Math section uses vague phrases such as “Substituting the numerical values gives.”
 - All Python outputs print complete sentences.

@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.31.05 — Streamlined homework workflow
+
+Enlarge and shorten the Python practice margin note, clarify that Colab edits are personal, and direct students to the D2L-only homework template for the first few assignments before reusing their own notebooks. Keep the revised template separate from the published book.
+
 ## v1.0.31.04 — Conversion reasoning and metric-prefix controls
 
 Make metric-prefix presets immediate and concise, reinforce fraction-based unit cancellation and dimensional analysis, and add a physical magnitude sanity check in the unit-conversion text and activity. Move Python experimentation guidance to a margin note and refine verification summaries to explain the computation, analytical comparison, and purpose of new functions/packages.
