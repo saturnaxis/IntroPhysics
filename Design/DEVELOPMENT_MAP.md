@@ -48,7 +48,11 @@ Each number below is the YY component of v1.0.YY.
 28.04 Completed: compact embedded and standalone layouts; hosted verification pending.
 29 Source and isolated browser audit complete; hosted rendering and full accessibility verification remain open (CHAPTER01_LAYOUT_AUDIT.md).
 30 Source scientific audit and numerical checks complete; external links and hosted acceptance pending (CHAPTER01_SCIENCE_AUDIT.md).
-31 Review outstanding issues and record rendered acceptance.
+31 Source and isolated browser regression passed; rendered acceptance blocked pending current deployment verification and author confirmation (CHAPTER01_ACCEPTANCE.md).
+
+31.01 Establish worked-example methodology and revise four Chapter 1 examples; apply to later chapters during their revision passes.
+
+31.02 Refine all four Chapter 1 worked examples, adopt purposeful homework practice and symbolic-first exam preparation, and expand Section 1.6 as the homework-format guide. Remove the native section-heading fragment-target fill while retaining navigation. Hosted acceptance remains pending.
 
 After Chapter 1 acceptance, publish v1.1.00. Begin Chapter 2 at v1.1.01.
 

@@ -172,3 +172,34 @@ See CHAPTER01_LAYOUT_AUDIT.md for measured fixture results, source review and ou
 ## v1.0.30
 
 See CHAPTER01_SCIENCE_AUDIT.md. Node science assertions: 6653 passed; six Python regression tests passed; 14 active chapters, zero new source candidates. External DNS unavailable; hosted rendering and link acceptance pending.
+
+## v1.0.31
+
+See CHAPTER01_ACCEPTANCE.md. Six Python tests, 6653 numerical assertions and 128 isolated browser combinations passed; 14 chapters, zero new source candidates. Hosted snapshot appears older; direct DNS failed. Rendered acceptance and milestone remain pending.
+
+## v1.0.31.01 — Worked-example methodology
+
+Four Chapter 1 examples revised; all four Python snippets executed and outputs checked (19.3 Pg, 7860 kg/m^3, dimension exponents 2 and 1, 6%). Notebook schema, 14 active chapters, zero new source candidates, six Python tests, 6653 existing JS assertions and VERSION passed. No hosted rendering or browser tests in this pass. Existing acceptance remains pending and includes revised examples. Later chapters deferred to their revision passes.
+
+## v1.0.31.02 — Worked-example narrative and purposeful practice audit
+
+Based on the v1.0.31.01 changed-files archive. The four exercises have been audited against the instructor's five-stage solution method, with special attention to explaining why expressions apply, carrying the Model into the Math, deriving general expressions before substituting problem givens, and interpreting results. A complete sentence alone does not establish adequate reasoning; explanations should identify meaningful physical relationships without increasing length for its own sake.
+
+| Worked example | Audit findings and changes | Verified result |
+| --- | --- | --- |
+| Metric Prefixes | Explain why grams are the intermediate unit, how the prefix factor determines the numerical value, and why a larger unit requires fewer units. Retain the prefix-table and scale-figure references. | 19.3 Pg |
+| Converting iron's density | Explain the effect of mass and all three length conversions on the density ratio; justify the orientation of conversion factors and interpret the numerical increase without implying a physical density change. | 7860 kg/m³ (three significant figures) |
+| Checking Formulas | Connect length squared to surface area and length to circumference; justify omitting dimensionless numerical factors in a dimensional comparison. Preserve the limitation that dimensional analysis cannot establish the coefficient. | Length exponents 2 and 1 |
+| Uncertainty in a bag of apples | Distinguish the measured average from the advertised weight, explain the dimensionless relative uncertainty and precision of the result, and independently calculate the average and half-range from all four measurements in Python. | 5.1 ± 0.3 lb; approximately 6% |
+
+Section 1.6 (Solving Problems in Physics) is now the explicit student-facing homework-format guide. It explains purposeful homework practice (athletic-drill analogy), focused symbolic-first exam preparation, Markdown blockquotes and bold labels, conceptual-question exceptions, and a two- or three-sentence numerical verification summary followed by a run Python cell with visible output. Its existing 180 km/h illustration now has a visible problem blockquote, an example-specific Model, and the general expression before numerical evaluation. The group-notebook guidance requires meaningful Math explanations rather than only complete introductory sentences. No new exercise or instructional media was added.
+
+Validation in the available checkout: JSON and notebook structural checks passed; all 33 cells, cell metadata and top-level notebook metadata were retained (26 cells byte-equivalent at the parsed-cell level, seven targeted cells revised). All four exercise headings and problem/blockquote contents are identical to v1.0.31.01; five-section order, 5/4/3 fence nesting, equation delimiters and source references checked. All four fenced verification snippets and all four native Python cells executed successfully. Numerical assertions confirmed the table results, the existing speed-of-light calculation and the 50 m/s speed-conversion result; native outputs and duplicate example code were checked for consistency where revised. All figure/iframe/caption, Watch, Checkpoint, tab and reference inventories are unchanged. Release version checked.
+
+Only the v1.0.31.01 patch, not the fully reconstructed repository, was used for this targeted pass. The full 14-chapter, Node interactive, formal nbformat and Sphinx/JupyterBook build checks were not rerun here; nbformat and JupyterBook are not installed in the available environment. The revised chapter was not built or deployed. The existing deployment gates are unchanged; current rendered acceptance remains pending before v1.1.00. No agentic handoff.
+
+
+### Section-heading presentation diagnosis
+
+Actual hosted browser inspection of the existing Chapter 1 page at the Section 1.6 fragment reproduced the gold heading background (computed RGB 243, 207, 149); the adjacent Section 1.5 heading was transparent. The matching rule is the PyData Sphinx theme selector `.bd-main .bd-content .bd-article-container .bd-article :target > :is(h1, .h1, h2, .h2, h3, .h3, h4, .h4, h5, .h5)` with `background-color: var(--pst-color-target)`. A scoped selector in custom.css adds the section element to increase specificity and removes the fill only for native section headings reached through a fragment (both themes). This avoids the same unwanted background on other headings; non-target headings, TOC/link behavior, focus outlines, exercise titles and other admonition backgrounds are not restyled. The latest custom.css from v1.0.28.04 is used; no later patch through v1.0.31.01 changed that file. Source selector checked against the actual hosted DOM and matching theme rule; local Chromium fixture could not launch because its executable is unavailable. The new rule still needs confirmation after deployment in light and dark modes.
+

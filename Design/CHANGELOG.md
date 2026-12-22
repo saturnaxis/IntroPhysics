@@ -1,4 +1,16 @@
 # IntroPhysics revision history
+
+## v1.0.31.02 — Purposeful practice and narrative reasoning
+
+Audit and refine the four Chapter 1 worked examples, expand Section 1.6 into the homework-format guide, establish substantive mathematical explanations and model-first exam practice, and remove the theme’s fragment-target section-heading fill.
+## v1.0.31.01 — Worked-example methodology
+
+Establish permanent five-stage solution principles and refine all four Chapter 1 worked examples. Hosted acceptance remains pending.
+
+## v1.0.31 — Chapter 1 acceptance review
+
+Repeat regression checks and document hosted verification blockers and author acceptance checklist; milestone remains pending.
+
 ## v1.0.30 — Scientific accuracy and link audit
 
 Correct measurement and significant-figure wording; add reusable numerical checks and record outstanding external verification.

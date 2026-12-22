@@ -88,7 +88,7 @@ When uncertain whether something is a typo or a rewrite, leave it unchanged and 
 
 The second phase updates worked problems using the canonical `etamu-exercise` style.
 
-All worked examples must use the full dropdown format:
+Follow [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) for the permanent five-stage methodology. Quantitative worked examples must use the full dropdown format; purely conceptual questions may use Problem and Conclusion only.
 
 `````markdown
 ````{exercise}
@@ -201,12 +201,12 @@ Later chapters are designed so students can execute example code themselves and 
 
 - Copy the problem statement as directly as possible.
 - All values, symbols, and vectors must be written in math mode using `$ $`.
-- Remove excess trailing zeros in given numerical values when they are not essential to the physics of the problem.
+- Preserve trailing zeros whenever they convey measurement precision; remove only demonstrably nonessential formatting zeros.
   - Example: write `$100\ {\rm m}$` instead of `$100.0\ {\rm m}$`.
   - Example: write `$25\ {\rm m/s}$` instead of `$25.00\ {\rm m/s}$`.
 - Preserve wording and structure.
 - Do not otherwise paraphrase.
-- Problem statements are precision-agnostic; significant figures are enforced in the solution.
+- Preserve stated measurement precision and enforce appropriate significant figures in the solution.
 
 ### Model Rules
 
@@ -214,8 +214,8 @@ The Model is a narrative description of the physical system and assumptions.
 
 Requirements:
 
-- Identify the governing physical framework.
-- Describe assumptions and idealizations.
+- Identify the governing physical framework and explain why it applies to this problem.
+- Describe assumptions and idealizations, and explain their consequences for the solution strategy where relevant.
 - State the coordinate system and sign conventions.
 - Define vector directions explicitly using the chosen coordinate system.
 - State which direction each important force, velocity, acceleration, or constraint points.
@@ -237,6 +237,10 @@ The Model must not:
 ### Math Rules
 
 All derivations must follow a narrative-first structure.
+
+The Math section must model the depth of reasoning expected in homework. A complete sentence before each equation is not enough if it merely announces a calculation. Explain why the physical relationship applies, how it follows from the assumptions in the Model, and how it leads to the next physical relationship or general solution. For a conversion, explain the orientation and cancellation of the factors; for a dimensional check, connect dimensions to the physical quantity. For later mechanics problems, explain coordinate choices, constraints, force balances, and applicable laws where relevant. The narrative should allow a student to reconstruct the solution for a similar problem without copying numerical substitutions.
+
+Do not require a fixed number of sentences or narrate every routine algebraic manipulation. Combine purely algebraic lines and explain the important mathematical goal or operation once. Retain a concise, introductory voice while avoiding both terse procedural prose and unnecessary technical expansion.
 
 Sentence requirements:
 
@@ -285,7 +289,7 @@ Algebra rules:
 
 - Always state the goal before solving.
 - Always explain operations such as division, substitution, cancellation, or elimination.
-- Solve symbolically before numerical evaluation when practical.
+- Derive the general equation and isolate the unknown before substituting numerical givens. For repeated components or numerical algorithms, establish the general procedure before evaluation.
 
 Numerical rules:
 
@@ -297,7 +301,7 @@ Numerical rules:
 Multi-part rules:
 
 - Label parts explicitly in bold: **(a)**, **(b)**, etc.
-- Use a short narrative sentence before each part's equations.
+- Explain the physical reasoning and introduce the equations for each part without repeating an already-established derivation.
 - Derive the governing equation once.
 - Reuse equations across parts rather than re-deriving them.
 - Each part must end with a clearly evaluated numerical result including units.
@@ -310,7 +314,7 @@ Requirements:
 - State final numerical result(s).
 - Include correct units and significant figures.
 - Provide a brief physical interpretation.
-- Connect the result back to the model and assumptions.
+- Connect the result back to the model and assumptions; explain why the result makes sense rather than merely declaring that it is reasonable.
 - Do not introduce new calculations.
 
 ### Verification Rules
@@ -319,7 +323,7 @@ The Verification provides computational confirmation using Python.
 
 Requirements:
 
-- Include a 2–3 sentence explanation of the method before the code.
+- Include a 2–3 sentence explanation of the numerical method and expected comparison before the code. Execute and compare the result during development.
 - The computational method must mirror the analytical method.
 - Do not introduce new physics.
 - Do not provide line-by-line code explanation.
@@ -332,7 +336,7 @@ Output rules:
 
 Python rules:
 
-- Use NumPy and Matplotlib.
+- Use NumPy and Matplotlib when useful; omit unnecessary imports.
 - Prefer object-oriented plotting.
 - Do not use unnecessary plot titles.
 - Use concise inline comments.
@@ -519,7 +523,9 @@ Check that:
 - All worked examples follow the canonical `etamu-exercise` format.
 - All worked examples have the required section order:
   Problem → Model → Math → Conclusion → Verification.
-- All Math sections use complete narrative sentences before equations.
+- All Math sections use complete narrative sentences before equations and explain the substantive reasoning behind each new relationship.
+- General equations precede numerical evaluation; the symbolic solution is suitable for focused exam practice.
+- Homework examples model complete scientific communication and verification; focused exam practice may stop after a checked symbolic solution, with selected problems evaluated numerically.
 - No Math section uses vague phrases such as “Substituting the numerical values gives.”
 - All Python outputs print complete sentences.
 - Backtick fence depths are adjusted correctly when Verification sections contain Python code.

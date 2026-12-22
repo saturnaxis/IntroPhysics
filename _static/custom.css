@@ -619,3 +619,9 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
 .bd-content iframe.etamu-interactive { box-sizing:border-box; width:100%; max-width:100%; min-width:0; margin-inline:auto; height:320px; }
 .bd-content .etamu-explore { box-sizing:border-box; max-width:100%; }
 .bd-content .etamu-explore iframe.etamu-interactive { width:calc(100% - 12px); margin-inline:auto; }
+
+/* Keep native section headings plain when navigating to a fragment.
+   Override the PyData theme's target fill, not focus outlines or TOC state. */
+.bd-main .bd-content .bd-article-container .bd-article section:target > :is(h1, h2, h3, h4, h5, h6) {
+  background-color: transparent;
+}
