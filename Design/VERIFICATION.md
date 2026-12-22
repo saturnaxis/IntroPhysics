@@ -113,3 +113,30 @@ Source checker: 14 chapters, 21 existing candidates, zero new; five unit tests p
 Standalone Explore after the existing order-of-magnitude checkpoint, before the known ranges subsection. This avoids adding a fourth tab to Figure 1.2 or nesting navigation. Figure 1.2 and all its assets and caption are unchanged. The first factor ranges from 1 to 9.99; the exponent ranges from -12 to 12. The exact halfway button uses sqrt(10), not a rounded slider value. The marker is positioned by log10 of the factor. Halfway rounds upward, consistent with the notebook.
 
 Validation: 125 Node rounding assertions across 25 exponents (including values immediately below and above the exact boundary), JS syntax, 14 active notebooks with 21 existing source candidates and zero new candidates, five regression tests, and release version validation passed. Chromium isolated DOM tests at 320 and 800 px in light and dark system themes passed for reset, exact halfway, keyboard slider, exponent selection and horizontal overflow; screenshots captured. Local file and HTTP navigation were blocked by browser policy, so tests used injected HTML and activity JS, not a served page. Mobile dark screenshot visually inspected. Actual iframe bridge, direct URL, hosted book rendering and native numbering remain pending. JupyterBook unavailable locally. No agentic handoff.
+
+## v1.0.22 — Scientific model selection interactive
+
+Standalone Explore appended to Building Models (cell 10 only). Uses analytical quadratic-drag fall from rest with representative terminal speeds 20 m/s (tennis ball) and 1.5 m/s (flat paper), constant gravity 9.81 m/s² and still air. Paper orientation is fixed; values are illustrative, not measured. Both models share elapsed time, capped at the drag-model landing time; positions stop at ground. Similar landing times use an illustrative 5% relative difference criterion, not a universal model-validity threshold. No equations added to student prose. Native controls and theme bridge reused.
+
+Node: 2060 physics assertions across both objects and ten heights, including landing distances, later drag-model impact and relative positions. JS syntax, notebook schema, 14 active chapters (21 existing candidates, zero new), five regression tests passed. No browser execution in this release; responsive layout, focus, theme synchronization, direct link and hosted rendering remain pending. No agentic handoff.
+
+## v1.0.23 — SI prefixes interactive
+
+Standalone Explore follows the prefix table and no-stacking discussion, before the existing checkpoint. Compares two unit sizes, not conversion of arbitrary quantities. Includes all 24 SI prefixes and an unprefixed unit, illustrative physical scales, native selects, reset and the existing theme/resize bridge. Gram is used for mass prefixes, not kilogram. Source checks: Node syntax, 625 ordered exponent-pair assertions, all 24 symbols/exponents matched to the chapter table, notebook schema and single changed cell, 14 active chapters, five regression tests, zero new source candidates, release version validation. Browser execution and hosted iframe/theme/keyboard verification were not performed; physical examples are approximate illustrations.
+
+
+## v1.0.23.01 — Static-first integration
+
+Moved the existing Explore block unchanged from cell 8 into the fourth tab in cell 9. All six SVG references, alt text, caption, label and static tab order preserved. Model selection and prefix comparison remain standalone because no closely related figure exists (the prefix table remains a reference). Future pairings recorded in roadmap. No JS, CSS or artwork changes. Source checks only; rendered native numbering, iframe resizing, theme and keyboard behavior remain pending.
+
+## v1.0.24 — Unit conversion interactive
+
+Standalone Explore in cell 17 before the existing checkpoint; no closely related figure exists. Five fixed physical examples use exact conversion factors. Inversion retains a factor equal to one but leaves source-unit squared per target unit, explicitly not the requested conversion. Strikethrough and text identify cancellation; values are shown before significant-figure rounding. Native select, checkbox, reset and existing bridge reused. Node syntax and 20 numerical/orientation assertions passed; notebook schema, 14 active chapters (21 existing candidates, zero new), five regression tests and version validation passed. Browser execution not performed; responsive layout, keyboard behavior, theme synchronization and hosted iframe integration pending. No agentic handoff.
+
+## v1.0.25 — Dimensional analysis interactive
+
+Standalone Explore before the existing dimensional-analysis checkpoint; no closely related static figure. Three physical contexts, nine expressions; 27 Node assertions verify dimension vectors, consistency and expected correctness. Numerical factors are dimensionless. One notebook cell changed; existing content retained. Browser execution and hosted integration not tested. No agentic handoff.
+
+## v1.0.26 — Accuracy and precision
+
+Figure 1.3 retains its original label, caption, attribution, image directives and alt text; the static images occupy the first native tab. The second tab embeds a local Explore with a direct link. Six centered offsets match the static figure generator; changing bias translates the entire sample and changing scatter scales its centered offsets. Average distance from the reference is reported separately from average location offset. The fixed map uses illustrative blocks, not measured GPS data. Node syntax and 36 assertions across nine bias/scatter combinations passed (centroid, bounds and separation scaling). Notebook schema, 14 active chapters, five regression tests and release version checks passed; zero new source candidates. Browser rendering, keyboard behavior, native numbering and iframe/theme integration were not tested.

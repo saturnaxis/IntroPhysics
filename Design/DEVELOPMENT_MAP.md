@@ -34,7 +34,14 @@ Each number below is the YY component of v1.0.YY.
 19 Source implementation complete: Chapter 1 PhET removed; remaining dependencies inventoried and oPhysics candidates evaluated in CHAPTER01_SIMULATION_AUDIT.md. No replacement embedded; browser checks pending.
 20 Source infrastructure complete: scoped Explore styling, local iframe bridge and canonical templates; browser verification pending.
 21 Source implementation complete: standalone order-of-magnitude Explore; hosted integration pending.
-22–28 Deliver one activity per pass in model selection, prefixes, conversion, dimensions, precision, ruler reading and significant digits.
+22 Source implementation complete: falling-object model comparison; hosted integration pending.
+23 Source implementation complete: SI prefix comparison; hosted integration pending.
+23.01 Integrate order-of-magnitude Explore into Figure 1.2 (Length, Mass, Time, Interactive); model selection and SI prefixes remain standalone. Hosted verification pending.
+24 Unit conversion: standalone Explore (implemented in v1.0.24).
+25 Dimensional analysis: standalone Explore implemented; hosted verification pending.
+26 Accuracy and precision: Figure 1.3 static-first Figure/Interactive tabs implemented; hosted verification pending.
+27 Ruler reading: combine with Figure 1.5.
+28 Significant figures: combine with Figure 1.4.
 29 Check desktop, tablet, phone, keyboard, dark and light themes.
 30 Recheck scientific accuracy, links and accessibility.
 31 Review outstanding issues and record rendered acceptance.
@@ -57,4 +64,4 @@ Use the canonical Watch template in `CHAPTER_REVISION_RULES.md`: distinctive pur
 
 ## Explore presentation
 
-Follow the canonical Explore template and interactive standards in CHAPTER_REVISION_RULES.md. Amber identity, local same-origin activities, compact controls, reset, direct link and static-first tabs only for equivalent representations.
+Follow the canonical Explore template and interactive standards in CHAPTER_REVISION_RULES.md. Amber identity, local same-origin activities, compact controls, reset, direct link and static-first tabs required for figures and activities with substantially the same instructional topic and scope. Use flat navigation and retain one caption outside the tabs.

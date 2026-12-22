@@ -1,5 +1,29 @@
 # IntroPhysics revision history
 
+## v1.0.26 — Accuracy and precision interactive
+
+Pairs Figure 1.3 with a fixed-scale restaurant map and independent bias and scatter controls.
+
+## v1.0.25 — Dimensional analysis interactive
+
+Adds a standalone Explore comparing dimensions and distinguishing consistency from physical correctness.
+
+## v1.0.24 — Unit conversion interactive
+
+Adds an Explore for choosing conversion factors and checking unit cancellation with five physical examples.
+
+## v1.0.23.01 — Static-first figure and interactive integration
+
+Moves the logarithmic ruler into Figure 1.2 as a fourth tab and requires related figures and activities to share a numbered wrapper.
+
+## v1.0.23 — SI prefixes interactive
+
+Adds an Explore comparing prefix powers and physical scales without replacing the reference table.
+
+## v1.0.22 — Scientific model selection interactive
+
+Adds a falling-object Explore comparing ideal free fall and representative air resistance for a tennis ball and flat paper.
+
 ## v1.0.21 — Orders of magnitude interactive
 
 Adds a standalone Explore logarithmic ruler with an exact halfway control and reset; preserves Figure 1.2.
