@@ -1,5 +1,14 @@
 # IntroPhysics revision history
 
+## v1.1.01.01 — Milestone archive publication hotfix
+
+Replace unsupported Git archive exclusions with verified commit-specific ZIP filtering. Document safe recovery of the accepted historical milestone. Preserve deployment gates and instructional content.
+
+## v1.1.01 — Chapter 2 audit and development map
+
+Record author-approved planning, reconcile figure proposals and handoff, establish bounded releases through v1.2.00 and preserve all instructional content and deployment gates.
+
+
 ## v1.1.00 — Chapter 1 accepted milestone
 
 Consolidate the author-accepted Chapter 1 and Preamble, record acceptance and development lessons, and establish the Chapter 2 handoff. Preserve instructional content and deployment gates.

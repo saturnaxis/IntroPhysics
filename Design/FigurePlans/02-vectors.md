@@ -1,5 +1,10 @@
 # Chapter 2 · Vectors
 
+## v1.1.01 reconciliation
+
+The inventory below is retained as a historical design proposal, not authorization to replace every asset. Follow the accepted FIGURE_GUIDE.md and [Chapter 2 development map](../CHAPTER02_DEVELOPMENT_MAP.md). Review figures 2.1–2.6 in v1.1.07, 2.7–2.9 in v1.1.08, 2.10–2.14 in v1.1.09 and 2.15–2.21 in v1.1.10. Preserve exact assigned geometry and useful notebook-generated plots. Prefer original reproducible SVGs where replacement is justified; verify donor rights and credits first. Use consistent scales, arrowheads, signed projections, right-handed axes, readable math and self-contained captions. Consider reuse of the vector-triplet diagram. Integrate only the four approved core activities in v1.1.11–12 using static-first native tabs where equivalent; Manim is optional. No assets changed in this planning release.
+
+
 PHYS 2425 figure development plan · [Published chapter](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html)
 
 ## Development priority

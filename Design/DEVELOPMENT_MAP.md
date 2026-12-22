@@ -1,12 +1,12 @@
 # IntroPhysics | Revision protocol
 
-Keep Chapter 1 in its current single notebook and preserve its URL. Use Sol 6.2 Instant for one bounded change per pass. Ask Billy for permission before any agentic handoff. Record checks and outstanding issues with each version.
+Keep each chapter in its current single notebook and preserve its URL. Use Sol 6.2 Instant for one bounded change per pass. Ask Billy for permission before any agentic handoff. Record checks and outstanding issues with each version.
 
 ## Publication
 
 For each push to main, validate the book and deploy Pages directly from `_build/html` using the Pages artifact workflow. Never commit generated docs or build output. Every changelog entry must include a version, descriptive heading and short summary. Minor versions receive only a changed-files ZIP for upload, with paths relative to the repository root. Record deletions separately. Only accepted chapter milestones v1.X.00 receive official GitHub Releases, tags and a full-source package. X counts completed chapters. Check the exact deployed commit before tagging. Retry safely without duplicate tags or releases. After author acceptance and before publishing each milestone, update [DEVELOPMENT_NARRATIVE.md](DEVELOPMENT_NARRATIVE.md) with acceptance evidence, significant design choices, alternatives and lessons; reconcile the governing Design documents.
 
-## Work queue
+## Chapter 1 historical work queue
 
 Each number below is the YY component of v1.0.YY.
 
@@ -87,3 +87,7 @@ Use the canonical Watch template in `CHAPTER_REVISION_RULES.md`: distinctive pur
 ## Explore presentation
 
 Follow the canonical Explore template and interactive standards in CHAPTER_REVISION_RULES.md. Amber identity, local same-origin activities, compact controls, reset, direct link and static-first tabs required for figures and activities with substantially the same instructional topic and scope. Use flat navigation and retain one caption outside the tabs.
+
+## Chapter 2 approved work queue
+
+v1.1.01 planning complete. Follow [CHAPTER02_DEVELOPMENT_MAP.md](CHAPTER02_DEVELOPMENT_MAP.md) and [CHAPTER02_AUDIT.md](CHAPTER02_AUDIT.md). Next: v1.1.02.01. Target v1.2.00 only after author acceptance.

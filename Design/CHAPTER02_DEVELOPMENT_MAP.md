@@ -1,0 +1,44 @@
+# Chapter 2 development map
+
+Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 after author acceptance. Use Instant only; explicit permission before any agentic handoff. Divide implementation releases into bounded independently verifiable subreleases (typically four or more where warranted). Minor releases: changed-files ZIP only. Keep README user-facing.
+
+| Release | Scope and acceptance target |
+|---|---|
+| 1.1.01 | Documentation-only inventory, audit and roadmap; preserve all instruction |
+| 1.1.02 | Conservative scientific/copy pass; preserve voice and scope |
+| 1.1.03 | Ladybug and geometric construction examples |
+| 1.1.04 | Mouse pointer pair, coins and drone examples |
+| 1.1.05 | Convoy direction, component addition, tug-of-war, 3D magnitude and convoy unit vector |
+| 1.1.06 | Angle between forces and wrench torque; all 13 examples verified |
+| 1.1.07 | Figures 2.1–2.6: scalar and displacement visuals |
+| 1.1.08 | Figures 2.7–2.9: geometric algebra and associated plots |
+| 1.1.09 | Figures 2.10–2.14: coordinate systems and mouse pointer diagrams |
+| 1.1.10 | Figures 2.15–2.21: products, applications and remaining plots |
+| 1.1.11 | Distance/displacement and vector addition/subtraction interactives |
+| 1.1.12 | Components/direction angles and dot/cross products interactives |
+| 1.1.13 | Roadmap, checkpoints, Watch and previous-chapter connections |
+| 1.1.14 | Assignments, technical references and Colab workflow |
+| 1.1.15 | Comprehensive scientific, numerical, accessibility, layout and publication audit; corrective subreleases as needed |
+| 1.2.00 | Author-accepted milestone; narrative, full source and cumulative changed-files archives |
+
+## Next release: 1.1.02
+
+- 1.1.02.01: Scalars, vectors and displacement.
+- 1.1.02.02: Coordinate systems and components.
+- 1.1.02.03: Vector algebra and products.
+- 1.1.02.04: Reference material, assignments and regression checks.
+
+For example releases, separate analytical reasoning, native verification, numerical accuracy and regression checks. For figure releases, separate donor/rights review, scientific design, asset generation and responsive/accessibility verification.
+
+## Four core activities
+
+1. Distance versus displacement (2.5–2.6): change route while retaining endpoints.
+2. Addition/subtraction (2.7–2.8): tail-to-head, parallelogram and component constructions.
+3. Components and direction angles (2.10–2.12): signed components, quadrants and polar representation.
+4. Dot and cross products (2.4 section): vary included angle; compare projection and perpendicular product.
+
+Use existing local JavaScript infrastructure, static-first flat native tabs for equivalent figures, one caption/number, compact controls, reset, direct new-tab links, responsive iframe sizing, keyboard access and both themes. Essential instruction remains static. Torque-specific activity and Manim animation are optional only if pedagogically justified.
+
+## Gates
+
+Preserve Chapter 1, Preamble, other chapters, URLs and assignment scope. Validate notebook structure, example and checkpoint inventories, numerical agreement, vector geometry, asset registration/publication, native numbering, links, captions, accessibility, theme and responsive behavior. Run existing source/Python/JS regressions; add Chapter 2-specific tests as implementation progresses. Distinguish source, numerical, isolated browser, generated HTML and hosted evidence. Do not weaken gates or claim acceptance from source checks. Create Chapter 2 acceptance record before milestone and update DEVELOPMENT_NARRATIVE.md after author acceptance.

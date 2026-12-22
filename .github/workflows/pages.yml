@@ -89,5 +89,5 @@ jobs:
             exit 0
           fi
           python tools/release_version.py --notes > /tmp/release-notes.md
-          git archive --format=zip --output="/tmp/IntroPhysics-$tag-source.zip" "$GITHUB_SHA" -- . ':!docs' ':!_build' ':!narration' ':!**/*.wav' ':!**/*.mp3' ':!**/*.m4a' ':!**/*.ogg' ':!**/*.flac' ':!tts_scripts'
+          python tools/milestone_archive.py "$GITHUB_SHA" "$version" "/tmp/IntroPhysics-$tag-source.zip"
           gh release create "$tag" "/tmp/IntroPhysics-$tag-source.zip" --target "$GITHUB_SHA" --title "IntroPhysics $tag" --notes-file /tmp/release-notes.md

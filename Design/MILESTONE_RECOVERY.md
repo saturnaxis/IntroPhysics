@@ -1,0 +1,38 @@
+# Recovering the accepted v1.1.00 release
+
+The Pages workflow publishes milestones only after successful build and deployment. The reported failure occurred in the subsequent archive step. Do not rerun the old workflow expecting a different result. The hotfix uses a commit-specific archive filter, including for historical commits without export-ignore attributes.
+
+After merging the hotfix, use a clean local clone with Git, Python and authenticated GitHub CLI. First inspect the failed workflow run and confirm its exact head SHA, successful build and deploy jobs, and author acceptance. If either gate failed, stop and resolve it before publication. Do not use the current minor-release HEAD as the milestone target.
+
+```bash
+# Bash; replace the placeholder with the verified full SHA from the milestone run.
+set -euo pipefail
+sha='REPLACE_WITH_VERIFIED_MILESTONE_SHA'
+tag=v1.1.00
+git fetch origin main --tags
+git merge-base --is-ancestor "$sha" origin/main
+test "$(git show "$sha:VERSION")" = 1.1.00
+# Refuse to move any existing tag (including annotated tags).
+if git show-ref --verify --quiet "refs/tags/$tag"; then
+  test "$(git rev-list -n 1 "$tag")" = "$sha"
+fi
+# If a release already exists, stop and inspect its assets manually.
+if gh release view "$tag"; then
+  echo 'Release exists; inspect it before proceeding.'
+  exit 1
+fi
+python tools/milestone_archive.py "$sha" 1.1.00 "/tmp/IntroPhysics-$tag-source.zip"
+git show "$sha:Design/CHANGELOG.md" > /tmp/milestone-changelog.md
+python -c 'import re; from pathlib import Path; s=Path("/tmp/milestone-changelog.md").read_text(); print(re.search(r"^## v1\.1\.00 — [^\n]+\n.*?(?=^## |\Z)",s,re.M|re.S).group(0).strip())' > /tmp/milestone-notes.md
+# Recheck remote tag immediately before publication.
+git fetch origin --tags
+if git show-ref --verify --quiet "refs/tags/$tag"; then
+  test "$(git rev-list -n 1 "$tag")" = "$sha"
+else
+  git tag "$tag" "$sha"
+  git push origin "refs/tags/$tag"
+fi
+gh release create "$tag" "/tmp/IntroPhysics-$tag-source.zip" --verify-tag --title "IntroPhysics $tag" --notes-file /tmp/milestone-notes.md
+```
+
+Never force-push a tag or overwrite an existing release asset without explicit review. The historical archive intentionally contains the historical workflow, not the later hotfix. Future milestones use the corrected workflow. Confirm the release asset and tag after publication.
