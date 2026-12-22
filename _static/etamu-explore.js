@@ -10,7 +10,12 @@
     if (event.origin !== location.origin || event.data?.type !== 'etamu:height') return;
     const frame = frames().find(f => f.contentWindow === event.source);
     const h = event.data.height;
-    if (frame && Number.isFinite(h) && h > 0 && frame.clientWidth) frame.style.height = Math.ceil(Math.min(10000, Math.max(120, h))) + 'px';
+    if (frame && Number.isFinite(h) && h > 0 && frame.clientWidth) {
+      const style = getComputedStyle(frame);
+      const border = parseFloat(style.borderTopWidth) + parseFloat(style.borderBottomWidth);
+      const next = Math.ceil(Math.min(10000, h + border + 2)) + 'px';
+      if (frame.style.height !== next) frame.style.height = next;
+    }
   });
   const start = () => {
     const list = frames();

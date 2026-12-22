@@ -160,3 +160,7 @@ Audited all eight activity HTML files and shared their layout overrides: zero-mi
 ## v1.0.28.03 — SVG publication hotfix
 
 All eleven source SVGs exist. The previous gate conflated missing references and missing files; the hosted log alone cannot establish which occurred. Nested MyST image parsing and Sphinx collection were replaced for these SVGs with a dedicated image directive, explicit HTML URL generation and build-finished copying from a fixed manifest. Native figure wrappers, captions and alt text remain unchanged. The deployment gate checks source existence, rendered references and byte-identical published assets. Actual Sphinx build unavailable locally; synthetic tests do not establish hosted rendering. No agentic handoff.
+
+## v1.0.28.04
+
+Shared CSS and bridge changes only; no instructional or SVG edits. Chromium inline standalone and srcdoc parent fixtures passed 128 layout combinations (8 activities, 4 widths: 320/600/800/1920, 2 themes, 2 contexts), checking document horizontal overflow and main width. HTTP navigation was blocked by browser policy; srcdoc does not verify same-origin messaging or real iframe height, tab activation, focus traversal or hosted theme synchronization. Hosted JupyterBook acceptance remains required.

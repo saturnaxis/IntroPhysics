@@ -48,3 +48,7 @@ Combine a figure and an activity whenever their instructional topic and scope su
 Use source-root image directive paths inside tabbed figures (e.g. `/Chapter01/accuracy_precision.svg`) so nested parsing does not depend on the current directory. Verify all rendered image URLs resolve to published files, including hidden mobile variants. Preserve alternative text and native captions.
 
 For Chapter 1 tabbed SVGs use `etamu-figure-image` with a source-root path, alt text and responsive class. The extension publishes the manifest assets under `_static/chapter01-figures/`; deployment must verify references and byte-identical published files. Do not bypass the gate.
+
+## Compact interactive containment
+
+Use shared border-box sizing, symmetrical insets and visible focus rings. Center standalone activities within 960 px (800 px for comparison-heavy activities), cap desktop controls at 280 px, prioritize visualization at roughly 65/35, stack at 600 px, and retain 44 px coarse-pointer controls. Use a filled theme-aware Explore diamond. Resize embedded frames to content including borders, not viewport height. Test standalone and parent-container layouts independently; retain strict media gates.

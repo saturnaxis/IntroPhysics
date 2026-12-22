@@ -563,3 +563,7 @@ Use a literal HTML anchor for direct activity navigation, not a MyST local-file 
 ### Interactive layout and notation
 
 Load the shared `_static/interactives/layout.css` after activity-specific styles. Use zero-minimum grid tracks and shrinkable controls, consistent inset padding, compact intrinsic-width action buttons and a visualization-first single column at 600 px or below. Keep a visible focus indicator and native labels. Use true superscripts, upright unit symbols, and fractions only where division is meaningful; do not display a measured quantity over one. Explain cancellation once and preserve non-color cues. Keep the activity surface distinct but visually integrated with Explore in both themes. Test all activities at narrow and wide iframe widths, including long selections and reset behavior. These conventions follow the established CalculusGuide compact-control approach.
+
+## Compact interactive containment
+
+Use shared border-box sizing, symmetrical insets and visible focus rings. Center standalone activities within 960 px (800 px for comparison-heavy activities), cap desktop controls at 280 px, prioritize visualization at roughly 65/35, stack at 600 px, and retain 44 px coarse-pointer controls. Use a filled theme-aware Explore diamond. Resize embedded frames to content including borders, not viewport height. Test standalone and parent-container layouts independently; retain strict media gates.

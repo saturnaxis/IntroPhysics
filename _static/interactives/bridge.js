@@ -1,10 +1,11 @@
 /* Include in local activities; wrap content in #etamu-activity. */
 (() => {
   const start = () => {
+    document.documentElement.dataset.embedded = String(window.parent !== window);
     const root = document.getElementById('etamu-activity');
     if (!root) return;
     const report = () => {
-      if (window.parent !== window) window.parent.postMessage({type:'etamu:height', height: Math.ceil(root.getBoundingClientRect().height + root.getBoundingClientRect().top + window.scrollY + 16)}, location.origin);
+      if (window.parent !== window) window.parent.postMessage({type:'etamu:height', height: Math.ceil(root.getBoundingClientRect().height + root.getBoundingClientRect().top + window.scrollY)}, location.origin);
     };
     window.addEventListener('message', e => {
       if (e.origin !== location.origin || e.source !== window.parent || e.data?.type !== 'etamu:layout') return;

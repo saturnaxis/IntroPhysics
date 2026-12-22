@@ -614,3 +614,8 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
   border-radius: 6px;
   box-sizing: border-box;
 }
+/* Include borders in frame sizing and leave symmetrical inset. */
+.bd-content .etamu-explore > .admonition-title::before { content:"\25C6"; }
+.bd-content iframe.etamu-interactive { box-sizing:border-box; width:100%; max-width:100%; min-width:0; margin-inline:auto; height:320px; }
+.bd-content .etamu-explore { box-sizing:border-box; max-width:100%; }
+.bd-content .etamu-explore iframe.etamu-interactive { width:calc(100% - 12px); margin-inline:auto; }

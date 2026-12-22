@@ -1,4 +1,8 @@
 # IntroPhysics revision history
+## v1.0.28.04 — Compact embedded and standalone layouts
+
+Bound activity widths, inset frames, fill Explore diamond and size frames from content.
+
 ## v1.0.28.03 — Explicit SVG publication
 
 Publish tabbed SVGs at deterministic static URLs and retain strict source, reference and byte-level asset validation.
