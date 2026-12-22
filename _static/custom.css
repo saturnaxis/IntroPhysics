@@ -620,10 +620,22 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
 .bd-content .etamu-explore { box-sizing:border-box; max-width:100%; }
 .bd-content .etamu-explore iframe.etamu-interactive { width:calc(100% - 12px); margin-inline:auto; }
 
-/* Keep native section headings plain when navigating to a fragment.
-   Override the PyData theme's target fill, not focus outlines or TOC state. */
-.bd-main .bd-content .bd-article-container .bd-article section:target > :is(h1, h2, h3, h4, h5, h6) {
-  background-color: transparent;
+/* Keep native section headings on the page background, including fragment targets.
+   Override only their fill, not link/focus styling or colored admonition titles.
+   The scoped !important avoids theme specificity/order differences. */
+.bd-main .bd-content .bd-article-container .bd-article :is(section, div.section) > :is(h1, h2, h3, h4, h5, h6) {
+  background-color: transparent !important;
+}
+
+/* The primary-sidebar search is sufficient on desktop while that sidebar is open.
+   Sphinx Book Theme reverses this checkbox's behavior on narrow screens.
+   Keep the header search when the sidebar is collapsed/absent or on mobile;
+   do not hide the search dialog or disable the keyboard shortcut. */
+@media (min-width: 992px) {
+  body:has(#pst-primary-sidebar-checkbox:not(:checked)):has(.bd-sidebar-primary .search-button-field)
+  button:is(.search-button__button, .search-button-field):not(.bd-sidebar-primary *) {
+    display: none !important;
+  }
 }
 
 /* Keep the native Python practice margin note readable, without restyling other margins. */

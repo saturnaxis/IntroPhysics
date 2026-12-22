@@ -62,7 +62,9 @@ Each number below is the YY component of v1.0.YY.
 
 31.06 Establish the Preamble Preparing Your Homework guide, direct links to sections of the existing computational/writing primer, reciprocal Section 1.6 navigation, and the enduring development narrative. Source implementation completed; hosted verification and author acceptance remain pending.
 
-32 Final rendered acceptance and regression audit of the current Chapter 1 and Preamble guide. Correct verified issues only; record author acceptance or unresolved blockers.
+32 Source and partial hosted acceptance audit completed. Corrected verified deployment, heading, attribution and accessibility issues and strengthened generated-HTML checks. The deployed guide was not available; successful current deployment, correction verification, outstanding responsive/video checks and author acceptance remain pending (CHAPTER01_ACCEPTANCE.md).
+
+32.01 Correct author-reported duplicate search and Homework heading fill. Keep the under-logo desktop search, mobile/collapsed-sidebar fallback and plain native section headings. Verify both fixes on the current deployed version before acceptance.
 
 After Chapter 1 acceptance, record the accepted milestone in DEVELOPMENT_NARRATIVE.md and publish v1.1.00. Begin Chapter 2 at v1.1.01.
 

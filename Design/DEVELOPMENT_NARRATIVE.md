@@ -1,6 +1,6 @@
 # IntroPhysics development narrative
 
-**Working record through v1.0.31.06 — Chapter 1 implementation complete in source; milestone acceptance pending.** This is the story of how the book is being developed and why the design has evolved. It is not a substitute for the release history, the current work queue, or testing evidence. An accepted milestone is recorded only after the author has accepted the rendered book and outstanding issues have been resolved or explicitly dispositioned.
+**Working record through v1.0.32.01 — Chapter 1 and Preamble source revised; final hosted verification and milestone acceptance pending.** This is the story of how the book is being developed and why the design has evolved. It is not a substitute for the release history, the current work queue, or testing evidence. An accepted milestone is recorded only after the author has accepted the rendered book and outstanding issues have been resolved or explicitly dispositioned.
 
 ## Purpose and audience
 
@@ -57,6 +57,10 @@ The Chapter 1 hotfixes exposed the difference between a source asset existing an
 ## What Chapter 1 establishes and what remains open
 
 The current source contains five figures (eleven local SVG variants for the revised tabbed figures), eight activities, four Watch admonitions, seven checkpoints and four canonical worked examples, plus the Section 1.6 methodology illustration. The final science and layout audits document numerical correctness, source inventory and isolated browser fixture results. They do not establish complete hosted accessibility, video playback, external asset availability or rendered mathematical accuracy. The author has not yet accepted Chapter 1 as v1.1.00. The remaining acceptance checks, including the Preamble guide, are tracked in [CHAPTER01_ACCEPTANCE.md](CHAPTER01_ACCEPTANCE.md) and the [development map](DEVELOPMENT_MAP.md).
+
+The v1.0.32 acceptance review illustrates why figures, direct links and numerical tests alone are insufficient: the live significant-figures HTML opened correctly but its JavaScript was missing, so the activity was blank. Publication validation now includes every activity document and its executable and style dependencies, as well as the homework guide navigation and fragment targets. The live Section 1.6 heading also exposed a theme specificity issue that a source-only check missed. The author’s full Figure Credit format and useful alternative text extend to source photographs, Preamble screenshots and notebook-generated plots. Provide a direct Colab link when a launch menu is absent. Distinguish the observed older hosted version from the current source, and resolve or explicitly disposition the outstanding rendered checks before recording acceptance.
+
+The author also identified duplicate search controls and a colored Homework heading. The presentation hotfix retains the under-logo search on wide screens while the sidebar is open, with a fallback when the sidebar is collapsed or on narrower screens. A native-heading-only background override avoids repeating per-heading fixes and preserves instructional admonition colors. Confirm these behaviors on the deployed version before accepting the milestone.
 
 The reusable design framework is now established. Subsequent chapters should emphasize their own scientific accuracy, meaningful models, purposeful examples, checkpoint conversion and selective media rather than repeatedly redesigning shared styles. New infrastructure is justified only by a verified need, and should preserve prior accepted chapters.
 

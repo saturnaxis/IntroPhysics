@@ -1,5 +1,13 @@
 # IntroPhysics revision history
 
+## v1.0.32.01 — Search and section-heading presentation
+
+Keep the primary-sidebar search on desktop without a duplicate header control, preserve search when the sidebar is hidden or on phones, and keep native section headings (including Homework) on the page background. No instructional changes; rendered acceptance remains pending.
+
+## v1.0.32 — Chapter 1 and Preamble acceptance audit
+
+Verify the deployed chapter and existing Preamble pages; repair heading-target styling, restore the missing significant-figures script, strengthen activity and homework navigation gates, and correct confirmed attribution and accessibility issues. Current hosted deployment and author acceptance remain pending before v1.1.00.
+
 ## v1.0.31.06 — Preamble homework guide and development narrative
 
 Add an unnumbered Preparing Your Homework notebook with annotated solutions, Colab workflow, primer links, exam and submission guidance. Cross-reference Section 1.6 without publishing the private template. Establish the enduring development narrative and milestone update requirements; reconcile design and acceptance documentation.

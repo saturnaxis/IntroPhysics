@@ -37,3 +37,11 @@ Treat conversion factors as fractions equal to one, keep units attached to numer
 ## Development narrative and milestone acceptance
 
 Maintain [DEVELOPMENT_NARRATIVE.md](DEVELOPMENT_NARRATIVE.md) as the enduring account of how and why the book is developed. Update it after each accepted chapter milestone and before publishing the milestone version, including evidence of acceptance, significant decisions and alternatives, lessons for later chapters and any accepted exceptions. Document the current state honestly; never equate source checks with hosted acceptance. Keep the narrative distinct from the changelog, roadmap, verification records and governing standards.
+
+## Publication and rendered acceptance
+
+An activity page loading is not proof that its JavaScript and styles were published. Validate published HTML, script and stylesheet dependencies against source bytes; test initialized output and controls, not merely the presence of the iframe. Verify rendered guide and primer links reach the actual page/section IDs. Include meaningful alt text for Preamble illustrations and notebook-generated static plots, using supported cell metadata when appropriate. Provide a direct Colab link when the launch menu is unavailable. Test native fragment headings in both themes against the actual theme cascade, and record whether the deployed version is current.
+
+## Navigation and heading presentation
+
+Prefer one visible search control on a wide screen: the primary-sidebar search below the logo while the sidebar is open. Preserve a reachable header search when the sidebar is collapsed or absent and on narrow screens, and retain the search dialog and keyboard shortcut. Use the theme’s own responsive breakpoint and sidebar state; do not remove other toolbar controls or the contents navigation. Native section and subsection headings, including homework and fragment targets, use the normal page background in both themes. Restrict any theme override to actual headings so semantic admonition titles and focus indicators retain their visual identity.
