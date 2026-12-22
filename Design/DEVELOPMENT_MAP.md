@@ -44,6 +44,7 @@ Each number below is the YY component of v1.0.YY.
 28 Significant figures: Figure 1.4 static-first tabs implemented; hosted verification pending.
 28.01 Correct tabbed figure paths, activity links and title icons; add strict rendered media checks.
 28.02 Completed: refine interactive layout, compact controls and mathematical presentation.
+28.03 Completed: explicit SVG publication and diagnostic gate.
 29 Check desktop, tablet, phone, keyboard, dark and light themes.
 30 Recheck scientific accuracy, links and accessibility.
 31 Review outstanding issues and record rendered acceptance.

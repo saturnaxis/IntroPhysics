@@ -35,8 +35,8 @@ class Checks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp); page = root / 'Chapter01/page.html'; page.parent.mkdir()
             html = ''
-            for name in re.findall(r'\{image\} /Chapter01/([\w]+\.svg)', text):
-                (page.parent / name).touch(); html += f'<img src="{name}">'
+            for name in re.findall(r'\{etamu-figure-image\} /Chapter01/([\w]+\.svg)', text):
+                (page.parent / name).write_bytes((source.parent / name).read_bytes()); html += f'<img src="{name}">'
             for url in re.findall(r'<iframe class="etamu-interactive" src="([^"]+)"', text):
                 dest = page.parent / url; dest.parent.mkdir(parents=True, exist_ok=True); dest.touch()
                 html += f'<iframe class="etamu-interactive" src="{url}"></iframe><a class="etamu-activity-link" href="{url}" target="_blank" rel="noopener noreferrer">Open</a>'
@@ -46,3 +46,6 @@ class Checks(unittest.TestCase):
             (page.parent / 'accuracy_precision.svg').unlink()
             parser = c.Links(); parser.feed(html)
             with self.assertRaises(ValueError): c.check_chapter1_media(parser, page)
+            with self.assertRaisesRegex(ValueError, 'missing published asset'): c.check_chapter1_media(parser, page)
+            parser = c.Links(); parser.feed(html.replace('<img src="accuracy_precision.svg">', ''))
+            with self.assertRaisesRegex(ValueError, 'missing rendered reference'): c.check_chapter1_media(parser, page)

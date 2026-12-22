@@ -89,12 +89,32 @@ def check_chapter1_media(parser, page):
     """Fail deployment for missing revised figure assets or broken activity navigation."""
     source = ROOT / 'Chapter01/units-and-measurement.ipynb'
     text = '\n'.join(c.source for c in nbformat.read(source, as_version=4).cells if c.cell_type == 'markdown')
-    expected = set(re.findall(r'\{image\} /Chapter01/([\w]+\.svg)', text))
-    images = {Path(unquote(urlsplit(a.get('src', '')).path)).name: a.get('src', '') for tag, a in parser.elements if tag == 'img'}
-    for name in expected:
-        url = images.get(name, '')
-        if not url or not (page.parent / unquote(urlsplit(url).path)).is_file():
-            raise ValueError(f'Chapter 1 missing rendered figure asset: {name}')
+    expected = set(json.loads((ROOT / 'Design/chapter01-svg-manifest.json').read_text()))
+    declared = set(re.findall(r'\{etamu-figure-image\} /Chapter01/([\w]+\.svg)', text))
+    if declared != expected:
+        raise ValueError(f'Chapter 1 figure declaration mismatch: missing {sorted(expected-declared)}, unexpected {sorted(declared-expected)}')
+    images = collections.defaultdict(list)
+    for tag, a in parser.elements:
+        if tag == 'img':
+            url = a.get('src', '')
+            images[Path(unquote(urlsplit(url).path)).name].append(url)
+    errors = []
+    for name in sorted(expected):
+        source_asset = ROOT / 'Chapter01' / name
+        if not source_asset.is_file():
+            errors.append(f'missing source asset: {source_asset}')
+            continue
+        if not images[name]:
+            errors.append(f'missing rendered reference: {name}')
+            continue
+        for url in images[name]:
+            dest = page.parent / unquote(urlsplit(url).path)
+            if not dest.is_file():
+                errors.append(f'missing published asset: {name} ({url})')
+            elif dest.read_bytes() != source_asset.read_bytes():
+                errors.append(f'published asset differs from source: {name} ({url})')
+    if errors:
+        raise ValueError('Chapter 1 SVG validation failed:\n' + '\n'.join(errors))
     frames = [a.get('src') for tag, a in parser.elements if tag == 'iframe' and 'etamu-interactive' in a.get('class', '').split()]
     links = [a for tag, a in parser.elements if tag == 'a' and 'etamu-activity-link' in a.get('class', '').split()]
     if len(frames) != 8 or len(set(frames)) != 8 or len(links) != 8 or set(frames) != {a.get('href') for a in links}:

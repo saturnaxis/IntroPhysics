@@ -46,3 +46,5 @@ Write for high-school seniors and college freshmen and sophomores. Preserve the 
 Combine a figure and an activity whenever their instructional topic and scope substantially overlap. Use one native numbered `etamu-tab-figure` wrapper, with static tabs first and Interactive last. Preserve artwork, stable label, caption and attribution outside the tabs. Avoid nested navigation and duplicate explanations. Use standalone Explore only when no closely related figure exists. Verify iframe resizing after tab activation in the rendered book.
 
 Use source-root image directive paths inside tabbed figures (e.g. `/Chapter01/accuracy_precision.svg`) so nested parsing does not depend on the current directory. Verify all rendered image URLs resolve to published files, including hidden mobile variants. Preserve alternative text and native captions.
+
+For Chapter 1 tabbed SVGs use `etamu-figure-image` with a source-root path, alt text and responsive class. The extension publishes the manifest assets under `_static/chapter01-figures/`; deployment must verify references and byte-identical published files. Do not bypass the gate.

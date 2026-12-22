@@ -1,4 +1,8 @@
 # IntroPhysics revision history
+## v1.0.28.03 — Explicit SVG publication
+
+Publish tabbed SVGs at deterministic static URLs and retain strict source, reference and byte-level asset validation.
+
 ## v1.0.28.02 — Compact interactive layouts
 
 Share responsive layout rules across eight activities, simplify conversion notation and feedback, and refine Explore framing.
