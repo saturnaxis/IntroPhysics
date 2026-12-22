@@ -26,7 +26,7 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 - 1.1.02.01: Scalars, vectors and displacement — source copy pass completed; rendered verification pending.
 - 1.1.02.02: Coordinate systems and components — source copy pass completed; rendered verification pending.
 - 1.1.02.03: Vector algebra and products — source copy pass completed; rendered verification pending.
-- 1.1.02.04: Reference material, assignments and regression checks — next.
+- 1.1.02.04: Reference material, assignments and regression checks — source copy pass complete; rendered verification pending. Next: 1.1.03.01 Ladybug example analytical review.
 
 For example releases, separate analytical reasoning, native verification, numerical accuracy and regression checks. For figure releases, separate donor/rights review, scientific design, asset generation and responsive/accessibility verification.
 
@@ -45,4 +45,8 @@ Preserve Chapter 1, Preamble, other chapters, URLs and assignment scope. Validat
 
 ## Computational visualization acceptance
 
-Chapter 2 bridges mathematical vectors to Python-generated visual representations. Preserve existing code and outputs during 1.1.02. In 1.1.03–1.1.06 progressively explain plotting commands, use `ax.annotate()` for individual 2D vectors (explicit tail/head coordinates, `mutation_scale`, equal aspect, single-line calls), demonstrate programmatic addition and verify executed numerical and graphical outputs. In 1.1.07–1.1.10 distinguish textbook figures from computational outputs. Interactives supplement rather than replace Python instruction. In 1.1.13–1.1.14 align homework verification with demonstrated plotting skills; in 1.1.15 check visible code and relevant outputs in rendered pages and Colab reproducibility before milestone acceptance.
+Chapter 2 bridges mathematical vectors to Python-generated visual representations. Preserve existing code and outputs during 1.1.02. In 1.1.03–1.1.06 progressively explain plotting commands, use `ax.annotate()` for individual 2D vectors (explicit tail/head coordinates, Chapter 5 `arrowstyle="->"`, `lw=2`, optional `mutation_scale`, equal aspect, single-line calls and dictionaries without 80-column wrapping), demonstrate programmatic addition and verify executed numerical and graphical outputs. In 1.1.07–1.1.10 distinguish textbook figures from computational outputs. Interactives supplement rather than replace Python instruction. In 1.1.13–1.1.14 align homework verification with demonstrated plotting skills; in 1.1.15 check visible code and relevant outputs in rendered pages and Colab reproducibility before milestone acceptance.
+
+## Deferred implementation inventory
+
+1.1.03–06: review all worked-example reasoning and numerical agreement, correct the previously identified class-time print label, replace individual `ax.arrow` plotting with Chapter 5-style `annotate`, explain endpoints and programmatic addition, execute and inspect figures, and apply single-line formatting. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.

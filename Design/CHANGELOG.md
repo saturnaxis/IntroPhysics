@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.02.04 — Complete Chapter 2 scientific copy pass
+
+Clarify assignment wording and reference restrictions without changing numerical data or scope. Record author-confirmed restored figure visibility. Adopt Chapter 5 open-arrow styling and single-line Python formatting; defer code revisions to worked-example releases.
+
 ## v1.1.02.03.01 — Restore notebook figure outputs
 
 Remove the forced Agg backend from the book build after notebook execution reproduced missing PNG output. Gate deployment on at least twelve visible Chapter 2 computational images. Preserve instructional sources and dependency pins.
