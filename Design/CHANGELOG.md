@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.31.03 — Integrated mathematical narrative
+
+Refine Chapter 1 worked examples and Section 1.6 so equations are grammatical parts of meaningful, nonrepetitive explanations. Publish each Chapter 1 example’s verification as a single native Python cell with visible output; reuse existing cells. Establish narrative, punctuation and executable-verification standards for later chapters.
+
 ## v1.0.31.02 — Purposeful practice and narrative reasoning
 
 Audit and refine the four Chapter 1 worked examples, expand Section 1.6 into the homework-format guide, establish substantive mathematical explanations and model-first exam practice, and remove the theme’s fragment-target section-heading fill.

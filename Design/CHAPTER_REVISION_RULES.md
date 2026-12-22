@@ -132,70 +132,14 @@ Follow [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) for the permanent five-stage
 `````
 
 
-### Fence Depth Rules
+### Native Verification Cells and Fence Depth
 
-Worked examples often include a Python code fence inside the Verification section. In that case, adjust the surrounding backtick fences so MyST can distinguish the exercise, dropdown, and Python code block.
+For every worked example that requires computational verification, place the two- or three-sentence Verification narrative inside the worked-solution dropdown. The corresponding Python code belongs in a separate native notebook code cell immediately after the exercise Markdown cell, outside both the exercise and dropdown. Retain visible code and computed output in the published chapter, and execute and check that output during revision.
 
-Required nesting when the Verification section contains executable Python code:
-
-- Use a five-backtick fence for the outer `{exercise}` directive.
-- Use a four-backtick fence for the `{dropdown}` directive.
-- Use a three-backtick fence for the Python code block.
-- Close the fences in reverse order: Python code fence, dropdown fence, exercise fence.
-
-Pattern:
-
-`````markdown
-`````{exercise}
-:class: etamu-exercise
-
-**The Problem**
-
-> [Problem statement]
-
-````{dropdown} Show worked solution
-:color: secondary
-:icon: pencil
-:class-container: etamu-dropdown
-:class-title: etamu-dropdown-title
-:class-body: etamu-dropdown-body
-
-**The Model**
-
-...
-
----
-
-**The Math**
-
-...
-
----
-
-**The Conclusion**
-
-...
-
----
-
-**The Verification**
-
-[Verification explanation.]
-
-```python
-import numpy as np
-import matplotlib.pyplot as plt
-
-# Define variables and perform calculations.
-
-print("The computed result confirms the analytical solution.")
-```
-
-````
-`````
-`````
-
-Later chapters are designed so students can execute example code themselves and see the output. Keep Verification code as executable Python wherever practical rather than converting it into static text or pseudocode.
+- If a matching native code cell already exists, reuse it and remove any redundant fenced Python copy. If only a fenced snippet exists, migrate it into a native code cell with its executed output. Preserve the method, comments, numerical results, and plots.
+- With a native code cell, the exercise Markdown typically needs a four-backtick outer fence and a three-backtick dropdown fence, as in the canonical template above. If an unrelated nested directive or literal demonstration needs a code fence, increase outer fence depths appropriately. Do not put a redundant Python code fence inside the Verification narrative.
+- Students should be able to open the chapter notebook in Jupyter or Colab, execute the native cells, change inputs where meaningful, and compare results with their analytical reasoning. Clearly distinguish the published output from a running notebook. Do not fabricate computations for purely conceptual questions.
+- Apply this migration to later chapters during their individual revision passes; leave legacy examples unchanged until their pass.
 
 ### Problem Statement Rules
 
@@ -236,31 +180,13 @@ The Model must not:
 
 ### Math Rules
 
-All derivations must follow a narrative-first structure.
+All derivations must follow a narrative-first structure. The equations are part of the narrative, not isolated blocks preceded by procedural announcements.
 
-The Math section must model the depth of reasoning expected in homework. A complete sentence before each equation is not enough if it merely announces a calculation. Explain why the physical relationship applies, how it follows from the assumptions in the Model, and how it leads to the next physical relationship or general solution. For a conversion, explain the orientation and cancellation of the factors; for a dimensional check, connect dimensions to the physical quantity. For later mechanics problems, explain coordinate choices, constraints, force balances, and applicable laws where relevant. The narrative should allow a student to reconstruct the solution for a similar problem without copying numerical substitutions.
-
-Do not require a fixed number of sentences or narrate every routine algebraic manipulation. Combine purely algebraic lines and explain the important mathematical goal or operation once. Retain a concise, introductory voice while avoiding both terse procedural prose and unnecessary technical expansion.
-
-Sentence requirements:
-
-- Every equation must be introduced by a full declarative sentence.
-- Do not use fragments such as “Substituting values,” “Using equation...,” or “Solving...”
-- Avoid vague connector phrases such as:
-  - “Substituting values”
-  - “Substituting the given values”
-  - “Substituting the numerical values gives”
-- Use a sentence that names the physical quantity being evaluated and the equation or physical relationship being used.
-
-Preferred numerical-evaluation patterns:
-
-- The acceleration follows from the velocity-change expression:
-- The tension follows by reusing the force-balance equation:
-- The maximum static friction is determined by the normal force:
-- The terminal speed follows from the drag-weight balance:
-- The required centripetal force follows from $F_c = mv^2/r$:
-- The numerical value follows from the vertical force balance:
-- The drag force follows from Newton's second law along the direction of motion:
+- Explain why a governing relationship applies, how it follows from the Model, and why it leads to the next meaningful mathematical step or general solution. For conversions, explain the orientation and cancellation of factors; for dimensional checks, connect dimensions to the physical quantity. For mechanics, explain coordinate choices, constraints, and force balances as appropriate.
+- Integrate every inline or displayed equation grammatically into a sentence. An equation may complete a sentence or continue into a clause (e.g., a comma followed by "where" to define a variable, or "which" to interpret a dimensional result). Use punctuation on the final line of a display equation as required by the sentence. Do not require a sentence to end immediately before each display.
+- Do not substitute generic announcements such as "Using the equation," "Solving for the variable," or "Substituting the values gives" for the reasoning that connects the mathematics. Prefer context-specific explanations and transitions.
+- Explain each new physical or mathematical idea once. Avoid repeating the Model in the Math, repeating the same relationship before and after an equation, describing arithmetic that is already apparent from the expression, or merely restating the final answer in the Conclusion.
+- Group routine algebra in one aligned block when it develops a single idea. Explain the meaningful operation or goal, not each line individually. The narrative should be detailed enough that a student can reconstruct the strategy for a similar problem. Use fewer sentences for straightforward problems and fuller explanations when the reasoning warrants them; do not impose an arbitrary sentence count or make examples terse simply to be concise.
 
 Force setup requirements:
 
@@ -288,7 +214,7 @@ Equation structure rules:
 Algebra rules:
 
 - Always state the goal before solving.
-- Always explain operations such as division, substitution, cancellation, or elimination.
+- Explain the mathematical purpose of non-obvious operations (e.g., why division or elimination isolates the desired quantity); allow routine algebra to follow within the same equation block.
 - Derive the general equation and isolate the unknown before substituting numerical givens. For repeated components or numerical algorithms, establish the general procedure before evaluation.
 
 Numerical rules:
@@ -323,7 +249,8 @@ The Verification provides computational confirmation using Python.
 
 Requirements:
 
-- Include a 2–3 sentence explanation of the numerical method and expected comparison before the code. Execute and compare the result during development.
+- Include a 2–3 sentence explanation of the numerical method and expected comparison inside the dropdown; execute the separate native code cell during development, compare the result, and retain its visible output.
+- Use a single native code cell per verified example (reuse an existing matching cell); do not duplicate it in the Markdown. Encourage students to vary inputs and check predictions wherever appropriate.
 - The computational method must mirror the analytical method.
 - Do not introduce new physics.
 - Do not provide line-by-line code explanation.
@@ -523,13 +450,13 @@ Check that:
 - All worked examples follow the canonical `etamu-exercise` format.
 - All worked examples have the required section order:
   Problem → Model → Math → Conclusion → Verification.
-- All Math sections use complete narrative sentences before equations and explain the substantive reasoning behind each new relationship.
+- All Math equations form grammatical parts of the narrative with appropriate punctuation; each new relationship has substantive reasoning. The narrative is proportionate, avoids repetitive definitions and procedural filler, and groups routine algebra where practical.
 - General equations precede numerical evaluation; the symbolic solution is suitable for focused exam practice.
 - Homework examples model complete scientific communication and verification; focused exam practice may stop after a checked symbolic solution, with selected problems evaluated numerically.
 - No Math section uses vague phrases such as “Substituting the numerical values gives.”
 - All Python outputs print complete sentences.
-- Backtick fence depths are adjusted correctly when Verification sections contain Python code.
-- Verification code remains executable wherever practical so students can run examples themselves.
+- Backtick fence depths are correct for the Markdown exercise and dropdown.
+- Verification uses a separate, visible native notebook code cell immediately after the worked example, with executed output and no duplicate fenced copy. Existing matching cells are reused; code and results are verified.
 - Important Python variables include inline comments with physical meaning and units.
 - Figure blocks render with valid `figure-md` syntax.
 - Converted checkpoints use main-text visible questions and collapsed reasoning answers; legacy margin checkpoints are allowed only pending their scheduled conversion.

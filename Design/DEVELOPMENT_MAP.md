@@ -54,6 +54,8 @@ Each number below is the YY component of v1.0.YY.
 
 31.02 Refine all four Chapter 1 worked examples, adopt purposeful homework practice and symbolic-first exam preparation, and expand Section 1.6 as the homework-format guide. Remove the native section-heading fragment-target fill while retaining navigation. Hosted acceptance remains pending.
 
+31.03 Refine mathematical narratives in all four Chapter 1 worked examples and Section 1.6. Establish grammatical equation integration, proportionate explanations, avoidance of repetition, and separate native executable verification cells with visible outputs and no duplicate code as permanent standards. Hosted acceptance remains pending.
+
 After Chapter 1 acceptance, publish v1.1.00. Begin Chapter 2 at v1.1.01.
 
 ## Media conventions
