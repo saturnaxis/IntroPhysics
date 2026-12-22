@@ -627,13 +627,14 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
   background-color: transparent !important;
 }
 
-/* The primary-sidebar search is sufficient on desktop while that sidebar is open.
-   Sphinx Book Theme reverses this checkbox's behavior on narrow screens.
-   Keep the header search when the sidebar is collapsed/absent or on mobile;
-   do not hide the search dialog or disable the keyboard shortcut. */
+/* The deployed PyData theme uses sidebar classes, not a required checkbox.
+   Its desktop #pst-header contains only the redundant Search control. Hide
+   the entire strip while the under-logo search is available. Preserve the
+   header on mobile or if the primary sidebar is squeezed, hidden or absent.
+   The legacy checkbox guard also supports older Sphinx Book Theme versions. */
 @media (min-width: 992px) {
-  body:has(#pst-primary-sidebar-checkbox:not(:checked)):has(.bd-sidebar-primary .search-button-field)
-  button:is(.search-button__button, .search-button-field):not(.bd-sidebar-primary *) {
+  body:has(#pst-primary-sidebar:not(.pst-sidebar-hidden, .pst-squeeze, [hidden], [aria-hidden="true"]) .search-button-field):not(:has(#pst-primary-sidebar-checkbox:checked))
+  #pst-header:has(.search-button-field) {
     display: none !important;
   }
 }

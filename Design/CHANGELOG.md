@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.32.02 — Remove redundant top search strip
+
+Correct the desktop header selector against the actual deployed PyData markup (which lacks the old sidebar checkbox). Suppress the whole redundant search-only top header when the under-logo search is available, preserving mobile/collapsed-sidebar access.
+
 ## v1.0.32.01 — Search and section-heading presentation
 
 Keep the primary-sidebar search on desktop without a duplicate header control, preserve search when the sidebar is hidden or on phones, and keep native section headings (including Homework) on the page background. No instructional changes; rendered acceptance remains pending.

@@ -66,6 +66,8 @@ Each number below is the YY component of v1.0.YY.
 
 32.01 Correct author-reported duplicate search and Homework heading fill. Keep the under-logo desktop search, mobile/collapsed-sidebar fallback and plain native section headings. Verify both fixes on the current deployed version before acceptance.
 
+32.02 Diagnose the still-visible desktop search strip against the actual deployed HTML; correct the selector for modern sidebar state and remove the full empty header space. Recheck the new deployment and mobile/collapsed-sidebar fallback.
+
 After Chapter 1 acceptance, record the accepted milestone in DEVELOPMENT_NARRATIVE.md and publish v1.1.00. Begin Chapter 2 at v1.1.01.
 
 ## Media conventions

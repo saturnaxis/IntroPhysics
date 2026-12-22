@@ -1,6 +1,6 @@
 # IntroPhysics development narrative
 
-**Working record through v1.0.32.01 — Chapter 1 and Preamble source revised; final hosted verification and milestone acceptance pending.** This is the story of how the book is being developed and why the design has evolved. It is not a substitute for the release history, the current work queue, or testing evidence. An accepted milestone is recorded only after the author has accepted the rendered book and outstanding issues have been resolved or explicitly dispositioned.
+**Working record through v1.0.32.02 — Chapter 1 and Preamble source revised; final hosted verification and milestone acceptance pending.** This is the story of how the book is being developed and why the design has evolved. It is not a substitute for the release history, the current work queue, or testing evidence. An accepted milestone is recorded only after the author has accepted the rendered book and outstanding issues have been resolved or explicitly dispositioned.
 
 ## Purpose and audience
 
@@ -78,3 +78,5 @@ Use [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) for permanent policy, [CHAPTER_
 ### Accepted milestones
 
 None recorded yet. Complete the Chapter 1 rendered acceptance audit and record author acceptance before writing the v1.1.00 milestone entry.
+
+The follow-up screenshot showed why testing a legacy theme fixture alone was insufficient: the current deployed theme no longer supplies the checkbox used by the first search rule. The second fix was grounded in its actual search-only top header and modern sidebar classes, preserving search beneath the logo and avoiding an empty full-width strip. Keep the layout regression fixture aligned with the real theme markup; verify the final deployed behavior before acceptance.
