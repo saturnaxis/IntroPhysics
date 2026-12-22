@@ -21,10 +21,10 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 | 1.1.15 | Comprehensive scientific, numerical, accessibility, layout and publication audit; corrective subreleases as needed |
 | 1.2.00 | Author-accepted milestone; narrative, full source and cumulative changed-files archives |
 
-## Next release: 1.1.02
+## Current release: 1.1.02
 
-- 1.1.02.01: Scalars, vectors and displacement.
-- 1.1.02.02: Coordinate systems and components.
+- 1.1.02.01: Scalars, vectors and displacement — source copy pass completed; rendered verification pending.
+- 1.1.02.02: Coordinate systems and components — next.
 - 1.1.02.03: Vector algebra and products.
 - 1.1.02.04: Reference material, assignments and regression checks.
 

@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.02.01 — Scalars, vectors and displacement
+
+Correct scalar definitions, compatible units, work, vector magnitude and direction, signed scaling, displacement and geometric addition. Record author-confirmed v1.1.00 milestone recovery; preserve examples, figures, assignments and deployment gates.
+
 ## v1.1.01.01 — Milestone archive publication hotfix
 
 Replace unsupported Git archive exclusions with verified commit-specific ZIP filtering. Document safe recovery of the accepted historical milestone. Preserve deployment gates and instructional content.
