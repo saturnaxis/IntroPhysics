@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.02.02 — Coordinate systems and vector components
+
+Clarify signed components, nonnegative magnitude, inverse tangent quadrants and axis cases, polar basis directions and right-handed orientation. Establish computational visualization as verification and annotate-based plotting requirements for subsequent worked-example releases. Preserve existing code, outputs and deployment configuration.
+
 ## v1.1.02.01.01 — Restore author-approved build dependencies
 
 Restore the seven explicit package versions from the author’s previous build environment. Retain other requirements, workflow, deployment gates and instructional content. Require author approval for future changes to these pins.

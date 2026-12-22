@@ -52,3 +52,7 @@ For a theme-generated top header that contains only a duplicate desktop Search c
 ## Build dependency stability
 
 Treat requirements-build.txt as the authoritative record of the seven author-approved build package pins. Preserve these pins across instructional releases; obtain explicit author approval before changing any of them. Test dependency changes separately and verify hosted build and rendered acceptance, including the accepted Chapter 1 appearance. Unpinned transitive dependencies may still vary; do not claim a fully locked environment. Preserve strict deployment gates.
+
+## Computational visualization as verification
+
+Bridge mathematical representations to executable Python visualizations progressively. Explain new plotting commands and arguments before expecting independent use. For individual 2D vectors use Matplotlib `ax.annotate()` rather than `quiver()`, with explicit tail (`xytext`) and head (`xy`) coordinates, controlled arrowhead size (`mutation_scale`), equal axis scaling and single-line function calls. Teach programmatic vector addition and tail-to-head placement before introducing reusable helpers. Keep instructional code and relevant executed numerical and graphical verification outputs visible in the published book; Colab enables reproduction rather than replacing visible results. Require homework transfer of demonstrated skills where physically appropriate. Reserve `quiver()` for applications such as vector fields where it is useful.

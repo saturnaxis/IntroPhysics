@@ -24,8 +24,8 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 ## Current release: 1.1.02
 
 - 1.1.02.01: Scalars, vectors and displacement — source copy pass completed; rendered verification pending.
-- 1.1.02.02: Coordinate systems and components — next.
-- 1.1.02.03: Vector algebra and products.
+- 1.1.02.02: Coordinate systems and components — source copy pass completed; rendered verification pending.
+- 1.1.02.03: Vector algebra and products — next.
 - 1.1.02.04: Reference material, assignments and regression checks.
 
 For example releases, separate analytical reasoning, native verification, numerical accuracy and regression checks. For figure releases, separate donor/rights review, scientific design, asset generation and responsive/accessibility verification.
@@ -42,3 +42,7 @@ Use existing local JavaScript infrastructure, static-first flat native tabs for 
 ## Gates
 
 Preserve Chapter 1, Preamble, other chapters, URLs and assignment scope. Validate notebook structure, example and checkpoint inventories, numerical agreement, vector geometry, asset registration/publication, native numbering, links, captions, accessibility, theme and responsive behavior. Run existing source/Python/JS regressions; add Chapter 2-specific tests as implementation progresses. Distinguish source, numerical, isolated browser, generated HTML and hosted evidence. Do not weaken gates or claim acceptance from source checks. Create Chapter 2 acceptance record before milestone and update DEVELOPMENT_NARRATIVE.md after author acceptance.
+
+## Computational visualization acceptance
+
+Chapter 2 bridges mathematical vectors to Python-generated visual representations. Preserve existing code and outputs during 1.1.02. In 1.1.03–1.1.06 progressively explain plotting commands, use `ax.annotate()` for individual 2D vectors (explicit tail/head coordinates, `mutation_scale`, equal aspect, single-line calls), demonstrate programmatic addition and verify executed numerical and graphical outputs. In 1.1.07–1.1.10 distinguish textbook figures from computational outputs. Interactives supplement rather than replace Python instruction. In 1.1.13–1.1.14 align homework verification with demonstrated plotting skills; in 1.1.15 check visible code and relevant outputs in rendered pages and Colab reproducibility before milestone acceptance.
