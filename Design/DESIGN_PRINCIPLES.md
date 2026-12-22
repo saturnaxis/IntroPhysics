@@ -60,3 +60,7 @@ Bridge mathematical representations to executable Python visualizations progress
 ## Python source formatting
 
 Never automatically wrap generated Python at 80 columns. Keep function calls and dictionary definitions on single physical lines; use horizontal scrolling for long displayed code. Preserve existing code until its scheduled revision. See [Python style guide](PYTHON_STYLE_GUIDE.md).
+
+## Computational plotting conventions
+
+Prefer Matplotlib for 2D computational verification and Plotly for 3D computational verification, using responsive HTML output consistent with the existing Chapter04 implementation. Preserve explicit endpoints, open arrowheads, physical axis proportions, units, visible numerical results and single-line Python calls. Interactive plots supplement analytical reasoning; verify browser rotation, zoom and reset before hosted acceptance.

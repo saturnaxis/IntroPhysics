@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.04.06 — Hosted visual corrections
+
+Scope Common Mistake warning background and collapsed spacing; move coin component labels outside triangles; replace drone static 3D plot with responsive Plotly HTML using the existing Chapter04 pattern. Preserve numerical results and equation clearance. Hosted acceptance pending.
+
 ## v1.1.04.05 — Cumulative acceptance candidate
 
 Audit four worked examples and refine crowded plot labels; execute and save four corrected figures. Verify local CSS scroll-container behavior and package cumulative changes relative to v1.1.03. Hosted acceptance pending.

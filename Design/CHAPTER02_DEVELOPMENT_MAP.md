@@ -67,3 +67,7 @@ Chapter 2 bridges mathematical vectors to Python-generated visual representation
 ## Deferred implementation inventory
 
 1.1.03–06: review all worked-example reasoning and numerical agreement, correct the previously identified class-time print label, replace individual `ax.arrow` plotting with Chapter 5-style `annotate`, explain endpoints and programmatic addition, execute and inspect figures, and apply single-line formatting. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.
+
+## 1.1.04.06 corrective acceptance candidate
+
+Author reported warning background/spacing, coin label overlap and undersized drone figure. Corrected source; cumulative deployment relative to 1.1.03. Recheck warning open/closed in both themes, coin labels, Plotly rotation/zoom/reset and responsive sizing, equation clearance and deployment gates before consolidation.
