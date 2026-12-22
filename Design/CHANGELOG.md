@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.03.03 — Geometric construction
+
+Correct geometric estimates and direction of A+B; retain ruler-and-protractor problem and add visible executed three-panel annotate verification with explicit cumulative endpoints.
+
 ## v1.1.03.02 — Introductory plotting and Ladybug verification
 
 Teach explicit annotate endpoints, open arrows, equal Cartesian scaling and cumulative positions; execute and save both revised figures. Replace duplicate static template with visible executable source.

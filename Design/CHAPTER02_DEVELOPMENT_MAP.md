@@ -32,7 +32,7 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 
 - 1.1.03.01: Ladybug analytical reasoning — complete; code and outputs preserved.
 - 1.1.03.02: Complete — Progressive Python plotting exposition and Ladybug verification; use Chapter 5 open arrows, execute and inspect output, explain schematic offsets.
-- 1.1.03.03: Geometric construction example reasoning and computational verification.
+- 1.1.03.03: Complete — Geometric construction reasoning, corrected estimates and visible executed three-panel verification.
 - 1.1.03.04: Final numerical, source and output regression checks; document hosted acceptance pending where unavailable.
 
 For example releases, separate analytical reasoning, native verification, numerical accuracy and regression checks. For figure releases, separate donor/rights review, scientific design, asset generation and responsive/accessibility verification.
