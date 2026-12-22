@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.02.01.01 — Restore author-approved build dependencies
+
+Restore the seven explicit package versions from the author’s previous build environment. Retain other requirements, workflow, deployment gates and instructional content. Require author approval for future changes to these pins.
+
 ## v1.1.02.01 — Scalars, vectors and displacement
 
 Correct scalar definitions, compatible units, work, vector magnitude and direction, signed scaling, displacement and geometric addition. Record author-confirmed v1.1.00 milestone recovery; preserve examples, figures, assignments and deployment gates.
