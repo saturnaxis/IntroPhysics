@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.0.21 — Orders of magnitude interactive
+
+Adds a standalone Explore logarithmic ruler with an exact halfway control and reset; preserves Figure 1.2.
+
 ## v1.0.20 — Responsive Explore infrastructure
 
 Adds scoped Explore styling, local iframe resizing and theme bridge, and canonical interactive templates without changing chapter content.

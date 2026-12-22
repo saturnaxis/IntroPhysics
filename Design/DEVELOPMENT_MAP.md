@@ -33,7 +33,8 @@ Each number below is the YY component of v1.0.YY.
 18 Source implementation complete: four Chapter 1 videos migrated to Watch; hosted playback and presentation verification pending.
 19 Source implementation complete: Chapter 1 PhET removed; remaining dependencies inventoried and oPhysics candidates evaluated in CHAPTER01_SIMULATION_AUDIT.md. No replacement embedded; browser checks pending.
 20 Source infrastructure complete: scoped Explore styling, local iframe bridge and canonical templates; browser verification pending.
-21–28 Deliver one activity per pass in order of magnitude, model selection, prefixes, conversion, dimensions, precision, ruler reading and significant digits.
+21 Source implementation complete: standalone order-of-magnitude Explore; hosted integration pending.
+22–28 Deliver one activity per pass in model selection, prefixes, conversion, dimensions, precision, ruler reading and significant digits.
 29 Check desktop, tablet, phone, keyboard, dark and light themes.
 30 Recheck scientific accuracy, links and accessibility.
 31 Review outstanding issues and record rendered acceptance.
