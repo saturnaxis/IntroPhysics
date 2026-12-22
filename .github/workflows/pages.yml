@@ -25,8 +25,6 @@ jobs:
         run: python tools/check_book.py --report source-check.json
       - uses: actions/configure-pages@v5
       - name: Build book
-        env:
-          MPLBACKEND: Agg
         run: |
           set -o pipefail
           jupyter-book build . --all 2>&1 | tee build.log

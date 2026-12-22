@@ -25,8 +25,8 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 
 - 1.1.02.01: Scalars, vectors and displacement — source copy pass completed; rendered verification pending.
 - 1.1.02.02: Coordinate systems and components — source copy pass completed; rendered verification pending.
-- 1.1.02.03: Vector algebra and products — next.
-- 1.1.02.04: Reference material, assignments and regression checks.
+- 1.1.02.03: Vector algebra and products — source copy pass completed; rendered verification pending.
+- 1.1.02.04: Reference material, assignments and regression checks — next.
 
 For example releases, separate analytical reasoning, native verification, numerical accuracy and regression checks. For figure releases, separate donor/rights review, scientific design, asset generation and responsive/accessibility verification.
 

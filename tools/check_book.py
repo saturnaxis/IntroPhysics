@@ -193,6 +193,50 @@ def check_homework_navigation(root):
     require_link(guide, faq)
 
 
+class OutputImages(HTMLParser):
+    """Collect images inside visible MyST-NB cell output containers."""
+    void = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
+    def __init__(self):
+        super().__init__()
+        self.stack = []
+        self.images = []
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        classes = set(a.get('class', '').split())
+        output = 'cell_output' in classes
+        hidden = ('hidden' in a or a.get('aria-hidden') == 'true' or
+                  'hide-output' in classes or 'remove-output' in classes or
+                  tag == 'details' and 'open' not in a)
+        if tag == 'img' and any(x[1] for x in self.stack) and not hidden and not any(x[2] for x in self.stack):
+            self.images.append(a.get('src', ''))
+        if tag not in self.void:
+            self.stack.append((tag, output, hidden))
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack)-1, -1, -1):
+            if self.stack[i][0] == tag:
+                del self.stack[i:]
+                break
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in self.void: self.handle_endtag(tag)
+
+
+def check_chapter2_outputs(page):
+    # Baseline: twelve saved PNG outputs in visible cells; cell 48 is hide-cell.
+    parser = OutputImages()
+    parser.feed(page.read_text(encoding='utf-8'))
+    valid = 0
+    for src in parser.images:
+        u = urlsplit(src)
+        if u.scheme or u.netloc or not u.path or u.path.startswith('/'):
+            continue
+        asset = page.parent / unquote(u.path)
+        if asset.is_file() and asset.stat().st_size and asset.suffix.lower() in {'.png', '.svg', '.jpg', '.jpeg', '.webp'}:
+            valid += 1
+    if valid < 12:
+        raise ValueError(f'Chapter 2 computational figure outputs: expected at least 12 visible local images, found {valid}')
+
+
 def rendered():
     root = ROOT / '_build/html'
     issues = collections.Counter()
@@ -204,6 +248,7 @@ def rendered():
         if re.match(r'Chapter\d+/', name): check_narration(text, name)
         parser = Links(); parser.feed(text)
         if Path(name).with_suffix("").as_posix() == "Chapter01/units-and-measurement": check_chapter1_media(parser, p)
+        if Path(name).with_suffix("").as_posix() == "Chapter02/vectors": check_chapter2_outputs(p)
         for target in parser.targets:
             u = urlsplit(target)
             if u.scheme or u.netloc or u.path.startswith('/') or not u.path: continue

@@ -1,5 +1,13 @@
 # IntroPhysics revision history
 
+## v1.1.02.03.01 — Restore notebook figure outputs
+
+Remove the forced Agg backend from the book build after notebook execution reproduced missing PNG output. Gate deployment on at least twelve visible Chapter 2 computational images. Preserve instructional sources and dependency pins.
+
+## v1.1.02.03 — Vector algebra and products
+
+Clarify component matching, normalization, dot products and projections, cross-product magnitude and orientation, and torque conventions. Correct summation bounds and unit-vector identities. Preserve worked examples, code, outputs, figures and assignments.
+
 ## v1.1.02.02 — Coordinate systems and vector components
 
 Clarify signed components, nonnegative magnitude, inverse tangent quadrants and axis cases, polar basis directions and right-handed orientation. Establish computational visualization as verification and annotate-based plotting requirements for subsequent worked-example releases. Preserve existing code, outputs and deployment configuration.

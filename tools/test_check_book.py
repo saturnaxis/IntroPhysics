@@ -5,6 +5,20 @@ from pathlib import Path
 import check_book as c
 
 class Checks(unittest.TestCase):
+    def test_chapter2_output_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / 'vectors.html'
+            (page.parent / 'plot.png').write_bytes(b'fixture')
+            output = '<div class="cell_output docutils container"><img src="plot.png"></div>'
+            page.write_text(output * 12)
+            c.check_chapter2_outputs(page)
+            for bad in [output * 11 + '<img src="plot.png">',
+                        output * 11 + '<details>' + output + '</details>',
+                        output * 11 + output.replace('plot.png', 'missing.png')]:
+                page.write_text(bad)
+                with self.assertRaisesRegex(ValueError, 'found 11'):
+                    c.check_chapter2_outputs(page)
+
     def test_active_inventory(self):
         findings, chapters = c.inventory()
         self.assertEqual(len(chapters), 14)
