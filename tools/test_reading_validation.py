@@ -32,3 +32,19 @@ class ValidationTests(unittest.TestCase):
             report['publication_enabled'] = False; save()
             (root / '_build/html/Preamble/intro.html').write_text('<section class="etamu-reading-metadata"></section>')
             with self.assertRaises(ValueError): validate(root)
+
+    def test_workflow_branch_and_required_artifact(self):
+        workflow = yaml.safe_load((Path(__file__).resolve().parents[1] / '.github/workflows/reading-validation.yml').read_text())
+        triggers = workflow[True]  # PyYAML YAML 1.1 interprets unquoted on as true
+        self.assertEqual(triggers['push']['branches'], ['reading-metadata-validation'])
+        self.assertIn('workflow_dispatch', triggers)
+        job = workflow['jobs']['validate']
+        self.assertIn("github.ref_name == 'reading-metadata-validation'", job['if'])
+        self.assertEqual(workflow['permissions'], {'contents': 'read'})
+        steps = job['steps']
+        self.assertTrue(any('test -s _build/reading-parsed-audit.json' in step.get('run', '') for step in steps))
+        required = [step for step in steps if step.get('with', {}).get('if-no-files-found') == 'error']
+        self.assertEqual(len(required), 1)
+        self.assertEqual(required[0]['with']['path'], '_build/reading-parsed-audit.json')
+        self.assertEqual(required[0]['if'], 'always()')
+        self.assertFalse(any('deploy-pages' in step.get('uses', '') for step in steps))
