@@ -375,3 +375,21 @@ Executed coin and drone cells independently; numerical results unchanged. Coin P
 ## v1.1.04.07 — Compact dropdown hotfix
 
 Author reports all other v1.1.04.06 corrections fixed; collapsed warning still has empty space. Compared Chapter 2 Component Matching Rule and Chapter 1 checkpoint native dropdowns; migrated only cell 36 directive/options to native warning dropdown. Removed obsolete toggle-admonition overrides; retained display math CSS. All code cells and saved outputs unchanged. Chromium synthetic native details fixture passed closed header height, Enter/Space disclosure and expanded equation padding at 375/1200 px in light/dark states. Actual Sphinx rendering remains pending; Jupyter Book CLI unavailable. Source validation 14 chapters, 21 inherited candidates, zero new; 10 Python tests and three JS suites passed (6653 science assertions). No handoff.
+
+
+## v1.1.04 — Consolidated acceptance
+
+On 2026-12-22 the author explicitly confirmed all four targeted hosted checks for v1.1.04.07:
+
+- Collapsed Common Mistake box displays only the header row.
+- Expanded content displays correctly, including equations and normal spacing.
+- Warning styling, keyboard accessibility and both themes remain functional.
+- GitHub Actions passes all deployment gates.
+
+Earlier author feedback confirmed the other v1.1.04.06 corrections, including coin label placement, Plotly drone rendering and interaction, mobile fit and equation clearance. Earlier v1.1.04.05 checked criteria included mouse pointer diagrams, direction arc, equation rendering and scrolling, code scrolling and deployment gates. Acceptance is author-confirmed, not an independent hosted audit.
+
+Reconstructed consolidated v1.1.03 and overlaid cumulative v1.1.04.07. Seven changed files, 176 unchanged, no deletions; notebook metadata unchanged, 60 of 67 original cells unchanged, seven revised and one added. Consolidation changes only VERSION and three documentation files relative to v1.1.04.07; notebook, saved PNG/HTML outputs, CSS and permanent design principles preserved byte-for-byte. Source validation passed: 14 chapters, 21 inherited candidates, zero new; ten Python tests and three JS suites passed (6653 science assertions). No new notebook execution or rendered build during consolidation; previous local myst_nb and WebGL limitations remain. Consolidated deployment not independently checked. No official tag, GitHub Release or agentic handoff.
+
+## v1.1.04 — Design documentation maintenance (2026-12-22)
+
+Consolidated overlapping visualization and Python principles; documented native disclosure and equation clearance, cumulative deployment discipline, and synchronized the implementation guides, current handoff and development maps. Historical chapter audits, figure proposals and milestone narrative remain intact. VERSION remains 1.1.04; no instructional source, CSS, dependencies or deployment gates changed. Source validation: 14 active chapters, 21 inherited candidates, zero new; 10 Python tests and three JavaScript suites passed (6653 science assertions). Release metadata validated. No new rendered build or hosted audit required for this documentation-only change; prior author acceptance remains the evidence for instructional rendering. No agentic handoff.

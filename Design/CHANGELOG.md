@@ -1,5 +1,11 @@
 # IntroPhysics revision history
 
+## v1.1.04 — Consolidated mouse pointer, coins and drone
+
+Consolidate 1.1.04.01–07; record final author-confirmed hosted acceptance on 2026-12-22. Preserve accepted notebook, saved outputs, native warning dropdown, equation clearance CSS and Plotly integration byte-for-byte. Next: convoy, component addition, tug-of-war and 3D vector examples in 1.1.05. Minor release only; no milestone tag or GitHub Release.
+
+Documentation maintenance (2026-12-22): consolidate governing principles, synchronize implementation guides and current roadmap/handoff, preserve historical evidence; VERSION remains 1.1.04.
+
 ## v1.1.04.07 — Compact warning dropdown
 
 Replace toggle admonition with native Sphinx Design warning dropdown, following Chapter 2 Component Matching Rule. Remove obsolete toggle-specific CSS; retain equation clearance and all accepted figures. Author confirms other v1.1.04.06 corrections; compact disclosure acceptance pending.

@@ -54,3 +54,7 @@ For Chapter 1 tabbed SVGs use `etamu-figure-image` with a source-root path, alt 
 Use shared border-box sizing, symmetrical insets and visible focus rings. Center standalone activities within 960 px (800 px for comparison-heavy activities), cap desktop controls at 280 px, prioritize visualization at roughly 65/35, stack at 600 px, and retain 44 px coarse-pointer controls. Use a filled theme-aware Explore diamond. Resize embedded frames to content including borders, not viewport height. Test standalone and parent-container layouts independently; retain strict media gates.
 
 For a published notebook-generated static plot, use the supported MyST-NB cell image alt metadata when applicable, describing the quantities and main pattern; do not alter the original code or add duplicate figures merely to supply alt text. Link a photograph credit to the original publisher’s record when available and use that record’s stated attribution. Verify actual rendered alt text during acceptance.
+
+## Computational plots
+
+Distinguish textbook figures from executable verification outputs. Follow [PYTHON_STYLE_GUIDE.md](PYTHON_STYLE_GUIDE.md) for Matplotlib 2D and Plotly 3D conventions. Inspect actual rendered label spacing, axis proportions, and interactive camera controls where applicable; a saved HTML payload alone is not proof of a working 3D scene.

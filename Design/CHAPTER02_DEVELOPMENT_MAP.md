@@ -23,10 +23,12 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 
 ## Completed release: 1.1.02
 
+Historical source-pass status below; later example acceptance does not constitute full Chapter 2 acceptance.
+
 - 1.1.02.01: Scalars, vectors and displacement — source copy pass completed; rendered verification pending.
 - 1.1.02.02: Coordinate systems and components — source copy pass completed; rendered verification pending.
 - 1.1.02.03: Vector algebra and products — source copy pass completed; rendered verification pending.
-- 1.1.02.04: Reference material, assignments and regression checks — source copy pass complete; rendered verification pending. Next: 1.1.03.01 Ladybug example analytical review.
+- 1.1.02.04: Reference material, assignments and regression checks — source copy pass complete; rendered verification pending. The subsequent Ladybug review is complete (see below).
 
 ## Completed release: 1.1.03
 
@@ -35,17 +37,30 @@ Approved planning baseline: v1.1.01, based on accepted v1.1.00. Target: v1.2.00 
 - 1.1.03.03: Complete — Geometric construction reasoning, corrected estimates and visible executed three-panel verification.
 - 1.1.03.04: Complete — cumulative numerical, source and output audit; 12 PNG outputs regenerated in memory, revised plots inspected, endpoint and formatting checks passed. All six hosted acceptance checks author-confirmed on 2026-12-22; consolidated as 1.1.03.
 
-## Next release: 1.1.04
+## Completed release: 1.1.04
 
 - 1.1.04.01: Complete — Mouse pointer displacement and magnitude/direction pair — coordinate conventions, symbolic-first reasoning, numerical agreement and quadrant interpretation.
 - 1.1.04.02: Complete locally — both mouse pointer annotate diagrams executed and inspected; signed components, equal aspect and direction arc verified. Hosted acceptance deferred to cumulative 1.1.04.05.
 - 1.1.04.03: Complete locally — Coins near a well; corrected silver rounding, symbolic conversion, executed position and component diagram inspected.
 - 1.1.04.04: Complete locally — Drone takeoff symbolic-first reasoning, executed 3D quiver verification and display equation clearance CSS.
-- 1.1.04.05: Complete locally; hosted acceptance pending. Cumulative numerical, instructional and computational regression audit; cumulative changed-files ZIP relative to consolidated 1.1.03 for hosted acceptance before consolidation. Check equation tops, fractions and accents in dropdowns and main text, both themes and mobile horizontal scrolling.
+- 1.1.04.05: Complete; superseded by accepted corrective subreleases. Cumulative numerical, instructional and computational regression audit; cumulative changed-files ZIP relative to consolidated 1.1.03 for hosted acceptance before consolidation. Check equation tops, fractions and accents in dropdowns and main text, both themes and mobile horizontal scrolling.
 
-Retain equation-free Models, symbolic-first Math, contextual Conclusions, explanatory Verification, visible outputs and single-line Python formatting. Use Chapter 5 open arrows for individual 2D vectors; select appropriate 3D methods without implying that 2D annotate is a 3D plotting primitive. Preserve unrelated examples and assignments.
+- 1.1.04.06: Complete — coin labels, warning background and responsive Plotly drone; author confirmed all corrections except collapsed spacing.
+- 1.1.04.07: Complete — native warning dropdown; all four targeted hosted checks author-confirmed 2026-12-22. Consolidated as 1.1.04.
+
+Retain equation-free Models, symbolic-first Math, contextual Conclusions, explanatory Verification, visible outputs and single-line Python formatting. Use Chapter 5 open arrows for individual 2D vectors; use Plotly for 3D computational verification with explicit endpoints and proportional physical scaling. Preserve unrelated examples and assignments.
 
 For example releases, separate analytical reasoning, native verification, numerical accuracy and regression checks. For figure releases, separate donor/rights review, scientific design, asset generation and responsive/accessibility verification.
+
+## Next release: 1.1.05
+
+- 1.1.05.01: Military convoy direction — analytical and computational verification of antiparallel velocity and direction conventions.
+- 1.1.05.02: Component-wise vector addition — symbolic-first reasoning, numerical agreement and Matplotlib diagrams.
+- 1.1.05.03: Tug-of-war — force components, resultant and physical interpretation; executed 2D verification.
+- 1.1.05.04: 3D vector magnitude and military convoy unit vector — analytical and computational verification; Plotly where spatial visualization benefits instruction.
+- 1.1.05.05: Cumulative numerical, instructional, output and regression audit; cumulative changed-files ZIP relative to consolidated 1.1.04 for a single hosted update and author acceptance before consolidation.
+
+Intermediate subreleases are local development checkpoints; deploy the cumulative acceptance candidate unless an infrastructure or visual issue warrants earlier testing. Preserve accepted examples, dependencies and strict gates.
 
 ## Four core activities
 
@@ -62,16 +77,11 @@ Preserve Chapter 1, Preamble, other chapters, URLs and assignment scope. Validat
 
 ## Computational visualization acceptance
 
-Chapter 2 bridges mathematical vectors to Python-generated visual representations. Preserve existing code and outputs during 1.1.02. In 1.1.03–1.1.06 progressively explain plotting commands, use `ax.annotate()` for individual 2D vectors (explicit tail/head coordinates, Chapter 5 `arrowstyle="->"`, `lw=2`, optional `mutation_scale`, equal aspect, single-line calls and dictionaries without 80-column wrapping), demonstrate programmatic addition and verify executed numerical and graphical outputs. In 1.1.07–1.1.10 distinguish textbook figures from computational outputs. Interactives supplement rather than replace Python instruction. In 1.1.13–1.1.14 align homework verification with demonstrated plotting skills; in 1.1.15 check visible code and relevant outputs in rendered pages and Colab reproducibility before milestone acceptance.
+Chapter 2 bridges mathematical vectors to Python-generated visual representations. Preserve existing code and outputs during 1.1.02. In 1.1.03–1.1.06 progressively explain plotting commands, demonstrate programmatic addition and verify executed numerical and graphical outputs using the governing [Python style guide](PYTHON_STYLE_GUIDE.md), including Plotly for useful 3D verification. In 1.1.07–1.1.10 distinguish textbook figures from computational outputs. Interactives supplement rather than replace Python instruction. In 1.1.13–1.1.14 align homework verification with demonstrated plotting skills; in 1.1.15 check visible code and relevant outputs in rendered pages and Colab reproducibility before milestone acceptance.
 
 ## Deferred implementation inventory
 
-1.1.03–06: review all worked-example reasoning and numerical agreement, correct the previously identified class-time print label, replace individual `ax.arrow` plotting with Chapter 5-style `annotate`, explain endpoints and programmatic addition, execute and inspect figures, and apply single-line formatting. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.
+Remaining 1.1.05–06: review outstanding worked-example reasoning and numerical agreement, correct the previously identified class-time print label, replace individual `ax.arrow` plotting with Chapter 5-style `annotate`, explain endpoints and programmatic addition, execute and inspect figures, and apply single-line formatting. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.
 
-## 1.1.04.06 corrective acceptance candidate
 
-Author reported warning background/spacing, coin label overlap and undersized drone figure. Corrected source; cumulative deployment relative to 1.1.03. Recheck warning open/closed in both themes, coin labels, Plotly rotation/zoom/reset and responsive sizing, equation clearance and deployment gates before consolidation.
-
-## 1.1.04.07 compact dropdown acceptance candidate
-
-Author confirmed all other v1.1.04.06 corrections. Use native warning dropdown as in Component Matching Rule; only compact closed header, expanded content, keyboard/theme behavior and deployment need rechecking. Cumulative package relative to 1.1.03.
+The corrective 1.1.04.06–07 acceptance candidates are superseded by final author acceptance on 2026-12-22; see VERIFICATION.md for the historical evidence.

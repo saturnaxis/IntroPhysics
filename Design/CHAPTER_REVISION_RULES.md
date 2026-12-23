@@ -264,7 +264,7 @@ Output rules:
 
 Python rules:
 
-- Use NumPy and Matplotlib when useful; omit unnecessary imports.
+- Use NumPy when useful; prefer Matplotlib for 2D and Plotly for 3D where spatial inspection benefits instruction. Follow [PYTHON_STYLE_GUIDE.md](PYTHON_STYLE_GUIDE.md) for explicit endpoints, open arrows, physical scaling, single-line calls and dictionaries, and output checks. Omit unnecessary imports.
 - Prefer object-oriented plotting.
 - Do not use unnecessary plot titles.
 - Use concise inline comments.
@@ -507,6 +507,10 @@ Use shared border-box sizing, symmetrical insets and visible focus rings. Center
 
 Validate each activity HTML document and its declared local JavaScript and stylesheet dependencies, including shared files, for source existence, publication and byte identity. Open the actual activity and test initialized output, selection and reset in both embedded and standalone contexts. Check actual rendered cross-reference targets and native heading styling after fragment navigation. Use descriptive alternative text for notebook-generated static figures via MyST-NB image metadata where supported; provide direct Colab navigation rather than relying only on launch-menu availability. Record source checks, synthetic fixtures, actual local builds and hosted observations separately; require current deployment evidence and author acceptance at chapter milestones.
 
+## Disclosure and equation acceptance
+
+Use the native Sphinx Design warning dropdown convention demonstrated by Chapter 2 Common Mistake and Component Matching Rule. Check that closed disclosures occupy only the header, expanded content retains spacing, and keyboard focus and both themes work. Preserve display-equation vertical clearance and horizontal scrolling; inspect actual fractions, accents and delimiters in the rendered book. See [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md).
+
 ## Accepted reference implementation
 
-Use Chapter 1 at v1.1.00 as the reference for subsequent revisions. Historical audit pending notes are superseded by the final author acceptance record, not by a claim of independent hosted testing. Follow CHAPTER02_HANDOFF.md for the next bounded revision cycle.
+Use Chapter 1 at v1.1.00 as the reference for subsequent revisions. Historical audit pending notes are superseded by the final author acceptance record, not by a claim of independent hosted testing. Follow [CHAPTER02_HANDOFF.md](CHAPTER02_HANDOFF.md) and the current chapter development map for the next bounded revision cycle.

@@ -1,10 +1,10 @@
 # IntroPhysics | Revision protocol
 
-Keep each chapter in its current single notebook and preserve its URL. Use Sol 6.2 Instant for one bounded change per pass. Ask Billy for permission before any agentic handoff. Record checks and outstanding issues with each version.
+Keep each chapter in its current single notebook and preserve its URL. Use Instant only for one bounded change per pass. Ask Billy for permission before any agentic handoff. Record checks and outstanding issues with each version.
 
 ## Publication
 
-For each push to main, validate the book and deploy Pages directly from `_build/html` using the Pages artifact workflow. Never commit generated docs or build output. Every changelog entry must include a version, descriptive heading and short summary. Minor versions receive only a changed-files ZIP for upload, with paths relative to the repository root. Record deletions separately. Only accepted chapter milestones v1.X.00 receive official GitHub Releases, tags and a full-source package. X counts completed chapters. Check the exact deployed commit before tagging. Retry safely without duplicate tags or releases. After author acceptance and before publishing each milestone, update [DEVELOPMENT_NARRATIVE.md](DEVELOPMENT_NARRATIVE.md) with acceptance evidence, significant design choices, alternatives and lessons; reconcile the governing Design documents.
+For each push to main, validate the book and deploy Pages directly from `_build/html` using the Pages artifact workflow. Never commit generated docs or build output. Every changelog entry must include a version, descriptive heading and short summary. Minor versions receive only a changed-files ZIP for upload, with paths relative to the repository root. Record deletions separately. Normally deploy the cumulative acceptance candidate relative to the previous consolidated release rather than every intermediate checkpoint; see DESIGN_PRINCIPLES.md. Only accepted chapter milestones v1.X.00 receive official GitHub Releases, tags and a full-source package. X counts completed chapters. Check the exact deployed commit before tagging. Retry safely without duplicate tags or releases. After author acceptance and before publishing each milestone, update [DEVELOPMENT_NARRATIVE.md](DEVELOPMENT_NARRATIVE.md) with acceptance evidence, significant design choices, alternatives and lessons; reconcile the governing Design documents.
 
 ## Chapter 1 historical work queue
 
@@ -68,7 +68,7 @@ Each number below is the YY component of v1.0.YY.
 
 32.02 Diagnose the still-visible desktop search strip against the actual deployed HTML; correct the selector for modern sidebar state and remove the full empty header space. Recheck the new deployment and mobile/collapsed-sidebar fallback.
 
-Chapter 1 accepted by the author on 2026-12-22. v1.1.00 source milestone prepared; publication awaits successful deployment of the milestone commit. Earlier pending notes above are historical. Begin Chapter 2 at v1.1.01 using [CHAPTER02_HANDOFF.md](CHAPTER02_HANDOFF.md).
+Chapter 1 accepted by the author on 2026-12-22. v1.1.00 source milestone prepared; the author subsequently confirmed milestone recovery/publication. Earlier pending notes above are historical. Begin Chapter 2 at v1.1.01 using [CHAPTER02_HANDOFF.md](CHAPTER02_HANDOFF.md).
 
 ## Media conventions
 
@@ -90,4 +90,4 @@ Follow the canonical Explore template and interactive standards in CHAPTER_REVIS
 
 ## Chapter 2 approved work queue
 
-v1.1.01 planning complete. Follow [CHAPTER02_DEVELOPMENT_MAP.md](CHAPTER02_DEVELOPMENT_MAP.md) and [CHAPTER02_AUDIT.md](CHAPTER02_AUDIT.md). Next: v1.1.02.01. Target v1.2.00 only after author acceptance.
+v1.1.01 planning complete. Follow [CHAPTER02_DEVELOPMENT_MAP.md](CHAPTER02_DEVELOPMENT_MAP.md) and [CHAPTER02_AUDIT.md](CHAPTER02_AUDIT.md). Releases 1.1.02–1.1.04 complete; next: v1.1.05.01. Target v1.2.00 only after author acceptance.

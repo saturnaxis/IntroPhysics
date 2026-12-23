@@ -1,10 +1,10 @@
 # Chapter 2 — Vectors handoff
 
-Baseline: accepted v1.1.00. Start v1.1.01 using Instant only; ask explicit permission before agentic handoff. Preserve Chapter 1, Preamble, all other chapters and existing URLs. Work in `Chapter02/vectors.ipynb` (single notebook). Read DESIGN_PRINCIPLES.md, CHAPTER_REVISION_RULES.md, FIGURE_GUIDE.md, DEVELOPMENT_NARRATIVE.md, DEVELOPMENT_MAP.md and FigurePlans/02-vectors.md. The supplied figure plans are historical proposals, not approved replacements; reconcile against current source and permissions.
+Original baseline: accepted v1.1.00. Current accepted instructional baseline: consolidated v1.1.04. Resume at v1.1.05.01 using Instant only; ask explicit permission before agentic handoff. Preserve Chapter 1, Preamble, all other chapters and existing URLs. Work in `Chapter02/vectors.ipynb` (single notebook). Read DESIGN_PRINCIPLES.md, CHAPTER_REVISION_RULES.md, FIGURE_GUIDE.md, DEVELOPMENT_NARRATIVE.md, DEVELOPMENT_MAP.md and FigurePlans/02-vectors.md. The supplied figure plans are historical proposals, not approved replacements; reconcile against current source and permissions.
 
 ## Approved sequence (v1.1.01)
 
-The author approved the initial audit and development map. See [CHAPTER02_AUDIT.md](CHAPTER02_AUDIT.md) and [CHAPTER02_DEVELOPMENT_MAP.md](CHAPTER02_DEVELOPMENT_MAP.md) for the controlling Chapter 2 inventory and release sequence. Planning is complete; begin v1.1.02.01 with the conservative scalars, vectors and displacement pass. No instructional changes were made in v1.1.01.
+The author approved the initial audit and development map. See [CHAPTER02_AUDIT.md](CHAPTER02_AUDIT.md) and [CHAPTER02_DEVELOPMENT_MAP.md](CHAPTER02_DEVELOPMENT_MAP.md) for the controlling Chapter 2 inventory and release sequence. Planning and releases 1.1.02–1.1.04 are complete. The next bounded pass is military convoy direction, followed by component addition, tug-of-war and 3D magnitude/unit vectors. Preserve the accepted mouse pointer, coins, drone, Ladybug and geometric examples, CSS and Plotly outputs. See the current map for the cumulative deployment plan. No instructional changes were made in v1.1.01.
 
 ## Continuity
 
