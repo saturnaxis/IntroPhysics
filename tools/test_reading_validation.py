@@ -1,0 +1,34 @@
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
+import unittest
+import yaml
+from check_reading_validation import validate, KEYS
+
+
+class ValidationTests(unittest.TestCase):
+    def test_scope_and_fail_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            chapters = [f'Chapter{i:02}/chapter.ipynb' for i in range(1, 15)]
+            paths = chapters + ['Preamble/intro', 'home']
+            (root / '_toc.yml').write_text(yaml.safe_dump({'root': 'home', 'parts': [{'chapters': [{'file': p} for p in paths[:-1]]}]}))
+            for p in paths:
+                page = root / '_build/html' / Path(p).with_suffix('.html')
+                page.parent.mkdir(parents=True, exist_ok=True)
+                page.write_text('<p>100 words | 5 min read</p>' if p in chapters else '<p>Intro</p>')
+            report = {'publication_enabled': False, 'chapters': {p: {'comparison': {k: {'source': 1, 'parsed': 2, 'delta': 1} for k in KEYS}} for p in chapters}}
+            target = root / '_build/reading-parsed-audit.json'
+            def save(): target.write_text(json.dumps(report))
+            save()
+            with contextlib.redirect_stdout(io.StringIO()): validate(root)
+            report['chapters']['Preamble/intro'] = {}; save()
+            with self.assertRaises(ValueError): validate(root)
+            del report['chapters']['Preamble/intro']
+            report['publication_enabled'] = True; save()
+            with self.assertRaises(ValueError): validate(root)
+            report['publication_enabled'] = False; save()
+            (root / '_build/html/Preamble/intro.html').write_text('<section class="etamu-reading-metadata"></section>')
+            with self.assertRaises(ValueError): validate(root)

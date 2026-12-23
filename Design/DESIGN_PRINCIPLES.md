@@ -90,3 +90,7 @@ For 3D Plotly vectors, use filled triangular mesh or conical heads with exact ph
 ### Plotly readability refinement (v1.1.06.19)
 
 Use filled cones with restrained proportions (initial defaults: length 10% and base radius 3% of vector length), shared numeric fs and lw, long dashed components, white scene surfaces and subtle gray grids. Preserve exact endpoints and proportional physical axes; use camera and scene margins rather than distorting axes. Prefer uniform ambient lighting. Verify actual WebGL readability on the hosted page; HTML output alone is not visual acceptance. Matplotlib open arrows and engineering-pad styling remain unchanged.
+
+## Reading metadata — independent preparation
+
+See [READING_METADATA_GUIDE.md](READING_METADATA_GUIDE.md) for the approved 1.1.06.22–27 cycle and permanent classification rules. Independent pre-class reading is conventional college preparation; distinguish conceptual reading from example study. Preserve accepted instruction. Classification prototype complete; parsed validation pending before publication.

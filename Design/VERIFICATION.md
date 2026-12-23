@@ -576,3 +576,8 @@ Registered the reading metadata extension. The HTML build-finished hook inventor
 Local results: 27 Python tests (26 passed, one Docutils fixture skipped), 3 JS suites (6653 science assertions), 14 active chapters, 21 inherited candidates, zero new, 36 metadata browser fixtures passed. Full generated book unavailable (Sphinx/MyST/Docutils absent); no parsed count results claimed.
 
 Engineering-pad fixtures 12/12; equation spacing fixtures 8/8. Release heading corrected to satisfy existing version validator.
+
+
+## v1.1.06.25.01 — Non-deploying parsed validation
+
+Manual non-deploying validation workflow on non-main branches, Ubuntu 24.04/Python 3.11 and unchanged requirements. Exact commit provenance, full build, existing rendered gates, strict fourteen-chapter audit completeness and native metadata preservation; retain diagnostics even on failure. Differences require semantic review; publication remains disabled. Local: 28 Python tests (27 passed, one Docutils skip), three JS suites (6653 science assertions), source 14 chapters/21 inherited/0 new, browser fixtures 36 metadata/12 backgrounds/8 spacing passed. Hosted build not run; local Sphinx unavailable.

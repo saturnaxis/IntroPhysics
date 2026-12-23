@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.06.25.01 — Non-deploying parsed validation
+
+Manual non-deploying validation workflow on non-main branches, Ubuntu 24.04/Python 3.11 and unchanged requirements. Exact commit provenance, full build, existing rendered gates, strict fourteen-chapter audit completeness and native metadata preservation; retain diagnostics even on failure. Differences require semantic review; publication remains disabled. Local: 28 Python tests (27 passed, one Docutils skip), three JS suites (6653 science assertions), source 14 chapters/21 inherited/0 new, browser fixtures 36 metadata/12 backgrounds/8 spacing passed. Hosted build not run; local Sphinx unavailable.
+
 ## v1.1.06.25 — Audit-only build integration
 
 Registered the reading metadata extension. The HTML build-finished hook inventories the fourteen TOC chapters and writes `_build/reading-parsed-audit.json` with independent parsed/source count comparisons and diagnostics. Preamble and movie reviews are excluded. Native metadata remains intact; publication is disabled pending actual approved-dependency MyST/Sphinx validation and semantic review of discrepancies. No notebook, CSS, dependency or deployment workflow changes. v1.1.06.26 remains conditional on validation; no deployment authorized here.
