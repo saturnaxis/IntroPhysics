@@ -34,3 +34,8 @@ Author-approved figure plan supersedes earlier proposals; see FigurePlans/02-vec
 ## v1.1.07.03 — Campsite overlays
 
 Figures 2.5–2.6 now use the shared calibrated background, square 1 km grid, compass, labels and exact displacement arrows. Figure 2.5 traces two illustrative curved routes; Figure 2.6 shows A→C, C→D, D→B in three equal-scale panels. Reproduce with `python tools/generate_campsite_figures.py`. Original native labels and instructional prose retained; only image markup and credits changed. Local PNG previews inspected; hosted sizing and numbering pending cumulative acceptance. Next: 1.1.07.04 static vector vocabulary.
+
+
+## v1.1.07.04 — Static vector vocabulary
+
+v1.1.07.04 — Figure 2.4 static vocabulary: six equal-scale square-grid panels with exact reference A=(2,1), B=A, 1.5A, -1.5A, -A, (-1,2), and 0.5A. Parallel means same direction per chapter; negative is equal-magnitude antiparallel; categories overlap. Open arrowheads, directly labeled vectors and equations. Original IntroPhysics diagram with OpenStax instructional attribution. Preserve vector-relations-fig and all other figure labels; only figure markup/caption in notebook cell 12 changed. Reproduce with python tools/generate_vector_relations.py. Next .07.05 Colab Manim source; .05.01 author-rendered integration; .06 cumulative candidate; .07 hosted acceptance. Local PNG inspected; 42 Python tests (38 passed, four dependency skips), 3 JS suites/6653 science assertions, 14 active chapters/21 inherited candidates/0 new. Hosted rendering, numbering and recalculated estimates pending; no deployment or consolidation.
