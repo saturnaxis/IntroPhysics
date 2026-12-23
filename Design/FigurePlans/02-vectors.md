@@ -102,3 +102,8 @@ Reuse the construction in 4.11 for frame addition and the wrench in 10.20 and 12
 1. Resolve the linked donor first. “Reuse artwork” means the visual can carry over with a PHYS 2425 caption. “Adapt” calls for the specific change in the row. Preserve the original creator, source figure and any adaptation credit when moving an asset between books. Keep existing Intro Physics figure labels so later references resolve.
 2. Put the physical setup beside its model in the same orientation. Use a short caption to tell the reader what to compare. Check the smallest labels on a phone and a projected slide. Give arrows, curves and states direct labels or distinct line styles as well as color. Keep problem-defining figures visible before the solution is opened.
 3. Use a controllable animation with a labeled poster and a static sequence that conveys the prediction and outcome. Match its geometry, signs, units and example parameters to the notebook. Verify the predicted behavior above against the calculation, then check figure links, credits, poster and playback in the built book.
+
+
+## v1.1.07.03 — Campsite overlays
+
+Figures 2.5–2.6 now use the shared calibrated background, square 1 km grid, compass, labels and exact displacement arrows. Figure 2.5 traces two illustrative curved routes; Figure 2.6 shows A→C, C→D, D→B in three equal-scale panels. Reproduce with `python tools/generate_campsite_figures.py`. Original native labels and instructional prose retained; only image markup and credits changed. Local PNG previews inspected; hosted sizing and numbering pending cumulative acceptance. Next: 1.1.07.04 static vector vocabulary.

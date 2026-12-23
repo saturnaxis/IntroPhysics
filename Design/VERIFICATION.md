@@ -624,3 +624,9 @@ Local candidate verification: 38 Python tests, 34 passed and 4 Docutils-dependen
 Author-approved figure plan supersedes earlier proposals; see FigurePlans/02-vectors.md. Added original AI-generated watercolor/ink background and authoring-only calibration script. No notebook edits or rendered integration in this subrelease. See FigurePlans/02-campsite-calibration.md. Next .07.03 Matplotlib overlays; .07.04 vocabulary; .07.05 author-assisted Manim code and .05.01 integration; .07.06 cumulative candidate; .07.07 hosted acceptance. Preserve Figures 2.1–2.3, all accepted examples and outputs, reading metadata and build gates. No deployment or consolidation.
 
 Local .07.02 verification: calibration endpoint, leg length, closure and isotropic basis checks passed; source check 14 active chapters, 21 inherited candidates, zero new; Python 38 tests, 34 passed and four skipped; all three JS suites passed (6653 science assertions). No rendered build or browser check; artwork not yet integrated. Notebook and executable publication files unchanged from refreshed baseline.
+
+
+## v1.1.07.03 — Campsite overlays
+
+Figures 2.5–2.6 now use the shared calibrated background, square 1 km grid, compass, labels and exact displacement arrows. Figure 2.5 traces two illustrative curved routes; Figure 2.6 shows A→C, C→D, D→B in three equal-scale panels. Reproduce with `python tools/generate_campsite_figures.py`. Original native labels and instructional prose retained; only image markup and credits changed. Local PNG previews inspected; hosted sizing and numbering pending cumulative acceptance. Next: 1.1.07.04 static vector vocabulary.
+Local checks: 40 tests, 4 dependency skips; 3 JS suites, 6653 science assertions; 14 active chapters, 21 inherited candidates, zero new. No full book build.

@@ -450,3 +450,8 @@ Recorded the published Chapter 1 audit, editorial decisions and release sequence
 ## 1.1.06.13
 
 Restored field-style ladybug diagram and shared Matplotlib font/arrow controls across nine worked-example cells. Regenerated PNG outputs; numerical streams and all 50 endpoint pairs unchanged. Follow-up roadmap through 1.1.06.18; deployment deferred.
+
+
+## v1.1.07.03 — Campsite overlays
+
+Figures 2.5–2.6 now use the shared calibrated background, square 1 km grid, compass, labels and exact displacement arrows. Figure 2.5 traces two illustrative curved routes; Figure 2.6 shows A→C, C→D, D→B in three equal-scale panels. Reproduce with `python tools/generate_campsite_figures.py`. Original native labels and instructional prose retained; only image markup and credits changed. Local PNG previews inspected; hosted sizing and numbering pending cumulative acceptance. Next: 1.1.07.04 static vector vocabulary.
