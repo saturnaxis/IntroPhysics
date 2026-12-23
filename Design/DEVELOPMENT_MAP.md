@@ -90,7 +90,7 @@ Follow the canonical Explore template and interactive standards in CHAPTER_REVIS
 
 ## Chapter 2 approved work queue
 
-v1.1.01 planning complete. Follow [CHAPTER02_DEVELOPMENT_MAP.md](CHAPTER02_DEVELOPMENT_MAP.md) and [CHAPTER02_AUDIT.md](CHAPTER02_AUDIT.md). Releases 1.1.02–1.1.05 complete; final v1.1.05.08 hosted acceptance author-confirmed 2026-12-23. Next v1.1.06 dot product and wrench torque. Target v1.2.00 only after author acceptance.
+v1.1.01 planning complete. Follow [CHAPTER02_DEVELOPMENT_MAP.md](CHAPTER02_DEVELOPMENT_MAP.md) and [CHAPTER02_AUDIT.md](CHAPTER02_AUDIT.md). Releases 1.1.02–1.1.05 complete; final v1.1.05.08 hosted acceptance author-confirmed 2026-12-23. v1.1.06 worked examples complete and accepted; next separate reading metadata task before v1.1.07 figures. Target v1.2.00 only after author acceptance.
 
 ## Cross-book typography and activity stylesheet isolation (v1.1.05.06)
 
@@ -125,5 +125,6 @@ Implementation subreleases require available local checks, not hosted acceptance
 - 1.1.06.18: Hosted review: author accepted 10 of 12 criteria; filled Plotly arrow proportions and axis readability/controls remain outstanding.
 - 1.1.06.19: Local Plotly readability correction; incremental archive only.
 - 1.1.06.20: Targeted local regression audit passed; cumulative deployment candidate relative to 1.1.06.17 prepared. WebGL visual acceptance remains pending after author deployment.
-- 1.1.06.21: Final hosted Plotly acceptance; consolidate only after explicit author approval.
+- 1.1.06.21: Final hosted Plotly acceptance author-confirmed; successful deployment and consolidation explicitly authorized.
+- 1.1.06: Consolidated accepted worked-example source; historical pending statuses above are superseded. Author confirmed all twelve hosted criteria on 2026-12-23 (ten retained from v1.1.06.18; criteria 6–7 confirmed in v1.1.06.21), successful v1.1.06.20 GitHub Actions deployment and explicit consolidation authorization. Deployment success is author-confirmed, not independently matched to a public workflow run. Local WebGL remains unsupported in prior attempts; hosted author inspection resolves visual acceptance. This is worked-example acceptance, not full Chapter 2 milestone acceptance.
 - Purpose-based reading metadata remains a separate post-consolidation task before figure development.

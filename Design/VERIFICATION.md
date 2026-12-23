@@ -534,3 +534,23 @@ Author checklist accepted criteria 1–5 and 8–12 of the twelve-item 1.1.06.17
 ## v1.1.06.20 — Targeted deployment candidate
 
 Three Plotly cells independently executed in kernels and compared against 1.1.06.17: identical stdout, ten exact tips/tails, perpendicular cone bases, 10% length and 3% radius, 32 faces per mesh, unchanged non-arrow coordinates, proportional axes, orthographic camera, white surfaces, gray grids, shared styling and responsive configuration verified. Notebook schema and single-line AST checks pass; 68 other cells identical to deployed baseline. Saved notebook unchanged from 1.1.06.19. Source check: 14 chapters, 21 inherited candidates, zero new. Python 13 tests, three JS suites (6653 science assertions), background browser fixtures 12 and math spacing fixtures 8 passed. Local Chromium screenshots generated for all three; inspected drone screenshot explicitly reports WebGL unsupported, so visual rendering and actual controls remain unverified. No full build or rendered link audit. Exact archive overlay relative to deployed 1.1.06.17 verified; all files outside the ten-file patch unchanged. Ten prior hosted criteria retained; after deployment author must verify (6) filled arrowhead proportions and separation in all three plots and (7) axis readability, camera, mobile fit and rotation/zoom/reset. Verify deployment gates for the new candidate. No consolidation or handoff.
+
+
+## v1.1.06.21 and v1.1.06 — Final acceptance and consolidation
+
+Author confirmed all twelve hosted criteria on 2026-12-23 (ten retained from v1.1.06.18; criteria 6–7 confirmed in v1.1.06.21), successful v1.1.06.20 GitHub Actions deployment and explicit consolidation authorization. Deployment success is author-confirmed, not independently matched to a public workflow run. Local WebGL remains unsupported in prior attempts; hosted author inspection resolves visual acceptance. This is worked-example acceptance, not full Chapter 2 milestone acceptance.
+
+1. Successful v1.1.06.20 GitHub Actions deployment — author accepted.
+2. Ladybug football-field appearance — author accepted.
+3. Matplotlib readability — author accepted.
+4. Horizontal multi-panel layouts — author accepted.
+5. Label clearance and image enlargement — author accepted.
+6. Filled Plotly arrowhead appearance — author accepted.
+7. Plotly axis readability and controls — author accepted.
+8. Engineering-pad colors and borders — author accepted.
+9. Bold headers and neutral problem statements — author accepted.
+10. Dark mode and disclosure styling — author accepted.
+11. Numerical and physical correctness — author accepted.
+12. Earlier chapters, typography and interactives — author accepted.
+
+Consolidation reran source validation (14 chapters, 21 inherited candidates, zero new), 13 Python tests, three JS suites (6653 science assertions), 12 background and 8 math-spacing browser fixture cases; all passed. Full generated-book build and rendered link audit not rerun locally. Accepted notebook and CSS retained byte-for-byte.

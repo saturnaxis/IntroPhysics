@@ -67,7 +67,7 @@ Intermediate subreleases are local development checkpoints; deploy the cumulativ
 
 All eight subreleases and Design maintenance accepted as a cumulative release on 2026-12-23. Earlier pending statements above describe historical checkpoints, not current blockers.
 
-## Next release: 1.1.06
+## Completed release: 1.1.06
 
 - 1.1.06.01: Complete locally — Angle between forces; original data and static Python listing preserved, symbolic-first dot product and full-precision angle independently verified. Native executed verification deferred to 1.1.06.02.
 - 1.1.06.02: Complete locally — native executed NumPy and Plotly verification, true planar angle arc and saved outputs; browser rendering pending.
@@ -101,7 +101,7 @@ Chapter 2 bridges mathematical vectors to Python-generated visual representation
 
 ## Deferred implementation inventory
 
-1.1.06 local worked-example implementation and presentation audit complete; hosted acceptance and consolidation remain pending. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.
+1.1.06 worked-example implementation, hosted acceptance and consolidation complete. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.
 
 
 The corrective 1.1.04.06–07 acceptance candidates are superseded by final author acceptance on 2026-12-22; see VERIFICATION.md for the historical evidence.
@@ -117,5 +117,6 @@ The corrective 1.1.04.06–07 acceptance candidates are superseded by final auth
 - 1.1.06.18: Hosted review: author accepted 10 of 12 criteria; filled Plotly arrow proportions and axis readability/controls remain outstanding.
 - 1.1.06.19: Local Plotly readability correction; incremental archive only.
 - 1.1.06.20: Targeted local regression audit passed; cumulative deployment candidate relative to 1.1.06.17 prepared. WebGL visual acceptance remains pending after author deployment.
-- 1.1.06.21: Final hosted Plotly acceptance; consolidate only after explicit author approval.
+- 1.1.06.21: Final hosted Plotly acceptance author-confirmed; successful deployment and consolidation explicitly authorized.
+- 1.1.06: Consolidated accepted worked-example source; historical pending statuses above are superseded. Author confirmed all twelve hosted criteria on 2026-12-23 (ten retained from v1.1.06.18; criteria 6–7 confirmed in v1.1.06.21), successful v1.1.06.20 GitHub Actions deployment and explicit consolidation authorization. Deployment success is author-confirmed, not independently matched to a public workflow run. Local WebGL remains unsupported in prior attempts; hosted author inspection resolves visual acceptance. This is worked-example acceptance, not full Chapter 2 milestone acceptance.
 - Purpose-based reading metadata remains a separate post-consolidation task before figure development.

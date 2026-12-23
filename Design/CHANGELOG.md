@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.06 — Worked-example consolidation
+
+Complete all 13 Chapter 2 worked examples, including dot and cross products, computational verification, publication-oriented figures, compact horizontal panels, restrained filled Plotly heads and shared engineering-pad CSS. Author confirmed all twelve hosted criteria on 2026-12-23 (ten retained from v1.1.06.18; criteria 6–7 confirmed in v1.1.06.21), successful v1.1.06.20 GitHub Actions deployment and explicit consolidation authorization. Deployment success is author-confirmed, not independently matched to a public workflow run. Local WebGL remains unsupported in prior attempts; hosted author inspection resolves visual acceptance. This is worked-example acceptance, not full Chapter 2 milestone acceptance. No instructional or CSS changes during consolidation; cumulative archive relative to v1.1.05.
+
 ## v1.1.06.20 — Targeted Plotly deployment candidate
 
 Re-execute and audit three Plotly cells against deployed 1.1.06.17. Preserve notebook and CSS bytes from 1.1.06.19. Package cumulative update before hosted acceptance 1.1.06.21. No consolidation.
