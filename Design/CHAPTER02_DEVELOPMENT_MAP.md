@@ -80,7 +80,7 @@ All eight subreleases and Design maintenance accepted as a cumulative release on
 - 1.1.06.09: Completed neutral problem statements and permanent publication-oriented figure/code and background standards; CSS deferred to 1.1.06.10.
 - 1.1.06.10: Implemented scoped white light-mode worked-example and dropdown backgrounds, theme-aware dark equivalents and explicit-theme precedence. Existing borders, headers, spacing and problem blockquotes preserved. Source inventory and 12 synthetic browser configurations passed; hosted acceptance remains 1.1.06.12.
 - 1.1.06.11: Local cumulative audit complete; deployment ZIP relative to deployed 1.1.06.05 delivered for author deployment. Hosted acceptance pending.
-- 1.1.06.12: Hosted acceptance after author deployment; consolidate 1.1.06 only after explicit approval.
+- 1.1.06.12: Hosted review; superseded by follow-up roadmap below.
 
 ## Four core activities
 
@@ -105,3 +105,14 @@ Chapter 2 bridges mathematical vectors to Python-generated visual representation
 
 
 The corrective 1.1.04.06–07 acceptance candidates are superseded by final author acceptance on 2026-12-22; see VERIFICATION.md for the historical evidence.
+
+## Worked-example presentation follow-up (author review of 1.1.06.11)
+
+- 1.1.06.12: Author screenshots and feedback; acceptance not granted.
+- 1.1.06.13: Matplotlib shared font and arrow controls; ladybug field-style restoration.
+- 1.1.06.14: Implemented locally — horizontal multi-panel layouts, label clearance and 180 DPI saved images; hosted sizing and new-tab behavior pending.
+- 1.1.06.15: Implemented locally — filled conical Plotly meshes, exact endpoints, reduced ticks and revised camera/margins; hosted WebGL and clearance pending.
+- 1.1.06.16: Implemented locally — shared CSS classic engineering-pad palette (#FFF8CE body, #F0EFC7 header, #54834A border), header weight 800, no paper gridlines or textures, theme-aware dark mode. Preserve neutral problem blocks, code styling and border geometry. Supersedes white container and universal open-arrow rules; Matplotlib retains open heads. Textbook aesthetics are not student submission requirements.
+- 1.1.06.17: Local audit passed; cumulative deployment candidate relative to deployed 1.1.06.11 prepared. Author deployment precedes hosted acceptance.
+- 1.1.06.18: Hosted acceptance after deployment, then consolidation only with author approval.
+- Purpose-based reading metadata remains a separate post-consolidation task before figure development.

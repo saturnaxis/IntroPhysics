@@ -690,25 +690,67 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
   background: transparent;
 }
 
-/* Worked-example surfaces: explicit book theme wins over OS preference.
-   Change fill only; retain existing borders, headings and spacing. */
-.bd-content div.exercise.etamu-exercise,
-.bd-content details.sd-dropdown.etamu-dropdown,
+/* Worked-example surfaces: classic engineering pad; explicit theme wins. */
+.bd-content {
+  --example-paper: #FFF8CE;
+  --example-header: #F0EFC7;
+  --example-border: #54834A;
+  --example-icon: #45653A;
+  --example-heading-text: #151515;
+  --example-quote: #F1F2F3;
+  --example-quote-text: #222;
+  --example-hover: #E5E6B5;
+}
+html[data-theme="dark"] .bd-content {
+  --example-paper: #292B23;
+  --example-header: #353D2C;
+  --example-border: #91B781;
+  --example-icon: #B7D5A5;
+  --example-heading-text: #F5F5E9;
+  --example-quote: #303236;
+  --example-quote-text: #F0F0F0;
+  --example-hover: #414B36;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content {
+    --example-paper: #292B23;
+    --example-header: #353D2C;
+    --example-border: #91B781;
+    --example-icon: #B7D5A5;
+    --example-heading-text: #F5F5E9;
+    --example-quote: #303236;
+    --example-quote-text: #F0F0F0;
+    --example-hover: #414B36;
+  }
+}
+.bd-content :is(div.exercise.etamu-exercise, details.sd-dropdown.etamu-dropdown),
 .bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
-  background-color: #fff !important;
+  background-color: var(--example-paper) !important;
+}
+.bd-content :is(div.exercise.etamu-exercise, details.sd-dropdown.etamu-dropdown) {
+  border-color: var(--example-border) !important;
 }
 .bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
   color: inherit !important;
 }
-html[data-theme="dark"] .bd-content div.exercise.etamu-exercise,
-html[data-theme="dark"] .bd-content details.sd-dropdown.etamu-dropdown,
-html[data-theme="dark"] .bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
-  background-color: var(--pst-color-background, #1e1e1e) !important;
+.bd-content div.exercise.etamu-exercise > .admonition-title,
+.bd-content details.sd-dropdown.etamu-dropdown > summary.sd-summary-title {
+  background-color: var(--example-header) !important;
+  color: var(--example-heading-text) !important;
+  font-weight: 800 !important;
 }
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content div.exercise.etamu-exercise,
-  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content details.sd-dropdown.etamu-dropdown,
-  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
-    background-color: var(--pst-color-background, #1e1e1e) !important;
-  }
+.bd-content details.sd-dropdown.etamu-dropdown > summary.sd-summary-title:hover {
+  background-color: var(--example-hover) !important;
+}
+.bd-content div.exercise.etamu-exercise > .admonition-title::before,
+.bd-content div.exercise.etamu-exercise > .admonition-title::after,
+.bd-content details.sd-dropdown.etamu-dropdown > summary.sd-summary-title :is(.sd-summary-state-marker, .sd-octicon) {
+  color: var(--example-icon) !important;
+}
+.bd-content details.sd-dropdown.etamu-dropdown > summary.sd-summary-title .sd-summary-text {
+  color: var(--example-heading-text) !important;
+}
+.bd-content div.exercise.etamu-exercise blockquote {
+  background-color: var(--example-quote);
+  color: var(--example-quote-text);
 }

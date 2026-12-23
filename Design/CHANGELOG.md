@@ -1,5 +1,22 @@
 # IntroPhysics revision history
 
+## v1.1.06.17 — Cumulative presentation deployment candidate
+
+Audit all 13 worked examples and package the four corrective subreleases relative to deployed 1.1.06.11. Preserve numerical results, physical endpoints and accepted analytical content. Hosted acceptance remains 1.1.06.18; no consolidation.
+
+## v1.1.06.16 — Classic engineering-pad styling
+
+Apply approved shared CSS palette and extra-bold headers, preserve border geometry and neutral problem surfaces, add theme-aware dark equivalents and update governing standards. Cumulative deployment 1.1.06.17; hosted acceptance 1.1.06.18.
+
+## v1.1.06.15 — Filled Plotly arrowheads
+
+Replace three Plotly open-arrow helpers with filled conical meshes; preserve numerical results and physical tips. Adjust camera, ticks and margins; update Verification prose and governing standards. Cumulative deployment 1.1.06.17; hosted acceptance 1.1.06.18.
+
+
+## v1.1.06.14 — Horizontal comparison figures
+
+Restore single-row layouts for geometric construction, component addition, tug-of-war and wrench torque; adjust label offsets and tick density, save at 180 DPI and update Verification panel order. Cumulative deployment 1.1.06.17; hosted acceptance 1.1.06.18.
+
 ## v1.1.06.11 — Cumulative presentation deployment candidate
 
 Revalidate all 13 worked examples and cumulative presentation corrections. Deliver ZIP relative to deployed 1.1.06.05 before hosted acceptance in 1.1.06.12; no consolidation.
@@ -357,3 +374,8 @@ Builds the book in GitHub Actions and deploys `_build/html` directly to Pages. A
 ## v1.0.01 — Audit and development baseline
 
 Recorded the published Chapter 1 audit, editorial decisions and release sequence. Source edits and automation were pending.
+
+
+## 1.1.06.13
+
+Restored field-style ladybug diagram and shared Matplotlib font/arrow controls across nine worked-example cells. Regenerated PNG outputs; numerical streams and all 50 endpoint pairs unchanged. Follow-up roadmap through 1.1.06.18; deployment deferred.

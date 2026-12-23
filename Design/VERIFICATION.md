@@ -1,5 +1,14 @@
 # Verification
 
+## v1.1.06.16 — Classic engineering-pad styling
+
+CSS-only presentation change; notebooks and outputs untouched. Source inventory: Preamble 0 examples/0 solution dropdowns, Chapter 1 4/4, Chapter 2 13/4. Synthetic Chromium: 12 theme/OS/viewport cases passed, including keyboard disclosure, palette, header weight, border geometry and unrelated containers. Source audit 14 chapters, 21 inherited candidates, zero new; 13 Python tests and three JS suites passed (6653 science assertions). Full generated-page build, hosted contrast and appearance pending. No deployment or consolidation.
+
+## v1.1.06.15 — Filled Plotly arrowheads
+
+Three isolated cells executed and saved HTML outputs retained. Exact numerical streams, ten vector tails/tips, perpendicular circular bases, 32 mesh faces per arrow and unchanged non-arrow coordinate arrays verified. Single-line AST checks passed; 65 of 71 notebook cells unchanged. Source audit: 14 chapters, 21 inherited candidates, zero new. 13 Python tests and three JS suites (6653 science assertions) passed. Local Chromium WebGL readiness wait timed out; visual rendering, axis clearance, interaction and mobile fit not confirmed. Full build and rendered links pending. No deployment or consolidation.
+
+
 ## v1.0.04 — Disable course narration
 
 Removed 62 standalone narration cells across 11 notebooks; all 14 active notebooks inspected. Chapters 11–13 already had no narration. All retained cells and notebook metadata preserved as JSON objects. Removed 62 narration-only diagnostic entries; 18 distinct legacy entries remain. Shared player files are inert stubs and explicit configuration entries removed. Narration assets are not deleted. Source and rendered narration guards added. Hosted build and browser network checks remain pending; v1.0.03 hosted deployment not independently confirmed.
@@ -504,3 +513,16 @@ Source inventory: Chapter 1 has four tagged exercises and four solution dropdown
 ## v1.1.06.11 — Cumulative presentation candidate
 
 All 13 examples passed five-section, neutral question and single-line AST checks. Sequential in-memory execution of 23 cells with temporary glue substitute (myst_nb unavailable) succeeded; 18 PNG outputs inspected via contact sheet. Independent before/after execution against deployed 1.1.06.05 confirmed identical numerical streams, 50 Matplotlib arrow endpoints, all three Plotly trace coordinates, 9 px arrows, 660 px height, 65 px left margin and proportional axes; nine worked-example Matplotlib figures title-free. Notebook schema validated. Source checks: 14 chapters, 21 inherited candidates, zero new; 13 Python tests and three JS suites passed (6653 science assertions); 12 background and eight math-spacing synthetic Chromium cases passed. Math-spacing first attempt timed out, retry passed. No notebook or CSS changes in this audit. Exact archive overlay continuity verified against consolidated 1.1.05 and deployed 1.1.06.05; no deletions. Full JupyterBook build, rendered links, revised WebGL rendering, actual hosted axis clearance and mobile sizing not verified locally. Author deploys candidate before 1.1.06.12 acceptance; consolidation requires explicit approval.
+
+
+## 1.1.06.13
+
+Executed nine revised Matplotlib cells independently using Agg and inspected a contact sheet of actual PNG outputs. All 50 annotation endpoint pairs and numerical streams match 1.1.06.11. Notebook schema, unchanged other cells, single-line calls/dictionaries and title-free axes verified. Field bands are a new visual interpretation of the earlier 10 cm tick and vertical endpoint-label layout. Multi-panel label clearance and hosted sizing remain pending. No hosted acceptance.
+
+## v1.1.06.14 — Horizontal comparison figures
+
+Four revised cells executed independently using Agg with 12 pt base font. All 30 arrow endpoint pairs and numerical streams identical to 1.1.06.13; equal Cartesian scaling, title-free axes, single-line calls/dictionaries and notebook schema verified. Actual four PNGs inspected, including a second label-offset pass for the vector constructions. Four Verification cells updated for left-to-right reading; other 63 cells unchanged. 180 DPI output supports enlargement; actual hosted sizing and new-tab behavior not tested. Source check: 14 chapters, 21 inherited candidates, zero new; 13 Python tests and three JS suites passed (6653 science assertions). Full build and rendered links pending. No CSS, dependency or workflow changes.
+
+## v1.1.06.17 — Cumulative local acceptance candidate
+
+All 13 worked examples passed five-section, neutral question and single-line AST checks. Problem through Conclusion exactly match deployed 1.1.06.11. Sequential execution of 23 code cells succeeded with a temporary in-memory myst_nb.glue substitute; repository dependencies and code unchanged. Contact sheet of 18 actual PNG outputs inspected. Independent execution against 1.1.06.11 confirms identical numerical stdout for all 13 examples, 50 exact Matplotlib endpoint pairs, 10 filled Plotly mesh tips and tails, perpendicular bases, unchanged non-arrow coordinates and proportional axes. Four horizontal comparison figures, ladybug field bands and shared styling retained. Notebook schema passes. Synthetic Chromium background tests 12/12 and equation spacing 8/8 passed; source validator 14 chapters, 21 inherited candidates, zero new; 13 Python tests and three JS suites passed (6653 science assertions). Local Plotly browser attempt timed out; actual WebGL appearance, axis clearance, mobile readability and controls remain unverified. Full JupyterBook build and rendered links not checked. Exact archive overlay continuity checked from consolidated 1.1.05 through 1.1.06.11 and 1.1.06.16; no deletions. Author deploys candidate before hosted acceptance 1.1.06.18. No consolidation or handoff.
