@@ -1,0 +1,39 @@
+# Reading metadata
+
+Independent reading before class is conventional university preparation. Reading, classroom instruction, worked-example study and independent problem solving are complementary activities, not a flipped-classroom designation.
+
+## Classification contract
+
+Count conceptual prose, definitions, derivation explanations, formal captions and common-mistake explanations separately from worked-example problem and solution prose (including Verification prose). Exclude checkpoints and answers, assignments, reference sections, code, saved outputs and multimedia from both reading estimates. Count exercise directives, not heading spelling. Count prose words only; code lines, output records and media blocks are separate inventory units. Mathematical expressions are not prose words; no equation-time penalty is established. Do not count build-date or word-count substitutions. Supplemental Review is classified as reference pending author review.
+
+## Implementation status
+
+v1.1.06.22 provides an offline source classifier in `_ext/etamu_reading_metadata.py`, suitable for invocation during a future build step, not yet registered as a Sphinx extension. Run `python _ext/etamu_reading_metadata.py` for the fourteen TOC-selected chapters. The checked-in `reading-classification-audit.json` contains provisional counts and cell-index diagnostics. Nested MyST fences are handled by a source stack; legacy implicit closures are flagged, not silently treated as valid MyST. This is not a parsed MyST doctree audit. Sphinx, Docutils and MyST Parser are unavailable locally; compare against parsed nodes before publishing estimates. Source heuristics can misclassify legacy prose, HTML, math and multimedia wrappers; media block counts include nested containers and are not unique activity counts. No notebook edits are authorized to repair these issues in this pass.
+
+## Approved bounded roadmap
+
+- 1.1.06.22: classification prototype and inventory.
+- 1.1.06.23: parsed-structure validation, estimation and chapter revision dates; provisional rates 150/120 words per minute, upward five-minute rounding.
+- 1.1.06.24: responsive accessible metadata presentation.
+- 1.1.06.25: all fourteen chapter integration and preservation audit.
+- 1.1.06.26: cumulative deployment candidate relative to consolidated 1.1.06.
+- 1.1.06.27: hosted acceptance after deployment.
+- Refresh consolidated baseline after acceptance, then resume 1.1.07 figure development.
+
+Do not replace native metadata or register a build hook until integration is verified. Preserve strict deployment gates and accepted content.
+
+## v1.1.06.23 estimation contract
+
+Use `estimate_minutes` with configurable conceptual/example rates (150/120 defaults), upward rounding to five minutes, zero for zero words. Invalid rates and dates fail explicitly. Run `python _ext/etamu_reading_metadata.py --conceptual-rate 150 --example-rate 120 --increment 5`. The JSON inventory includes estimates and nullable revision dates. The explicit `chapter-revision-dates.json` registry uses TOC-relative paths and ISO dates; update only on verified chapter source revision, not rebuilds or shared styling changes. Chapter 2 has an author-confirmed December 23, 2026 revision; other dates remain unknown rather than inferred from ZIP timestamps or build time. Omit unknown dates in future UI.
+
+Nested exercise directives inherit excluded parent categories rather than overriding them. The fourteen existing prose counts are unchanged. The 21 legacy diagnostics comprise 20 implicit code closures (Chapter 4 and Chapter 10) and one implicit directive closure (Chapter 5). `reading-legacy-fence-audit.json` records CommonMark token spans from the flagged cells. CommonMark treats outer directive fences as opaque; this evidence cannot establish MyST rendering validity. Approved MyST Parser 3.0.1, Sphinx and Docutils are unavailable; installation attempt failed. Full parsed-document comparison remains required before publication. No dependency changes or build hook registration.
+
+
+## v1.1.06.24 — Responsive reading metadata
+
+Responsive inert HTML renderer using approved estimates, scoped neutral theme-aware CSS, decorative hidden SVG icons, two-column desktop and stacked narrow layouts, zero-example handling and optional semantic revision date. Existing chapter metadata and build hooks unchanged. 24 Python tests, 36 reading component browser fixtures, 12 example background and 8 equation spacing fixtures passed. Full parsed MyST validation remains a publication gate; no generated-page or hosted acceptance. Next: 1.1.06.25 integration; cumulative deployment 1.1.06.26.
+
+
+### v1.1.06.25 — Audit-only build integration
+
+Registered the reading metadata extension. The HTML build-finished hook inventories the fourteen TOC chapters and writes `_build/reading-parsed-audit.json` with independent parsed/source count comparisons and diagnostics. Preamble and movie reviews are excluded. Native metadata remains intact; publication is disabled pending actual approved-dependency MyST/Sphinx validation and semantic review of discrepancies. No notebook, CSS, dependency or deployment workflow changes. v1.1.06.26 remains conditional on validation; no deployment authorized here.

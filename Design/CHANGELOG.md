@@ -1,5 +1,22 @@
 # IntroPhysics revision history
 
+## v1.1.06.25 — Audit-only build integration
+
+Registered the reading metadata extension. The HTML build-finished hook inventories the fourteen TOC chapters and writes `_build/reading-parsed-audit.json` with independent parsed/source count comparisons and diagnostics. Preamble and movie reviews are excluded. Native metadata remains intact; publication is disabled pending actual approved-dependency MyST/Sphinx validation and semantic review of discrepancies. No notebook, CSS, dependency or deployment workflow changes. v1.1.06.26 remains conditional on validation; no deployment authorized here.
+
+
+## v1.1.06.24 — Responsive reading metadata
+
+Responsive inert HTML renderer using approved estimates, scoped neutral theme-aware CSS, decorative hidden SVG icons, two-column desktop and stacked narrow layouts, zero-example handling and optional semantic revision date. Existing chapter metadata and build hooks unchanged. 24 Python tests, 36 reading component browser fixtures, 12 example background and 8 equation spacing fixtures passed. Full parsed MyST validation remains a publication gate; no generated-page or hosted acceptance. Next: 1.1.06.25 integration; cumulative deployment 1.1.06.26.
+
+## v1.1.06.23 — Reading estimates and revision dates
+
+Implement configurable 150/120 words per minute estimates, upward five-minute rounding, explicit chapter revision registry and nested exclusion fix. Audit fourteen chapters and inspect 21 legacy diagnostics with CommonMark tokens; full MyST validation remains blocked by unavailable approved dependencies. No rendered metadata or notebook changes.
+
+## v1.1.06.22 — Reading classification prototype
+
+Approve separate reading metadata roadmap; inventory fourteen active chapters with nested source classification and legacy diagnostics. No rendered metadata or build configuration changes. Parsed MyST validation deferred.
+
 ## v1.1.06 — Worked-example consolidation
 
 Complete all 13 Chapter 2 worked examples, including dot and cross products, computational verification, publication-oriented figures, compact horizontal panels, restrained filled Plotly heads and shared engineering-pad CSS. Author confirmed all twelve hosted criteria on 2026-12-23 (ten retained from v1.1.06.18; criteria 6–7 confirmed in v1.1.06.21), successful v1.1.06.20 GitHub Actions deployment and explicit consolidation authorization. Deployment success is author-confirmed, not independently matched to a public workflow run. Local WebGL remains unsupported in prior attempts; hosted author inspection resolves visual acceptance. This is worked-example acceptance, not full Chapter 2 milestone acceptance. No instructional or CSS changes during consolidation; cumulative archive relative to v1.1.05.

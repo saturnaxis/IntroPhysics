@@ -128,3 +128,19 @@ Implementation subreleases require available local checks, not hosted acceptance
 - 1.1.06.21: Final hosted Plotly acceptance author-confirmed; successful deployment and consolidation explicitly authorized.
 - 1.1.06: Consolidated accepted worked-example source; historical pending statuses above are superseded. Author confirmed all twelve hosted criteria on 2026-12-23 (ten retained from v1.1.06.18; criteria 6–7 confirmed in v1.1.06.21), successful v1.1.06.20 GitHub Actions deployment and explicit consolidation authorization. Deployment success is author-confirmed, not independently matched to a public workflow run. Local WebGL remains unsupported in prior attempts; hosted author inspection resolves visual acceptance. This is worked-example acceptance, not full Chapter 2 milestone acceptance.
 - Purpose-based reading metadata remains a separate post-consolidation task before figure development.
+
+## Reading metadata — independent preparation
+
+See [READING_METADATA_GUIDE.md](READING_METADATA_GUIDE.md) for the approved 1.1.06.22–27 cycle and permanent classification rules. Independent pre-class reading is conventional college preparation; distinguish conceptual reading from example study. Preserve accepted instruction. Classification prototype complete; parsed validation pending before publication.
+
+- 1.1.06.23: Estimation and revision-date engine implemented; fourteen provisional estimates audited. Full MyST/Sphinx parsed validation remains a gate before publication; next 1.1.06.24 presentation prototype only, then integration 1.1.06.25 and deployment candidate 1.1.06.26.
+
+
+## v1.1.06.24 — Responsive reading metadata
+
+Responsive inert HTML renderer using approved estimates, scoped neutral theme-aware CSS, decorative hidden SVG icons, two-column desktop and stacked narrow layouts, zero-example handling and optional semantic revision date. Existing chapter metadata and build hooks unchanged. 24 Python tests, 36 reading component browser fixtures, 12 example background and 8 equation spacing fixtures passed. Full parsed MyST validation remains a publication gate; no generated-page or hosted acceptance. Next: 1.1.06.25 integration; cumulative deployment 1.1.06.26.
+
+
+### v1.1.06.25 — Audit-only build integration
+
+Registered the reading metadata extension. The HTML build-finished hook inventories the fourteen TOC chapters and writes `_build/reading-parsed-audit.json` with independent parsed/source count comparisons and diagnostics. Preamble and movie reviews are excluded. Native metadata remains intact; publication is disabled pending actual approved-dependency MyST/Sphinx validation and semantic review of discrepancies. No notebook, CSS, dependency or deployment workflow changes. v1.1.06.26 remains conditional on validation; no deployment authorized here.

@@ -554,3 +554,25 @@ Author confirmed all twelve hosted criteria on 2026-12-23 (ten retained from v1.
 12. Earlier chapters, typography and interactives — author accepted.
 
 Consolidation reran source validation (14 chapters, 21 inherited candidates, zero new), 13 Python tests, three JS suites (6653 science assertions), 12 background and 8 math-spacing browser fixture cases; all passed. Full generated-book build and rendered link audit not rerun locally. Accepted notebook and CSS retained byte-for-byte.
+
+## v1.1.06.22
+
+Four classifier tests and 17 total Python tests passed; three JavaScript suites passed (including 6653 science assertions). Source validation: 14 active chapters, 21 inherited candidates, zero new. Source inventory flags 21 legacy closure diagnostics across Chapters 4, 5 and 10. Parsed MyST/Sphinx and rendered validation not run (dependencies unavailable). No notebook, CSS, dependency or workflow changes. Counts provisional; no deployment or acceptance requested.
+
+## v1.1.06.23 — Reading estimates and revision dates
+
+Fourteen chapter inventories regenerated; prose counts unchanged, 21 legacy diagnostics retained and inspected with CommonMark token spans. 21 Python tests passed (four new), three JS suites passed including 6653 science assertions; source validation 14 chapters, 21 inherited candidates, zero new. No MyST/Sphinx/Docutils available; pinned MyST installation failed. CommonMark is not equivalent to parsed MyST. No rendered build or link validation. Explicit Chapter 2 revision date only; 13 unknown dates remain null. No notebook, CSS, dependency, configuration or workflow edits. Deployment deferred to 1.1.06.26.
+
+
+## v1.1.06.24 — Responsive reading metadata
+
+Responsive inert HTML renderer using approved estimates, scoped neutral theme-aware CSS, decorative hidden SVG icons, two-column desktop and stacked narrow layouts, zero-example handling and optional semantic revision date. Existing chapter metadata and build hooks unchanged. 24 Python tests, 36 reading component browser fixtures, 12 example background and 8 equation spacing fixtures passed. Full parsed MyST validation remains a publication gate; no generated-page or hosted acceptance. Next: 1.1.06.25 integration; cumulative deployment 1.1.06.26.
+
+
+### v1.1.06.25 — Audit-only build integration
+
+Registered the reading metadata extension. The HTML build-finished hook inventories the fourteen TOC chapters and writes `_build/reading-parsed-audit.json` with independent parsed/source count comparisons and diagnostics. Preamble and movie reviews are excluded. Native metadata remains intact; publication is disabled pending actual approved-dependency MyST/Sphinx validation and semantic review of discrepancies. No notebook, CSS, dependency or deployment workflow changes. v1.1.06.26 remains conditional on validation; no deployment authorized here.
+
+Local results: 27 Python tests (26 passed, one Docutils fixture skipped), 3 JS suites (6653 science assertions), 14 active chapters, 21 inherited candidates, zero new, 36 metadata browser fixtures passed. Full generated book unavailable (Sphinx/MyST/Docutils absent); no parsed count results claimed.
+
+Engineering-pad fixtures 12/12; equation spacing fixtures 8/8. Release heading corrected to satisfy existing version validator.
