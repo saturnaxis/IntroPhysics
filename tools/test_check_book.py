@@ -31,7 +31,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(outer['overflow-y'], 'hidden')
         self.assertEqual(outer['max-width'], '100%')
         margin = rules[('.bd-content mjx-container[jax][display="true"]', '.bd-content .MathJax_Display')]
-        self.assertEqual(margin, {'margin-block': '0.6em'})
+        self.assertEqual(margin, {'margin-block': '0.3em'})
         inner = rules[('.bd-content div.math mjx-container[display="true"]', '.bd-content div.math .MathJax_Display')]
         self.assertEqual(inner, {'max-width': 'none', 'padding-block': '0', 'overflow': 'visible'})
 

@@ -52,7 +52,7 @@ Retain equation-free Models, symbolic-first Math, contextual Conclusions, explan
 
 For example releases, separate analytical reasoning, native verification, numerical accuracy and regression checks. For figure releases, separate donor/rights review, scientific design, asset generation and responsive/accessibility verification.
 
-## Next release: 1.1.05
+## Completed release: 1.1.05
 
 - 1.1.05.01: Complete locally — Military convoy direction; symbolic antiparallel velocity, quadrant III, equal-speed illustration, executed horizontal projection and numerical verification.
 - 1.1.05.02: Complete locally — component-wise vector addition; corrected rounding, signed components, three executed tail-to-head panels and supplementary magnitude/direction checks.
@@ -60,9 +60,20 @@ For example releases, separate analytical reasoning, native verification, numeri
 - 1.1.05.04: Complete locally — 3D magnitude and convoy unit vector; exact normalization, executed native numerical cells and dimensionless Plotly direction diagram. Hosted 3D rendering pending.
 - 1.1.05.05: Local cumulative audit complete; corrected force label and outer exercise fences. Superseded for deployment by 1.1.05.06.
 - 1.1.05.06: Correct global activity CSS leakage; preserve all v1.1.05.05 notebook outputs and restore native CollegePhysics typography via opt-in selector scope. Cumulative archive relative to original consolidated 1.1.04 includes all nine Design maintenance documents. Source/JS gates pass; local browser runtime unavailable. Live browser check in v1.1.05.07 confirms 16 px reading text restored on the deployed Chapter 2 page; remaining typography/activity and original example acceptance pending. Superseded for deployment by v1.1.05.07.
-- 1.1.05.07: Compare live display spacing with CollegePhysics; reduce excess margins and redundant nested padding while preserving ink clearance and scroll ownership. Cumulative acceptance candidate (including all earlier v1.1.05 work and Design maintenance). Deploy once, complete the hosted checklist in VERIFICATION.md, then consolidate only upon author approval.
+- 1.1.05.07: Compare live display spacing with CollegePhysics; reduce excess margins and redundant nested padding while preserving ink clearance and scroll ownership. Superseded for deployment by v1.1.05.08.
+- 1.1.05.08: Reduce display margins to 0.3em following screenshot review; preserve clearance and blockquote styling. Final hosted acceptance author-confirmed 2026-12-23; consolidated as 1.1.05.
 
 Intermediate subreleases are local development checkpoints; deploy the cumulative acceptance candidate unless an infrastructure or visual issue warrants earlier testing. Preserve accepted examples, dependencies and strict gates.
+
+All eight subreleases and Design maintenance accepted as a cumulative release on 2026-12-23. Earlier pending statements above describe historical checkpoints, not current blockers.
+
+## Next release: 1.1.06
+
+- 1.1.06.01: Complete locally — Angle between forces; original data and static Python listing preserved, symbolic-first dot product and full-precision angle independently verified. Native executed verification deferred to 1.1.06.02.
+- 1.1.06.02: Complete locally — native executed NumPy and Plotly verification, true planar angle arc and saved outputs; browser rendering pending.
+- 1.1.06.03: Complete locally — Wrench torque; symbolic geometric and Cartesian cross product, perpendicular lever arm, orientation and units; corrected rounding and independent numerical agreement. Existing executed cell preserved.
+- 1.1.06.04: Complete locally — executed wrench torque cross products and two equal-scale Matplotlib panels; numerical and geometric checks and saved outputs. Hosted acceptance pending.
+- 1.1.06.05: Audit all 13 worked examples, address remaining class-time print label and plotting/formatting issues within scope, run regressions and package cumulative changes relative to 1.1.05 for hosted acceptance.
 
 ## Four core activities
 
@@ -83,7 +94,7 @@ Chapter 2 bridges mathematical vectors to Python-generated visual representation
 
 ## Deferred implementation inventory
 
-Remaining 1.1.05–06: review outstanding worked-example reasoning and numerical agreement, correct the previously identified class-time print label, replace individual `ax.arrow` plotting with Chapter 5-style `annotate`, explain endpoints and programmatic addition, execute and inspect figures, and apply single-line formatting. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.
+Remaining 1.1.06: review outstanding worked-example reasoning and numerical agreement, correct the previously identified class-time print label, replace individual `ax.arrow` plotting with Chapter 5-style `annotate`, explain endpoints and programmatic addition, execute and inspect figures, and apply single-line formatting. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.
 
 
 The corrective 1.1.04.06–07 acceptance candidates are superseded by final author acceptance on 2026-12-22; see VERIFICATION.md for the historical evidence.

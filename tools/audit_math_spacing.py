@@ -80,9 +80,9 @@ def main():
                 for key in ['inner', 'wideInner', 'legacy']:
                     assert values[key]['padding'] == values[key]['bottom'] == 0
                     assert values[key]['overflow'] == 'visible'
-                near(values['inner']['margin'], 19.12 * .6, 'inner margin')
-                near(values['before'], 18.4 + 7.2 + 19.12 * .6, 'prose-to-display gap')
-                near(values['after'], 7.2 + 19.12 * .6, 'display-to-prose gap')
+                near(values['inner']['margin'], 19.12 * .3, 'inner margin')
+                near(values['before'], 18.4 + 7.2 + 19.12 * .3, 'prose-to-display gap')
+                near(values['after'], 7.2 + 19.12 * .3, 'display-to-prose gap')
                 assert values['wide']['scroll'] > values['wide']['width']
                 assert values['standalone']['scroll'] > values['standalone']['width']
                 near(values['standalone']['padding'], 19.12 * .45, 'standalone clearance')

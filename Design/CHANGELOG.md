@@ -1,5 +1,29 @@
 # IntroPhysics revision history
 
+## v1.1.06.04 — Wrench torque: executed verification
+
+Use signed force components and NumPy cross products; compare geometric torque and perpendicular lever arms. Save executed numerical output and two equal-scale Matplotlib panels with open arrows, lines of action and right-angle markers. Force arrows are direction glyphs, not lengths in meters.
+
+## v1.1.06.03 — Wrench torque: analytical revision
+
+Preserve original problem, figure and executed cell. Distinguish radial distance and perpendicular lever arm, derive signed torque from geometric and Cartesian cross products, clarify orientation and units, and correct 45-degree rounding to 3.54 N m. Computational revision deferred to 1.1.06.04.
+
+## v1.1.06.02 — Angle between forces: executed verification
+
+Replace static listing with native executed NumPy and Plotly cell. Preserve analytical solution; show common-origin forces and true planar included-angle arc, with open arrowheads and proportional axes. Saved numerical and HTML outputs; geometry verified. Hosted rendering pending.
+
+## v1.1.06.01 — Angle between forces: analytical revision
+
+Preserve the original problem, figure and Python listing. Clarify the pairwise included angle, geometric and Cartesian dot product, symbolic-first solution, units and obtuse-angle interpretation. Retain exact magnitudes through inverse cosine; final answer remains 116.0 degrees. Native executed verification and visualization deferred to 1.1.06.02. Cumulative deployment planned for 1.1.06.05 relative to 1.1.05.
+
+## v1.1.05 — Consolidated vector algebra and reading presentation
+
+Author confirmed all six final v1.1.05.08 hosted checks and all outstanding v1.1.05 criteria on 2026-12-23. Consolidate eight subreleases and nine Design maintenance documents: five worked examples, native typography, activity CSS isolation, and compact display spacing with ink clearance. Preserve accepted source and outputs byte-for-byte. Next: v1.1.06 dot product and wrench torque. No milestone tag or official release.
+
+## v1.1.05.08 — Compact display spacing
+
+Reduce display-only margins to 0.3em following author screenshot review; retain 0.45em outer clearance, zero nested padding, native typography and blockquote styling. Update spacing regressions. Cumulative acceptance pending.
+
 ## v1.1.05.07 — Display equation spacing
 
 Measured the live CollegePhysics and IntroPhysics display-math spacing at matching viewport widths. Remove redundant nested MathJax padding and reduce display margins to 0.6em while retaining one scroll/ink-clearance layer. Preserve native typography, instructional content, saved outputs and strict deployment gates. Add source regression and optional browser fixture; hosted post-fix acceptance pending. Cumulative archive relative to consolidated v1.1.04.

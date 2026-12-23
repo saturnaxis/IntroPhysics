@@ -1,6 +1,6 @@
 # Chapter 2 — Vectors handoff
 
-Original baseline: accepted v1.1.00. Current accepted instructional baseline: consolidated v1.1.04. Resume at v1.1.05.01 using Instant only; ask explicit permission before agentic handoff. Preserve Chapter 1, Preamble, all other chapters and existing URLs. Work in `Chapter02/vectors.ipynb` (single notebook). Read DESIGN_PRINCIPLES.md, CHAPTER_REVISION_RULES.md, FIGURE_GUIDE.md, DEVELOPMENT_NARRATIVE.md, DEVELOPMENT_MAP.md and FigurePlans/02-vectors.md. The supplied figure plans are historical proposals, not approved replacements; reconcile against current source and permissions.
+Original baseline: accepted v1.1.00. Current accepted instructional baseline: consolidated v1.1.05. Resume at v1.1.06.01 using Instant only; ask explicit permission before agentic handoff. Preserve Chapter 1, Preamble, all other chapters and existing URLs. Work in `Chapter02/vectors.ipynb` (single notebook). Read DESIGN_PRINCIPLES.md, CHAPTER_REVISION_RULES.md, FIGURE_GUIDE.md, DEVELOPMENT_NARRATIVE.md, DEVELOPMENT_MAP.md and FigurePlans/02-vectors.md. The supplied figure plans are historical proposals, not approved replacements; reconcile against current source and permissions.
 
 ## Approved sequence (v1.1.01)
 

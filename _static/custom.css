@@ -649,8 +649,8 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
 
 /* Display math is part of the narrative. Retain one ink-clearance inset
    and one horizontal scroll box, not cumulative padding on nested elements.
-   The 0.6em MathJax margin plus the wrapper inset approximates the native
-   CollegePhysics display spacing without removing the clipping protection. */
+   The 0.3em MathJax margin keeps equations close to the narrative
+   without removing the clipping protection. */
 .bd-content div.math,
 .bd-content mjx-container[display="true"],
 .bd-content .MathJax_Display {
@@ -664,7 +664,7 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
    Do not change paragraph spacing, inline math or equation numbering. */
 .bd-content mjx-container[jax][display="true"],
 .bd-content .MathJax_Display {
-  margin-block: 0.6em;
+  margin-block: 0.3em;
 }
 /* A nested renderer neither scrolls nor adds a second ink-clearance inset.
    A standalone renderer retains the outer rule's padding and overflow. */
