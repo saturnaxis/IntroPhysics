@@ -193,4 +193,27 @@ class SemanticTests(unittest.TestCase):
         result = parsed_inventory(tree)
         self.assertEqual((result['example_count'], result['examples'], result['conceptual'], result['multimedia']), (1, 5, 3, 7))
 
+class PublicationTests(unittest.TestCase):
+    def test_parsed_entry(self):
+        from etamu_reading_metadata import parsed_entry
+        entry = parsed_entry('Chapter02/vectors.ipynb', {'conceptual': 4730, 'examples': 5074, 'example_count': 13}, {})
+        self.assertEqual(entry['estimate'], {'conceptual_minutes': 35, 'example_minutes': 45, 'revision_date': None})
+        with self.assertRaises(ValueError):
+            parsed_entry('Chapter02/vectors.ipynb', {'example_count': 12}, {})
+
+    def test_replace_native(self):
+        try:
+            from docutils import nodes
+        except ImportError:
+            self.skipTest('approved build dependencies unavailable')
+        from etamu_reading_metadata import parsed_entry, replace_native_metadata
+        tree = nodes.container()
+        tree += nodes.paragraph('', 'Dec 23, 2026 | 11057 words | 74 min read')
+        tree += nodes.paragraph('', 'Instructional prose')
+        entry = parsed_entry('Chapter02/vectors.ipynb', {'conceptual': 4730, 'examples': 5074, 'example_count': 13}, {})
+        replace_native_metadata(tree, entry)
+        self.assertIsInstance(tree[0], nodes.raw)
+        self.assertEqual(tree[1].astext(), 'Instructional prose')
+        with self.assertRaises(ValueError): replace_native_metadata(tree, entry)
+
 if __name__ == '__main__': unittest.main()

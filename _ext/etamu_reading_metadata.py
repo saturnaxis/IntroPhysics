@@ -1,4 +1,4 @@
-"""Source inventory, estimation, and audit-only Sphinx integration."""
+"""Source inventory, parsed estimation, and HTML publication."""
 import re
 import json
 from datetime import date
@@ -99,12 +99,15 @@ def classify(notebook):
     return {'counts': dict(counts), 'diagnostics': diagnostics}
 
 
-def audit(root):
+def chapter_paths(root):
     import yaml
+    toc = yaml.safe_load((Path(root) / '_toc.yml').read_text())
+    return [x['file'] for part in toc['parts'] for x in part['chapters'] if re.match(r'Chapter\d{2}/', x['file'])]
+
+
+def audit(root):
     root = Path(root)
-    toc = yaml.safe_load((root / '_toc.yml').read_text())
-    paths = [x['file'] for part in toc['parts'] for x in part['chapters'] if re.match(r'Chapter\d{2}/', x['file'])]
-    return {p: classify(json.loads((root / p).read_text())) for p in paths}
+    return {p: classify(json.loads((root / p).read_text())) for p in chapter_paths(root)}
 
 
 
@@ -277,6 +280,36 @@ def comparison(source, parsed):
     return {k: {'source': source[k], 'parsed': parsed[k], 'delta': parsed[k]-source[k]} for k in keys}
 
 
+EXAMPLE_BASELINE = (4, 13, 14, 13, 16, 18, 11, 11, 17, 19, 10, 10, 15, 9)
+NATIVE_METADATA = re.compile(r'^.+?\|\s*[\d,]+\s+words\s*\|\s*\d+\s+min read\s*$')
+
+
+def parsed_entry(path, counts, revisions):
+    expected = EXAMPLE_BASELINE[int(path[7:9])-1]
+    if counts['example_count'] != expected:
+        raise ValueError(f'Worked-example baseline mismatch: {path}: expected {expected}')
+    return {'counts': counts, 'estimate': {'conceptual_minutes': estimate_minutes(counts['conceptual'], 150), 'example_minutes': estimate_minutes(counts['examples'], 120), 'revision_date': revision_date(path, revisions)}}
+
+
+def replace_native_metadata(tree, entry):
+    from docutils import nodes
+    matches = [n for n in tree.findall(nodes.paragraph) if NATIVE_METADATA.fullmatch(n.astext().strip())]
+    if len(matches) != 1:
+        raise ValueError(f'Expected one native chapter metadata paragraph; found {len(matches)}')
+    matches[0].replace_self(nodes.raw('', render_metadata(entry), format='html'))
+
+
+def publish_metadata(app, tree, docname):
+    if app.builder.format != 'html': return
+    path = docname + '.ipynb'
+    # The TOC, not a directory glob, determines publication scope.
+    paths = chapter_paths(app.srcdir)
+    if path not in paths: return
+    revisions = load_revision_registry(app.srcdir, paths)
+    counts = parsed_inventory(app.env.get_doctree(docname))
+    replace_native_metadata(tree, parsed_entry(path, counts, revisions))
+
+
 def audit_build(app, exception):
     if exception is not None or app.builder.format != 'html': return
     root = Path(app.srcdir)
@@ -289,16 +322,15 @@ def audit_build(app, exception):
             continue
         evidence = []
         parsed = parsed_inventory(app.env.get_doctree(docname), evidence)
-        report[path] = {'comparison': comparison(entry['counts'], parsed), 'source_diagnostics': entry['diagnostics'], 'parsed_evidence': evidence}
-    # Audit only: even exact numerical agreement does not establish semantic
-    # equivalence. A later reviewed release must explicitly enable publication.
+        report[path] = {'comparison': comparison(entry['counts'], parsed), 'source_diagnostics': entry['diagnostics'], 'parsed_evidence': evidence, 'estimate': parsed_entry(path, parsed, load_revision_registry(root, inventory))['estimate']}
     output = Path(app.outdir).parent / 'reading-parsed-audit.json'
-    output.write_text(json.dumps({'publication_enabled': False, 'chapters': report}, indent=2)+'\n', encoding='utf-8')
+    output.write_text(json.dumps({'publication_enabled': True, 'chapters': report}, indent=2)+'\n', encoding='utf-8')
 
 
 def setup(app):
+    app.connect('doctree-resolved', publish_metadata)
     app.connect('build-finished', audit_build)
-    return {'version': '1.1.06.25.07', 'parallel_read_safe': True, 'parallel_write_safe': True}
+    return {'version': '1.1.06.26', 'parallel_read_safe': True, 'parallel_write_safe': True}
 
 
 if __name__ == '__main__':
