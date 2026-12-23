@@ -1,4 +1,4 @@
-"""Source inventory, estimation, and audit-only Sphinx integration."""
+"""Source inventory, parsed estimation, and HTML publication."""
 import re
 import json
 from datetime import date
@@ -8,6 +8,8 @@ from pathlib import Path
 
 FENCE = re.compile(r'^\s*(`{3,}|~{3,}|:{3,})\s*(?:\{([^}]+)\})?\s*(.*?)\s*$')
 WORD = re.compile(r"[^\W\d_]+(?:[’'-][^\W\d_]+)*", re.UNICODE)
+REFERENCE_HEADING = re.compile(r'^(?:reference(?:\s*:|\s*$)|supplemental review(?:\s*:|\s*$))', re.I)
+MEDIA_TITLE = re.compile(r'watch:|youtube|khan\s*academy|interactive|simulation', re.I)
 MEDIA = {'youtube', 'etamu-video', 'phet', 'iframe', 'video', 'audio', 'raw'}
 
 
@@ -64,7 +66,7 @@ def classify(notebook):
                 if directive == 'exercise':
                     category = 'examples' if category == 'conceptual' else category
                     if category == 'examples': counts['example_count'] += 1
-                elif directive in MEDIA or (directive == 'admonition' and re.search(r'watch:|youtube|khanacademy|interactive|simulation', title, re.I)) or (directive == 'tab-item' and re.search('interactive|simulation', title, re.I)):
+                elif directive in MEDIA or (directive == 'admonition' and MEDIA_TITLE.search(title)) or (directive == 'tab-item' and re.search('interactive|simulation', title, re.I)):
                     category = 'multimedia'; counts['media_blocks'] += 1
                 elif directive == 'admonition' and re.search('checkpoint', title, re.I): category = 'checkpoints'
                 elif directive in ('code', 'code-block', 'literalinclude') or not directive: category = 'code'
@@ -88,7 +90,7 @@ def classify(notebook):
                 continue
             if not stack and re.match(r'^##\s+', line):
                 heading = line[3:].replace('*','').strip().lower()
-                section = 'assignments' if re.match(r'in[- ]class|homework', heading) else 'reference' if re.match(r'reference\b|supplemental review', heading) else 'conceptual'
+                section = 'assignments' if re.match(r'in[- ]class|homework', heading) else 'reference' if REFERENCE_HEADING.match(heading) else 'conceptual'
                 continue
             if re.match(r'^\s*(?:#{1,6}\s|:[\w-]+:|\([\w:-]+\)=|---\s*$)', line): continue
             counts[category] += words(line)
@@ -97,12 +99,15 @@ def classify(notebook):
     return {'counts': dict(counts), 'diagnostics': diagnostics}
 
 
-def audit(root):
+def chapter_paths(root):
     import yaml
+    toc = yaml.safe_load((Path(root) / '_toc.yml').read_text())
+    return [x['file'] for part in toc['parts'] for x in part['chapters'] if re.match(r'Chapter\d{2}/', x['file'])]
+
+
+def audit(root):
     root = Path(root)
-    toc = yaml.safe_load((root / '_toc.yml').read_text())
-    paths = [x['file'] for part in toc['parts'] for x in part['chapters'] if re.match(r'Chapter\d{2}/', x['file'])]
-    return {p: classify(json.loads((root / p).read_text())) for p in paths}
+    return {p: classify(json.loads((root / p).read_text())) for p in chapter_paths(root)}
 
 
 
@@ -128,12 +133,37 @@ def revision_date(path, revisions):
     return date.fromisoformat(value).isoformat()
 
 
+def load_revision_registry(root, chapter_paths):
+    """Missing optional dates are harmless; corrupt supplied data is not."""
+    path = Path(root) / 'Design/chapter-revision-dates.json'
+    try:
+        raw = path.read_text(encoding='utf-8')
+    except FileNotFoundError:
+        return {}
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f'Duplicate revision registry key: {key}')
+            result[key] = value
+        return result
+    try:
+        revisions = json.loads(raw, object_pairs_hook=unique_pairs)
+        if not isinstance(revisions, dict):
+            raise ValueError('Expected a JSON object')
+        if set(revisions) - set(chapter_paths):
+            raise ValueError('Unknown chapter paths: ' + ', '.join(sorted(set(revisions) - set(chapter_paths))))
+        for chapter in revisions:
+            revision_date(chapter, revisions)
+    except ValueError as exc:
+        raise ValueError(f'Invalid revision registry {path}: {exc}') from exc
+    return revisions
+
+
 def estimates(root, conceptual_rate=150, example_rate=120, increment=5):
     root = Path(root)
-    revisions = json.loads((root / 'Design/chapter-revision-dates.json').read_text())
     inventory = audit(root)
-    if set(revisions) - set(inventory):
-        raise ValueError('Revision registry contains unknown chapter paths')
+    revisions = load_revision_registry(root, inventory)
     for path, entry in inventory.items():
         counts = entry['counts']
         entry['estimate'] = {'conceptual_minutes': estimate_minutes(counts['conceptual'], conceptual_rate, increment), 'example_minutes': estimate_minutes(counts['examples'], example_rate, increment), 'revision_date': revision_date(path, revisions)}
@@ -183,28 +213,49 @@ def render_metadata(entry):
     return f'<section class="etamu-reading-metadata" aria-label="Chapter reading estimates"><div class="reading-metadata-grid">{first}{second}</div>{footer}</section>'
 
 
-def parsed_inventory(tree):
-    """Independent conservative doctree audit; never silently accept differences."""
+def media_evidence(node):
+    """Recognize explicit media markup, not arbitrary prose or ordinary images."""
+    tag = node.tagname.lower()
+    classes = set(node.get('classes', []))
+    if classes.intersection({'video-wrapper', 'phet-wrapper', 'youtube', 'etamu-video'}):
+        return True
+    return tag == 'raw' and bool(re.search(r'<(?:iframe|video|audio)\b', node.astext(), re.I))
+
+
+MEDIA_PROVIDER = re.compile(r"^(?:Flipping Physics|The Organic Chemistry Tutor|Dot Physics|The Efficient Engineer|Khan Academy)$", re.I)
+
+def parsed_inventory(tree, evidence=None):
+    """Count parsed prose and optionally retain node-level decision evidence."""
     from docutils import nodes
     counts = Counter(dict.fromkeys(('conceptual', 'examples', 'checkpoints', 'assignments', 'reference', 'multimedia', 'example_count'), 0))
-    def walk(node, category='conceptual'):
-        if isinstance(node, nodes.Text):
-            return
+    def record(node, category, reason, ancestry, count=0, text=''):
+        if evidence is not None:
+            evidence.append({'tag': node.tagname, 'classes': list(node.get('classes', [])), 'line': node.line, 'ancestry': ancestry, 'category': category, 'reason': reason, 'words': count, 'text': text})
+    def contains_media(node):
+        if isinstance(node, nodes.Text): return False
+        return media_evidence(node) or any(contains_media(c) for c in node.children)
+    def walk(node, category='conceptual', ancestry=()):
+        if isinstance(node, nodes.Text): return
         classes = set(node.get('classes', []))
         tag = node.tagname.lower()
-        title = next((c.astext() for c in node.children if isinstance(c, nodes.title)), '')
-        if isinstance(node, nodes.section):
+        title = next((c.astext() for c in node.children if isinstance(c, (nodes.title, nodes.rubric))), '')
+        trail = (*ancestry, tag + (': ' + title if title else ''))
+        reason = 'inherited'
+        if isinstance(node, nodes.section) and category == 'conceptual':
             heading = title.lower()
-            if re.match(r'in[- ]class|homework', heading): category = 'assignments'
-            elif re.match(r'reference\b|supplemental review', heading): category = 'reference'
+            if re.match(r'in[- ]class|homework', heading): category, reason = 'assignments', 'assignment heading'
+            elif REFERENCE_HEADING.match(heading): category, reason = 'reference', 'explicit reference heading'
         if tag in ('literal_block', 'math_block', 'raw', 'image', 'comment', 'system_message', 'target', 'title', 'rubric') or classes.intersection({'cell_input', 'cell_output', 'output', 'input'}):
+            record(node, 'excluded', 'media markup' if media_evidence(node) else 'non-prose node', trail)
             return
         if category in ('conceptual', 'examples'):
-            if 'checkpoint' in title.lower(): category = 'checkpoints'
-            elif re.search(r'watch:|youtube|khanacademy|interactive|simulation', title, re.I): category = 'multimedia'
-            elif tag == 'exercise' or 'exercise' in classes:
+            if 'checkpoint' in title.lower() or 'checkpoint' in classes: category, reason = 'checkpoints', 'checkpoint wrapper'
+            elif tag in ('exercise', 'exercise_enumerable_node') or 'exercise' in classes:
                 if category == 'conceptual': counts['example_count'] += 1
-                category = 'examples'
+                category, reason = 'examples', 'exercise wrapper'
+            elif (isinstance(node, nodes.Admonition) or tag == 'admonition' or 'admonition' in classes or tag in ('tab_item', 'tab-item')) and (MEDIA_TITLE.search(title) or MEDIA_PROVIDER.fullmatch(title) or (contains_media(node) and not any(isinstance(c, (nodes.paragraph, nodes.caption, nodes.math_block, nodes.figure, nodes.section)) for c in node.children))):
+                category, reason = 'multimedia', 'dedicated media wrapper'
+        if reason != 'inherited' or isinstance(node, nodes.section): record(node, category, reason, trail)
         if isinstance(node, (nodes.paragraph, nodes.caption)):
             text = node.astext()
             if 'words |' in text and 'min read' in text: return
@@ -212,9 +263,14 @@ def parsed_inventory(tree):
                 if isinstance(n, nodes.Text): return str(n)
                 if isinstance(n, (nodes.math, nodes.literal, nodes.image, nodes.raw)): return ''
                 return ''.join(prose(c) for c in n.children)
-            counts[category] += len(WORD.findall(prose(node)))
+            text = prose(node)
+            if category in ('conceptual', 'examples') and MEDIA_PROVIDER.fullmatch(text.strip()) and node.parent is not None and contains_media(node.parent):
+                category = 'multimedia'
+            count = len(WORD.findall(text))
+            counts[category] += count
+            record(node, category, 'prose', trail, count, text)
             return
-        for child in node.children: walk(child, category)
+        for child in node.children: walk(child, category, trail)
     walk(tree)
     return dict(counts)
 
@@ -222,6 +278,36 @@ def parsed_inventory(tree):
 def comparison(source, parsed):
     keys = ('conceptual', 'examples', 'checkpoints', 'assignments', 'reference', 'multimedia', 'example_count')
     return {k: {'source': source[k], 'parsed': parsed[k], 'delta': parsed[k]-source[k]} for k in keys}
+
+
+EXAMPLE_BASELINE = (4, 13, 14, 13, 16, 18, 11, 11, 17, 19, 10, 10, 15, 9)
+NATIVE_METADATA = re.compile(r'^.+?\|\s*[\d,]+\s+words\s*\|\s*\d+\s+min read\s*$')
+
+
+def parsed_entry(path, counts, revisions):
+    expected = EXAMPLE_BASELINE[int(path[7:9])-1]
+    if counts['example_count'] != expected:
+        raise ValueError(f'Worked-example baseline mismatch: {path}: expected {expected}')
+    return {'counts': counts, 'estimate': {'conceptual_minutes': estimate_minutes(counts['conceptual'], 150), 'example_minutes': estimate_minutes(counts['examples'], 120), 'revision_date': revision_date(path, revisions)}}
+
+
+def replace_native_metadata(tree, entry):
+    from docutils import nodes
+    matches = [n for n in tree.findall(nodes.paragraph) if NATIVE_METADATA.fullmatch(n.astext().strip())]
+    if len(matches) != 1:
+        raise ValueError(f'Expected one native chapter metadata paragraph; found {len(matches)}')
+    matches[0].replace_self(nodes.raw('', render_metadata(entry), format='html'))
+
+
+def publish_metadata(app, tree, docname):
+    if app.builder.format != 'html': return
+    path = docname + '.ipynb'
+    # The TOC, not a directory glob, determines publication scope.
+    paths = chapter_paths(app.srcdir)
+    if path not in paths: return
+    revisions = load_revision_registry(app.srcdir, paths)
+    counts = parsed_inventory(app.env.get_doctree(docname))
+    replace_native_metadata(tree, parsed_entry(path, counts, revisions))
 
 
 def audit_build(app, exception):
@@ -234,17 +320,17 @@ def audit_build(app, exception):
         if docname not in app.env.found_docs:
             report[path] = {'error': 'missing parsed chapter'}
             continue
-        parsed = parsed_inventory(app.env.get_doctree(docname))
-        report[path] = {'comparison': comparison(entry['counts'], parsed), 'source_diagnostics': entry['diagnostics']}
-    # Audit only: even exact numerical agreement does not establish semantic
-    # equivalence. A later reviewed release must explicitly enable publication.
+        evidence = []
+        parsed = parsed_inventory(app.env.get_doctree(docname), evidence)
+        report[path] = {'comparison': comparison(entry['counts'], parsed), 'source_diagnostics': entry['diagnostics'], 'parsed_evidence': evidence, 'estimate': parsed_entry(path, parsed, load_revision_registry(root, inventory))['estimate']}
     output = Path(app.outdir).parent / 'reading-parsed-audit.json'
-    output.write_text(json.dumps({'publication_enabled': False, 'chapters': report}, indent=2)+'\n', encoding='utf-8')
+    output.write_text(json.dumps({'publication_enabled': True, 'chapters': report}, indent=2)+'\n', encoding='utf-8')
 
 
 def setup(app):
+    app.connect('doctree-resolved', publish_metadata)
     app.connect('build-finished', audit_build)
-    return {'version': '1.1.06.25', 'parallel_read_safe': True, 'parallel_write_safe': True}
+    return {'version': '1.1.06.26', 'parallel_read_safe': True, 'parallel_write_safe': True}
 
 
 if __name__ == '__main__':

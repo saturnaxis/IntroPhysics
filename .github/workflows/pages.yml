@@ -34,6 +34,7 @@ jobs:
           test -s _build/html/home.html
           python tools/release_version.py --check-html
           python tools/check_book.py --html --report rendered-check.json
+          python tools/check_reading_validation.py
       - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -43,11 +44,13 @@ jobs:
             build.log
             source-check.json
             rendered-check.json
+            _build/reading-parsed-audit.json
           if-no-files-found: warn
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _build/html
   deploy:
+    if: github.ref_type == 'branch' && github.ref_name == 'main'
     needs: build
     runs-on: ubuntu-24.04
     permissions:

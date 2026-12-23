@@ -62,7 +62,6 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(len(a),14)
         self.assertEqual(a['Chapter02/vectors.ipynb']['estimate'],{'conceptual_minutes':35,'example_minutes':45,'revision_date':'2026-12-23'})
 
-if __name__ == '__main__': unittest.main()
 
 
 class ReadingPresentationTests(unittest.TestCase):
@@ -111,3 +110,110 @@ class IntegrationTests(unittest.TestCase):
         tree += exercise
         result = parsed_inventory(tree)
         self.assertEqual((result['conceptual'], result['examples'], result['example_count']), (2,2,1))
+
+
+class RegistryReliabilityTests(unittest.TestCase):
+    def test_missing_registry_estimates(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp, patch('etamu_reading_metadata.audit', return_value={'Chapter02/vectors.ipynb': {'counts': {'conceptual': 4739, 'examples': 5119}}}):
+            result = estimates(tmp)['Chapter02/vectors.ipynb']['estimate']
+            self.assertEqual(result, {'conceptual_minutes': 35, 'example_minutes': 45, 'revision_date': None})
+
+    def test_malformed_registry(self):
+        from tempfile import TemporaryDirectory
+        from etamu_reading_metadata import load_revision_registry
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'Design/chapter-revision-dates.json'
+            path.parent.mkdir()
+            for raw in ('{', '[]', 'null', '{"unknown": null}', '{"chapter": 42}', '{"chapter": "2026-02-30"}', '{"chapter": null, "chapter": null}'):
+                with self.subTest(raw=raw):
+                    path.write_text(raw)
+                    with self.assertRaisesRegex(ValueError, 'Invalid revision registry'):
+                        load_revision_registry(tmp, ['chapter'])
+            path.write_text('{"chapter": null}')
+            self.assertEqual(load_revision_registry(tmp, ['chapter']), {'chapter': None})
+
+
+class SemanticTests(unittest.TestCase):
+    def test_reference_heading(self):
+        from etamu_reading_metadata import REFERENCE_HEADING
+        for title in ('Reference: Vector Algebra', 'Supplemental Review', 'Reference'):
+            self.assertTrue(REFERENCE_HEADING.match(title))
+        for title in ('Reference Frames', 'Reference frame transformations'):
+            self.assertFalse(REFERENCE_HEADING.match(title))
+
+    def test_media_markup(self):
+        from etamu_reading_metadata import media_evidence
+        from unittest.mock import Mock
+        node = Mock(tagname='raw'); node.get.return_value = []
+        node.astext.return_value = '<div><iframe src="example"></iframe></div>'
+        self.assertTrue(media_evidence(node))
+        node.astext.return_value = '<img src="figure.png">'
+        self.assertFalse(media_evidence(node))
+
+    def test_parsed_semantics(self):
+        try:
+            from docutils import nodes
+        except ImportError:
+            self.skipTest('approved build dependencies unavailable')
+        from etamu_reading_metadata import parsed_inventory
+        tree = nodes.container()
+        section = nodes.section(); section += nodes.title('', 'Reference Frames')
+        section += nodes.paragraph('', 'Required physics')
+        media = nodes.admonition(); media += nodes.title('', 'Dot Physics')
+        media += nodes.raw('', '<iframe></iframe>', format='html')
+        media += nodes.paragraph('', 'Optional viewing')
+        section += media
+        figure = nodes.figure(); figure += nodes.caption('', 'Instructional caption'); section += figure
+        tree += section
+        ref = nodes.section(); ref += nodes.title('', 'Reference: Algebra'); ref += nodes.paragraph('', 'Optional reference'); tree += ref
+        evidence = []; result = parsed_inventory(tree, evidence)
+        self.assertEqual((result['conceptual'], result['multimedia'], result['reference']), (4, 2, 2))
+        self.assertEqual(sum(e['words'] for e in evidence if e['category']=='conceptual'), 4)
+
+    def test_mixed_instructional_media(self):
+        try:
+            from docutils import nodes
+        except ImportError:
+            self.skipTest('approved build dependencies unavailable')
+        from etamu_reading_metadata import parsed_inventory
+        tree = nodes.container()
+        exercise = nodes.admonition(classes=['exercise'])
+        exercise += nodes.paragraph('', 'Problem and solution')
+        figure = nodes.figure(); figure += nodes.caption('', 'Instructional caption'); exercise += figure
+        video = nodes.admonition(); video += nodes.title('', 'The Organic Chemistry Tutor'); video += nodes.raw('', '<iframe></iframe>', format='html'); exercise += video
+        tree += exercise
+        mixed = nodes.admonition(); mixed += nodes.title('', 'First-order Separable Differentiable Equation')
+        mixed += nodes.paragraph('', 'Required mathematical explanation')
+        mixed += nodes.math_block('', 'x=1')
+        mixed += nodes.paragraph('', 'The Organic Chemistry Tutor')
+        mixed += nodes.raw('', '<iframe></iframe>', format='html'); tree += mixed
+        provider = nodes.admonition(); provider += nodes.title('', 'Flipping Physics'); provider += nodes.paragraph('', 'Optional video description'); tree += provider
+        result = parsed_inventory(tree)
+        self.assertEqual((result['example_count'], result['examples'], result['conceptual'], result['multimedia']), (1, 5, 3, 7))
+
+class PublicationTests(unittest.TestCase):
+    def test_parsed_entry(self):
+        from etamu_reading_metadata import parsed_entry
+        entry = parsed_entry('Chapter02/vectors.ipynb', {'conceptual': 4730, 'examples': 5074, 'example_count': 13}, {})
+        self.assertEqual(entry['estimate'], {'conceptual_minutes': 35, 'example_minutes': 45, 'revision_date': None})
+        with self.assertRaises(ValueError):
+            parsed_entry('Chapter02/vectors.ipynb', {'example_count': 12}, {})
+
+    def test_replace_native(self):
+        try:
+            from docutils import nodes
+        except ImportError:
+            self.skipTest('approved build dependencies unavailable')
+        from etamu_reading_metadata import parsed_entry, replace_native_metadata
+        tree = nodes.container()
+        tree += nodes.paragraph('', 'Dec 23, 2026 | 11057 words | 74 min read')
+        tree += nodes.paragraph('', 'Instructional prose')
+        entry = parsed_entry('Chapter02/vectors.ipynb', {'conceptual': 4730, 'examples': 5074, 'example_count': 13}, {})
+        replace_native_metadata(tree, entry)
+        self.assertIsInstance(tree[0], nodes.raw)
+        self.assertEqual(tree[1].astext(), 'Instructional prose')
+        with self.assertRaises(ValueError): replace_native_metadata(tree, entry)
+
+if __name__ == '__main__': unittest.main()

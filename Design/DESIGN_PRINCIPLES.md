@@ -90,3 +90,15 @@ For 3D Plotly vectors, use filled triangular mesh or conical heads with exact ph
 ### Plotly readability refinement (v1.1.06.19)
 
 Use filled cones with restrained proportions (initial defaults: length 10% and base radius 3% of vector length), shared numeric fs and lw, long dashed components, white scene surfaces and subtle gray grids. Preserve exact endpoints and proportional physical axes; use camera and scene margins rather than distorting axes. Prefer uniform ambient lighting. Verify actual WebGL readability on the hosted page; HTML output alone is not visual acceptance. Matplotlib open arrows and engineering-pad styling remain unchanged.
+
+## Reading metadata — independent preparation
+
+See [READING_METADATA_GUIDE.md](READING_METADATA_GUIDE.md) for the approved 1.1.06.22–27 cycle and permanent classification rules. Independent pre-class reading is conventional college preparation; distinguish conceptual reading from example study. Preserve accepted instruction. Classification prototype complete; parsed validation pending before publication.
+
+
+v1.1.06.25.07 — Classification precedence correction. Record partial acceptance of .25.06: hosted .25.05 build and fourteen semantic comparisons passed; Chapter 4 Reference Frames restored (275 words), but Chapter 5 lost one example and 415 words and Chapter 14 lost 39 instructional words. Explicit exercise classification precedes multimedia; dedicated provider wrappers and media-only containers may exclude prose, mixed instructional containers retain prose and standalone recognized video attribution is excluded. Chapter 6 Flipping Physics descriptions account for 32+37 words; responsive-video captions are raw HTML and remain outside prose counts. Exact per-chapter baseline totals 180 examples, checked for source and parsed counts. Baseline changes require explicit review when instructional examples change. Preserve audit-only mode, rates, registry, notebooks, CSS, dependencies and workflows. Parsed structure remains proposed authoritative after hosted acceptance. Next .25.08 hosted semantic review; no publication yet.
+
+
+## v1.1.06.26 — Reading metadata publication candidate
+
+v1.1.06.26 — Reading metadata deployment candidate. Final .25.08 semantic acceptance recorded from hosted .25.07 commit 21ad1ba66918c6deb4fa3819036aa4e447e6d75c: 14 chapters, 180 examples, 72,772 conceptual words, 66,038 example words, 1,010 multimedia words. Parsed document structure authoritative; source classifier preflight only. HTML doctree-resolved hook replaces exactly one native metadata paragraph per active chapter; source notebooks unchanged. Parsed estimates and exact rendered fragments checked on both validation and Pages workflows; Pages deployment restricted to main. Rates 150/120, five-minute ceiling, explicit revision registry unchanged. Hosted publication and visual acceptance pending; use validation branch first. No deployment or consolidation authorized.

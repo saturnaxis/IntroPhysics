@@ -576,3 +576,34 @@ Registered the reading metadata extension. The HTML build-finished hook inventor
 Local results: 27 Python tests (26 passed, one Docutils fixture skipped), 3 JS suites (6653 science assertions), 14 active chapters, 21 inherited candidates, zero new, 36 metadata browser fixtures passed. Full generated book unavailable (Sphinx/MyST/Docutils absent); no parsed count results claimed.
 
 Engineering-pad fixtures 12/12; equation spacing fixtures 8/8. Release heading corrected to satisfy existing version validator.
+
+
+## v1.1.06.25.01 — Non-deploying parsed validation
+
+Manual non-deploying validation workflow on non-main branches, Ubuntu 24.04/Python 3.11 and unchanged requirements. Exact commit provenance, full build, existing rendered gates, strict fourteen-chapter audit completeness and native metadata preservation; retain diagnostics even on failure. Differences require semantic review; publication remains disabled. Local: 28 Python tests (27 passed, one Docutils skip), three JS suites (6653 science assertions), source 14 chapters/21 inherited/0 new, browser fixtures 36 metadata/12 backgrounds/8 spacing passed. Hosted build not run; local Sphinx unavailable.
+
+
+## v1.1.06.25.02 — Revision registry reliability
+
+Hosted run 138960160877 failed in the build-finished hook because Design/chapter-revision-dates.json was absent. The prior cumulative ZIP already contained the registry; the cause of its absence in the hosted checkout is unconfirmed. Preserve the registry and treat only FileNotFoundError as unknown dates. Reject malformed JSON, non-object registries, duplicate keys, unknown chapters and invalid dates with path-specific diagnostics. Audit-only publication remains disabled. Local: 30 Python tests (29 passed, one dependency skip), 14 chapters/21 inherited/0 new source candidates, three JS suites/6653 science assertions, 36 metadata/12 backgrounds/8 spacing browser fixtures passed. Sphinx unavailable; hosted parsed comparison and rendered gates remain pending. Next: non-deploying hosted validation and semantic review (v1.1.06.25.03).
+
+## v1.1.06.25.03 — Diagnostic artifact correction
+
+Hosted v1.1.06.25.02 build succeeded (two Sphinx warnings); uploaded logs and book-validation archive confirm missing parsed audit retention, 21 inherited source candidates, zero new, and one rendered link candidate. Chapter 1 unresolved MyST targets dimensional-analysis and unit-conversion; Chapter 10 fixed-axis-rotation.html | iframe_figures/figure_2.html. Defer these maintenance findings. Dedicated validation now triggers on pushes to reading-metadata-validation and retains manual dispatch restricted to that branch. Require nonempty parsed audit and a separate required artifact upload (missing file is an error); retain combined diagnostics even on failure. Main pages.yml unchanged. Publication remains disabled pending semantic review. Next: v1.1.06.25.04 hosted parsed audit review.
+
+Local regression: 31 Python tests (30 passed, one Docutils skip), three JS suites including 6653 science assertions; source 14 chapters, 21 inherited candidates, zero new. Version validator passed. No local full build or rendered/browser rerun for workflow-only correction. Hosted execution and artifact delivery remain unverified.
+
+
+## v1.1.06.25.05 — Semantic classification refinement
+
+Hosted v1.1.06.25.03 audit (commit d0b5f8cb0c86bd5f5b9ac61dbe459eac571ec1e8) retained in Design/reading-hosted-review-v1.1.06.25.03.json; both artifact copies match. Fourteen chapters, 180 examples agree. Chapter 4 Reference Frames is required instructional prose: narrow reference heading recognition to explicit Reference: or Supplemental Review. Recognize spaced Khan Academy and embedded media in admonitions/tabs; retain ordinary figure captions and exclude raw markup. Parsed evidence records ancestry, classes, line, reason, category, text and word count; validator requires evidence and reconciles prose totals. Raw HTML captions remain excluded; source/parsed differences require hosted review. Parsed structure proposed authoritative after acceptance. Audit-only; no publication. Local 34 Python tests (32 pass, two Docutils skips), 3 JS suites/6653 science assertions, 14 chapters/21 inherited/0 new. No local Sphinx build or browser rerun (CSS unchanged). Next v1.1.06.25.06 hosted semantic review.
+
+
+v1.1.06.25.07 — Classification precedence correction. Record partial acceptance of .25.06: hosted .25.05 build and fourteen semantic comparisons passed; Chapter 4 Reference Frames restored (275 words), but Chapter 5 lost one example and 415 words and Chapter 14 lost 39 instructional words. Explicit exercise classification precedes multimedia; dedicated provider wrappers and media-only containers may exclude prose, mixed instructional containers retain prose and standalone recognized video attribution is excluded. Chapter 6 Flipping Physics descriptions account for 32+37 words; responsive-video captions are raw HTML and remain outside prose counts. Exact per-chapter baseline totals 180 examples, checked for source and parsed counts. Baseline changes require explicit review when instructional examples change. Preserve audit-only mode, rates, registry, notebooks, CSS, dependencies and workflows. Parsed structure remains proposed authoritative after hosted acceptance. Next .25.08 hosted semantic review; no publication yet.
+
+
+## v1.1.06.26 — Reading metadata publication candidate
+
+v1.1.06.26 — Reading metadata deployment candidate. Final .25.08 semantic acceptance recorded from hosted .25.07 commit 21ad1ba66918c6deb4fa3819036aa4e447e6d75c: 14 chapters, 180 examples, 72,772 conceptual words, 66,038 example words, 1,010 multimedia words. Parsed document structure authoritative; source classifier preflight only. HTML doctree-resolved hook replaces exactly one native metadata paragraph per active chapter; source notebooks unchanged. Parsed estimates and exact rendered fragments checked on both validation and Pages workflows; Pages deployment restricted to main. Rates 150/120, five-minute ceiling, explicit revision registry unchanged. Hosted publication and visual acceptance pending; use validation branch first. No deployment or consolidation authorized.
+
+Local candidate verification: 38 Python tests, 34 passed and 4 Docutils-dependent skips; three JS suites including 6,653 science assertions; 14 active chapters, 21 inherited source candidates, zero new; 36 reading metadata, 12 example background and 8 math spacing Chromium fixture cases passed. No local Sphinx/MyST build; actual doctree replacement and generated HTML gate require hosted validation.

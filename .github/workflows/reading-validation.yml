@@ -1,0 +1,59 @@
+name: Reading metadata validation (no deployment)
+on:
+  push:
+    branches: [reading-metadata-validation]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref_type == 'branch' && github.ref_name == 'reading-metadata-validation'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+      - name: Install approved dependencies
+        run: python -m pip install -r requirements-build.txt
+      - name: Verify source and record provenance
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD > validation-commit.txt
+          python tools/release_version.py | tee validation-version.txt
+          python tools/check_book.py --report source-check.json
+          python -m unittest discover -s tools -p 'test_*.py'
+      - name: Build book without deployment
+        run: |
+          set -o pipefail
+          jupyter-book build . --all 2>&1 | tee build.log
+      - name: Verify rendered pages and reading audit
+        run: |
+          python tools/release_version.py --check-html
+          python tools/check_book.py --html --report rendered-check.json
+          test -s _build/reading-parsed-audit.json
+          python tools/check_reading_validation.py
+      - name: Retain diagnostics even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reading-validation-${{ github.sha }}
+          path: |
+            validation-commit.txt
+            validation-version.txt
+            build.log
+            source-check.json
+            rendered-check.json
+            _build/reading-parsed-audit.json
+          if-no-files-found: warn
+      - name: Retain required parsed audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reading-parsed-audit-${{ github.sha }}
+          path: _build/reading-parsed-audit.json
+          if-no-files-found: error
