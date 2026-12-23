@@ -5,6 +5,21 @@ from pathlib import Path
 import check_book as c
 
 class Checks(unittest.TestCase):
+    def test_activity_css_isolation(self):
+        c.check_activity_styles()
+        scope = c.ACTIVITY_SCOPE
+        c.check_activity_stylesheet(f'{scope} body {{font-size:14px}} @media(max-width:600px) {{{scope} sup, {scope} .controls {{line-height:0}}}}', 'fixture')
+        for invalid in ['body {font-size:14px}', f'{scope} body, sup {{line-height:0}}', f'@media(max-width:600px) {{{scope} body {{margin:0}} sup {{font-size:.75em}}}}', '@import "other.css";']:
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                c.check_activity_stylesheet(invalid, 'fixture')
+
+    def test_book_page_activity_marker_guard(self):
+        parser = c.Links(); parser.feed('<html class="other"><body>Book</body></html>')
+        c.check_book_activity_scope(parser, 'home.html')
+        parser = c.Links(); parser.feed('<html class="etamu-activity-document"><body>Book</body></html>')
+        with self.assertRaisesRegex(ValueError, 'marker leaked'):
+            c.check_book_activity_scope(parser, 'home.html')
+
     def test_chapter2_output_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             page = Path(tmp) / 'vectors.html'

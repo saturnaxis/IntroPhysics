@@ -85,6 +85,55 @@ class Links(HTMLParser):
         for key in ('href', 'src'):
             if a.get(key): self.targets.append(a[key])
 
+ACTIVITY_DOCUMENT_CLASS = 'etamu-activity-document'
+ACTIVITY_SCOPE = ':where(html.etamu-activity-document)'
+
+
+def check_activity_stylesheet(css, location):
+    """Fail closed on unscoped rules in shared activity CSS, including nested media rules."""
+    css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+    # The shared layout uses ordinary selector blocks and conditional media rules.
+    # Reject at-rules that can introduce unscoped styles (e.g. @import or @font-face).
+    if re.search(r'@(?!media\b)[\w-]+', css):
+        raise ValueError(f'Unsupported activity stylesheet at-rule: {location}')
+    for match in re.finditer(r'(?:(?<=\{)|(?<=\})|\A)\s*([^{}]+?)\s*\{', css):
+        selectors = match.group(1).strip()
+        if selectors.startswith('@media'):
+            continue
+        # Split top-level comma-separated selectors, not commas within functions.
+        depth = 0
+        start = 0
+        for i, ch in enumerate(selectors + ','):
+            if ch in '([':
+                depth += 1
+            elif ch in ')]':
+                depth -= 1
+            elif ch == ',' and depth == 0:
+                selector = selectors[start:i].strip()
+                if not selector.startswith(ACTIVITY_SCOPE):
+                    raise ValueError(f'Unscoped activity CSS selector: {location}: {selector}')
+                start = i + 1
+        if depth != 0 or start != len(selectors) + 1:
+            raise ValueError(f'Invalid activity CSS selector list: {location}: {selectors}')
+
+
+def check_activity_styles():
+    directory = ROOT / '_static/interactives'
+    for stylesheet in sorted(directory.rglob('*.css')):
+        check_activity_stylesheet(stylesheet.read_text(encoding='utf-8'), stylesheet)
+    for source in sorted(directory.glob('*.html')):
+        parser = Links()
+        parser.feed(source.read_text(encoding='utf-8'))
+        roots = [a for tag, a in parser.elements if tag == 'html']
+        if len(roots) != 1 or ACTIVITY_DOCUMENT_CLASS not in roots[0].get('class', '').split():
+            raise ValueError(f'Missing activity CSS isolation marker: {source}')
+
+
+def check_book_activity_scope(parser, page):
+    if any(tag == 'html' and ACTIVITY_DOCUMENT_CLASS in a.get('class', '').split() for tag, a in parser.elements):
+        raise ValueError(f'Activity CSS isolation marker leaked into book page: {page}')
+
+
 def check_chapter1_media(parser, page):
     """Fail deployment for missing revised figure assets or broken activity navigation."""
     source = ROOT / 'Chapter01/units-and-measurement.ipynb'
@@ -247,6 +296,7 @@ def rendered():
         text = p.read_text(encoding='utf-8')
         if re.match(r'Chapter\d+/', name): check_narration(text, name)
         parser = Links(); parser.feed(text)
+        check_book_activity_scope(parser, p)
         if Path(name).with_suffix("").as_posix() == "Chapter01/units-and-measurement": check_chapter1_media(parser, p)
         if Path(name).with_suffix("").as_posix() == "Chapter02/vectors": check_chapter2_outputs(p)
         for target in parser.targets:
@@ -260,6 +310,7 @@ def rendered():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--html', action='store_true'); ap.add_argument('--report', type=Path); args = ap.parse_args()
+    check_activity_styles()
     findings, chapters = inventory()
     baseline = json.loads(BASE.read_text())
     if chapters != baseline['chapters']: raise ValueError('Active chapter paths/order changed')

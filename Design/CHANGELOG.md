@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.05.06 — Restore book typography and isolate activity CSS
+
+Scope every shared activity stylesheet selector to an explicit activity-document root, restoring native book typography without overriding the theme. Preserve all eight activities and their compact layouts; add source and rendered isolation guards and an optional browser regression. Hosted acceptance pending; cumulative archive includes the v1.1.05 worked examples and Design maintenance.
+
 ## v1.1.05.05 — Cumulative acceptance candidate
 
 Audit all five examples in sequential notebook execution; move Tug-of-war resultant label inside axes and close both outer exercise fences in the 3D examples. Preserve other saved outputs and accepted source. Include all nine Design maintenance documents relative to consolidated 1.1.04. Hosted acceptance pending.

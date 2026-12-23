@@ -51,6 +51,12 @@ Prefer one visible search control on a wide screen: the primary-sidebar search b
 For a theme-generated top header that contains only a duplicate desktop Search control, remove the entire redundant strip rather than leaving its empty height. Verify the actual deployed sidebar state mechanism; support current hidden/squeezed classes and treat a legacy checkbox as optional. If future navigation adds meaningful controls to that header, revisit the scoped rule rather than hiding them.
 
 
+## Typography consistency and CSS isolation
+
+Use the author's CollegePhysics JupyterBook as the reference for the main reading experience. Preserve native theme typography (16 px body text and unitless 1.65 line height at the default browser settings; 26.4 px computed line height), heading hierarchy, and normal reading width. Respect browser zoom and user font settings; do not force fixed global text sizes or introduce compensating overrides for a leaking stylesheet.
+
+JupyterBook may include CSS anywhere under `_static` in the parent document. Shared activity-specific styles must therefore be opt-in, even if the activity normally runs in its own iframe. Mark the activity HTML root with `class="etamu-activity-document"` and scope every shared selector, including root/body, controls, mathematical superscripts, selector lists and media-query rules, to `:where(html.etamu-activity-document)`. Keep that marker off all book pages. Activity-specific inline CSS remains confined to its own document. Preserve the compact 14 px activity body text and 1.4 line height, rather than imposing these on the book. Actual browser comparisons must distinguish the parent page from the embedded and standalone activity. Require source and rendered isolation guards; inspect light/dark, narrow/wide layouts, mathematical rendering and native controls before acceptance.
+
 ## Build dependency stability
 
 Treat requirements-build.txt as the authoritative record of the seven author-approved build package pins. Preserve these pins across instructional releases; obtain explicit author approval before changing any of them. Test dependency changes separately and verify hosted build and rendered acceptance, including the accepted Chapter 1 appearance. Unpinned transitive dependencies may still vary; do not claim a fully locked environment. Preserve strict deployment gates.

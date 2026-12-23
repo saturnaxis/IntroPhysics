@@ -1,31 +1,32 @@
-/* Shared layout for standalone and embedded activities. */
-:root { --control-accent: var(--a, var(--accent)); }
-body { background: var(--bg); line-height: 1.45; }
-main#etamu-activity { width: 100%; padding: 10px 12px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px 18px; align-items: start; }
-main > section, .controls > * { min-width: 0; max-width: 100%; }
-main > section { overflow-wrap: break-word; }
-.controls { gap: 6px; grid-template-columns: minmax(0, 1fr); }
-.controls label { font-weight: 600; }
-.controls select, .controls input[type=range] { width: 100%; min-width: 0; margin: 0; }
-.controls select, .controls button { min-height: 36px; padding: 5px 9px; border: 1px solid var(--line, var(--muted, currentColor)); border-radius: 5px; background: var(--bg); color: var(--ink); font: inherit; }
-.controls button { justify-self: start; width: auto; cursor: pointer; }
-.controls input[type=checkbox] { width: auto; margin: 0 4px 0 0; }
-.controls p { font-size: .9rem; margin: 4px 0; }
-.expression { gap: 6px; margin: 8px 0; line-height: 1.35; }
-.quantity, .fraction { white-space: nowrap; }
-.result { min-width: 0; }
-sup { font-size: .75em; vertical-align: super; line-height: 0; }
-@media (max-width: 600px) { main#etamu-activity { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 8px 10px; } }
+/* Shared layout for standalone and embedded activities. JupyterBook may auto-load CSS from _static.
+   Every selector must require the explicit activity-document root; never style the containing book. */
+:where(html.etamu-activity-document):root { --control-accent: var(--a, var(--accent)); }
+:where(html.etamu-activity-document) body { background: var(--bg); line-height: 1.45; }
+:where(html.etamu-activity-document) main#etamu-activity { width: 100%; padding: 10px 12px; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 12px 18px; align-items: start; }
+:where(html.etamu-activity-document) main > section, :where(html.etamu-activity-document) .controls > * { min-width: 0; max-width: 100%; }
+:where(html.etamu-activity-document) main > section { overflow-wrap: break-word; }
+:where(html.etamu-activity-document) .controls { gap: 6px; grid-template-columns: minmax(0, 1fr); }
+:where(html.etamu-activity-document) .controls label { font-weight: 600; }
+:where(html.etamu-activity-document) .controls select, :where(html.etamu-activity-document) .controls input[type=range] { width: 100%; min-width: 0; margin: 0; }
+:where(html.etamu-activity-document) .controls select, :where(html.etamu-activity-document) .controls button { min-height: 36px; padding: 5px 9px; border: 1px solid var(--line, var(--muted, currentColor)); border-radius: 5px; background: var(--bg); color: var(--ink); font: inherit; }
+:where(html.etamu-activity-document) .controls button { justify-self: start; width: auto; cursor: pointer; }
+:where(html.etamu-activity-document) .controls input[type=checkbox] { width: auto; margin: 0 4px 0 0; }
+:where(html.etamu-activity-document) .controls p { font-size: .9rem; margin: 4px 0; }
+:where(html.etamu-activity-document) .expression { gap: 6px; margin: 8px 0; line-height: 1.35; }
+:where(html.etamu-activity-document) .quantity, :where(html.etamu-activity-document) .fraction { white-space: nowrap; }
+:where(html.etamu-activity-document) .result { min-width: 0; }
+:where(html.etamu-activity-document) sup { font-size: .75em; vertical-align: super; line-height: 0; }
+@media (max-width: 600px) { :where(html.etamu-activity-document) main#etamu-activity { grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 8px 10px; } }
 /* Compact containment; reserve space for focus rings. */
-body { margin:0; font-size:14px; line-height:1.4; }
-main#etamu-activity { box-sizing:border-box; max-width:960px; margin:0 auto; padding:12px 16px; grid-template-columns:minmax(0,1.85fr) minmax(0,1fr); gap:10px 16px; }
-main#etamu-activity > .controls { width:100%; max-width:280px; justify-self:end; }
-main#etamu-activity p { margin:4px 0; }
-main#etamu-activity .equations { font-size:1.1em; line-height:1.45; }
-main#etamu-activity .comparison { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.controls label { overflow-wrap:anywhere; }
-.controls input[type=range] { min-height:28px; }
-html[data-embedded="false"] main#etamu-activity { margin:16px auto; padding:16px 20px; }
-html[data-embedded="false"] main#etamu-activity:has(.comparison) { max-width:800px; }
-@media(max-width:600px) { main#etamu-activity { grid-template-columns:minmax(0,1fr); padding:12px; } main#etamu-activity > .controls { max-width:none; justify-self:stretch; } html[data-embedded="false"] main#etamu-activity { margin:0 auto; padding:16px; } }
-@media(pointer:coarse) { .controls select,.controls button,.controls input[type=range] { min-height:44px; } }
+:where(html.etamu-activity-document) body { margin:0; font-size:14px; line-height:1.4; }
+:where(html.etamu-activity-document) main#etamu-activity { box-sizing:border-box; max-width:960px; margin:0 auto; padding:12px 16px; grid-template-columns:minmax(0,1.85fr) minmax(0,1fr); gap:10px 16px; }
+:where(html.etamu-activity-document) main#etamu-activity > .controls { width:100%; max-width:280px; justify-self:end; }
+:where(html.etamu-activity-document) main#etamu-activity p { margin:4px 0; }
+:where(html.etamu-activity-document) main#etamu-activity .equations { font-size:1.1em; line-height:1.45; }
+:where(html.etamu-activity-document) main#etamu-activity .comparison { grid-template-columns:repeat(2,minmax(0,1fr)); }
+:where(html.etamu-activity-document) .controls label { overflow-wrap:anywhere; }
+:where(html.etamu-activity-document) .controls input[type=range] { min-height:28px; }
+:where(html.etamu-activity-document)[data-embedded="false"] main#etamu-activity { margin:16px auto; padding:16px 20px; }
+:where(html.etamu-activity-document)[data-embedded="false"] main#etamu-activity:has(.comparison) { max-width:800px; }
+@media(max-width:600px) { :where(html.etamu-activity-document) main#etamu-activity { grid-template-columns:minmax(0,1fr); padding:12px; } :where(html.etamu-activity-document) main#etamu-activity > .controls { max-width:none; justify-self:stretch; } :where(html.etamu-activity-document)[data-embedded="false"] main#etamu-activity { margin:0 auto; padding:16px; } }
+@media(pointer:coarse) { :where(html.etamu-activity-document) .controls select, :where(html.etamu-activity-document) .controls button, :where(html.etamu-activity-document) .controls input[type=range] { min-height:44px; } }

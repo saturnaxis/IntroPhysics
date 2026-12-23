@@ -51,6 +51,8 @@ For Chapter 1 tabbed SVGs use `etamu-figure-image` with a source-root path, alt 
 
 ## Compact interactive containment
 
+Every local activity HTML root must opt in with `class="etamu-activity-document"`. Prefix every shared CSS selector with `:where(html.etamu-activity-document)`, including selector lists, root/body, superscripts and media queries; never rely on being inside an iframe to stop stylesheet leakage. Retain native book typography (see DESIGN_PRINCIPLES.md) while keeping compact activity typography. Run the source isolation guard and the optional `tools/audit_activity_css.py` browser audit when a Chromium runtime is available.
+
 Use shared border-box sizing, symmetrical insets and visible focus rings. Center standalone activities within 960 px (800 px for comparison-heavy activities), cap desktop controls at 280 px, prioritize visualization at roughly 65/35, stack at 600 px, and retain 44 px coarse-pointer controls. Use a filled theme-aware Explore diamond. Resize embedded frames to content including borders, not viewport height. Test standalone and parent-container layouts independently; retain strict media gates.
 
 For a published notebook-generated static plot, use the supported MyST-NB cell image alt metadata when applicable, describing the quantities and main pattern; do not alter the original code or add duplicate figures merely to supply alt text. Link a photograph credit to the original publisher’s record when available and use that record’s stated attribution. Verify actual rendered alt text during acceptance.

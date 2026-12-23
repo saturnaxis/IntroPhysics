@@ -58,7 +58,8 @@ For example releases, separate analytical reasoning, native verification, numeri
 - 1.1.05.02: Complete locally — component-wise vector addition; corrected rounding, signed components, three executed tail-to-head panels and supplementary magnitude/direction checks.
 - 1.1.05.03: Complete locally — Tug-of-war; symbolic equilibrium, corrected rounding, quadrant III and executed equal-scale individual force and equilibrant panels.
 - 1.1.05.04: Complete locally — 3D magnitude and convoy unit vector; exact normalization, executed native numerical cells and dimensionless Plotly direction diagram. Hosted 3D rendering pending.
-- 1.1.05.05: Local cumulative audit complete; corrected force label and outer exercise fences. Cumulative changed-files ZIP relative to original consolidated 1.1.04 includes all nine Design maintenance documents. Hosted acceptance pending before consolidation.
+- 1.1.05.05: Local cumulative audit complete; corrected force label and outer exercise fences. Superseded for deployment by 1.1.05.06.
+- 1.1.05.06: Correct global activity CSS leakage; preserve all v1.1.05.05 notebook outputs and restore native CollegePhysics typography via opt-in selector scope. Cumulative archive relative to original consolidated 1.1.04 includes all nine Design maintenance documents. Source/JS gates pass; local browser runtime unavailable. Hosted typography and original v1.1.05 example acceptance pending before consolidation.
 
 Intermediate subreleases are local development checkpoints; deploy the cumulative acceptance candidate unless an infrastructure or visual issue warrants earlier testing. Preserve accepted examples, dependencies and strict gates.
 
