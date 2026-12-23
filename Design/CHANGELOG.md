@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.04.07 — Compact warning dropdown
+
+Replace toggle admonition with native Sphinx Design warning dropdown, following Chapter 2 Component Matching Rule. Remove obsolete toggle-specific CSS; retain equation clearance and all accepted figures. Author confirms other v1.1.04.06 corrections; compact disclosure acceptance pending.
+
 ## v1.1.04.06 — Hosted visual corrections
 
 Scope Common Mistake warning background and collapsed spacing; move coin component labels outside triangles; replace drone static 3D plot with responsive Plotly HTML using the existing Chapter04 pattern. Preserve numerical results and equation clearance. Hosted acceptance pending.

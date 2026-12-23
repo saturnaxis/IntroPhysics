@@ -71,3 +71,7 @@ Chapter 2 bridges mathematical vectors to Python-generated visual representation
 ## 1.1.04.06 corrective acceptance candidate
 
 Author reported warning background/spacing, coin label overlap and undersized drone figure. Corrected source; cumulative deployment relative to 1.1.03. Recheck warning open/closed in both themes, coin labels, Plotly rotation/zoom/reset and responsive sizing, equation clearance and deployment gates before consolidation.
+
+## 1.1.04.07 compact dropdown acceptance candidate
+
+Author confirmed all other v1.1.04.06 corrections. Use native warning dropdown as in Component Matching Rule; only compact closed header, expanded content, keyboard/theme behavior and deployment need rechecking. Cumulative package relative to 1.1.03.

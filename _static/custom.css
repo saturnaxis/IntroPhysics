@@ -665,30 +665,17 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
   overflow: visible;
 }
 
-/* Common Mistake: keep the warning accent and native disclosure focus. */
-.bd-content .admonition.etamu-common-mistake {
-  background: transparent;
+/* Native Sphinx Design warning disclosure, matching Component Matching Rule. */
+.bd-content details.sd-dropdown.etamu-common-mistake {
+  background: transparent !important;
+  padding: 0;
 }
-.bd-content .admonition.etamu-common-mistake > :not(.admonition-title):not(summary) {
-  background-color: transparent;
-}
-.bd-content details.etamu-common-mistake:not([open]) {
-  padding-bottom: 0;
-}
-.bd-content details.etamu-common-mistake:not([open]) > :not(summary) {
-  display: none !important;
-}
-.bd-content .etamu-common-mistake:has(> .admonition-title[aria-expanded="false"]) {
-  padding-bottom: 0;
-}
-.bd-content .etamu-common-mistake > .admonition-title[aria-expanded="false"] {
+.bd-content details.sd-dropdown.etamu-common-mistake > summary {
   margin-bottom: 0;
 }
-/* Togglebutton's div-based disclosure uses the hidden state on the body or wrapper. */
-.bd-content .admonition.etamu-common-mistake {
-  background-color: transparent !important;
+.bd-content details.sd-dropdown.etamu-common-mistake:not([open]) > :not(summary) {
+  display: none !important;
 }
-.bd-content .admonition.etamu-common-mistake.toggle-hidden,
-.bd-content .admonition.etamu-common-mistake:has(> .admonition-title .togglebutton[aria-expanded="false"]) {
-  padding-bottom: 0;
+.bd-content details.sd-dropdown.etamu-common-mistake > .sd-summary-content {
+  background: transparent;
 }
