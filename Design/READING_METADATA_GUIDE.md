@@ -46,3 +46,8 @@ Manual non-deploying validation workflow on non-main branches, Ubuntu 24.04/Pyth
 ### Hosted procedure
 
 Create a dedicated branch from consolidated v1.1.06 (e.g. reading-metadata-validation). Apply the cumulative ZIP at repository root and push only that branch. Do not merge or push to main. GitHub requires workflow_dispatch workflows to exist on the default branch before manual dispatch is available. If the new workflow is not listed, do not push the validation package to main: request approval for a separate workflow-registration strategy. Once registered, select the validation branch in Actions, run Reading metadata validation (no deployment), and retrieve the reading-validation-<commit> artifact. A successful run confirms completeness, not semantic accuracy. Review all discrepancies before enabling publication.
+
+
+## v1.1.06.25.02 — Revision registry reliability
+
+Hosted run 138960160877 failed in the build-finished hook because Design/chapter-revision-dates.json was absent. The prior cumulative ZIP already contained the registry; the cause of its absence in the hosted checkout is unconfirmed. Preserve the registry and treat only FileNotFoundError as unknown dates. Reject malformed JSON, non-object registries, duplicate keys, unknown chapters and invalid dates with path-specific diagnostics. Audit-only publication remains disabled. Local: 30 Python tests (29 passed, one dependency skip), 14 chapters/21 inherited/0 new source candidates, three JS suites/6653 science assertions, 36 metadata/12 backgrounds/8 spacing browser fixtures passed. Sphinx unavailable; hosted parsed comparison and rendered gates remain pending. Next: non-deploying hosted validation and semantic review (v1.1.06.25.03).

@@ -128,12 +128,37 @@ def revision_date(path, revisions):
     return date.fromisoformat(value).isoformat()
 
 
+def load_revision_registry(root, chapter_paths):
+    """Missing optional dates are harmless; corrupt supplied data is not."""
+    path = Path(root) / 'Design/chapter-revision-dates.json'
+    try:
+        raw = path.read_text(encoding='utf-8')
+    except FileNotFoundError:
+        return {}
+    def unique_pairs(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError(f'Duplicate revision registry key: {key}')
+            result[key] = value
+        return result
+    try:
+        revisions = json.loads(raw, object_pairs_hook=unique_pairs)
+        if not isinstance(revisions, dict):
+            raise ValueError('Expected a JSON object')
+        if set(revisions) - set(chapter_paths):
+            raise ValueError('Unknown chapter paths: ' + ', '.join(sorted(set(revisions) - set(chapter_paths))))
+        for chapter in revisions:
+            revision_date(chapter, revisions)
+    except ValueError as exc:
+        raise ValueError(f'Invalid revision registry {path}: {exc}') from exc
+    return revisions
+
+
 def estimates(root, conceptual_rate=150, example_rate=120, increment=5):
     root = Path(root)
-    revisions = json.loads((root / 'Design/chapter-revision-dates.json').read_text())
     inventory = audit(root)
-    if set(revisions) - set(inventory):
-        raise ValueError('Revision registry contains unknown chapter paths')
+    revisions = load_revision_registry(root, inventory)
     for path, entry in inventory.items():
         counts = entry['counts']
         entry['estimate'] = {'conceptual_minutes': estimate_minutes(counts['conceptual'], conceptual_rate, increment), 'example_minutes': estimate_minutes(counts['examples'], example_rate, increment), 'revision_date': revision_date(path, revisions)}
@@ -244,7 +269,7 @@ def audit_build(app, exception):
 
 def setup(app):
     app.connect('build-finished', audit_build)
-    return {'version': '1.1.06.25', 'parallel_read_safe': True, 'parallel_write_safe': True}
+    return {'version': '1.1.06.25.02', 'parallel_read_safe': True, 'parallel_write_safe': True}
 
 
 if __name__ == '__main__':

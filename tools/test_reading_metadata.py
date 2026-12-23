@@ -62,7 +62,6 @@ class ReadingTests(unittest.TestCase):
         self.assertEqual(len(a),14)
         self.assertEqual(a['Chapter02/vectors.ipynb']['estimate'],{'conceptual_minutes':35,'example_minutes':45,'revision_date':'2026-12-23'})
 
-if __name__ == '__main__': unittest.main()
 
 
 class ReadingPresentationTests(unittest.TestCase):
@@ -111,3 +110,28 @@ class IntegrationTests(unittest.TestCase):
         tree += exercise
         result = parsed_inventory(tree)
         self.assertEqual((result['conceptual'], result['examples'], result['example_count']), (2,2,1))
+
+
+class RegistryReliabilityTests(unittest.TestCase):
+    def test_missing_registry_estimates(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp, patch('etamu_reading_metadata.audit', return_value={'Chapter02/vectors.ipynb': {'counts': {'conceptual': 4739, 'examples': 5119}}}):
+            result = estimates(tmp)['Chapter02/vectors.ipynb']['estimate']
+            self.assertEqual(result, {'conceptual_minutes': 35, 'example_minutes': 45, 'revision_date': None})
+
+    def test_malformed_registry(self):
+        from tempfile import TemporaryDirectory
+        from etamu_reading_metadata import load_revision_registry
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp)/'Design/chapter-revision-dates.json'
+            path.parent.mkdir()
+            for raw in ('{', '[]', 'null', '{"unknown": null}', '{"chapter": 42}', '{"chapter": "2026-02-30"}', '{"chapter": null, "chapter": null}'):
+                with self.subTest(raw=raw):
+                    path.write_text(raw)
+                    with self.assertRaisesRegex(ValueError, 'Invalid revision registry'):
+                        load_revision_registry(tmp, ['chapter'])
+            path.write_text('{"chapter": null}')
+            self.assertEqual(load_revision_registry(tmp, ['chapter']), {'chapter': None})
+
+if __name__ == '__main__': unittest.main()
