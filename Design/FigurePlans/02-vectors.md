@@ -1,5 +1,26 @@
 # Chapter 2 · Vectors
 
+## Author-approved revision — v1.1.07.02
+
+This section supersedes conflicting historical proposals below. Figures refer to baseline numbering until the 3D tab merge. Preserve all accepted computational cells and outputs.
+
+| Baseline figures | Approved direction |
+|---|---|
+| 2.1–2.3 | Retain unchanged. |
+| 2.4 | Vocabulary: equal, parallel (same direction per chapter convention), antiparallel, negative, orthogonal, scalar multiples; static comparison and author-rendered Manim tab. |
+| 2.5–2.6 | Shared illustrated campsite background, Matplotlib square grid, compass, labels and grid-size legend; exact vector geometry. |
+| 2.7 | Author-provided addition/subtraction artwork replaces OpenStax; preserve label. |
+| 2.8–2.9 | Head-to-tail construction; retain assigned problem geometry. |
+| 2.10, 2.12 | CollegePhysics progressive static tabs and Matplotlib GIF construction; inspect donor implementation before integration. |
+| 2.11 | Consistent quadrant signs and scale. |
+| 2.13–2.14 | Combined native tab-set: axes, components, author-rendered Manim construction; preserve both reference targets and audit renumbering. |
+| 2.15–2.16 | Realistic generated scenes with exact Matplotlib force overlays; preserve all assigned agents and geometry. |
+| 2.17–2.19 | Cross product geometry, realistic verified right-hand illustration, cyclic unit vectors. |
+| 2.20–2.21 | Preserve wrench geometry; redraw assigned vector problems for efficient space without changing data. |
+
+Sequence: .07.02 background/calibration; .07.03 overlays; .07.04 vocabulary static; .07.05 Colab Manim source; .07.05.01 author video integration; .07.06 cumulative candidate; .07.07 hosted acceptance. .08 geometric addition; .09 coordinate tab-sets; .10 products and applications; .11–12 four core interactives. No deployment before cumulative candidate and authorization.
+
+
 ## v1.1.01 reconciliation
 
 The inventory below is retained as a historical design proposal, not authorization to replace every asset. Follow the accepted FIGURE_GUIDE.md and [Chapter 2 development map](../CHAPTER02_DEVELOPMENT_MAP.md). Review figures 2.1–2.6 in v1.1.07, 2.7–2.9 in v1.1.08, 2.10–2.14 in v1.1.09 and 2.15–2.21 in v1.1.10. Preserve exact assigned geometry and useful notebook-generated plots. Prefer original reproducible SVGs where replacement is justified; verify donor rights and credits first. Use consistent scales, arrowheads, signed projections, right-handed axes, readable math and self-contained captions. Consider reuse of the vector-triplet diagram. Integrate only the four approved core activities in v1.1.11–12 using static-first native tabs where equivalent; Manim is optional. No assets changed in this planning release.
@@ -29,8 +50,8 @@ Build the campsite route and component triangle first (2.5–6, 2.10). Keep thei
 | [2.10](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#direction-angle-example) · direction angle | OpenStax | Redraw the component triangle with signed projections on the chapter axes. Mark the reference axis for the angle. | Adapt [College 2.10](https://saturnaxis.github.io/CollegePhysics/Chapter03/2D-kinematics.html#fig-vector-components) |
 | [2.11](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#quadrant-example) · direction angle | OpenStax | Keep all four quadrants at one scale. Ask students to infer component signs before revealing coordinate labels. | — |
 | [2.12](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#polar-example) · polar coords | OpenStax | Add a compass inset to the polar axes. Show local radial and transverse directions at the tip and measure the angle from the fixed reference axis. | — |
-| [2.13](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#d-cartesian-example) · 3D coords | OpenStax | Use a right-handed tripod with a ground-plane grid. Mark the positive ends and keep this orientation for the next diagram. | — |
-| [2.14](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#d-components-example) · 3D comps | OpenStax | Build a transparent box to the point and show the three signed steps edge by edge. Use dashed projection lines for depth. | — |
+| [2.13](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#3D-Cartesian-example) · 3D coords | OpenStax | Use a right-handed tripod with a ground-plane grid. Mark the positive ends and keep this orientation for the next diagram. | — |
+| [2.14](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#3D-components-example) · 3D comps | OpenStax | Build a transparent box to the point and show the three signed steps edge by edge. Use dashed projection lines for depth. | — |
 | [2.15](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#dog-pull-problem) · dog pull | OpenStax | Keep the dogs as agents and isolate the toy in a top-down inset. Label each pull by dog and preserve its supplied angle. | — |
 | [2.16](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#dogs-stick-fig) · precision examples | OpenStax | Show the dogs and stick, then select the two vector directions used in the text. Mark the included angle with a single arc. | — |
 | [2.17](https://saturnaxis.github.io/IntroPhysics/Chapter02/vectors.html#cross-product-fig) · cross product | OpenStax | Move the two vectors into a lightly shaded plane and show the product normal to it. Add an edge-on inset with a dot/cross legend. | — |

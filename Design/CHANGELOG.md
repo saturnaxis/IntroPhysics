@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.07.02 — Shared campsite background and calibration
+
+Author-approved figure plan supersedes earlier proposals; see FigurePlans/02-vectors.md. Added original AI-generated watercolor/ink background and authoring-only calibration script. No notebook edits or rendered integration in this subrelease. See FigurePlans/02-campsite-calibration.md. Next .07.03 Matplotlib overlays; .07.04 vocabulary; .07.05 author-assisted Manim code and .05.01 integration; .07.06 cumulative candidate; .07.07 hosted acceptance. Preserve Figures 2.1–2.3, all accepted examples and outputs, reading metadata and build gates. No deployment or consolidation.
+
 ## Refreshed v1.1.06 — accepted reading metadata (2026-12-23)
 
 Author explicitly accepted all eleven rendered criteria: Chapter 2 conceptual reading 35 min; example study 45 min and 13 examples; native line absent; placement below title; desktop two columns; mobile stacking without overflow; light/dark readability; Chapter 2 revision date; unknown dates omitted; Preamble/movie reviews unaffected; existing examples, figures and computational outputs preserved.

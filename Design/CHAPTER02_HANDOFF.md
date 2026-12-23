@@ -25,3 +25,7 @@ Chapter 2 currently covers scalars/vectors, coordinate systems/components, vecto
 ## Worked-example acceptance
 
 Author confirmed all twelve hosted criteria on 2026-12-23 (ten retained from v1.1.06.18; criteria 6–7 confirmed in v1.1.06.21), successful v1.1.06.20 GitHub Actions deployment and explicit consolidation authorization. Deployment success is author-confirmed, not independently matched to a public workflow run. Local WebGL remains unsupported in prior attempts; hosted author inspection resolves visual acceptance. This is worked-example acceptance, not full Chapter 2 milestone acceptance. Preserve accepted notebook and CSS; reading preparation is a conventional college-level expectation, not a flipped-classroom designation.
+
+## v1.1.07.02 — Shared campsite background and calibration
+
+Author-approved figure plan supersedes earlier proposals; see FigurePlans/02-vectors.md. Added original AI-generated watercolor/ink background and authoring-only calibration script. No notebook edits or rendered integration in this subrelease. See FigurePlans/02-campsite-calibration.md. Next .07.03 Matplotlib overlays; .07.04 vocabulary; .07.05 author-assisted Manim code and .05.01 integration; .07.06 cumulative candidate; .07.07 hosted acceptance. Preserve Figures 2.1–2.3, all accepted examples and outputs, reading metadata and build gates. No deployment or consolidation.

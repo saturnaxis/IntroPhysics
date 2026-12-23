@@ -182,3 +182,7 @@ v1.1.06.25.07 — Classification precedence correction. Record partial acceptanc
 ## v1.1.06.26 — Reading metadata publication candidate
 
 v1.1.06.26 — Reading metadata deployment candidate. Final .25.08 semantic acceptance recorded from hosted .25.07 commit 21ad1ba66918c6deb4fa3819036aa4e447e6d75c: 14 chapters, 180 examples, 72,772 conceptual words, 66,038 example words, 1,010 multimedia words. Parsed document structure authoritative; source classifier preflight only. HTML doctree-resolved hook replaces exactly one native metadata paragraph per active chapter; source notebooks unchanged. Parsed estimates and exact rendered fragments checked on both validation and Pages workflows; Pages deployment restricted to main. Rates 150/120, five-minute ceiling, explicit revision registry unchanged. Hosted publication and visual acceptance pending; use validation branch first. No deployment or consolidation authorized.
+
+## v1.1.07.02 — Shared campsite background and calibration
+
+Author-approved figure plan supersedes earlier proposals; see FigurePlans/02-vectors.md. Added original AI-generated watercolor/ink background and authoring-only calibration script. No notebook edits or rendered integration in this subrelease. See FigurePlans/02-campsite-calibration.md. Next .07.03 Matplotlib overlays; .07.04 vocabulary; .07.05 author-assisted Manim code and .05.01 integration; .07.06 cumulative candidate; .07.07 hosted acceptance. Preserve Figures 2.1–2.3, all accepted examples and outputs, reading metadata and build gates. No deployment or consolidation.
