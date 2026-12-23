@@ -99,3 +99,7 @@ Restore native CollegePhysics reading typography by isolating shared activity CS
 ## Narrative display equation spacing (v1.1.05.07–08)
 
 Use CollegePhysics as the reference for compact display spacing, while retaining the single clearance/scroll layer needed in IntroPhysics. Maintain native body typography. Source and optional browser fixture checks complement hosted inspection of tall and long equations, numbered references, dropdowns and both themes. Complete the cumulative acceptance checklist before consolidation.
+
+## Release verification sequence
+
+Implementation subreleases require available local checks, not hosted acceptance. Package a cumulative deployment candidate relative to the last consolidated release after local regression testing; document environmental limitations without weakening deployment gates. The author deploys that candidate before hosted acceptance. Verify the deployed version, workflow results and rendered criteria in a separate acceptance step; obtain explicit author approval. Consolidate only after successful hosted verification and approval. Milestone audits and strict deployment gates remain mandatory.

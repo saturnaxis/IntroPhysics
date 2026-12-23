@@ -515,3 +515,7 @@ Use the native Sphinx Design warning dropdown convention demonstrated by Chapter
 ## Accepted reference implementation
 
 Use Chapter 1 at v1.1.00 as the reference for subsequent revisions. Historical audit pending notes are superseded by the final author acceptance record, not by a claim of independent hosted testing. Follow [CHAPTER02_HANDOFF.md](CHAPTER02_HANDOFF.md) and the current chapter development map for the next bounded revision cycle.
+
+## Release verification sequence
+
+Implementation subreleases require available local checks, not hosted acceptance. Package a cumulative deployment candidate relative to the last consolidated release after local regression testing; document environmental limitations without weakening deployment gates. The author deploys that candidate before hosted acceptance. Verify the deployed version, workflow results and rendered criteria in a separate acceptance step; obtain explicit author approval. Consolidate only after successful hosted verification and approval. Milestone audits and strict deployment gates remain mandatory.

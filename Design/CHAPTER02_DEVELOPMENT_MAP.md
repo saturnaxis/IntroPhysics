@@ -73,7 +73,8 @@ All eight subreleases and Design maintenance accepted as a cumulative release on
 - 1.1.06.02: Complete locally — native executed NumPy and Plotly verification, true planar angle arc and saved outputs; browser rendering pending.
 - 1.1.06.03: Complete locally — Wrench torque; symbolic geometric and Cartesian cross product, perpendicular lever arm, orientation and units; corrected rounding and independent numerical agreement. Existing executed cell preserved.
 - 1.1.06.04: Complete locally — executed wrench torque cross products and two equal-scale Matplotlib panels; numerical and geometric checks and saved outputs. Hosted acceptance pending.
-- 1.1.06.05: Audit all 13 worked examples, address remaining class-time print label and plotting/formatting issues within scope, run regressions and package cumulative changes relative to 1.1.05 for hosted acceptance.
+- 1.1.06.05: Local cumulative candidate — class-time label and drone nested fences corrected; all 13 examples checked and executed in sequence with local glue substitute; 18 PNGs inspected, three Plotly geometries checked. Package relative to 1.1.05 before hosted acceptance.
+- 1.1.06.06: Hosted acceptance after author deployment; verify actual WebGL, dropdowns, outputs, layouts and deployment gates. Consolidate 1.1.06 only after explicit author approval.
 
 ## Four core activities
 

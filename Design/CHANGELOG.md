@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.06.05 — Cumulative deployment candidate
+
+Correct local class-time output and drone nested directive closures. Audit 13 worked examples and execute all 23 code cells in sequence with a local-only glue substitute. Preserve prior saved worked-example outputs. Establish candidate → author deployment → hosted acceptance → consolidation sequence. Hosted acceptance deferred to 1.1.06.06.
+
 ## v1.1.06.04 — Wrench torque: executed verification
 
 Use signed force components and NumPy cross products; compare geometric torque and perpendicular lever arms. Save executed numerical output and two equal-scale Matplotlib panels with open arrows, lines of action and right-angle markers. Force arrows are direction glyphs, not lengths in meters.
