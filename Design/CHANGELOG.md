@@ -1,5 +1,13 @@
 # IntroPhysics revision history
 
+## v1.1.06.20 — Targeted Plotly deployment candidate
+
+Re-execute and audit three Plotly cells against deployed 1.1.06.17. Preserve notebook and CSS bytes from 1.1.06.19. Package cumulative update before hosted acceptance 1.1.06.21. No consolidation.
+
+## v1.1.06.19 — Plotly readability correction
+
+Record partial hosted acceptance and refine three Plotly cells: smaller filled cones, shared styling, long dashes, white scenes, subtle grids and revised cameras/margins. Preserve numerical results and all other notebook cells. Deployment deferred to 1.1.06.20.
+
 ## v1.1.06.17 — Cumulative presentation deployment candidate
 
 Audit all 13 worked examples and package the four corrective subreleases relative to deployed 1.1.06.11. Preserve numerical results, physical endpoints and accepted analytical content. Hosted acceptance remains 1.1.06.18; no consolidation.

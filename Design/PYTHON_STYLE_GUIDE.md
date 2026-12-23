@@ -15,3 +15,7 @@ Use descriptive variables, logical computational and plotting sections, whitespa
 For 3D Plotly vectors, use filled triangular mesh or conical heads with exact physical tips and proportional dimensions; retain open Matplotlib arrows for 2D. A shaft may end at the mesh base. Verify both geometry and rendered readability; do not infer WebGL acceptance from saved HTML.
 
 Textbook engineering-pad container styling is shared CSS, not a student submission requirement. Keep computational figures on white backgrounds; assess accurate geometry, units, readability and interpretation rather than reproduction of textbook decoration.
+
+### Plotly readability refinement (v1.1.06.19)
+
+Use filled cones with restrained proportions (initial defaults: length 10% and base radius 3% of vector length), shared numeric fs and lw, long dashed components, white scene surfaces and subtle gray grids. Preserve exact endpoints and proportional physical axes; use camera and scene margins rather than distorting axes. Prefer uniform ambient lighting. Verify actual WebGL readability on the hosted page; HTML output alone is not visual acceptance. Matplotlib open arrows and engineering-pad styling remain unchanged.

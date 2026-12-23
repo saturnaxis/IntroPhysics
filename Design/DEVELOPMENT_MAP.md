@@ -122,5 +122,8 @@ Implementation subreleases require available local checks, not hosted acceptance
 - 1.1.06.15: Implemented locally — filled conical Plotly meshes, exact endpoints, reduced ticks and revised camera/margins; hosted WebGL and clearance pending.
 - 1.1.06.16: Implemented locally — shared CSS classic engineering-pad palette (#FFF8CE body, #F0EFC7 header, #54834A border), header weight 800, no paper gridlines or textures, theme-aware dark mode. Preserve neutral problem blocks, code styling and border geometry. Supersedes white container and universal open-arrow rules; Matplotlib retains open heads. Textbook aesthetics are not student submission requirements.
 - 1.1.06.17: Local audit passed; cumulative deployment candidate relative to deployed 1.1.06.11 prepared. Author deployment precedes hosted acceptance.
-- 1.1.06.18: Hosted acceptance after deployment, then consolidation only with author approval.
+- 1.1.06.18: Hosted review: author accepted 10 of 12 criteria; filled Plotly arrow proportions and axis readability/controls remain outstanding.
+- 1.1.06.19: Local Plotly readability correction; incremental archive only.
+- 1.1.06.20: Targeted local regression audit passed; cumulative deployment candidate relative to 1.1.06.17 prepared. WebGL visual acceptance remains pending after author deployment.
+- 1.1.06.21: Final hosted Plotly acceptance; consolidate only after explicit author approval.
 - Purpose-based reading metadata remains a separate post-consolidation task before figure development.
