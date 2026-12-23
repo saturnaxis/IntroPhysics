@@ -20,6 +20,21 @@ class Checks(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'marker leaked'):
             c.check_book_activity_scope(parser, 'home.html')
 
+    def test_display_math_spacing(self):
+        import re
+        css = (c.ROOT / '_static/custom.css').read_text()
+        css = re.sub(r'/\*.*?\*/', '', css, flags=re.S)
+        rules = {tuple(x.strip() for x in selector.split(',')): dict((k.strip(), v.strip()) for k, v in (part.split(':', 1) for part in body.split(';') if ':' in part)) for selector, body in re.findall(r'([^{}]+)\{([^{}]*)\}', css)}
+        outer = rules[('.bd-content div.math', '.bd-content mjx-container[display="true"]', '.bd-content .MathJax_Display')]
+        self.assertEqual(outer['padding-block'], '0.45em')
+        self.assertEqual(outer['overflow-x'], 'auto')
+        self.assertEqual(outer['overflow-y'], 'hidden')
+        self.assertEqual(outer['max-width'], '100%')
+        margin = rules[('.bd-content mjx-container[jax][display="true"]', '.bd-content .MathJax_Display')]
+        self.assertEqual(margin, {'margin-block': '0.6em'})
+        inner = rules[('.bd-content div.math mjx-container[display="true"]', '.bd-content div.math .MathJax_Display')]
+        self.assertEqual(inner, {'max-width': 'none', 'padding-block': '0', 'overflow': 'visible'})
+
     def test_chapter2_output_gate(self):
         with tempfile.TemporaryDirectory() as tmp:
             page = Path(tmp) / 'vectors.html'

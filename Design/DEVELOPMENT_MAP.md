@@ -90,8 +90,12 @@ Follow the canonical Explore template and interactive standards in CHAPTER_REVIS
 
 ## Chapter 2 approved work queue
 
-v1.1.01 planning complete. Follow [CHAPTER02_DEVELOPMENT_MAP.md](CHAPTER02_DEVELOPMENT_MAP.md) and [CHAPTER02_AUDIT.md](CHAPTER02_AUDIT.md). Releases 1.1.02–1.1.04 complete; next: v1.1.05.01. Target v1.2.00 only after author acceptance.
+v1.1.01 planning complete. Follow [CHAPTER02_DEVELOPMENT_MAP.md](CHAPTER02_DEVELOPMENT_MAP.md) and [CHAPTER02_AUDIT.md](CHAPTER02_AUDIT.md). Releases 1.1.02–1.1.04 complete; v1.1.05.07 cumulative acceptance candidate pending hosted verification and author approval before consolidation. Target v1.2.00 only after author acceptance.
 
 ## Cross-book typography and activity stylesheet isolation (v1.1.05.06)
 
 Restore native CollegePhysics reading typography by isolating shared activity CSS, without changing dependencies or instructional content. Adopt the root marker and selector prefix in DESIGN_PRINCIPLES.md and FIGURE_GUIDE.md. Require source isolation validation and confirm parent typography, embedded and standalone activity behavior, themes, math and responsive controls in the deployed book before v1.1.05 consolidation.
+
+## Narrative display equation spacing (v1.1.05.07)
+
+Use CollegePhysics as the reference for compact display spacing, while retaining the single clearance/scroll layer needed in IntroPhysics. Maintain native body typography. Source and optional browser fixture checks complement hosted inspection of tall and long equations, numbered references, dropdowns and both themes. Complete the cumulative acceptance checklist before consolidation.

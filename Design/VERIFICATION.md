@@ -429,3 +429,24 @@ Sequential in-memory execution: 22 code cells, 16 PNG outputs; all five targeted
 - Mathematical exponents, fractions and accents are readable in book prose and worked-solution dropdowns; display equation clearance and code scrolling remain intact.
 - Retain v1.1.05.05 outstanding acceptance checks: convoy direction, component addition, tug-of-war labels, both 3D examples with numerical outputs, Plotly rotation/zoom/reset and mobile sizing.
 - GitHub Actions passes all strict deployment gates, including SVG publication and visible computational figures; no new link or source regressions.
+
+## v1.1.05.07 — Narrative display equation spacing
+
+**Actual hosted comparison before this correction:** CollegePhysics Chapter 3 (2D kinematics) and IntroPhysics Chapter 2 (vectors), measured at the same 1363 px viewport. Both now compute 16 px body text, 26.4 px line height, 18.4 px ordinary paragraph bottom margin and 19.12 px MathJax display font/margins. The latter confirms restored native reading typography on the inspected IntroPhysics page, not full 1.1.05.06 acceptance. CollegePhysics has no outer math-wrapper padding and approximately 3.2 px inner bottom padding. IntroPhysics had 7.2 px outer top/bottom padding and 8.604 px inner top/bottom padding; representative paragraph-to-display gaps were 37.5 px in CollegePhysics versus 44.69 px in IntroPhysics, and display-to-following-paragraph gaps were 19.11 versus 26.30 px. Browser rule inspection confirmed the duplicated padding and the MathJax-injected 1em display margin.
+
+**Correction:** retain 0.45em outer vertical ink clearance and a single horizontally scrollable wrapper; remove nested renderer padding, width restriction and overflow clipping; set display-only margins to 0.6em with sufficient selector specificity to outrank the injected rule. Standalone renderers retain their clearance and horizontal scrolling. Inline math, body typography, dropdown structures, themes, notebook source, outputs, dependency pins and deployment gates remain unchanged. Calculated representative gaps after correction are approximately 37.1 px before and 18.7 px after, close to the reference; these are predictions from the measured cascade, not post-fix hosted measurements.
+
+**Regression:** release version check passed; source validation: 14 active chapters, 21 inherited candidates, zero new. All 13 Python tests (including new CSS spacing guard) and all three JavaScript suites passed, including 6653 science assertions. Added optional `tools/audit_math_spacing.py` (syntax checked) to test real custom.css against a synthetic MathJax/JupyterBook DOM at four viewport widths in both theme modes, computed spacing/scroll ownership, inline and standalone math, and keyboard disclosure. It is not a test of actual glyph ink. Local Chromium launch failed because /usr/lib/chromium/chromium is missing; no fixture cases ran. JupyterBook CLI unavailable; no freshly generated or hosted post-fix pages were verified. Source checks used the system Python with nbformat available. No agentic handoff.
+
+**Cumulative hosted acceptance checklist (pending):**
+
+- At the same zoom, compare Chapter 2 paragraph-to-equation spacing with CollegePhysics. Equations should follow the narrative naturally, with no unnecessary blank line; retain 16 px / 1.65 reading typography and unchanged inline math.
+- Inspect tall fractions, vector accents, integrals, sums, delimiters and numbered/unnumbered displays in normal prose and expanded worked-solution and Common Mistake dropdowns. Check unclipped glyphs, equation numbers, focus, keyboard toggling and collapsed header-only spacing in both light and dark themes.
+- On phone, tablet, desktop and wide screens, verify long equations scroll horizontally in one container without page overflow; code scrolling remains unchanged.
+- Complete the outstanding 1.1.05.06 typography/activity isolation checklist above (including all eight activities, embedded and standalone).
+- Complete the 1.1.05.05 worked-example checklist: convoy, component addition, tug-of-war, both 3D examples, saved numerical/graphical output, Plotly rotation/zoom/reset and mobile fit.
+- GitHub Actions passes all strict deployment gates, including published SVGs, local links and visible Chapter 2 computational figures.
+
+Consolidate v1.1.05 only after author confirmation; no official tag or GitHub Release.
+
+Cumulative archive audit relative to original consolidated v1.1.04: 25 changed/new files, 160 unchanged, zero deletions. All nine Design maintenance documents included; exactly 10 files changed relative to v1.1.05.06, confined to version, documentation, math CSS and regression tooling. All instructional notebooks, activities, saved outputs, dependencies and deployment workflows are byte-identical to v1.1.05.06.

@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.05.07 — Display equation spacing
+
+Measured the live CollegePhysics and IntroPhysics display-math spacing at matching viewport widths. Remove redundant nested MathJax padding and reduce display margins to 0.6em while retaining one scroll/ink-clearance layer. Preserve native typography, instructional content, saved outputs and strict deployment gates. Add source regression and optional browser fixture; hosted post-fix acceptance pending. Cumulative archive relative to consolidated v1.1.04.
+
 ## v1.1.05.06 — Restore book typography and isolate activity CSS
 
 Scope every shared activity stylesheet selector to an explicit activity-document root, restoring native book typography without overriding the theme. Preserve all eight activities and their compact layouts; add source and rendered isolation guards and an optional browser regression. Hosted acceptance pending; cumulative archive includes the v1.1.05 worked examples and Design maintenance.

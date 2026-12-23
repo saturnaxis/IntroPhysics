@@ -69,6 +69,7 @@ Allowed changes:
 - Correct obvious grammar errors.
 - Correct obvious punctuation errors.
 - Correct broken inline math formatting.
+- Keep displayed equations integrated into the surrounding narrative and use ordinary MyST display-math syntax, without extra blank-line markup or manual spacing adjustments. Follow the mathematical spacing and single scroll/clearance layer standard in DESIGN_PRINCIPLES.md; fix verified layout issues in scoped CSS rather than rewriting instructional mathematics.
 - Correct clear typographical mistakes in units, symbols, or references.
 - Fix broken MyST syntax only when it prevents rendering.
 

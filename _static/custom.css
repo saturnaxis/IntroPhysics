@@ -647,8 +647,10 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
   text-align: left;
 }
 
-/* Give display equations vertical ink clearance inside horizontal scroll boxes.
-   Keep overflow local so long equations remain scrollable on narrow screens. */
+/* Display math is part of the narrative. Retain one ink-clearance inset
+   and one horizontal scroll box, not cumulative padding on nested elements.
+   The 0.6em MathJax margin plus the wrapper inset approximates the native
+   CollegePhysics display spacing without removing the clipping protection. */
 .bd-content div.math,
 .bd-content mjx-container[display="true"],
 .bd-content .MathJax_Display {
@@ -658,10 +660,18 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
   overflow-x: auto;
   overflow-y: hidden;
 }
-/* When MathJax is nested in the math wrapper, only the wrapper scrolls. */
+/* Outrank the MathJax-injected 1em display margin without !important.
+   Do not change paragraph spacing, inline math or equation numbering. */
+.bd-content mjx-container[jax][display="true"],
+.bd-content .MathJax_Display {
+  margin-block: 0.6em;
+}
+/* A nested renderer neither scrolls nor adds a second ink-clearance inset.
+   A standalone renderer retains the outer rule's padding and overflow. */
 .bd-content div.math mjx-container[display="true"],
 .bd-content div.math .MathJax_Display {
   max-width: none;
+  padding-block: 0;
   overflow: visible;
 }
 
