@@ -5,7 +5,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import yaml
-from check_reading_validation import validate, KEYS
+from check_reading_validation import validate, KEYS, EXAMPLE_BASELINE
 
 
 class ValidationTests(unittest.TestCase):
@@ -20,10 +20,17 @@ class ValidationTests(unittest.TestCase):
                 page.parent.mkdir(parents=True, exist_ok=True)
                 page.write_text('<p>100 words | 5 min read</p>' if p in chapters else '<p>Intro</p>')
             report = {'publication_enabled': False, 'chapters': {p: {'comparison': {k: {'source': 1, 'parsed': 2, 'delta': 1} for k in KEYS}, 'parsed_evidence': [{'category': k, 'reason': 'prose', 'words': 2} for k in KEYS - {'example_count'}]} for p in chapters}}
+            for p, count in zip(chapters, EXAMPLE_BASELINE):
+                report['chapters'][p]['comparison']['example_count'] = {'source': count, 'parsed': count, 'delta': 0}
             target = root / '_build/reading-parsed-audit.json'
             def save(): target.write_text(json.dumps(report))
             save()
             with contextlib.redirect_stdout(io.StringIO()): validate(root)
+            report['chapters'][chapters[4]]['comparison']['example_count']['parsed'] -= 1
+            report['chapters'][chapters[4]]['comparison']['example_count']['delta'] = -1
+            save()
+            with self.assertRaisesRegex(ValueError, 'Worked-example baseline mismatch'): validate(root)
+            report['chapters'][chapters[4]]['comparison']['example_count'] = {'source': 16, 'parsed': 16, 'delta': 0}
             report['chapters']['Preamble/intro'] = {}; save()
             with self.assertRaises(ValueError): validate(root)
             del report['chapters']['Preamble/intro']

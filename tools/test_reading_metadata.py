@@ -134,7 +134,6 @@ class RegistryReliabilityTests(unittest.TestCase):
             path.write_text('{"chapter": null}')
             self.assertEqual(load_revision_registry(tmp, ['chapter']), {'chapter': None})
 
-if __name__ == '__main__': unittest.main()
 
 class SemanticTests(unittest.TestCase):
     def test_reference_heading(self):
@@ -172,3 +171,26 @@ class SemanticTests(unittest.TestCase):
         evidence = []; result = parsed_inventory(tree, evidence)
         self.assertEqual((result['conceptual'], result['multimedia'], result['reference']), (4, 2, 2))
         self.assertEqual(sum(e['words'] for e in evidence if e['category']=='conceptual'), 4)
+
+    def test_mixed_instructional_media(self):
+        try:
+            from docutils import nodes
+        except ImportError:
+            self.skipTest('approved build dependencies unavailable')
+        from etamu_reading_metadata import parsed_inventory
+        tree = nodes.container()
+        exercise = nodes.admonition(classes=['exercise'])
+        exercise += nodes.paragraph('', 'Problem and solution')
+        figure = nodes.figure(); figure += nodes.caption('', 'Instructional caption'); exercise += figure
+        video = nodes.admonition(); video += nodes.title('', 'The Organic Chemistry Tutor'); video += nodes.raw('', '<iframe></iframe>', format='html'); exercise += video
+        tree += exercise
+        mixed = nodes.admonition(); mixed += nodes.title('', 'First-order Separable Differentiable Equation')
+        mixed += nodes.paragraph('', 'Required mathematical explanation')
+        mixed += nodes.math_block('', 'x=1')
+        mixed += nodes.paragraph('', 'The Organic Chemistry Tutor')
+        mixed += nodes.raw('', '<iframe></iframe>', format='html'); tree += mixed
+        provider = nodes.admonition(); provider += nodes.title('', 'Flipping Physics'); provider += nodes.paragraph('', 'Optional video description'); tree += provider
+        result = parsed_inventory(tree)
+        self.assertEqual((result['example_count'], result['examples'], result['conceptual'], result['multimedia']), (1, 5, 3, 7))
+
+if __name__ == '__main__': unittest.main()

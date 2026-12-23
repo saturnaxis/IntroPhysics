@@ -219,6 +219,8 @@ def media_evidence(node):
     return tag == 'raw' and bool(re.search(r'<(?:iframe|video|audio)\b', node.astext(), re.I))
 
 
+MEDIA_PROVIDER = re.compile(r"^(?:Flipping Physics|The Organic Chemistry Tutor|Dot Physics|The Efficient Engineer|Khan Academy)$", re.I)
+
 def parsed_inventory(tree, evidence=None):
     """Count parsed prose and optionally retain node-level decision evidence."""
     from docutils import nodes
@@ -245,13 +247,11 @@ def parsed_inventory(tree, evidence=None):
             return
         if category in ('conceptual', 'examples'):
             if 'checkpoint' in title.lower() or 'checkpoint' in classes: category, reason = 'checkpoints', 'checkpoint wrapper'
-            elif (isinstance(node, nodes.Admonition) or tag == 'admonition' or 'admonition' in classes) and (MEDIA_TITLE.search(title) or contains_media(node)):
-                category, reason = 'multimedia', 'media admonition title or embedded media'
-            elif tag in ('tab_item', 'tab-item') and (MEDIA_TITLE.search(title) or contains_media(node)):
-                category, reason = 'multimedia', 'media tab'
-            elif tag == 'exercise' or 'exercise' in classes:
+            elif tag in ('exercise', 'exercise_enumerable_node') or 'exercise' in classes:
                 if category == 'conceptual': counts['example_count'] += 1
                 category, reason = 'examples', 'exercise wrapper'
+            elif (isinstance(node, nodes.Admonition) or tag == 'admonition' or 'admonition' in classes or tag in ('tab_item', 'tab-item')) and (MEDIA_TITLE.search(title) or MEDIA_PROVIDER.fullmatch(title) or (contains_media(node) and not any(isinstance(c, (nodes.paragraph, nodes.caption, nodes.math_block, nodes.figure, nodes.section)) for c in node.children))):
+                category, reason = 'multimedia', 'dedicated media wrapper'
         if reason != 'inherited' or isinstance(node, nodes.section): record(node, category, reason, trail)
         if isinstance(node, (nodes.paragraph, nodes.caption)):
             text = node.astext()
@@ -261,6 +261,8 @@ def parsed_inventory(tree, evidence=None):
                 if isinstance(n, (nodes.math, nodes.literal, nodes.image, nodes.raw)): return ''
                 return ''.join(prose(c) for c in n.children)
             text = prose(node)
+            if category in ('conceptual', 'examples') and MEDIA_PROVIDER.fullmatch(text.strip()) and node.parent is not None and contains_media(node.parent):
+                category = 'multimedia'
             count = len(WORD.findall(text))
             counts[category] += count
             record(node, category, 'prose', trail, count, text)
@@ -296,7 +298,7 @@ def audit_build(app, exception):
 
 def setup(app):
     app.connect('build-finished', audit_build)
-    return {'version': '1.1.06.25.05', 'parallel_read_safe': True, 'parallel_write_safe': True}
+    return {'version': '1.1.06.25.07', 'parallel_read_safe': True, 'parallel_write_safe': True}
 
 
 if __name__ == '__main__':

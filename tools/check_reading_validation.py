@@ -8,6 +8,8 @@ ROOT = Path(__file__).resolve().parents[1]
 KEYS = {'conceptual', 'examples', 'checkpoints', 'assignments', 'reference', 'multimedia', 'example_count'}
 
 
+EXAMPLE_BASELINE = (4, 13, 14, 13, 16, 18, 11, 11, 17, 19, 10, 10, 15, 9)
+
 def validate(root):
     toc = yaml.safe_load((root / '_toc.yml').read_text())
     paths = [c['file'] for p in toc['parts'] for c in p['chapters']]
@@ -24,6 +26,9 @@ def validate(root):
             s, p, d = (values[k] for k in ('source', 'parsed', 'delta'))
             if any(type(n) is not int for n in (s, p, d)) or min(s, p) < 0 or d != p-s:
                 raise ValueError(f'Invalid comparison: {path}: {key}')
+        expected_count = EXAMPLE_BASELINE[int(path[7:9])-1]
+        if any(entry['comparison']['example_count'][k] != expected_count for k in ('source', 'parsed')):
+            raise ValueError(f'Worked-example baseline mismatch: {path}: expected {expected_count}')
         evidence = entry.get('parsed_evidence')
         if not isinstance(evidence, list) or not evidence:
             raise ValueError(f'Missing semantic evidence: {path}')
