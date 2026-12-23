@@ -24,6 +24,13 @@ def validate(root):
             s, p, d = (values[k] for k in ('source', 'parsed', 'delta'))
             if any(type(n) is not int for n in (s, p, d)) or min(s, p) < 0 or d != p-s:
                 raise ValueError(f'Invalid comparison: {path}: {key}')
+        evidence = entry.get('parsed_evidence')
+        if not isinstance(evidence, list) or not evidence:
+            raise ValueError(f'Missing semantic evidence: {path}')
+        for key in KEYS - {'example_count'}:
+            total = sum(row['words'] for row in evidence if row['category'] == key and row['reason'] == 'prose')
+            if total != entry['comparison'][key]['parsed']:
+                raise ValueError(f'Semantic evidence count mismatch: {path}: {key}')
     for path in paths + [toc['root']]:
         html = (root / '_build/html' / Path(path).with_suffix('.html')).read_text()
         if re.search(r'class=[\"\'][^\"\']*\betamu-reading-metadata\b', html):

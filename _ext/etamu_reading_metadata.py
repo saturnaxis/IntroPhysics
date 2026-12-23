@@ -8,6 +8,8 @@ from pathlib import Path
 
 FENCE = re.compile(r'^\s*(`{3,}|~{3,}|:{3,})\s*(?:\{([^}]+)\})?\s*(.*?)\s*$')
 WORD = re.compile(r"[^\W\d_]+(?:[’'-][^\W\d_]+)*", re.UNICODE)
+REFERENCE_HEADING = re.compile(r'^(?:reference(?:\s*:|\s*$)|supplemental review(?:\s*:|\s*$))', re.I)
+MEDIA_TITLE = re.compile(r'watch:|youtube|khan\s*academy|interactive|simulation', re.I)
 MEDIA = {'youtube', 'etamu-video', 'phet', 'iframe', 'video', 'audio', 'raw'}
 
 
@@ -64,7 +66,7 @@ def classify(notebook):
                 if directive == 'exercise':
                     category = 'examples' if category == 'conceptual' else category
                     if category == 'examples': counts['example_count'] += 1
-                elif directive in MEDIA or (directive == 'admonition' and re.search(r'watch:|youtube|khanacademy|interactive|simulation', title, re.I)) or (directive == 'tab-item' and re.search('interactive|simulation', title, re.I)):
+                elif directive in MEDIA or (directive == 'admonition' and MEDIA_TITLE.search(title)) or (directive == 'tab-item' and re.search('interactive|simulation', title, re.I)):
                     category = 'multimedia'; counts['media_blocks'] += 1
                 elif directive == 'admonition' and re.search('checkpoint', title, re.I): category = 'checkpoints'
                 elif directive in ('code', 'code-block', 'literalinclude') or not directive: category = 'code'
@@ -88,7 +90,7 @@ def classify(notebook):
                 continue
             if not stack and re.match(r'^##\s+', line):
                 heading = line[3:].replace('*','').strip().lower()
-                section = 'assignments' if re.match(r'in[- ]class|homework', heading) else 'reference' if re.match(r'reference\b|supplemental review', heading) else 'conceptual'
+                section = 'assignments' if re.match(r'in[- ]class|homework', heading) else 'reference' if REFERENCE_HEADING.match(heading) else 'conceptual'
                 continue
             if re.match(r'^\s*(?:#{1,6}\s|:[\w-]+:|\([\w:-]+\)=|---\s*$)', line): continue
             counts[category] += words(line)
@@ -208,28 +210,49 @@ def render_metadata(entry):
     return f'<section class="etamu-reading-metadata" aria-label="Chapter reading estimates"><div class="reading-metadata-grid">{first}{second}</div>{footer}</section>'
 
 
-def parsed_inventory(tree):
-    """Independent conservative doctree audit; never silently accept differences."""
+def media_evidence(node):
+    """Recognize explicit media markup, not arbitrary prose or ordinary images."""
+    tag = node.tagname.lower()
+    classes = set(node.get('classes', []))
+    if classes.intersection({'video-wrapper', 'phet-wrapper', 'youtube', 'etamu-video'}):
+        return True
+    return tag == 'raw' and bool(re.search(r'<(?:iframe|video|audio)\b', node.astext(), re.I))
+
+
+def parsed_inventory(tree, evidence=None):
+    """Count parsed prose and optionally retain node-level decision evidence."""
     from docutils import nodes
     counts = Counter(dict.fromkeys(('conceptual', 'examples', 'checkpoints', 'assignments', 'reference', 'multimedia', 'example_count'), 0))
-    def walk(node, category='conceptual'):
-        if isinstance(node, nodes.Text):
-            return
+    def record(node, category, reason, ancestry, count=0, text=''):
+        if evidence is not None:
+            evidence.append({'tag': node.tagname, 'classes': list(node.get('classes', [])), 'line': node.line, 'ancestry': ancestry, 'category': category, 'reason': reason, 'words': count, 'text': text})
+    def contains_media(node):
+        if isinstance(node, nodes.Text): return False
+        return media_evidence(node) or any(contains_media(c) for c in node.children)
+    def walk(node, category='conceptual', ancestry=()):
+        if isinstance(node, nodes.Text): return
         classes = set(node.get('classes', []))
         tag = node.tagname.lower()
-        title = next((c.astext() for c in node.children if isinstance(c, nodes.title)), '')
-        if isinstance(node, nodes.section):
+        title = next((c.astext() for c in node.children if isinstance(c, (nodes.title, nodes.rubric))), '')
+        trail = (*ancestry, tag + (': ' + title if title else ''))
+        reason = 'inherited'
+        if isinstance(node, nodes.section) and category == 'conceptual':
             heading = title.lower()
-            if re.match(r'in[- ]class|homework', heading): category = 'assignments'
-            elif re.match(r'reference\b|supplemental review', heading): category = 'reference'
+            if re.match(r'in[- ]class|homework', heading): category, reason = 'assignments', 'assignment heading'
+            elif REFERENCE_HEADING.match(heading): category, reason = 'reference', 'explicit reference heading'
         if tag in ('literal_block', 'math_block', 'raw', 'image', 'comment', 'system_message', 'target', 'title', 'rubric') or classes.intersection({'cell_input', 'cell_output', 'output', 'input'}):
+            record(node, 'excluded', 'media markup' if media_evidence(node) else 'non-prose node', trail)
             return
         if category in ('conceptual', 'examples'):
-            if 'checkpoint' in title.lower(): category = 'checkpoints'
-            elif re.search(r'watch:|youtube|khanacademy|interactive|simulation', title, re.I): category = 'multimedia'
+            if 'checkpoint' in title.lower() or 'checkpoint' in classes: category, reason = 'checkpoints', 'checkpoint wrapper'
+            elif (isinstance(node, nodes.Admonition) or tag == 'admonition' or 'admonition' in classes) and (MEDIA_TITLE.search(title) or contains_media(node)):
+                category, reason = 'multimedia', 'media admonition title or embedded media'
+            elif tag in ('tab_item', 'tab-item') and (MEDIA_TITLE.search(title) or contains_media(node)):
+                category, reason = 'multimedia', 'media tab'
             elif tag == 'exercise' or 'exercise' in classes:
                 if category == 'conceptual': counts['example_count'] += 1
-                category = 'examples'
+                category, reason = 'examples', 'exercise wrapper'
+        if reason != 'inherited' or isinstance(node, nodes.section): record(node, category, reason, trail)
         if isinstance(node, (nodes.paragraph, nodes.caption)):
             text = node.astext()
             if 'words |' in text and 'min read' in text: return
@@ -237,9 +260,12 @@ def parsed_inventory(tree):
                 if isinstance(n, nodes.Text): return str(n)
                 if isinstance(n, (nodes.math, nodes.literal, nodes.image, nodes.raw)): return ''
                 return ''.join(prose(c) for c in n.children)
-            counts[category] += len(WORD.findall(prose(node)))
+            text = prose(node)
+            count = len(WORD.findall(text))
+            counts[category] += count
+            record(node, category, 'prose', trail, count, text)
             return
-        for child in node.children: walk(child, category)
+        for child in node.children: walk(child, category, trail)
     walk(tree)
     return dict(counts)
 
@@ -259,8 +285,9 @@ def audit_build(app, exception):
         if docname not in app.env.found_docs:
             report[path] = {'error': 'missing parsed chapter'}
             continue
-        parsed = parsed_inventory(app.env.get_doctree(docname))
-        report[path] = {'comparison': comparison(entry['counts'], parsed), 'source_diagnostics': entry['diagnostics']}
+        evidence = []
+        parsed = parsed_inventory(app.env.get_doctree(docname), evidence)
+        report[path] = {'comparison': comparison(entry['counts'], parsed), 'source_diagnostics': entry['diagnostics'], 'parsed_evidence': evidence}
     # Audit only: even exact numerical agreement does not establish semantic
     # equivalence. A later reviewed release must explicitly enable publication.
     output = Path(app.outdir).parent / 'reading-parsed-audit.json'
@@ -269,7 +296,7 @@ def audit_build(app, exception):
 
 def setup(app):
     app.connect('build-finished', audit_build)
-    return {'version': '1.1.06.25.02', 'parallel_read_safe': True, 'parallel_write_safe': True}
+    return {'version': '1.1.06.25.05', 'parallel_read_safe': True, 'parallel_write_safe': True}
 
 
 if __name__ == '__main__':

@@ -135,3 +135,40 @@ class RegistryReliabilityTests(unittest.TestCase):
             self.assertEqual(load_revision_registry(tmp, ['chapter']), {'chapter': None})
 
 if __name__ == '__main__': unittest.main()
+
+class SemanticTests(unittest.TestCase):
+    def test_reference_heading(self):
+        from etamu_reading_metadata import REFERENCE_HEADING
+        for title in ('Reference: Vector Algebra', 'Supplemental Review', 'Reference'):
+            self.assertTrue(REFERENCE_HEADING.match(title))
+        for title in ('Reference Frames', 'Reference frame transformations'):
+            self.assertFalse(REFERENCE_HEADING.match(title))
+
+    def test_media_markup(self):
+        from etamu_reading_metadata import media_evidence
+        from unittest.mock import Mock
+        node = Mock(tagname='raw'); node.get.return_value = []
+        node.astext.return_value = '<div><iframe src="example"></iframe></div>'
+        self.assertTrue(media_evidence(node))
+        node.astext.return_value = '<img src="figure.png">'
+        self.assertFalse(media_evidence(node))
+
+    def test_parsed_semantics(self):
+        try:
+            from docutils import nodes
+        except ImportError:
+            self.skipTest('approved build dependencies unavailable')
+        from etamu_reading_metadata import parsed_inventory
+        tree = nodes.container()
+        section = nodes.section(); section += nodes.title('', 'Reference Frames')
+        section += nodes.paragraph('', 'Required physics')
+        media = nodes.admonition(); media += nodes.title('', 'Dot Physics')
+        media += nodes.raw('', '<iframe></iframe>', format='html')
+        media += nodes.paragraph('', 'Optional viewing')
+        section += media
+        figure = nodes.figure(); figure += nodes.caption('', 'Instructional caption'); section += figure
+        tree += section
+        ref = nodes.section(); ref += nodes.title('', 'Reference: Algebra'); ref += nodes.paragraph('', 'Optional reference'); tree += ref
+        evidence = []; result = parsed_inventory(tree, evidence)
+        self.assertEqual((result['conceptual'], result['multimedia'], result['reference']), (4, 2, 2))
+        self.assertEqual(sum(e['words'] for e in evidence if e['category']=='conceptual'), 4)

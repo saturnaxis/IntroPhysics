@@ -19,7 +19,7 @@ class ValidationTests(unittest.TestCase):
                 page = root / '_build/html' / Path(p).with_suffix('.html')
                 page.parent.mkdir(parents=True, exist_ok=True)
                 page.write_text('<p>100 words | 5 min read</p>' if p in chapters else '<p>Intro</p>')
-            report = {'publication_enabled': False, 'chapters': {p: {'comparison': {k: {'source': 1, 'parsed': 2, 'delta': 1} for k in KEYS}} for p in chapters}}
+            report = {'publication_enabled': False, 'chapters': {p: {'comparison': {k: {'source': 1, 'parsed': 2, 'delta': 1} for k in KEYS}, 'parsed_evidence': [{'category': k, 'reason': 'prose', 'words': 2} for k in KEYS - {'example_count'}]} for p in chapters}}
             target = root / '_build/reading-parsed-audit.json'
             def save(): target.write_text(json.dumps(report))
             save()
