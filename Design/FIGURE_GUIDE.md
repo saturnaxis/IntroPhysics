@@ -60,3 +60,7 @@ For a published notebook-generated static plot, use the supported MyST-NB cell i
 ## Computational plots
 
 Distinguish textbook figures from executable verification outputs. Follow [PYTHON_STYLE_GUIDE.md](PYTHON_STYLE_GUIDE.md) for Matplotlib 2D and Plotly 3D conventions. Inspect actual rendered label spacing, axis proportions, and interactive camera controls where applicable; a saved HTML payload alone is not proof of a working 3D scene.
+
+## Publication-oriented figure presentation
+
+Generated computational figures omit titles, subtitles, redundant explanatory footers and annotations that reveal conclusions. Formal numbered figures use native external captions with attribution, not embedded titles. Keep necessary physical identifiers, units, axes and geometric quantities; interpret results in Math, Conclusion or Verification prose. Use the available content width, larger responsive canvases and sufficient margins; stack panels when needed for readability. Preserve open arrowheads, explicit endpoints and proportional spatial axes; identify nonspatial axes or direction-only glyphs in prose. Inspect actual output at desktop and mobile content widths. See DESIGN_PRINCIPLES.md and PYTHON_STYLE_GUIDE.md.

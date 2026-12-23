@@ -103,3 +103,13 @@ Use CollegePhysics as the reference for compact display spacing, while retaining
 ## Release verification sequence
 
 Implementation subreleases require available local checks, not hosted acceptance. Package a cumulative deployment candidate relative to the last consolidated release after local regression testing; document environmental limitations without weakening deployment gates. The author deploys that candidate before hosted acceptance. Verify the deployed version, workflow results and rendered criteria in a separate acceptance step; obtain explicit author approval. Consolidate only after successful hosted verification and approval. Milestone audits and strict deployment gates remain mandatory.
+
+## Chapter 2 worked-example presentation follow-up
+
+- 1.1.06.06: Author screenshots confirm force Plotly rendering and identify presentation defects; full acceptance not granted.
+- 1.1.06.07: Thicker Plotly open arrows, larger responsive plots, axis clearance, minimal labels and commented code; locally executed.
+- 1.1.06.08: Matplotlib sizing, title-free minimal annotations and code readability — implemented; local checks passed, hosted acceptance pending.
+- 1.1.06.09: Completed neutral problem statements and permanent publication-oriented figure/code and background standards; CSS deferred to 1.1.06.10.
+- 1.1.06.10: Implemented scoped white light-mode worked-example and dropdown backgrounds, theme-aware dark equivalents and explicit-theme precedence. Existing borders, headers, spacing and problem blockquotes preserved. Source inventory and 12 synthetic browser configurations passed; hosted acceptance remains 1.1.06.12.
+- 1.1.06.11: Local cumulative audit complete; deployment ZIP relative to deployed 1.1.06.05 delivered for author deployment. Hosted acceptance pending.
+- 1.1.06.12: Hosted acceptance after author deployment; consolidate 1.1.06 only after explicit approval.

@@ -74,7 +74,13 @@ All eight subreleases and Design maintenance accepted as a cumulative release on
 - 1.1.06.03: Complete locally — Wrench torque; symbolic geometric and Cartesian cross product, perpendicular lever arm, orientation and units; corrected rounding and independent numerical agreement. Existing executed cell preserved.
 - 1.1.06.04: Complete locally — executed wrench torque cross products and two equal-scale Matplotlib panels; numerical and geometric checks and saved outputs. Hosted acceptance pending.
 - 1.1.06.05: Local cumulative candidate — class-time label and drone nested fences corrected; all 13 examples checked and executed in sequence with local glue substitute; 18 PNGs inspected, three Plotly geometries checked. Package relative to 1.1.05 before hosted acceptance.
-- 1.1.06.06: Hosted acceptance after author deployment; verify actual WebGL, dropdowns, outputs, layouts and deployment gates. Consolidate 1.1.06 only after explicit author approval.
+- 1.1.06.06: Author screenshots confirm force Plotly rendering and identify presentation defects; full acceptance not granted.
+- 1.1.06.07: Thicker Plotly open arrows, larger responsive plots, axis clearance, minimal labels and commented code; locally executed.
+- 1.1.06.08: Matplotlib sizing, title-free minimal annotations and code readability — implemented; local checks passed, hosted acceptance pending.
+- 1.1.06.09: Completed neutral problem statements and permanent publication-oriented figure/code and background standards; CSS deferred to 1.1.06.10.
+- 1.1.06.10: Implemented scoped white light-mode worked-example and dropdown backgrounds, theme-aware dark equivalents and explicit-theme precedence. Existing borders, headers, spacing and problem blockquotes preserved. Source inventory and 12 synthetic browser configurations passed; hosted acceptance remains 1.1.06.12.
+- 1.1.06.11: Local cumulative audit complete; deployment ZIP relative to deployed 1.1.06.05 delivered for author deployment. Hosted acceptance pending.
+- 1.1.06.12: Hosted acceptance after author deployment; consolidate 1.1.06 only after explicit approval.
 
 ## Four core activities
 
@@ -95,7 +101,7 @@ Chapter 2 bridges mathematical vectors to Python-generated visual representation
 
 ## Deferred implementation inventory
 
-Remaining 1.1.06: review outstanding worked-example reasoning and numerical agreement, correct the previously identified class-time print label, replace individual `ax.arrow` plotting with Chapter 5-style `annotate`, explain endpoints and programmatic addition, execute and inspect figures, and apply single-line formatting. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.
+1.1.06 local worked-example implementation and presentation audit complete; hosted acceptance and consolidation remain pending. 1.1.07–10: audit figure geometry, credits, captions and native numbering. 1.1.14: align homework graphical verification and technical references with demonstrated skills. 1.1.15: verify per-example outputs, mobile horizontal scrolling and Colab reproducibility. Author confirmed restored Python figure visibility after 1.1.02.03.01; this is not full rendered acceptance.
 
 
 The corrective 1.1.04.06–07 acceptance candidates are superseded by final author acceptance on 2026-12-22; see VERIFICATION.md for the historical evidence.

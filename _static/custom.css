@@ -689,3 +689,26 @@ html[data-theme="dark"] .bd-content .admonition.etamu-explore {
 .bd-content details.sd-dropdown.etamu-common-mistake > .sd-summary-content {
   background: transparent;
 }
+
+/* Worked-example surfaces: explicit book theme wins over OS preference.
+   Change fill only; retain existing borders, headings and spacing. */
+.bd-content div.exercise.etamu-exercise,
+.bd-content details.sd-dropdown.etamu-dropdown,
+.bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
+  background-color: #fff !important;
+}
+.bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
+  color: inherit !important;
+}
+html[data-theme="dark"] .bd-content div.exercise.etamu-exercise,
+html[data-theme="dark"] .bd-content details.sd-dropdown.etamu-dropdown,
+html[data-theme="dark"] .bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
+  background-color: var(--pst-color-background, #1e1e1e) !important;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content div.exercise.etamu-exercise,
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content details.sd-dropdown.etamu-dropdown,
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
+    background-color: var(--pst-color-background, #1e1e1e) !important;
+  }
+}

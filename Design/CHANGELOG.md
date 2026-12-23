@@ -1,5 +1,25 @@
 # IntroPhysics revision history
 
+## v1.1.06.11 — Cumulative presentation deployment candidate
+
+Revalidate all 13 worked examples and cumulative presentation corrections. Deliver ZIP relative to deployed 1.1.06.05 before hosted acceptance in 1.1.06.12; no consolidation.
+
+## v1.1.06.10 — Consistent worked-example backgrounds
+
+Scope neutral exercise and solution surfaces to book content, with white light-mode and theme-aware dark-mode fills. Preserve borders, headers and spacing. Add optional Chromium regression for theme precedence and disclosure states. Cumulative deployment remains 1.1.06.11; hosted acceptance 1.1.06.12.
+
+## v1.1.06.09 — Neutral questions and permanent presentation standards
+
+Audit all 13 worked-example problem statements; remove seven bold spans in three examples without changing wording or solutions. Codify title-free computational figures, external captions, minimal physical labels, responsive sizing, readable commented Python and neutral theme-aware worked-example backgrounds with existing borders preserved. CSS deferred to 1.1.06.10; cumulative deployment 1.1.06.11 and hosted acceptance 1.1.06.12.
+
+## v1.1.06.08 — Matplotlib presentation
+
+Revise nine worked-example Matplotlib cells: larger canvases, vertically stacked multi-panel constructions, no titles or explanatory footer, symbolic component and lever-arm labels, and purposeful comments. Preserve numerical streams and arrow endpoints. Clarify panel order in Verification prose. Cumulative deployment remains 1.1.06.11; hosted acceptance 1.1.06.12.
+
+## v1.1.06.07 — Plotly presentation
+
+Author feedback from deployed 1.1.06.05: increase open arrow widths from 5 to 9, responsive height from 500 to 660 px, reserve axis margins, replace computed angle label with φ and clarify code with comments. All three geometries and numerical streams unchanged; regenerate HTML outputs. Defer Matplotlib, problem bolding and background changes to 1.1.06.08–10, cumulative deployment to 1.1.06.11 and hosted acceptance to 1.1.06.12.
+
 ## v1.1.06.05 — Cumulative deployment candidate
 
 Correct local class-time output and drone nested directive closures. Audit 13 worked examples and execute all 23 code cells in sequence with a local-only glue substitute. Preserve prior saved worked-example outputs. Establish candidate → author deployment → hosted acceptance → consolidation sequence. Hosted acceptance deferred to 1.1.06.06.

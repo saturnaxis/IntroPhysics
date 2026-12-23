@@ -227,7 +227,7 @@ Numerical rules:
 
 Multi-part rules:
 
-- Label parts explicitly in bold: **(a)**, **(b)**, etc.
+- Label solution parts explicitly in bold: **(a)**, **(b)**, etc.; keep problem-statement part labels and question text unbolded.
 - Explain the physical reasoning and introduce the equations for each part without repeating an already-established derivation.
 - Derive the governing equation once.
 - Reuse equations across parts rather than re-deriving them.
@@ -267,8 +267,8 @@ Python rules:
 
 - Use NumPy when useful; prefer Matplotlib for 2D and Plotly for 3D where spatial inspection benefits instruction. Follow [PYTHON_STYLE_GUIDE.md](PYTHON_STYLE_GUIDE.md) for explicit endpoints, open arrows, physical scaling, single-line calls and dictionaries, and output checks. Omit unnecessary imports.
 - Prefer object-oriented plotting.
-- Do not use unnecessary plot titles.
-- Use concise inline comments.
+- Omit computational plot titles, subtitles, answer annotations and redundant explanatory footers; retain necessary physical labels and use external captions for formal figures.
+- Use descriptive variables, logical sections, whitespace and purposeful comments; retain single-line function calls and dictionaries.
 - Define important variables with inline comments that identify the physical quantity and units.
 
 Example:
@@ -519,3 +519,9 @@ Use Chapter 1 at v1.1.00 as the reference for subsequent revisions. Historical a
 ## Release verification sequence
 
 Implementation subreleases require available local checks, not hosted acceptance. Package a cumulative deployment candidate relative to the last consolidated release after local regression testing; document environmental limitations without weakening deployment gates. The author deploys that candidate before hosted acceptance. Verify the deployed version, workflow results and rendered criteria in a separate acceptance step; obtain explicit author approval. Consolidate only after successful hosted verification and approval. Milestone audits and strict deployment gates remain mandatory.
+
+## Publication-oriented worked examples
+
+Use neutral problem statements: no selective bolding of question text or part labels. Preserve wording, mathematical notation, data and references; retain bold instructional section headings and solution part labels. Computational figures are title-free by default: omit titles, subtitles, answer annotations and redundant explanatory footers. Retain only physical identifiers, necessary geometric quantities, axis labels and units; use captions outside formal textbook figures and place interpretation in Math, Conclusion or Verification prose. Use larger responsive displays, adequate label clearance, open arrows with explicit endpoints and proportional Cartesian scaling for spatial axes. Distinguish nonspatial axes and force-direction glyphs from physical distances. Organize Python with descriptive variables, logical sections, whitespace and purposeful comments; keep function calls and dictionary definitions on single physical lines. Inspect actual outputs and hosted desktop/mobile layouts.
+
+Worked-example containers and expanded/collapsible solutions use white backgrounds in light mode and theme-appropriate content backgrounds in dark mode, independent of disclosure state. Preserve existing borders (color, thickness and radius), headers, icons, numbering, padding, typography, equation spacing and neutral problem blockquotes. Common-mistake dropdowns retain the same theme-aware neutral fill. CSS implementation is scheduled for 1.1.06.10; audit Chapter 1, Preamble and Chapter 2 without changing accepted content.
