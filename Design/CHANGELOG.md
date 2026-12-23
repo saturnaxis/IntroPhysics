@@ -1,5 +1,25 @@
 # IntroPhysics revision history
 
+## v1.1.05.05 — Cumulative acceptance candidate
+
+Audit all five examples in sequential notebook execution; move Tug-of-war resultant label inside axes and close both outer exercise fences in the 3D examples. Preserve other saved outputs and accepted source. Include all nine Design maintenance documents relative to consolidated 1.1.04. Hosted acceptance pending.
+
+## v1.1.05.04 — 3D magnitude and unit vectors
+
+Preserve both problems; clarify exact normalization and dimensionless direction. Replace static code listings with executed native cells, including a dimensionless Plotly direction diagram and original-equation checks. Hosted acceptance deferred to 1.1.05.05.
+
+## v1.1.05.03 — Tug-of-war
+
+Clarify resultant and equilibrant, signed force components and quadrant III direction; correct magnitude to 158.2 N. Execute two equal-scale open-arrow panels and retain numerical and PNG outputs. Hosted acceptance deferred to 1.1.05.05.
+
+## v1.1.05.02 — Component-wise vector addition
+
+Preserve original problem and glued figure; correct premature rounding, remove duplicate headings, connect signed component algebra to tail-to-head construction. Execute three equal-aspect Matplotlib panels and retain numerical and PNG outputs. Hosted acceptance deferred to 1.1.05.05.
+
+## v1.1.05.01 — Military convoy direction
+
+Clarify antiparallel velocity, arbitrary positive speed scale, horizontal reference and standard angles, and descent. Execute equal-aspect Matplotlib horizontal projection with explicit open arrows; retain numerical and PNG outputs. Hosted acceptance deferred to cumulative 1.1.05.05, including the v1.1.04 Design maintenance overlay.
+
 ## v1.1.04 — Consolidated mouse pointer, coins and drone
 
 Consolidate 1.1.04.01–07; record final author-confirmed hosted acceptance on 2026-12-22. Preserve accepted notebook, saved outputs, native warning dropdown, equation clearance CSS and Plotly integration byte-for-byte. Next: convoy, component addition, tug-of-war and 3D vector examples in 1.1.05. Minor release only; no milestone tag or GitHub Release.

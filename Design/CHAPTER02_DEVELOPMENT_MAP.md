@@ -54,11 +54,11 @@ For example releases, separate analytical reasoning, native verification, numeri
 
 ## Next release: 1.1.05
 
-- 1.1.05.01: Military convoy direction — analytical and computational verification of antiparallel velocity and direction conventions.
-- 1.1.05.02: Component-wise vector addition — symbolic-first reasoning, numerical agreement and Matplotlib diagrams.
-- 1.1.05.03: Tug-of-war — force components, resultant and physical interpretation; executed 2D verification.
-- 1.1.05.04: 3D vector magnitude and military convoy unit vector — analytical and computational verification; Plotly where spatial visualization benefits instruction.
-- 1.1.05.05: Cumulative numerical, instructional, output and regression audit; cumulative changed-files ZIP relative to consolidated 1.1.04 for a single hosted update and author acceptance before consolidation.
+- 1.1.05.01: Complete locally — Military convoy direction; symbolic antiparallel velocity, quadrant III, equal-speed illustration, executed horizontal projection and numerical verification.
+- 1.1.05.02: Complete locally — component-wise vector addition; corrected rounding, signed components, three executed tail-to-head panels and supplementary magnitude/direction checks.
+- 1.1.05.03: Complete locally — Tug-of-war; symbolic equilibrium, corrected rounding, quadrant III and executed equal-scale individual force and equilibrant panels.
+- 1.1.05.04: Complete locally — 3D magnitude and convoy unit vector; exact normalization, executed native numerical cells and dimensionless Plotly direction diagram. Hosted 3D rendering pending.
+- 1.1.05.05: Local cumulative audit complete; corrected force label and outer exercise fences. Cumulative changed-files ZIP relative to original consolidated 1.1.04 includes all nine Design maintenance documents. Hosted acceptance pending before consolidation.
 
 Intermediate subreleases are local development checkpoints; deploy the cumulative acceptance candidate unless an infrastructure or visual issue warrants earlier testing. Preserve accepted examples, dependencies and strict gates.
 
