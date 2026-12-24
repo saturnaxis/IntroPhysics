@@ -28,5 +28,6 @@ class Chapter02CheckpointTests(unittest.TestCase):
         text = '\n'.join(''.join(c['source']) for c in nb['cells'] if c['cell_type'] == 'markdown')
         self.assertEqual(text.count(':label: displacement-example-fig'), 1)
         for name in ('ac', 'cd', 'db'):
-            self.assertEqual(text.count(f'(figures/displacement-{name}.png)'), 1)
+            self.assertEqual(text.count(f'{{image}} figures/displacement-{name}.png'), 1)
+            self.assertRegex(text, rf'\{{image\}} figures/displacement-{name}\.png\n:alt: [^\n]+\n:width: 80%\n:align: center')
             self.assertTrue((ROOT / f'Chapter02/figures/displacement-{name}.png').is_file())

@@ -14,3 +14,6 @@ Use the exact candidate commit on the validation branch first. Do not consolidat
 10. All accepted computational outputs, Chapter 1, Preamble and other chapters remain intact. All 11 Chapter 2 checkpoints use the Chapter 1 main-text pattern with collapsed reasoning answers, no margin placement; verify on mobile and desktop.
 
 Evidence requested: build/validation artifacts including parsed reading report, exact commit and version, desktop and mobile screenshots of both tabs and campsite figures, and author playback/visual confirmation.
+
+
+v1.1.07.06.04: Author confirms all other visual corrections, including checkpoints; Figure 2.6 alone requires approximately 20% smaller maps. Use native unnumbered image directives with 80% width and centered alignment in all three tabs; preserve assets, alt text, shared caption and label. Final viewport fit and hosted workflow evidence remain pending.

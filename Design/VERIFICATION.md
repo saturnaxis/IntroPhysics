@@ -665,3 +665,6 @@ Serial implementation: .01 increases campsite shaft width 2.8→4.5, arrowhead s
 
 ### v1.1.07.06.03 packaging correction
 Hosted version validation rejected the combined .01–03 changelog heading. Reproduced with tools/release_version.py; corrected to the exact VERSION heading, retaining the serial implementation description. No version, validator, instructional or deployment changes. Local version and notes checks passed; hosted rerun pending.
+
+
+v1.1.07.06.04: Author confirms all other visual corrections, including checkpoints; Figure 2.6 alone requires approximately 20% smaller maps. Use native unnumbered image directives with 80% width and centered alignment in all three tabs; preserve assets, alt text, shared caption and label. Final viewport fit and hosted workflow evidence remain pending.
