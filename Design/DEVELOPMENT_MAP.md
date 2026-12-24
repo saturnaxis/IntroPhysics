@@ -1,5 +1,9 @@
 # IntroPhysics | Revision protocol
 
+## v1.1.09.01 — Coordinate-system inventory
+
+Completed read-only source inventory and rendered CollegePhysics donor review. See [coordinate-system implementation contract](FigurePlans/02-coordinate-systems.md) for exact illustrative fixtures, labels, source resource IDs, progressive tabs, 3D alias/renumbering risk, Colab storyboard and serial gates. Figures 2.1–2.9 and all notebook cells/assets unchanged. Donor raw source and original remote artwork not visually verified; no assets copied. Next .02 Cartesian construction tabs and GIF; .05 merge conditional on native alias and numbering verification. No deployment or consolidation.
+
 ## v1.1.08 — Accepted combined figure cycle
 
 Author acceptance on December 23, 2026 covers Figures 2.4–2.9, native numbering, mobile readability, all eleven converted checkpoints, computational outputs and reading metadata. Figure 2.6 final centered 80% image width explicitly accepted. Figures 2.1–2.3 retained. v1.1.08.06 was a read-only acceptance audit; no files or separate deployed version. The author confirmed successful deployment of v1.1.08.05. Hosted main run 51491122324, checkout 4b557a1a82c52a7c1841fc2d83e01fb4ba649698, build completed 2026-12-24 02:27:41 UTC (December 23 local). HTML version check returned 1.1.08.05; 14 active chapters, 18 inherited source candidates, zero new, one inherited rendered candidate; 14 complete parsed comparisons and exact published fragments, excluded pages unchanged. Both validation and Pages artifacts uploaded successfully. Deployment completion is author-confirmed, not independently observed in the supplied build-job log. Live screenshot confirms 35 min conceptual reading, 45 min worked-example study, 13 examples and December 23 revision date. The parsed audit gate passed; individual parsed node evidence for this run was not supplied for independent reinspection. Two inherited Chapter 1 MyST warnings (dimensional-analysis, unit-conversion) and Node action deprecations remain maintenance backlog.
@@ -240,3 +244,13 @@ v1.1.08.01: Reuse the original six-panel author Matplotlib artwork for Figure 2.
 ## v1.1.08.05 — Geometric figure cumulative candidate
 
 Serial subreleases: v1.1.08.02 adds reproducible static tail-to-head construction; v1.1.08.03 adds Matplotlib GIF and native static-first tab-set; v1.1.08.04 replaces the assigned problem illustration with exact equal-scale vectors (10 cm at 35°, 7 cm at −110°, 8 cm at 30°), without resultants. v1.1.08.05 audits cumulative changes. Figure 2.8 components are illustrative because no numerical values are specified; original external image could not be retrieved for exact visual matching. Preserve D→A→C→B order, original labels, all code cells and outputs. GIF has a held final frame and static alternative; hosted image collection, playback, numbering, caption classification and mobile readability remain pending. Reproduce with `python tools/generate_geometric_figures.py`. Previous v1.1.07 final acceptance remains pending. Next v1.1.08.06 hosted acceptance; no deployment or consolidation.
+
+
+### v1.1.09.06 status
+
+Serial .02 Cartesian static tabs/GIF; .03 quadrant diagram; .04 polar static tabs/GIF; .05 separate 3D static replacements retain both labels because local Sphinx alias verification unavailable; .06 Colab authoring notebook and scene. GIFs use discrete progressive stages with held final stage. Manim not rendered locally. Combined figure and video integration pending alias verification and author assets. No accepted computational cells changed. Next .07 author render review and integration.
+
+
+### v1.1.09.07 — Author-rendered animation integration
+
+Author corrected render integrated byte-identically: H.264 1920×1080, 60 fps, 17 s. Final poster and nine sampled frames reviewed; z label visible, resultant label separated, basis labels present. Figure 2.14 static-first tabs retain original label; Figure 2.13 remains separate pending native alias verification. Hidden glue cell follows accepted Figure 2.4 pattern. Existing computational cells and outputs unchanged. Hosted glue, playback, numbering, metadata and mobile checks pending; next v1.1.09.08.
