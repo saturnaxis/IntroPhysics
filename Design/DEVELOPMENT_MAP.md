@@ -1,5 +1,12 @@
 # IntroPhysics | Revision protocol
 
+## v1.1.08 — Accepted combined figure cycle
+
+Author acceptance on December 23, 2026 covers Figures 2.4–2.9, native numbering, mobile readability, all eleven converted checkpoints, computational outputs and reading metadata. Figure 2.6 final centered 80% image width explicitly accepted. Figures 2.1–2.3 retained. v1.1.08.06 was a read-only acceptance audit; no files or separate deployed version. The author confirmed successful deployment of v1.1.08.05. Hosted main run 51491122324, checkout 4b557a1a82c52a7c1841fc2d83e01fb4ba649698, build completed 2026-12-24 02:27:41 UTC (December 23 local). HTML version check returned 1.1.08.05; 14 active chapters, 18 inherited source candidates, zero new, one inherited rendered candidate; 14 complete parsed comparisons and exact published fragments, excluded pages unchanged. Both validation and Pages artifacts uploaded successfully. Deployment completion is author-confirmed, not independently observed in the supplied build-job log. Live screenshot confirms 35 min conceptual reading, 45 min worked-example study, 13 examples and December 23 revision date. The parsed audit gate passed; individual parsed node evidence for this run was not supplied for independent reinspection. Two inherited Chapter 1 MyST warnings (dimensional-analysis, unit-conversion) and Node action deprecations remain maintenance backlog.
+
+This intermediate consolidation changes only VERSION and Design records relative to the accepted candidate. Preserve notebook cells, assets, reading extension, dependency pins, README and strict publication gates. Historical pending statements below describe earlier stages and are superseded by this acceptance record. No push, deployment, tag or official GitHub release performed. Next v1.1.09.01: read-only inventory of baseline Figures 2.10–2.14 and CollegePhysics donor construction tabs, then bounded coordinate-system figure revisions. Preserve both reference targets when planning the 3D merge; audit resulting numbering. Chapter 2 milestone remains v1.2.00.
+
+
 ## Refreshed v1.1.06 — accepted reading metadata (2026-12-23)
 
 Author explicitly accepted all eleven rendered criteria: Chapter 2 conceptual reading 35 min; example study 45 min and 13 examples; native line absent; placement below title; desktop two columns; mobile stacking without overflow; light/dark readability; Chapter 2 revision date; unknown dates omitted; Preamble/movie reviews unaffected; existing examples, figures and computational outputs preserved.

@@ -546,3 +546,7 @@ Use filled cones with restrained proportions (initial defaults: length 10% and b
 ## Illustrated backgrounds and author-assisted animation (v1.1.07.02)
 
 Generate unannotated artwork separately from quantitative overlays. Record asset provenance, pixel anchors, physical coordinates and a uniform scale; never infer numerical geometry from generated artwork. Use Matplotlib for exact vectors, labels, compass and square grid (`ax.set_aspect("equal")`), with accessible captions and redundant visual encodings. A shared background and coordinate transform must be reused across related panels. Verify physical geometry independently of artwork; do not imply curved trail lengths are measured unless explicitly calculated. Keep authoring dependencies separate from book build dependencies. Provide Colab-ready Manim scene code using the author's Hearing_manim.ipynb workflow (standalone scripts, preview `-pql`, final `-pqh`, single-line calls); author renders MP4, then review and integrate with static fallback. Matplotlib GIFs remain the method for Cartesian and polar construction. Preserve accepted notebook outputs and reading metadata architecture.
+
+## v1.1.08 acceptance status
+
+The combined v1.1.07–08 figure cycle is accepted; see CHAPTER02_FIGURE_ACCEPTANCE.md and VERIFICATION.md for provenance and limitations. Existing permanent rules remain in force. Earlier pending acceptance statements for these two cycles are historical. Next figure work: v1.1.09, baseline Figures 2.10–2.14.

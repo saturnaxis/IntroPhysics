@@ -117,3 +117,7 @@ Serial implementation: .01 increases campsite shaft width 2.8→4.5, arrowhead s
 
 
 v1.1.08.01: Reuse the original six-panel author Matplotlib artwork for Figure 2.7, unchanged drawing code and saved PNG. Native glue:figure uses original parallelogram-example label, descriptive caption, alt text and Billy Quarles credit. Hidden glue cell uses display=False and closes the figure; redundant OpenStax markup removed. Clarify adjacent subtraction prose to match the displayed tail-to-head construction. Source label inventory recognizes glue:figure name options. Previous v1.1.07 hosted acceptance remains pending; no deployment or consolidation. Hosted native numbering, glue resolution and parsed caption verification remain required.
+
+## v1.1.08 acceptance status
+
+The combined v1.1.07–08 figure cycle is accepted; see CHAPTER02_FIGURE_ACCEPTANCE.md and VERIFICATION.md for provenance and limitations. Existing permanent rules remain in force. Earlier pending acceptance statements for these two cycles are historical. Next figure work: v1.1.09, baseline Figures 2.10–2.14.
