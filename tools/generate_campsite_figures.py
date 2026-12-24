@@ -8,11 +8,11 @@ from matplotlib.transforms import Affine2D
 from matplotlib.lines import Line2D
 from campsite_geometry import BACKGROUND, PIXEL_A, A, B, C, D, GRID_KM, pixel_to_km
 
-FS = 11
-LW = 2.8
-MS = 18
-INK = '#172b40'
-HALO = [pe.withStroke(linewidth=3, foreground='white')]
+FS = 13
+LW = 4.5
+MS = 27
+INK = '#153b69'
+HALO = [pe.withStroke(linewidth=4, foreground='white')]
 
 
 def label(ax, p, text, offset=(0, 0), **kwargs):
@@ -20,7 +20,7 @@ def label(ax, p, text, offset=(0, 0), **kwargs):
 
 
 def arrow(ax, start, end, color=INK):
-    return ax.annotate('', xy=end, xytext=start, arrowprops=dict(arrowstyle='->', lw=LW, mutation_scale=MS, color=color, shrinkA=0, shrinkB=0, path_effects=[pe.withStroke(linewidth=LW+2, foreground='white')]))
+    return ax.annotate('', xy=end, xytext=start, arrowprops=dict(arrowstyle='->', capstyle='round', joinstyle='round', lw=LW, mutation_scale=MS, color=color, shrinkA=0, shrinkB=0, path_effects=[pe.withStroke(linewidth=LW+3, foreground='white')]))
 
 
 def base(ax, image):
@@ -36,7 +36,7 @@ def base(ax, image):
     ax.set_axisbelow(False)
     for spine in ax.spines.values(): spine.set_color('#647568')
     for p, text, offset in [(A, 'A: Camp', (5, -17)), (B, 'B: Pond', (5, 8))]:
-        ax.plot(*p, 'o', color=INK, markeredgecolor='white', markersize=5, zorder=8)
+        ax.plot(*p, 'o', color=INK, markeredgecolor='white', markersize=7, zorder=8)
         label(ax, p, text, offset, zorder=9)
     # Compass and scale legend are in world coordinates, not image coordinates.
     q = np.array([5.25, -.15])
@@ -59,17 +59,16 @@ def main():
     label(ax, (A+B)/2, r'$\vec{D}_{AB}$', (8, -14), zorder=10)
     fig.savefig(BACKGROUND.parent/'displacement-path.png', dpi=200)
     plt.close(fig)
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5.2), layout='constrained')
-    for ax, start, end, name, panel in zip(axes, [A,C,D], [C,D,B], ['AC','CD','DB'], ['(a)','(b)','(c)']):
+    for start, end, name in zip([A,C,D], [C,D,B], ['AC','CD','DB']):
+        fig, ax = plt.subplots(figsize=(6, 6), layout='constrained')
         base(ax, image)
         for p, text, offset in [(C,'C',(8,5)),(D,'D',(-14,5))]:
-            ax.plot(*p, 'o', color=INK, markeredgecolor='white', markersize=5, zorder=8)
+            ax.plot(*p, 'o', color=INK, markeredgecolor='white', markersize=7, zorder=8)
             label(ax, p, text, offset, zorder=9)
         arrow(ax, start, end)
         label(ax, (start+end)/2, rf'$\vec{{D}}_{{{name}}}$', (9,-15), zorder=10)
-        ax.set_xlabel(panel, fontsize=13)
-    fig.savefig(BACKGROUND.parent/'displacement-example.png', dpi=200)
-    plt.close(fig)
+        fig.savefig(BACKGROUND.parent/f'displacement-{name.lower()}.png', dpi=200)
+        plt.close(fig)
 
 
 if __name__ == '__main__':
