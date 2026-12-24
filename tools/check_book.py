@@ -59,6 +59,9 @@ def inventory():
             labels[label] += 1
         for label in re.findall(r'^\s*:label:\s*(\S+)', text, re.M):
             labels[label] += 1
+        for block in re.findall(r'^\s*`{3,}\{glue:figure\}[^\n]*\n((?:[ \t]*:[^\n]*\n)*)', text, re.M):
+            for label in re.findall(r'^\s*:name:\s*(\S+)', block, re.M):
+                labels[label] += 1
         for label in re.findall(r'\{(?:ref|numref)\}`([^`]+)`', text):
             refs.append((rel, label.rsplit('<', 1)[-1].rstrip('>').strip()))
         for target in re.findall(r'<(?:img|iframe|audio|source)\b[^>]*?\bsrc\s*=\s*["\']([^"\']+)', text, re.I):

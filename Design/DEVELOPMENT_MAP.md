@@ -226,3 +226,10 @@ Serial implementation: .01 increases campsite shaft width 2.8→4.5, arrowhead s
 
 
 v1.1.07.06.04: Author confirms all other visual corrections, including checkpoints; Figure 2.6 alone requires approximately 20% smaller maps. Use native unnumbered image directives with 80% width and centered alignment in all three tabs; preserve assets, alt text, shared caption and label. Final viewport fit and hosted workflow evidence remain pending.
+
+
+v1.1.08.01: Reuse the original six-panel author Matplotlib artwork for Figure 2.7, unchanged drawing code and saved PNG. Native glue:figure uses original parallelogram-example label, descriptive caption, alt text and Billy Quarles credit. Hidden glue cell uses display=False and closes the figure; redundant OpenStax markup removed. Clarify adjacent subtraction prose to match the displayed tail-to-head construction. Source label inventory recognizes glue:figure name options. Previous v1.1.07 hosted acceptance remains pending; no deployment or consolidation. Hosted native numbering, glue resolution and parsed caption verification remain required.
+
+## v1.1.08.05 — Geometric figure cumulative candidate
+
+Serial subreleases: v1.1.08.02 adds reproducible static tail-to-head construction; v1.1.08.03 adds Matplotlib GIF and native static-first tab-set; v1.1.08.04 replaces the assigned problem illustration with exact equal-scale vectors (10 cm at 35°, 7 cm at −110°, 8 cm at 30°), without resultants. v1.1.08.05 audits cumulative changes. Figure 2.8 components are illustrative because no numerical values are specified; original external image could not be retrieved for exact visual matching. Preserve D→A→C→B order, original labels, all code cells and outputs. GIF has a held final frame and static alternative; hosted image collection, playback, numbering, caption classification and mobile readability remain pending. Reproduce with `python tools/generate_geometric_figures.py`. Previous v1.1.07 final acceptance remains pending. Next v1.1.08.06 hosted acceptance; no deployment or consolidation.
