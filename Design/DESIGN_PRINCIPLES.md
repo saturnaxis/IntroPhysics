@@ -165,3 +165,8 @@ Plotly tick labels minimum 16 px, axis titles minimum 18 px; preserve geometry a
 ### v1.1.09.08.11 — Figure presentation standard confirmation
 
 Retain synchronized collapsed construction code, endpoint markers and nearby coordinate labels, purpose-driven origin framing, accepted Manim poster continuity, and Plotly tick/title minima 16/18 px. Hosted label clearance remains required.
+
+
+### v1.1.09.08.12 — Convoy Plotly framing and mathematical typography
+
+Use common dimensionless coordinate ranges and explicit equal physical scaling for nearly planar unit vectors; select explicit readable tick intervals and oblique framing. Verify mathematical accents in the actual interactive renderer; avoid unsupported combining glyphs and unverified MathJax. Screen-aligned annotations may use separate centered glyphs anchored to the same endpoint. Preserve exact physical geometry and numerical results.
