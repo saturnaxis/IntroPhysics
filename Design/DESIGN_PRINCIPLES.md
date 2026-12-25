@@ -1,5 +1,10 @@
 # IntroPhysics design principles
 
+## Accepted figure standards (v1.1.09)
+
+Current policy supersedes conflicting historical proposals: white Matplotlib figures/GIFs, open planar arrowheads and filled 3D cones; Manim only uses donor #101820, native palette and smooth filled planar/conical tips. Accepted Manim posters may serve as static companion tabs. Preserve exact endpoints and physical scales; use common dimensionless ranges and explicit equal scaling for nearly planar unit vectors, explicit ticks where necessary. Plotly minimum tick/title sizes 16/18 px. Verify actual mathematical accents in the renderer; screen-aligned separate glyphs are acceptable when combining accents fail. Place coordinate labels adjacent to large endpoint markers beneath arrowheads; use thin leaders when needed. Frame the physical origin, avoid label collisions and keep equations above playback controls. Educational construction code dropdowns must match executable source. Direct adapted-source section links in captions; retain provenance. Separate native 3D labels until alias fixture passes. Accepted Figure 2.4 white intermediate equations are a documented exception, not a new requirement.
+
+
 ## Refreshed v1.1.06 — accepted reading metadata (2026-12-23)
 
 Author explicitly accepted all eleven rendered criteria: Chapter 2 conceptual reading 35 min; example study 45 min and 13 examples; native line absent; placement below title; desktop two columns; mobile stacking without overflow; light/dark readability; Chapter 2 revision date; unknown dates omitted; Preamble/movie reviews unaffected; existing examples, figures and computational outputs preserved.

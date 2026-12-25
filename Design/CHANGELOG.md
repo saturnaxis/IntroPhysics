@@ -1,5 +1,10 @@
 # IntroPhysics revision history
 
+## v1.1.09 — Coordinate figures and vector visualization
+
+Consolidates accepted Cartesian and polar construction stages/GIFs, quadrant endpoint labels, 3D basis framing, Manim vector relationships and component construction, Figure 2.7 code dropdown, linked figure credits, and readable Plotly typography and convoy coordinate framing. Author-confirmed hosted acceptance complete. Accepted instructional content and media unchanged.
+
+
 ## v1.1.09.08.12 — Convoy Plotly framing and mathematical typography
 
 Convoy Plotly: existing common ranges [-0.1, 1.1] retained; explicit cube aspect, linear ticks 0.5, camera (1.55,-1.85,1.35), orthographic. Replace combining v-hat with two centered screen-aligned scene annotations at exact endpoint, xshift 12, yshift 22/33. Executed source stdout identical; stored HTML scene synchronized from executed figure; original trace geometry, CDN and config retained. Drone and forces source executed for audit; drone has shorter z range (0.6 vs 2.5 north span), forces z span 16 vs 33 x span; no combining accents in their labels. No other graph changed without rendered evidence. Browser label clearance and rotation remain pending for all three. Python 51 passed/5 skipped, three JS suites/6653 science assertions, 14 chapters/18 inherited candidates/0 new. Author confirmed prior workflow and nine visual items; Plotly and final continuity item pending. New candidate requires hosted acceptance before consolidation.

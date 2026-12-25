@@ -1,5 +1,35 @@
 # Hosted acceptance — v1.1.09.08.12
 
+## v1.1.09 — Accepted coordinate figure consolidation
+
+Accepted source: v1.1.09.08.12; read-only acceptance v1.1.09.09. Author confirmed all seven corrective checks and successful GitHub Actions deployment; previous visual checklist confirmed nine visual items and workflow for .11. The corrective confirmation resolves the Plotly and continuity items. The prior acceptance determination records 12/12 original and 7/7 corrective criteria as author-confirmed. No independent latest workflow log or interactive browser inspection was supplied. Historical pending statements are superseded by this record, not erased.
+
+Preserve accepted notebook bytes, all figures, MP4s/posters, GIFs, donor notebook, executable helpers, README and publication workflows. Figures 2.13 and 2.14 remain separately numbered; alias compatibility is deferred until an isolated pinned-Sphinx fixture verifies both numrefs, fragment targets and downstream numbering. Five dependency skips, 18 inherited source candidates, inherited Chapter 1 warnings and Chapter 10 rendered-link candidate remain backlog. No fresh full build or Manim render. No deployment, tag or official release. Next: v1.1.10.01 read-only inventory of Figures 2.15–2.21.
+
+### Original acceptance (12/12)
+- [x] Exact release and successful deployment
+- [x] Figure 2.4 Manim relationships
+- [x] Figure 2.7 code dropdown
+- [x] Figure 2.10 Cartesian stages/GIF
+- [x] Figure 2.11 endpoint markers and labels
+- [x] Figure 2.12 polar stages/GIF
+- [x] Figure 2.13 origin framing and typography
+- [x] Figure 2.14 poster and animation
+- [x] All three Plotly graphs
+- [x] Native numbering, attribution and cross-references
+- [x] Responsive layouts, themes and controls
+- [x] Outputs, metadata and chapter preservation
+
+### Corrective acceptance (7/7)
+- [x] All three convoy axes have readable, separated tick labels
+- [x] Upward component retains correct physical scale
+- [x] v-hat accent centered above italic v
+- [x] Unit-vector label clear during rotation and zoom
+- [x] Drone and forces visualizations have no label collisions
+- [x] Computational outputs and reading metadata intact
+- [x] GitHub Actions successfully deploys v1.1.09.08.12
+
+
 Read-only review after author-controlled deployment; do not consolidate until explicit acceptance.
 
 - [ ] Exact candidate commit/version and successful strict source, build, rendered, reading-metadata and Pages gates.
