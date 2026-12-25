@@ -1,5 +1,17 @@
 # IntroPhysics revision history
 
+## v1.1.09.08.11 — Refreshed cumulative deployment candidate
+
+Refreshed cumulative candidate relative to v1.1.08; includes .09 static corrections and .10 Plotly typography. Final quadrant and basis PNGs inspected: endpoint labels clear, basis origin shifted inward, z title near right edge. Figure 2.7 dropdown exactly matches executable source; glue PNG unchanged (text representation normalized). All three Plotly stored traces, config, stdout and layout except tick/title fonts equal v1.1.08; 20 other existing code cells unchanged, one new video glue cell. All 26 extracted directive target/name tokens preserved in order (including glue and table names). Both author MP4/posters and STR donor byte-identical. Python 51 passed/5 skipped, three JS suites/6653 science assertions, 14 chapters/18 inherited candidates/0 new. Full hosted build, playback clearance and native alias compatibility pending. Next v1.1.09.09 read-only hosted acceptance; no deployment or consolidation.
+
+## v1.1.09.08.10 — Plotly typography
+
+Increase all three Chapter 2 Plotly scene tick fonts to 16 and axis titles to 18; preserve data and numerical outputs. Hosted review pending.
+
+## v1.1.09.08.09 — Static figure corrections
+
+Restore code dropdown, endpoint labels and markers, larger basis labels and negative y reference; use accepted Manim poster. Hosted review pending.
+
 ## v1.1.09.08.08 — Cumulative deployment candidate
 
 Supersedes the earlier v1.1.09.08 candidate; apply the cumulative archive to consolidated v1.1.08. Both author-rendered Manim assets are integrated (Figures 2.4 and 2.14); Figures 2.10–2.12 retain white static/GIF artwork, 2.13 and 2.14 retain separate native labels. Exact donor #101820 and native palette supersede screenshot approximations; smooth filled planar/conical tips, readable labels, fixed-frame equations and final orbit/projection are the accepted authoring approach. The original STR reference is byte-identical. Synchronize the Cartesian Colab embedded helper with the shared helper (planar additions only; 3D implementation unchanged). All 24 existing Chapter 2 code cells and outputs match v1.1.08; one hidden video glue cell added. No instructional changes in this candidate. Source review: linked OpenStax credits, white corners on all 11 coordinate static/GIF assets, GIF frame counts 40/70, author exports match published MP4/posters and scene sources. Python 56 tests, 51 passed, 5 skipped; three JS suites passed, 6653 science assertions; 14 chapters, 18 inherited source candidates, zero new. Sphinx unavailable: alias compatibility, rendered numbering, playback clearance and hosted gates remain pending. See Design/CHAPTER02_HOSTED_ACCEPTANCE_v1.1.09.08.08.md. Next v1.1.09.09 read-only hosted acceptance, then v1.1.09 consolidation only after approval. No deployment or consolidation.

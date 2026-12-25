@@ -142,3 +142,18 @@ Figure 2.4 authoring candidate uses shared planar arrow geometry and donor palet
 
 ### Current Manim standard (v1.1.09.08.08)
 The source-derived donor palette (#101820, native Manim constants) supersedes earlier approximate colors and open-tip Manim guidance. Use shared smooth planar filled tips and 3D cones, exact endpoints, readable fixed-orientation labels and fixed-frame equations above controls. Match component colors in equations where pedagogically useful; the accepted Figure 2.4 render retains white intermediate equations. Keep Matplotlib static figures and GIFs white. The accepted Cartesian scene includes dotted xy projection and a final orbit with zoom 1.00 to 0.85. Both author renders are integrated; hosted acceptance is pending. Retain separate 3D figures until native alias compatibility is proven.
+
+
+### v1.1.09.08.09 — Static figure corrections
+
+Expose educational figure construction in collapsed code; endpoint coordinates adjacent to visible markers, leader lines only when needed; frame physical origin; use accepted Manim poster for matching static tab.
+
+
+### v1.1.09.08.10 — Plotly typography
+
+Plotly tick labels minimum 16 px, axis titles minimum 18 px; preserve geometry and numerical results. Next .11 refreshed candidate, then .09 hosted acceptance. Browser and full build pending.
+
+
+### v1.1.09.08.11 — Figure presentation standard confirmation
+
+Retain synchronized collapsed construction code, endpoint markers and nearby coordinate labels, purpose-driven origin framing, accepted Manim poster continuity, and Plotly tick/title minima 16/18 px. Hosted label clearance remains required.
