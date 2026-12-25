@@ -1,5 +1,19 @@
 # Chapter 2 figures — v1.1.07.06.03 hosted acceptance
 
+## v1.1.10.07 — Author preview acceptance and cumulative candidate
+
+All seven figures accepted by the author; historical pending preview statements are superseded. Hosted acceptance is not yet established.
+
+- Figures 2.15–2.16 (.02.01): photographic labels clear for each figure; Figure 2.15 vector labels and axes clear; Figure 2.16 arrowheads and force annotations distinguishable; both compositions and spacing acceptable.
+- Figure 2.17 (.03.01): enlarged plane shading/transparency; unobscured green product; purple depth cues; label/boundary clearance; composition/framing — all accepted.
+- Figure 2.18 (.04.02): explicit overall visual acceptance of common palm origin, finger alignment and shaded perpendicularity markers. Do not infer separately submitted checkbox responses.
+- Figure 2.19 (.05.01): mathematical clarity; consistent positive/negative colors; equation/diagram clearance; efficient wider composition — all accepted.
+- Figure 2.20 (.06.01): realistic wrench; position/force vector visibility; angle arcs/math labels; consistent geometry; composition/reduced-size readability — all accepted.
+- Figure 2.21 (.06.02): exact magnitudes/reference angles; visually consistent lengths/directions; math label/arc clearance; coordinate orientation/separate origins; composition/space utilization — all accepted.
+
+Fresh candidate audit against reconstructed consolidated v1.1.09: six Chapter 2 markdown cells changed (54, 63, 65, 66, 67, 69, zero-based); all code cells including outputs identical; extracted figure directives and name tokens identical in order; notebook schema valid. Chapter 1, Preamble, other chapters, README, workflows, dependency pins, prior figures and animations unchanged. No baseline file deletions. All six generators ran successfully in an isolated copy; all seven regenerated PNGs matched accepted raster dimensions and RGB pixels exactly. Original generated dog, hand and wrench artwork retained; source captions and alt text present for all seven, direct OpenStax links retained. Wrench generated-image provenance is in Design records rather than its unchanged caption. Annotation clearance is author-confirmed, not a new browser inspection. Python 60 tests: 55 pass, 5 skip; all three JS suites pass, 6653 science assertions; source gate 14 chapters, 18 inherited candidates, zero new. Source reading estimates remain 35 min conceptual, 45 min examples, 13 examples; counts 4591→4633 conceptual, 5133→5188 examples, 765→770 assignments; 38 outputs and 2026-12-23 revision date unchanged. Full pinned JupyterBook/Sphinx unavailable locally; parsed reading reconciliation, rendered native numbering, actual responsive visibility and hosted workflow success pending .08. Earlier alias compatibility, inherited warnings and rendered-link backlog remain. Public VERSION 1.1.10.07; no deployment, consolidation or official release.
+
+
 ## v1.1.09 — Accepted coordinate figure consolidation
 
 Accepted source: v1.1.09.08.12; read-only acceptance v1.1.09.09. Author confirmed all seven corrective checks and successful GitHub Actions deployment; previous visual checklist confirmed nine visual items and workflow for .11. The corrective confirmation resolves the Plotly and continuity items. The prior acceptance determination records 12/12 original and 7/7 corrective criteria as author-confirmed. No independent latest workflow log or interactive browser inspection was supplied. Historical pending statements are superseded by this record, not erased.
@@ -121,3 +135,55 @@ Refreshed cumulative candidate relative to v1.1.08; includes .09 static correcti
 ### v1.1.09.08.12 — Convoy Plotly framing and mathematical typography
 
 Convoy Plotly: existing common ranges [-0.1, 1.1] retained; explicit cube aspect, linear ticks 0.5, camera (1.55,-1.85,1.35), orthographic. Replace combining v-hat with two centered screen-aligned scene annotations at exact endpoint, xshift 12, yshift 22/33. Executed source stdout identical; stored HTML scene synchronized from executed figure; original trace geometry, CDN and config retained. Drone and forces source executed for audit; drone has shorter z range (0.6 vs 2.5 north span), forces z span 16 vs 33 x span; no combining accents in their labels. No other graph changed without rendered evidence. Browser label clearance and rotation remain pending for all three. Python 51 passed/5 skipped, three JS suites/6653 science assertions, 14 chapters/18 inherited candidates/0 new. Author confirmed prior workflow and nine visual items; Plotly and final continuity item pending. New candidate requires hosted acceptance before consolidation.
+
+
+## v1.1.10.03 — Cross-product geometry
+
+Author accepted all five .02.01 preview criteria: Figure 2.15 photographic labels; vector labels and axis clearance; Figure 2.16 photographic labels; arrowheads and force annotations; both figures' composition and spacing. Hosted responsive checks remain pending. Both dog figures unchanged. Figure 2.17 uses original reproducible Matplotlib artwork adapted conceptually from the linked OpenStax Products of Vectors section; A=(2,0,0), B=(1,1,0), products ±(0,0,2), included angle 45 degrees, both dot products zero. Orthographic proportional scales, shaded plane, filled cones, cropped white margins. Reproduce with `python tools/generate_cross_product.py`. Native label retained, local alt text and caption updated; only cell 65 changed, computational outputs untouched. Python 51 passed/5 skipped, three JS suites passed including 6653 science assertions; source check 14 chapters, 18 inherited candidates, zero new; notebook schema passed. Public VERSION remains 1.1.09. Preview acceptance and hosted rendering pending; no full build or deployment. Next .04 right-hand rule.
+
+
+## v1.1.10.03.01 — Plane and rendering refinement
+
+Figure 2.17 plane dimensions scaled 1.2 about center; blue-gray #8295a6 at alpha 0.35. Explicit computed_zorder=False with reversed product below plane, original vectors and forward product above. Adjusted B and angle label placement. Vector geometry, camera, cone helper, notebook and dog figures unchanged. Geometry assertions passed on regeneration; 56 Python tests (51 passed, 5 skipped), three JS suites passed including 6653 science assertions; source check 14 chapters, 18 inherited candidates, zero new. Public VERSION remains 1.1.09. Local preview only; hosted responsive rendering and full build pending. Next .04 after author acceptance.
+## v1.1.10.04 — Figure 2.18 candidate and Figure 2.17 acceptance
+
+Author confirmed all five Figure 2.17 v1.1.10.03.01 preview criteria:
+- [x] Enlarged plane shading and transparency.
+- [x] Green cross-product arrow unobscured.
+- [x] Purple reversed product depth cues.
+- [x] Mathematical label and plane-boundary clearance.
+- [x] Overall composition and framing.
+
+Figures 2.15–2.17 remain byte-identical to the accepted previews. Figure 2.18 local candidate: second generated image passed visual handedness and anatomy review (right palm, index upper left, thumb upper right, middle foreshortened toward viewer, ring and little fingers curled). First generated image rejected for incompatible handedness. Independent numerical right-handed direction tests passed. Full-size and 340 px raster previews show clear, separated MathText annotations. This is a schematic hand pose, not a calibrated measurement of finger angles. Pending author preview acceptance: correct three-finger pose, label attachment and readability, overall framing. Hosted responsive visibility and native numbering remain pending cumulative deployment.
+
+## v1.1.10.04.01 — Common-origin right-hand-rule overlay
+
+Author requested a clearer representation of perpendicularity and suggested a common origin in the palm. Retain the exact generated right-hand image. All three arrows now share one tail and follow the digit directions, using a right-handed orthonormal frame constructed from the projected landmark rays; the middle finger points toward the viewer. Two projected right-angle markers show perpendicularity of the cross product to both input vectors. White stroke halos preserve visibility over the photo; arrow lengths remain illustrative. Caption and alternative text updated; only Figure 2.18 directive changed. Figures 2.15–2.17, all computational cells and native labels preserved. Author preview acceptance pending; public VERSION remains 1.1.09. No deployment.
+
+## v1.1.10.04.02 — Finger alignment and shaded perpendicularity markers
+
+Move the common origin in Figure 2.18 from (860, 700) to (940, 600) image pixels, along the previous cross-product ray toward the thumb. Refit the orthonormal frame using revised finger landmarks; blue, orange and green arrows follow the index finger, middle finger and thumb. Shade the two projected right-angle squares in translucent blue and amber, with contrasting outlines and controlled depth order. The figure remains illustrative; exact perpendicularity is verified in the 3D reference frame, not from apparent angles in the photograph. Original generated photograph, notebook, captions, labels, code/outputs and Figures 2.15–2.17 remain byte-identical. Author visual and hosted acceptance pending. Public VERSION remains 1.1.09; no deployment.
+
+## v1.1.10.05 — Cyclic unit-vector mnemonic
+
+Author explicitly accepted Figure 2.18 in v1.1.10.04.02. Figures 2.15–2.18 are retained unchanged. Figure 2.19 now uses an original white Matplotlib mnemonic with clockwise i→j→k→i arrows, forward positive, reverse negative and same-axis zero. All nine ordered products verified against NumPy; the circle is not a physical plane. Reproduce with `python tools/generate_cyclic_unit_vectors.py`. Native label cross-unit-vectors retained, caption and alt text updated with direct OpenStax section attribution; adjacent obsolete cube reference corrected. Only notebook cell 66 changed; other cells and computational outputs unchanged. Public VERSION remains 1.1.09. Local regression: 60 tests, 55 passed, 5 skipped; three JS suites passed including 6653 science assertions; source gate 14 chapters, 18 inherited candidates, zero new. Full pinned build and hosted responsive acceptance pending. Next v1.1.10.06, wrench and assigned vectors; exact archived assignment geometry must be verified before replacement.
+
+
+## v1.1.10.05.01 — Cyclic mnemonic example relations
+
+Add the MathText examples $\hat{i}\times\hat{j}=\hat{k}$ and $\hat{j}\times\hat{i}=-\hat{k}$ to the right of the existing clockwise mnemonic, matching its positive green and negative amber text. Widen the canvas without changing the mnemonic geometry. Local 340 px raster preview inspected: labels and equations are distinct, with no clipping or overlap. Author preview acceptance pending; hosted responsive rendering and full pinned build not performed. Public VERSION remains 1.1.09. Next planned release v1.1.10.06.
+
+
+## v1.1.10.06 — Wrench candidate; assigned vectors pending
+
+Author confirmed all four Figure 2.19 criteria in .05.01: mathematical clarity, consistent colors, annotation clearance, efficient composition. Figures 2.15–2.19 retained unchanged. Figure 2.20 uses reproducible Matplotlib artwork (`python tools/generate_wrench_figure.py`), common handle length 0.25 m, equal schematic force arrow lengths for 20.0 N, signed angles +40 and -45 degrees measured from outward handle. Numerical magnitude, angle and torque sign assertions passed; no torque solution displayed. Native label retained, alt text and attribution updated. Only notebook cell 67 changed; all other cells and outputs unchanged. Figure 2.21 exact archived image retrieval failed (DNS unavailable); original directive retained unchanged pending author screenshot. Do not promote cumulative candidate until resolved. Reading example count 5184→5188 due to attribution; updated exact regression expectation only. Python 55 passed/5 skipped; three JS suites passed including 6653 science assertions; source gate 14 chapters, 18 inherited candidates, zero new; notebook schema passed. Full pinned build and hosted responsive rendering not performed. Public VERSION remains 1.1.09. No deployment or consolidation.
+
+
+## v1.1.10.06.01 — Realistic wrench overlay
+
+Figure 2.20 uses an original OpenAI-generated overhead metallic combination wrench with hex nut, retained unannotated as `Chapter02/figures/wrench-original.png` (2172 × 724 pixels). Both panels reuse the identical image with isotropic pixel calibration from nut center (246,365) to force application (1810,365), representing 0.25 m. Reproduce with `python tools/generate_wrench_figure.py`. Exact force magnitudes 20.0 N, signed angles +40° and −45°, equal schematic force-arrow lengths and torque signs verified by generator assertions. White arrow outlines improve contrast. Caption, native label and entire notebook byte-identical to .06 archive; no other figure edited. Generated artwork provenance recorded here to preserve caption unchanged. Local 700 px and 340 px previews inspected; no clipping or annotation collisions observed. Python 60 tests: 55 passed, 5 skipped; all three JS suites passed (6653 science assertions); source gate 14 chapters, 18 inherited candidates, zero new. Full pinned build and hosted rendering not performed. Author visual acceptance pending. Figure 2.21 remains unchanged pending exact source confirmation. Public VERSION remains 1.1.09. No deployment or consolidation.
+
+
+## v1.1.10.06.02 — Assigned vectors
+
+Author accepted all five Figure 2.20 criteria in .06.01: realistic artwork, vector visibility, clear arcs and labels, consistent physical geometry, and composition/reduced-size readability. Preserve Figures 2.15–2.20. Figure 2.21 source geometry confirmed by author screenshot image(20261225-224029).webp: A=10 at 30°, B=5 at 53°, C=12 at −60°, D=20 at 143°, F=20 at 210°. Original reference angles 30°, 53°, 60°, 37°, 30° retained. Separate origins rearranged for compact layout; one equal physical scale, open heads, dashed horizontal references, no solutions. Reproduce with `python tools/generate_assigned_vectors.py`. Original Matplotlib adaptation credited to OpenStax Chapter 2 Problems. Native label vector-problems-fig retained. Notebook schema and unchanged code cells/outputs verified; only one markdown cell changed. Generator magnitude and direction assertions passed. Python regression 55 passed, 5 skipped; three JS suites passed, 6653 science assertions; source gate 14 chapters, 18 inherited candidates, zero new. Local raster preview inspected; author acceptance and full pinned build/hosted responsive verification pending. Public VERSION remains 1.1.09. No deployment or consolidation. Next: v1.1.10.07 cumulative candidate after visual acceptance.

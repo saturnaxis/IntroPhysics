@@ -175,3 +175,23 @@ Retain synchronized collapsed construction code, endpoint markers and nearby coo
 ### v1.1.09.08.12 — Convoy Plotly framing and mathematical typography
 
 Use common dimensionless coordinate ranges and explicit equal physical scaling for nearly planar unit vectors; select explicit readable tick intervals and oblique framing. Verify mathematical accents in the actual interactive renderer; avoid unsupported combining glyphs and unverified MathJax. Screen-aligned annotations may use separate centered glyphs anchored to the same endpoint. Preserve exact physical geometry and numerical results.
+
+
+## Rendered-size figure acceptance (v1.1.10.02.01)
+
+Inspect composite figures at actual desktop, tablet and phone content widths in both themes. Preserve aspect ratio and full scientific content; avoid fixed-height cropping. Keep tick labels, axis titles and annotations inside the canvas with clearance. Place photographic labels away from eyes and faces; separate vector labels from shafts and tips using offsets or leaders. Verify projected arrowhead visibility without changing physical endpoints. Full-resolution inspection alone is insufficient; hosted acceptance is required.
+
+
+## Transparent surfaces and foreground rendering
+
+For static 3D diagrams with translucent surfaces, explicitly control painter order when automatic depth sorting obscures foreground geometry. Draw below-plane objects behind the surface and above-plane objects in front; preserve exact endpoints, physical scaling and depth cues. Inspect the rendered figure at intended display sizes for label and boundary collisions.
+
+### Human anatomy and orientation in scientific figures
+
+For generated hand gestures or other anatomical illustrations, independently inspect the original unannotated image for handedness, distinct digits and plausible joints before adding labels. A mathematically correct overlay cannot repair a mirrored or anatomically incorrect hand. For the right-hand rule, verify index = first vector, middle = second vector, thumb = cross product against a right-handed reference frame; check projected directions and depth cues. Do not infer exact three-dimensional angles from the raster image. Retain the unannotated source, reproduce labels separately, and require author preview acceptance before publication.
+
+For a hand-based cross-product diagram, prefer a common projected origin in the palm when it clarifies the three vector directions. Derive the overlay from an orthonormal right-handed reference frame, show projected right-angle markers for the product relative to both input vectors, and use high-contrast strokes over the image. The markers indicate right angles in space, not necessarily screen-space right angles.
+
+
+### Accepted composite and assigned-geometry continuity (v1.1.10.07)
+Retain original unannotated generated artwork and reproducible overlays. Reuse identical calibrated backgrounds when comparing force directions. Preserve separate origins, exact assigned magnitudes and reference angles, and one physical scale; never add problem solutions to assigned diagrams. For cyclic mnemonics distinguish forward, reverse and repeated products without implying a physical plane. Retain the rendered-size, transparent-surface and anatomical verification requirements above. Reproduce accepted raster assets in an isolated copy before packaging; do not overwrite accepted artwork merely to rerun checks. Author preview acceptance does not substitute for hosted responsive verification.

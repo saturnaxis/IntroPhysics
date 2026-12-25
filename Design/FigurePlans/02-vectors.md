@@ -1,5 +1,19 @@
 # Chapter 2 · Vectors
 
+## v1.1.10.07 — Author preview acceptance and cumulative candidate
+
+All seven figures accepted by the author; historical pending preview statements are superseded. Hosted acceptance is not yet established.
+
+- Figures 2.15–2.16 (.02.01): photographic labels clear for each figure; Figure 2.15 vector labels and axes clear; Figure 2.16 arrowheads and force annotations distinguishable; both compositions and spacing acceptable.
+- Figure 2.17 (.03.01): enlarged plane shading/transparency; unobscured green product; purple depth cues; label/boundary clearance; composition/framing — all accepted.
+- Figure 2.18 (.04.02): explicit overall visual acceptance of common palm origin, finger alignment and shaded perpendicularity markers. Do not infer separately submitted checkbox responses.
+- Figure 2.19 (.05.01): mathematical clarity; consistent positive/negative colors; equation/diagram clearance; efficient wider composition — all accepted.
+- Figure 2.20 (.06.01): realistic wrench; position/force vector visibility; angle arcs/math labels; consistent geometry; composition/reduced-size readability — all accepted.
+- Figure 2.21 (.06.02): exact magnitudes/reference angles; visually consistent lengths/directions; math label/arc clearance; coordinate orientation/separate origins; composition/space utilization — all accepted.
+
+Fresh candidate audit against reconstructed consolidated v1.1.09: six Chapter 2 markdown cells changed (54, 63, 65, 66, 67, 69, zero-based); all code cells including outputs identical; extracted figure directives and name tokens identical in order; notebook schema valid. Chapter 1, Preamble, other chapters, README, workflows, dependency pins, prior figures and animations unchanged. No baseline file deletions. All six generators ran successfully in an isolated copy; all seven regenerated PNGs matched accepted raster dimensions and RGB pixels exactly. Original generated dog, hand and wrench artwork retained; source captions and alt text present for all seven, direct OpenStax links retained. Wrench generated-image provenance is in Design records rather than its unchanged caption. Annotation clearance is author-confirmed, not a new browser inspection. Python 60 tests: 55 pass, 5 skip; all three JS suites pass, 6653 science assertions; source gate 14 chapters, 18 inherited candidates, zero new. Source reading estimates remain 35 min conceptual, 45 min examples, 13 examples; counts 4591→4633 conceptual, 5133→5188 examples, 765→770 assignments; 38 outputs and 2026-12-23 revision date unchanged. Full pinned JupyterBook/Sphinx unavailable locally; parsed reading reconciliation, rendered native numbering, actual responsive visibility and hosted workflow success pending .08. Earlier alias compatibility, inherited warnings and rendered-link backlog remain. Public VERSION 1.1.10.07; no deployment, consolidation or official release.
+
+
 ## v1.1.09 — Accepted coordinate figure consolidation
 
 Accepted source: v1.1.09.08.12; read-only acceptance v1.1.09.09. Author confirmed all seven corrective checks and successful GitHub Actions deployment; previous visual checklist confirmed nine visual items and workflow for .11. The corrective confirmation resolves the Plotly and continuity items. The prior acceptance determination records 12/12 original and 7/7 corrective criteria as author-confirmed. No independent latest workflow log or interactive browser inspection was supplied. Historical pending statements are superseded by this record, not erased.
@@ -194,3 +208,8 @@ Author requested linked OpenStax attribution, continuous GIF drawing, closer tra
 
 ### Current Manim standard (v1.1.09.08.08)
 The source-derived donor palette (#101820, native Manim constants) supersedes earlier approximate colors and open-tip Manim guidance. Use shared smooth planar filled tips and 3D cones, exact endpoints, readable fixed-orientation labels and fixed-frame equations above controls. Match component colors in equations where pedagogically useful; the accepted Figure 2.4 render retains white intermediate equations. Keep Matplotlib static figures and GIFs white. The accepted Cartesian scene includes dotted xy projection and a final orbit with zoom 1.00 to 0.85. Both author renders are integrated; hosted acceptance is pending. Retain separate 3D figures until native alias compatibility is proven.
+
+
+## v1.1.10.01 — Remaining figure inventory
+
+Source inventory and figure-specific contracts recorded in Design/FigurePlans/02-remaining-figures.md. Seven native labels retained; no artwork or instructional changes. Exact archived 2.21 image and donor rights remain pre-replacement gates. Next .02 four-dog and three-dog figures, preserving givens and avoiding solution leakage. Public VERSION remains 1.1.09 during this planning-only update.

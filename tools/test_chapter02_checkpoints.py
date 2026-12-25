@@ -20,7 +20,7 @@ class Chapter02CheckpointTests(unittest.TestCase):
             self.assertTrue(answer.removesuffix('```').strip())
         counts = classify(nb)['counts']
         self.assertEqual(counts['example_count'], 13)
-        self.assertEqual(counts['examples'], 5133)
+        self.assertEqual(counts['examples'], 5188)
         self.assertEqual(counts['checkpoints'], 298)
 
     def test_campsite_tabs(self):
