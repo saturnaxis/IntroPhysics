@@ -133,3 +133,20 @@ Author accepted the revised Manim render and final comparison poster. Figure 2.4
 ## v1.1.08 acceptance status
 
 The combined v1.1.07–08 figure cycle is accepted; see CHAPTER02_FIGURE_ACCEPTANCE.md and VERIFICATION.md for provenance and limitations. Existing permanent rules remain in force. Earlier pending acceptance statements for these two cycles are historical. Next figure work: v1.1.09, baseline Figures 2.10–2.14.
+
+### Linked attribution and rendering-specific figure standards (v1.1.09.08.01)
+Every externally adapted figure caption links directly to the relevant source section, distinguishing original artwork, adapted concepts, reused artwork and generated backgrounds. Original author artwork needs no invented external credit. Matplotlib static figures and GIFs retain white backgrounds, existing scientific colors and open 2D arrowheads; true 3D arrows use filled cones. GIF components grow continuously from their tails to exact endpoints. Dark charcoal and the Modern Physics muted palette apply exclusively to Manim animations and their associated video posters, not Matplotlib artwork. Manim shafts and filled heads must grow smoothly, with the head unveiled as the drawing reaches the tip. Frame the instructional geometry efficiently, keep labels close and legible, and reserve clearance above playback controls. Reference: https://saturnaxis.github.io/ModernPhysics/Chapter_2/special-theory-of-relativity.html.
+
+
+### 1.1.09.08.05 — Manim authoring handoff
+
+v1.1.09.08.04–05: reusable Manim-only charcoal palette and progressive shaft/conical-head geometry; revised CartesianComponents Colab authoring scene with tighter axes, larger labels and equation at screen y=-2.65. Palette approximates author-supplied Modern Physics Galilean screenshot. Existing white Matplotlib assets and all book media/notebook cells unchanged. Previous rendered scene source archived separately for provenance. New scene and helper are authoring candidates, not rendered or accepted; preview must verify clipping, label collisions, equation/control clearance, head visibility and timing. Next .08.06 author render review and integration; .08.07 Figure 2.4 migration; native 3D alias gate remains open. No deployment or handoff.
+
+
+### 1.1.09.08.05.01 — Source-derived Manim style
+
+Author-supplied STR_manim.ipynb preserved verbatim under Design/References/Manim. ReferenceFrames establishes #101820, GREY_B, BLUE_B, ORANGE, YELLOW; LightConeDisplacement supplies GREEN_C and Arrow3D proportions thickness .025, height .18, radius .064. Use native constants lazily and scale these proportions by 1.25 (basis), 1.75 (components), 2 (resultant) for readability. Retain smooth shaft/cone growth rather than donor FadeIn. Fixed-frame pre-typeset equation reveals color-matched terms as components complete, then magnitude after resultant; 44 pt, y=-2.65. White Matplotlib figures/GIFs and all published media and instructional cells unchanged. This supersedes approximate palette guidance for vector Manim scenes only; donor also contains other scene-specific backgrounds. Author preview must verify framing, cone visibility, equation clearance and labels; no local Manim render. Next .08.06 author-render review. Native figure alias gate remains open.
+
+
+### Current Manim standard (v1.1.09.08.08)
+The source-derived donor palette (#101820, native Manim constants) supersedes earlier approximate colors and open-tip Manim guidance. Use shared smooth planar filled tips and 3D cones, exact endpoints, readable fixed-orientation labels and fixed-frame equations above controls. Match component colors in equations where pedagogically useful; the accepted Figure 2.4 render retains white intermediate equations. Keep Matplotlib static figures and GIFs white. The accepted Cartesian scene includes dotted xy projection and a final orbit with zoom 1.00 to 0.85. Both author renders are integrated; hosted acceptance is pending. Retain separate 3D figures until native alias compatibility is proven.

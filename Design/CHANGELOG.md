@@ -1,5 +1,47 @@
 # IntroPhysics revision history
 
+## v1.1.09.08.08 — Cumulative deployment candidate
+
+Supersedes the earlier v1.1.09.08 candidate; apply the cumulative archive to consolidated v1.1.08. Both author-rendered Manim assets are integrated (Figures 2.4 and 2.14); Figures 2.10–2.12 retain white static/GIF artwork, 2.13 and 2.14 retain separate native labels. Exact donor #101820 and native palette supersede screenshot approximations; smooth filled planar/conical tips, readable labels, fixed-frame equations and final orbit/projection are the accepted authoring approach. The original STR reference is byte-identical. Synchronize the Cartesian Colab embedded helper with the shared helper (planar additions only; 3D implementation unchanged). All 24 existing Chapter 2 code cells and outputs match v1.1.08; one hidden video glue cell added. No instructional changes in this candidate. Source review: linked OpenStax credits, white corners on all 11 coordinate static/GIF assets, GIF frame counts 40/70, author exports match published MP4/posters and scene sources. Python 56 tests, 51 passed, 5 skipped; three JS suites passed, 6653 science assertions; 14 chapters, 18 inherited source candidates, zero new. Sphinx unavailable: alias compatibility, rendered numbering, playback clearance and hosted gates remain pending. See Design/CHAPTER02_HOSTED_ACCEPTANCE_v1.1.09.08.08.md. Next v1.1.09.09 read-only hosted acceptance, then v1.1.09 consolidation only after approval. No deployment or consolidation.
+
+## v1.1.09.08.07.01 — Figure 2.4 render integration
+
+Integrate byte-identical Figure 2.4 author MP4 and poster from Vectors_manim-assets(2).zip. Both exported Python sources match repository byte-for-byte. H.264 1920×1080, 60 fps, 77.6 s. Reviewed four-second sampled frames and full poster; six relationships, scalar transitions, zero point and final comparison satisfactory. Initial, orthogonal and scalar equations remain white; final comparison terms are color-coded. Browser control clearance and continuous-frame review remain outstanding. Python 56 tests (51 pass, 5 skipped); all three JS suites pass (6653 science assertions). No instructional notebook, Matplotlib, GIF or other media changes. Next .08 cumulative deployment candidate; no deployment or consolidation.
+
+## v1.1.09.08.07 — Figure 2.4 Manim migration
+
+Authoring-only migration to #101820, BLUE_B/ORANGE, subdued grid, shared progressive planar filled tips, larger final comparison labels and raised equations. Preserve all six relationships, scalar transitions and zero point. Existing media unchanged; author preview and integration pending.
+
+## v1.1.09.08.06 — Author-rendered Cartesian animation integration
+
+Replace existing Figure 2.14 MP4 and poster with byte-identical author assets from Cartesian3D_manim-assets(2).zip. Scene source matches v1.1.09.08.05.03 exactly; shared helper not supplied in export, retained from repository. H.264 1920×1080, 60 fps, 25.95 s. Two-second sampled frames and poster reviewed: dotted xy projection, final orbit separation and axis clearance satisfactory; initial resultant briefly overlaps y-axis as expected. Browser playback controls, continuous frame clearance and hosted build remain unverified. Existing figure labels, static tab, instructional cells and white Matplotlib assets unchanged. Next .07 Figure 2.4 Manim migration. No deployment or consolidation.
+
+
+## v1.1.09.08.05.03 — Orbit zoom clearance
+
+During the final three-second orbit, interpolate camera zoom from 1.00 to 0.85 while retaining elevation 68 degrees, azimuth -48 to -20 degrees, fixed-frame equation and five-second hold. Author reported z-axis clipping. Preview entire orbit; clearance not verified locally. Python syntax, notebook schema and embedded scene consistency checked. Full regression suite not rerun; no instructional or published media changes.
+
+## v1.1.09.08.05.02 — Horizontal projection and camera orbit
+
+Add a neutral gray short-dash dotted horizontal projection from (0,0,0) to (4,3,0) after resultant completion. Orbit camera azimuth from -48 to -20 degrees over 3 seconds, preserving elevation 68 degrees, zoom 1 and fixed-frame equation; hold final view 5 seconds. Proposed angle requires author preview for separation, clipping and labels. No Manim render available locally. Existing published media and Matplotlib assets untouched.
+
+## v1.1.09.08.05.01 — Source-derived Manim style
+
+Author-supplied STR_manim.ipynb preserved verbatim under Design/References/Manim. ReferenceFrames establishes #101820, GREY_B, BLUE_B, ORANGE, YELLOW; LightConeDisplacement supplies GREEN_C and Arrow3D proportions thickness .025, height .18, radius .064. Use native constants lazily and scale these proportions by 1.25 (basis), 1.75 (components), 2 (resultant) for readability. Retain smooth shaft/cone growth rather than donor FadeIn. Fixed-frame pre-typeset equation reveals color-matched terms as components complete, then magnitude after resultant; 44 pt, y=-2.65. White Matplotlib figures/GIFs and all published media and instructional cells unchanged. This supersedes approximate palette guidance for vector Manim scenes only; donor also contains other scene-specific backgrounds. Author preview must verify framing, cone visibility, equation clearance and labels; no local Manim render. Next .08.06 author-render review. Native figure alias gate remains open.
+
+Version validation initially rejected the requested sixth numeric field. Extend the bounded grammar from two to three optional two-digit suffixes; retain exact descriptive changelog and HTML gates. Regression tests reject malformed and overlong versions. Partial equation shows component sum only; resultant equality and magnitude appear after resultant construction.
+
+## v1.1.09.08.05 — Dark Manim authoring handoff
+
+v1.1.09.08.04–05: reusable Manim-only charcoal palette and progressive shaft/conical-head geometry; revised CartesianComponents Colab authoring scene with tighter axes, larger labels and equation at screen y=-2.65. Palette approximates author-supplied Modern Physics Galilean screenshot. Existing white Matplotlib assets and all book media/notebook cells unchanged. Previous rendered scene source archived separately for provenance. New scene and helper are authoring candidates, not rendered or accepted; preview must verify clipping, label collisions, equation/control clearance, head visibility and timing. Next .08.06 author render review and integration; .08.07 Figure 2.4 migration; native 3D alias gate remains open. No deployment or handoff.
+
+## v1.1.09.08.03 — Linked credits and coordinate figure corrections
+
+- .01: Linked attribution and rendering-specific design standards.
+- .02: Polar label placement and continuous Cartesian/polar GIF drawing.
+- .03: Compact 3D basis and clearer component construction.
+- Manim revisions and hosted acceptance pending.
+
 ## v1.1.09.08 — Coordinate-system deployment candidate (merge deferred)
 
 Reconstructed consolidated v1.1.08 and applied .09.01, .09.01.01, .09.06 and .09.07 in order. Sphinx/docutils integration cannot be exercised locally (Sphinx unavailable). The existing etamu-tab-figure directive registers a single label; no unverified alias or raw HTML anchor is introduced. Keep Figure 2.13 (3D-Cartesian-example) separate from Figure 2.14 (3D-components-example, static and animated tabs). Both native labels and all 24 explicit labels in the Chapter 2 inventory retain their original order; no downstream renumbering. Source scan of chapter notebook Markdown found no explicit ref/numref to either 3D label or hard-coded Figure 2.10–2.21 references. External bookmarks still matter. The three-tab merge is deferred, not accepted or completed. A real Sphinx fixture must establish both fragment IDs and both numref results on one numbered figure before any merge; then audit subsequent numbering and parsed metadata. No extension or validation gate changes in this candidate.

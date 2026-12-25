@@ -14,4 +14,20 @@ class CoordinateTests(unittest.TestCase):
         for kind in ('cartesian','polar'):
             for i in range(1,4):
                 with Image.open(ROOT/f'Chapter02/figures/{kind}-stage-{i}.png') as im: im.verify()
-            with Image.open(ROOT/f'Chapter02/figures/{kind}-construction.gif') as im: self.assertGreaterEqual(im.n_frames,3)
+            with Image.open(ROOT/f'Chapter02/figures/{kind}-construction.gif') as im: self.assertGreaterEqual(im.n_frames,35)
+
+    def test_progressive_geometry(self):
+        from generate_coordinate_figures import progress
+        self.assertEqual(progress(0),(0,0,0))
+        self.assertEqual(progress(17),(.5,0,0))
+        self.assertEqual(progress(39),(1,.5,0))
+        self.assertEqual(progress(89),(1,1,1))
+
+    def test_linked_attribution(self):
+        import json
+        nb=json.loads((ROOT/'Chapter02/vectors.ipynb').read_text())
+        for cell in nb['cells']:
+            if cell['cell_type']=='markdown':
+                for line in cell['source']:
+                    if 'Credit:' in line and 'OpenStax' in line:
+                        self.assertIn('https://openstax.org/books/university-physics-volume-1/pages/',line)

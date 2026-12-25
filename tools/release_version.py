@@ -6,13 +6,15 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 
+VERSION_PATTERN = r'1\.(?:[0-9]|1[0-4])\.[0-9]{2}(?:\.[0-9]{2}){0,3}'
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--notes', action='store_true')
     parser.add_argument('--check-html', action='store_true')
     args = parser.parse_args()
     version = (ROOT / 'VERSION').read_text().strip()
-    if not re.fullmatch(r'1\.(?:[0-9]|1[0-4])\.[0-9]{2}(?:\.[0-9]{2}){0,2}', version):
+    if not re.fullmatch(VERSION_PATTERN, version):
         raise SystemExit('Invalid VERSION')
     changelog = (ROOT / 'Design/CHANGELOG.md').read_text()
     match = re.search(r'^## v' + re.escape(version) + r' — [^\n]+\n(.*?)(?=^## |\Z)', changelog, re.M | re.S)
