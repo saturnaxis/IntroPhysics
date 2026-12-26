@@ -1,35 +1,35 @@
 /* Chapter 2 opt-in only; no changes to shared Chapter 1 layout. */
-html.etamu-ch02-compact main#etamu-activity {grid-template-columns:minmax(0,1fr) minmax(138px,29%);gap:6px;padding:6px;align-items:start;margin:0 auto;}
-html.etamu-ch02-compact main#etamu-activity > .controls {width:100%;max-width:230px;justify-self:start;gap:4px;font-size:13px;}
-html.etamu-ch02-compact main#etamu-activity svg {max-height:none;width:100%;height:auto;display:block;}
-html.etamu-ch02-compact main#etamu-activity .plot-hint {margin:6px 0 0;text-align:center;font-size:12px;line-height:1.25;}
-html.etamu-ch02-compact .controls p {font-size:12px;margin:2px 0;}
-html.etamu-ch02-compact .controls label {font-size:12px;font-weight:400;}
-html.etamu-ch02-compact .controls fieldset {padding:3px;border:0;min-width:0;}
-html.etamu-ch02-compact .controls input[type=number] {width:72px;max-width:100%;min-height:44px;font-size:16px;padding:3px;appearance:textfield;}
-html.etamu-ch02-compact .controls input::-webkit-inner-spin-button {appearance:none;}
-html.etamu-ch02-compact .controls button,html.etamu-ch02-compact .controls select,html.etamu-ch02-compact .controls input[type=range] {min-height:44px;max-width:100%;padding:3px;font-size:12px;}
-html.etamu-ch02-compact .controls button {width:100%;}
-html.etamu-ch02-compact .actions {display:flex;gap:4px;}
-html.etamu-ch02-compact .actions button {flex:1;min-width:0;width:auto;}
-html.etamu-ch02-compact .controls dl {display:block;margin:2px 0;font-size:12px;border-top:1px solid var(--line);padding-top:4px;}
-html.etamu-ch02-compact .controls dd {margin:0 0 4px;font-variant-numeric:tabular-nums;}
-html.etamu-ch02-compact .controls .number-row {display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:3px;align-items:center;}
-html.etamu-ch02-compact .controls .mode-toggle button {font-size:12px;overflow-wrap:normal;}
-@media(min-width:600px){html.etamu-ch02-compact main#etamu-activity {gap:12px;padding:12px;}}
+:where(html.etamu-activity-document)html.etamu-ch02-compact main#etamu-activity {grid-template-columns:minmax(0,1fr) minmax(138px,29%);gap:6px;padding:6px;align-items:start;margin:0 auto;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact main#etamu-activity > .controls {width:100%;max-width:230px;justify-self:start;gap:4px;font-size:13px;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact main#etamu-activity svg {max-height:none;width:100%;height:auto;display:block;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact main#etamu-activity .plot-hint {margin:6px 0 0;text-align:center;font-size:12px;line-height:1.25;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls p {font-size:12px;margin:2px 0;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls label {font-size:12px;font-weight:400;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls fieldset {padding:3px;border:0;min-width:0;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls input[type=number] {width:72px;max-width:100%;min-height:44px;font-size:16px;padding:3px;appearance:textfield;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls input::-webkit-inner-spin-button {appearance:none;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls button,:where(html.etamu-activity-document)html.etamu-ch02-compact .controls select,:where(html.etamu-activity-document)html.etamu-ch02-compact .controls input[type=range] {min-height:44px;max-width:100%;padding:3px;font-size:12px;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls button {width:100%;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .actions {display:flex;gap:4px;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .actions button {flex:1;min-width:0;width:auto;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls dl {display:block;margin:2px 0;font-size:12px;border-top:1px solid var(--line);padding-top:4px;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls dd {margin:0 0 4px;font-variant-numeric:tabular-nums;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls .number-row {display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:3px;align-items:center;}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls .mode-toggle button {font-size:12px;overflow-wrap:normal;}
+@media(min-width:600px){:where(html.etamu-activity-document)html.etamu-ch02-compact main#etamu-activity {gap:12px;padding:12px;}}
 
 /* Author-directed refinements, scoped to these three activities. */
-html.etamu-ch02-compact .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-html.etamu-ch02-compact [hidden]{display:none!important}
-html.etamu-ch02-compact main#etamu-activity > .controls{max-width:none;gap:6px}
-html.etamu-ch02-compact .controls input[type=number]{width:76px;font-size:16px}
-html.etamu-ch02-compact .controls .number-row{grid-template-columns:minmax(0,1fr) 76px}
-html.etamu-ch02-compact .controls dl dd{font-size:clamp(15px,2vw,22px);font-weight:600}
-html.vector-components .controls dl > div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
-html.vector-components .controls dl dt{font-size:13px}
-html.vector-addition .result-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;border-top:1px solid var(--line);padding-top:6px;text-align:center;color:var(--r);font-size:clamp(10px,1.5vw,15px)}
-html.vector-addition .result-row dd{font-weight:600;overflow-wrap:anywhere}
-html.distance-displacement main#etamu-activity > .controls{align-self:stretch;align-content:space-between;gap:8px}
-html.distance-displacement .controls p,html.distance-displacement .controls label{font-size:clamp(13px,1.6vw,19px)}
-html.distance-displacement .controls dl{font-size:clamp(13px,1.5vw,18px)}
-html.distance-displacement .controls dd{margin-bottom:clamp(6px,2vw,24px)}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:where(html.etamu-activity-document)html.etamu-ch02-compact [hidden]{display:none!important}
+:where(html.etamu-activity-document)html.etamu-ch02-compact main#etamu-activity > .controls{max-width:none;gap:6px}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls input[type=number]{width:76px;font-size:16px}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls .number-row{grid-template-columns:minmax(0,1fr) 76px}
+:where(html.etamu-activity-document)html.etamu-ch02-compact .controls dl dd{font-size:clamp(15px,2vw,22px);font-weight:600}
+:where(html.etamu-activity-document)html.vector-components .controls dl > div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+:where(html.etamu-activity-document)html.vector-components .controls dl dt{font-size:13px}
+:where(html.etamu-activity-document)html.vector-addition .result-row{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:4px;border-top:1px solid var(--line);padding-top:6px;text-align:center;color:var(--r);font-size:clamp(10px,1.5vw,15px)}
+:where(html.etamu-activity-document)html.vector-addition .result-row dd{font-weight:600;overflow-wrap:anywhere}
+:where(html.etamu-activity-document)html.distance-displacement main#etamu-activity > .controls{align-self:stretch;align-content:space-between;gap:8px}
+:where(html.etamu-activity-document)html.distance-displacement .controls p,:where(html.etamu-activity-document)html.distance-displacement .controls label{font-size:clamp(13px,1.6vw,19px)}
+:where(html.etamu-activity-document)html.distance-displacement .controls dl{font-size:clamp(13px,1.5vw,18px)}
+:where(html.etamu-activity-document)html.distance-displacement .controls dd{margin-bottom:clamp(6px,2vw,24px)}
