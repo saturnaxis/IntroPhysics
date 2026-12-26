@@ -1,0 +1,11 @@
+# v1.1.11.06.06 — Conditional standalone candidate
+
+Reconstructed v1.1.10 from milestone and consolidated overlays, then all 31 interactive changed-files archives through .05.07. No deletion manifest replay or live Git tree comparison. 76 protected baseline files (notebooks, figure/media directories, workflows, README and VERSION) byte-identical. Public VERSION 1.1.10.
+
+Prior author records retained: .02 five criteria; .03 six; .04.03 seven physical mobile; .05.08 seven; .06.02.03 six; .06.03 seven; .06.04 eight; .06.05.03 six. These are historical acceptances, not approval of the new products correction. See 02-interactives.md and earlier regression records for individual criteria.
+
+Fresh Node suites: distance 25 offsets plus edge cases; addition 156972; components 35049; products 13367 plus grid 2168. Targeted Chromium fixtures: 16/16 at 375 and 1200 CSS px, both themes, actual linked assets inlined. Five cycles of re-entering synchronized number fields preserve SVG markup (distance has no number fields; this is a no-op control). Selected extreme states have no text bounding boxes outside SVG. This is not a proof of collision-free labels or exhaustive editing. Rendered DOM text captured; glyph appearance not independently certified.
+
+Defects found in products: re-entering rounded values changed geometry; y label exceeded SVG bounds. Corrected only products JS: unchanged formatted inputs preserve state, y label baseline 12→18. All 16 targeted fixtures passed after correction. Projection .70 unchanged; positive/negative/zero regression passed, background contrast 3.429 light and 3.691 dark. Pixel-level intersection contrast remains unverified. Targeted author acceptance of products correction required before final sign-off.
+
+Nonblocking limitations proposed for author disposition: exhaustive arbitrary editing, all possible annotation intersections, screen-reader audit, physical-device frame timing. Earlier performance, responsive and gesture evidence retained. Mandatory integration gates: actual same-origin iframe messaging, height/theme synchronization, static-first tabs and native numbering, pinned build and hosted regression, complete source-tree continuity including deletion manifests. No deployment or integration.

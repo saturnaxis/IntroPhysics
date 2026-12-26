@@ -1,5 +1,10 @@
 # Figure and animation design standards
 
+## v1.1.10 — Accepted figure standards
+
+Retain the established realistic unannotated artwork plus calibrated reproducible overlays; exact assigned geometry and equal physical scaling; transparent surface depth ordering; anatomical and projected perpendicularity verification; connected axis origins; meaningful numerical precision; readable shaft-parallel scalar labels where clearance permits; open 2D and filled conical 3D heads; reduced-size annotation clearance for numbered and worked-example diagrams alike. Keep source and stored outputs synchronized. Preserve accepted assets; verify regeneration in isolated copies. Static-first equivalent interactive tabs share native numbering and caption; standalone Explore only where not equivalent. Historical development notes below remain evidence, not new requirements.
+
+
 ## Connected axes and purpose-driven numerical labels
 
 Coordinate-axis arrow bases must meet at a common origin; explicitly disable endpoint shrinkage where necessary. Omit redundant decimal points and trailing zeros in illustrative magnitude labels unless measurement precision or significant figures are instructional requirements. Preserve assigned numerical values and reference angles.
@@ -199,3 +204,42 @@ Apply rendered-size annotation clearance to embedded worked-example and verifica
 ## Vector-label orientation
 
 For isolated vector diagrams, prefer magnitude labels parallel to their shafts when clearance permits. Rotate labels into readable orientation, calibrate positions individually, and use horizontal labels when rotation would cause collisions. Preserve scalar magnitude notation and meaningful precision.
+
+## Book-wide interactive design standards
+
+### Layout and numerical presentation
+Keep the diagram left and compact controls and feedback right on desktop and mobile. Target 28–30% control width where practical; content-size inputs, avoid redundant panels, and place related actions on one row. Preserve 44 CSS px touch targets and readable labels; do not sacrifice scientific legibility to a fixed percentage. Maximize the graph area with tight framing and complete axis/annotation clearance. Place short instructions 4–8 CSS px below the graph. Use reliable mathematical glyphs and verify actual rendered notation. Display computed quantities and synchronized numeric inputs to at most two decimal places, normalize negative zero, and retain full internal precision. Editing one field must not round unchanged quantities; representation changes must not alter state. Preserve stated measurement precision in instructional text.
+
+### Quantitative geometry and auxiliary constructions
+Use equal physical scaling where comparing Cartesian distances. Prefer numbered major ticks every two units and minor ticks every one unit for generic vector plots; retain context-calibrated grids (e.g. one-kilometer campsite). Distinguish major/minor lines and verify quantities by counting cells. Select ranges that contain all geometry, including translated vectors and parallelogram corners; lock scale during a gesture and prevent clipping. Use open planar arrowheads, readable labels, and dynamic clearance. Auxiliary geometry must remain distinguishable by color, line style and drawing order. For coincident projections use a wider translucent crimson background stroke beneath primary vectors, with contrasting dashed perpendicular and reference extensions as needed. Preserve arrowheads, signed geometry and operand order; explicitly name projected and reference operands. Suppress right-angle markers in degenerate or crowded cases. This replaces foreground projection guidance, not static 3D surface painter-order rules. Use theme-appropriate contrast and do not rely on color alone.
+
+### Direct manipulation and efficient rendering
+Where pedagogically useful, allow mouse and touch manipulation of adjustable quantities with labeled keyboard-operable numerical alternatives. Use compact segmented toggles for mutually exclusive modes with accessible selected state. Keep fixed quantities fixed. Select the nearest draggable tip without redundant selection buttons; alternate deterministically for ambiguous overlapping or zero tips (12 CSS px reference tolerance), and highlight active selection. Provide at least 44 CSS px effective touch targets. Use inverse SVG screen transforms, stable plot pointer capture, cancellation/lost-capture/blur cleanup and window-level gesture handling as needed. Scope touch-action to the interactive plot or target, leaving normal scrolling outside. Preserve continuous rotation at limits and movement through zero. Keep authoritative state local; reuse dynamic SVG nodes and coalesce pointer updates with requestAnimationFrame, flushing final state on release. Rebuild grids only when necessary. Preserve full precision, reset behavior and scientific invariants.
+
+### Accessibility, previews and acceptance
+Use labeled native controls, visible focus, keyboard alternatives, accessible selected states and meaningful diagram descriptions. Verify light/dark contrast, actual rendered annotation clearance, no overflow and readable controls at 320, 375, 768 and 1200 CSS px, including iframe resize and theme propagation. Test mouse and emulated touch, then require physical mobile author acceptance for direct manipulation. Provide executable conversation previews where supported and standalone HTML using the actual implementation; identify simplified previews explicitly. Preview acceptance does not replace repository, iframe or hosted validation. Record evidence and limitations in verification records, not permanent standards. Preserve static-first figure/interactive tab sets and direct standalone links; do not integrate until authorized.
+
+### Feedback hierarchy and visual balance
+Use complementary feedback rather than duplicating editable quantities. Format synchronized inputs and computed displays to two decimals without rounding internal state. Remove redundant headings before reducing text size. Use the available control-column height purposefully, emphasizing primary computed quantities. A compact result row below the graph is appropriate when it separates inputs from outcomes. Preserve accessible controls and quantitative geometry; compactness must not compromise readability.
+
+### Direct manipulation first
+Provide meaningful direct graphical interaction wherever pedagogically appropriate. Manipulate independent quantities, not calculated outcomes. Retain precise keyboard-accessible numerical inputs. Use sliders for controlled single-parameter comparisons, especially magnitude at fixed direction. Mouse and touch must provide equivalent continuous feedback.
+
+### Effective coordinate utilization
+
+Coordinate limits and independent-variable bounds must be coordinated to maximize usable plotting area while preserving equal physical scaling, readable ticks, and clearance for extreme endpoints, arrowheads and annotations. Reserve outer framing space without changing the quantitative grid.
+
+### Numerical presentation and exact state
+Format computed and synchronized values to at most two decimal places, normalize a rounded negative zero to zero, and use explicit undefined direction for a zero vector. Formatting is not a state update: preserve untouched exact quantities and do not reparse displayed rounded values when switching representations or committing an unchanged field. Permit transient input text during editing and restore the last valid state on invalid commit. Use accessible pressed buttons for small mutually exclusive choices where practical; preserve readable labels and activity-specific calibrated grids.
+
+
+### Rendering verification
+Reuse dynamic SVG elements where topology permits, avoid unchanged attribute writes, coalesce pointer moves per animation frame, and flush the final pointer position on release. Measure DOM churn separately from elapsed time and frame delivery; reduced churn alone does not establish faster rendering. Require physical mobile acceptance.
+
+### Alpha-composited graphical contrast
+
+Evaluate essential translucent graphical marks using their composited foreground and actual background colors in both themes, not the opaque source color alone. Target at least 3:1 for essential non-text geometry and 4.5:1 for ordinary text. Inspect overlapping marks, grid intersections and focus indicators separately; preserve primary vector visibility through layering. Record computed contrast and require rendered author acceptance for visual corrections.
+
+
+### Numerical synchronization and outer label clearance
+Re-entering an unchanged rounded display value must preserve the authoritative full-precision state. Verify text bounding boxes against the SVG viewport at representative sizes, in addition to visually inspecting collisions and composited contrast.

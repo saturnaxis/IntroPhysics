@@ -1,0 +1,19 @@
+"""Run one independent activity/theme batch using actual inlined assets."""
+from pathlib import Path
+import sys,re,json
+from playwright.sync_api import sync_playwright
+activity,theme=sys.argv[1:];assets=Path(__file__).resolve().parents[1]/'_static/interactives'
+html=(assets/(activity+'.html')).read_text()
+html=re.sub(r'<link\b[^>]*href="([^"]+)"[^>]*>',lambda m:'<style>'+(assets/m[1]).read_text()+'</style>',html)
+html=re.sub(r'<script\b[^>]*src="([^"]+)"[^>]*></script>',lambda m:'<script>'+(assets/m[1]).read_text()+'</script>',html)
+with sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']);p=b.new_page(viewport={'width':768,'height':900},color_scheme=theme,has_touch=True);p.set_content(html)
+ start=p.locator('svg').evaluate('''(e,a)=>{let q=a==='distance-displacement'?[+document.querySelector('#waypoint').getAttribute('cx'),+document.querySelector('#waypoint').getAttribute('cy')]:({'vector-addition':[236,180],'vector-components':[256,123],'vector-products':[180+156/14*3,180]})[a];let z=new DOMPoint(...q).matrixTransform(e.getScreenCTM());return [z.x,z.y]}''',activity);p.mouse.move(*start);p.mouse.down()
+ result=p.evaluate('''async activity=>{let svg=document.querySelector('svg'),m=svg.getScreenCTM(),frames=[],updates=[],added=0,removed=0,attrs=0,orig=requestAnimationFrame,stop=false,prev;window.requestAnimationFrame=f=>orig.call(window,t=>{let a=performance.now();f(t);updates.push(performance.now()-a)});function tick(t){if(prev)frames.push(t-prev);prev=t;if(!stop)orig.call(window,tick)}orig.call(window,tick);let obs=new MutationObserver(rs=>{for(let r of rs){added+=r.addedNodes.length;removed+=r.removedNodes.length;attrs+=r.type==='attributes'}});obs.observe(svg,{subtree:true,childList:true,attributes:true});let start=activity==='distance-displacement'?[+document.querySelector('#waypoint').getAttribute('cx'),+document.querySelector('#waypoint').getAttribute('cy')]:({ 'vector-addition':[236,180],'vector-components':[256,123],'vector-products':[180+156/14*3,180]})[activity];function event(type,x,y){let q=new DOMPoint(x,y).matrixTransform(m);svg.dispatchEvent(new PointerEvent(type,{pointerId:1,button:0,buttons:type==='pointerup'?0:1,clientX:q.x,clientY:q.y,bubbles:true,cancelable:true}))}for(let i=0;i<120;i++){let t=i/15;let q=activity==='distance-displacement'?[78+36*(3-2.8*Math.sin(t))/Math.sqrt(2),242-36*(3+2.8*Math.sin(t))/Math.sqrt(2)]:[180+55*Math.cos(t),180-55*Math.sin(t)];event('pointermove',...q);await new Promise(r=>setTimeout(r,17))}await new Promise(r=>setTimeout(r,50));stop=true;obs.disconnect();let med=[...frames].sort((a,b)=>a-b)[Math.floor(frames.length/2)];return {frames:frames.length,medianInterval:med,estimatedMissed:frames.reduce((n,x)=>n+Math.max(0,Math.round(x/med)-1),0),callbacks:updates.length,meanCallbackMs:updates.reduce((a,b)=>a+b,0)/updates.length,maxCallbackMs:Math.max(...updates),added,removed,attrs}}''',activity)
+ p.mouse.up()
+ p.evaluate('''()=>{let e=document.createElement('div');e.style.height='1800px';document.body.append(e);window.scrollTo(0,0)}''');c=p.context.new_cdp_session(p);x=750;y=780
+ c.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':x,'y':y}]})
+ for i in range(1,11):c.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x,'y':y-i*35}]});p.wait_for_timeout(20)
+ c.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});p.wait_for_timeout(150)
+ scroll=p.evaluate('scrollY');p.locator('#reset').focus();focus=p.locator('#reset').evaluate('e=>{let s=getComputedStyle(e);return {outline:s.outlineColor,background:getComputedStyle(document.body).backgroundColor,root:getComputedStyle(document.documentElement).getPropertyValue("--bg")}}')
+ print(json.dumps(dict(activity=activity,theme=theme,stats=result,scroll=scroll,focus=focus)),flush=True);b.close()

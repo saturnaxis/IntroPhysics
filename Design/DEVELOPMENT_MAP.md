@@ -1,5 +1,14 @@
 # IntroPhysics | Revision protocol
 
+## v1.1.11.01 — Interactive inventory (planning only)
+
+Source inventory completed against consolidated v1.1.10. See [activity-specific contracts](FigurePlans/02-interactives.md) for exact targets, controls, science fixtures, donor assessment, accessibility and publication gates. Four local standalone activities in .02–.05; .06 local candidate, .12 notebook integration. Preserve all accepted assets and runtime infrastructure. Public VERSION remains 1.1.10. No deployment or handoff. Direct oPhysics runtime/license and browser integration remain unverified.
+
+## v1.1.10 — Accepted figure cycle consolidation
+
+Accepted v1.1.10.07.03 following v1.1.10.08 read-only review. All 19 hosted criteria author-confirmed; Actions #75 (4e85a0d, main, 4m 7s) successful per supplied screenshot. See [final acceptance](CHAPTER02_HOSTED_ACCEPTANCE_v1.1.10.md) for exact criteria and evidence limits. All seven remaining figures and Example 2.8 accepted; no corrective releases required. Historical pending statements are superseded. Preserve all notebook bytes, media, reproducible sources, provenance, README and strict gates. Fresh local checks: 55 Python pass/5 skip, three JS suites/6653 science assertions, 14 chapters/18 inherited candidates/0 new. No fresh full build. Inherited warnings, rendered-link candidate and alias fixture remain backlog. Next: v1.1.11.01 read-only interactive inventory, followed by four bounded activities per Design/FigurePlans/02-interactives.md. No deployment or official release.
+
+
 ## v1.1.10.07 — Author preview acceptance and cumulative candidate
 
 All seven figures accepted by the author; historical pending preview statements are superseded. Hosted acceptance is not yet established.
@@ -369,3 +378,127 @@ Corrective preview and hosted acceptance pending.
 ## v1.1.10.07.03
 
 Author-directed Example 2.8 layout: supplied positions, rotations and font sizes retained exactly; both PNG outputs synchronized using local Agg rendering with a MyST glue stub. Numerical geometry assertions passed. Other notebook cells unchanged. Full pinned build and hosted acceptance pending.
+
+## v1.1.11.02 — Standalone distance versus displacement
+
+Implemented `_static/interactives/distance-displacement.html` and `.js` using existing layout.css and bridge.js unchanged. Fixed A=(0,0), B=(6/sqrt(2),6/sqrt(2)) km; waypoint midpoint plus perpendicular offset h, -3 to 3 km in 0.25 km steps, default 2. Distance calculated from both segment lengths; displacement 6 km northeast; excess distance displayed. Straight preset and reset, native labeled slider, keyboard focus, SVG description, redundant dashed/solid encoding. Schematic grid chosen instead of photographic background: arbitrary detours need not follow painted trails; the existing calibration and artwork are preserved. Optional backtracking preset deferred. No notebook integration or public version change.
+
+Verification: Node test covers all 25 offsets, symmetry, endpoint invariants, straight/extreme routes and invalid inputs; campsite calibration passed. Python 60 tests, 55 passed, 5 skipped; existing three Chapter 1 JS suites passed (6653 science assertions); source validation 14 chapters, 18 inherited candidates, zero new. Chromium inline fixture (exact HTML with local CSS/JS inlined) passed 8 cases at 320/375/768/1200 px in OS light/dark: initialization, straight preset, keyboard End, reset, no horizontal overflow or page errors. Local file and HTTP navigation blocked by administrator; actual iframe messaging, explicit parent theme, published asset loading and pinned book build remain pending. Preview screenshot at 768 px inspected. Next .03 vector addition; integration deferred to .12.
+
+
+## v1.1.11.03 — Standalone vector addition and subtraction
+
+Public VERSION remains 1.1.10. Author accepted all five v1.1.11.02 criteria: distance/displacement distinction; fixed endpoints and square grid; compact controls and numerical feedback; straight-route preset and reset; schematic presentation appropriate for Figure 2.5. Distance assets unchanged.
+
+New local vector-addition.html and vector-addition.js reuse layout.css and bridge.js. Shared polar-to-Cartesian model, addition/subtraction, tail-to-head, parallelogram and component views; signed angles, resultant components, magnitude and undefined zero direction. Equal scale, open heads, dashed second vector, thick resultant, adaptive label placement. Default A=4 at 0 degrees, B=3 at 90 degrees. Fixed grid accommodates maximum resultant 10. Component view shows resultant projections and signed input component sum. Coincident vectors necessarily share geometry; line styles and numerical feedback distinguish them.
+
+Verification: 100000 numerical assertions across 10000 input combinations, explicit cancellation and invalid input checks; all existing Chapter 1 JS suites and 25 distance offsets passed; Python 60 tests, 55 passed, 5 skipped; source validation 14 chapters, 18 inherited candidates, zero new. Chromium inline exact assets: 8 cases (320, 375, 768, 1200 px, light/dark), operation and representation switching, keyboard slider, reset, overflow and JS errors passed. Default screenshot inspected. Exhaustive visual collision testing, actual iframe messaging and pinned JupyterBook build not performed. No notebook integration or deployment. Next: author review then v1.1.11.04 components and direction angles.
+
+
+## v1.1.11.04 — Standalone components and direction angles
+
+Author accepted all six v1.1.11.03 criteria: equivalent resultants across three methods; correct addition/subtraction; label, arrowhead and grid clearance; compact controls and feedback; zero vectors, cancellation and reset; suitability for Figure 2.8. Both accepted activities remain unchanged.
+
+New vector-components.html/js reuse existing layout and bridge. Cartesian state is authoritative; mode changes do not round or reconstruct it. Numeric inputs support arbitrary precision, fixed equal-scale grid, open arrowhead, signed projections, angle arc and adaptive labels. Default (4,3); signed atan2 direction in (-180,180]; zero direction undefined, with last input angle retained only as a polar editing preference. Circular magnitude domain 0–8 replaces the proposed rectangular range to ensure every valid vector is representable in either mode; invalid entries retain last valid state.
+
+Verification: 35,033 numerical assertions passed after correcting floating-point tolerance at maximum magnitude; explicit quadrant, axis, zero and invalid input fixtures passed. Existing JS suites passed (including 100,000 addition assertions and 25 distance offsets). Python 60 tests, 55 passed, 5 skipped. Source validation 14 chapters, 18 inherited candidates, zero new. Chromium exact inlined assets passed eight OS-theme/width fixtures (320/375/768/1200 px), default, mode switching, negative angle, zero vector, reset, overflow and page errors. Default screenshot inspected. Exhaustive annotation collision checks, keyboard-only traversal, explicit parent theme, iframe messaging, published assets and full pinned build remain pending. Public VERSION 1.1.10 unchanged. No notebook integration or deployment. Next: author review, then .05 dot and cross products.
+
+
+## v1.1.11.04.01 — Direct manipulation and representation toggle
+
+Author requested draggable vector tip and Cartesian–Polar toggle. Stable SVG hit target uses inverse screen CTM, grab offset, pointer capture and pointerup/cancel/lostcapture cleanup. Touch-action none is limited to the handle. Circular magnitude limit 8, fixed origin and scale preserved; a two SVG-unit origin snap permits exact zero despite pointer pixel quantization. Numeric inputs remain available for exact values and keyboard access. Native pressed-state buttons switch representation without changing state. Both prior accepted activities and all notebooks remain unchanged.
+
+Verification: 35,049 numerical assertions including pointer mapping; existing JS suites passed; Python 60 tests (55 pass, 5 skip); source validation 14 chapters, 18 inherited candidates, zero new. Exact inlined Chromium assets passed mouse drag, quadrant change, keyboard toggle, zero snap, boundary clamp, reset, overflow and page error checks at 320/375/768/1200 px in both OS themes; emulated touch drag passed at 375 px. Default screenshot inspected. Real device touch, explicit parent theme, iframe integration, exhaustive collision testing and full pinned build pending. Author acceptance pending; public VERSION 1.1.10 unchanged.
+
+
+### v1.1.11.04.02 — Mobile direct manipulation
+
+Author reported poor physical mobile dragging and HTML attachment source-only preview. Separate visible handle from transparent hit target; maintain at least 44 CSS px diameter using the SVG screen transform and ResizeObserver. Apply touch-action:none only to the hit target; use pointer capture and window-level move/release handling, cancellation and blur cleanup. Retain numerical inputs, shared state and existing physical constraints. Provide an executable conversation preview where supported and standalone HTML; conversation preview is not repository acceptance evidence. Physical phone acceptance is mandatory before proceeding.
+
+Verification: existing component suite 35,049 counted numerical assertions passed. Chromium inlined HTML fixtures passed mouse and CDP touch dragging, target dimensions, toggle, reset, horizontal overflow and no JS errors at 320, 375, 768, 1200 CSS px in light and dark. File URL navigation blocked by environment; used set_content. Normal scrolling outside target and physical device behavior still require acceptance. Full repository and book regression not rerun. Public VERSION and other activities/notebooks excluded from patch.
+
+
+### v1.1.11.04.03 — Mobile rotation and quantitative grid
+
+The stable SVG plot captures the gesture rather than the moving endpoint. Touch-action is disabled throughout the plot, allowing direct placement anywhere on the grid; scrolling remains available outside it. The magnitude limit remains 8. Numbered major ticks every 2 units and minor ticks every 1 unit use equal Cartesian scaling. Quantitative diagrams must permit independent visual verification of numerical feedback. Physical mobile acceptance is pending; the exact host gesture failure is not reproduced. Chromium inlined HTML tests passed at 320, 375, 768 and 1200 px in both themes, with continuous touch rotation beyond the radius limit, movement through zero and mouse dragging. Node passed 5,415 component and magnitude assertions. Full repository and hosted tests were not rerun.
+
+
+## v1.1.11.05 — Dot and cross products
+
+Author accepted all seven v1.1.11.04.03 physical mobile criteria: continuous finger tracking; uninterrupted rotation through all quadrants; rotation at maximum magnitude; movement through zero and continued dragging; distinguishable major/minor ticks; visual verification by counting grid cells; acceptable overall mobile interaction. Preserve all three accepted activities.
+
+New vector-products.html/js use shared layout and bridge, fixed equal scale with major ticks 2 and minor ticks 1, signed projection onto the first operand, shaded parallelogram, signed perpendicular product and page-direction symbols. Default A=3 at 0 degrees, B=4 at 60 degrees; both vectors independently adjustable (0–5) by precise polar inputs or stationary plot gestures. Select A/B to disambiguate coincident endpoints; nearest distinct tip selects automatically. Operand reversal changes order without changing vectors. Zero angle and projection onto zero are undefined.
+
+Verification: 10,830 numerical assertions passed; existing JS suites passed; Python 60 tests, 55 passed and 5 skipped. Chromium exact inlined assets passed eight width/theme fixtures (320/375/768/1200 px), full-circle emulated touch of B at magnitude boundary, zero, mouse drag A, mode/order/reset, overflow and page errors. Test fixture scrolls plot into view before gesture. Physical mobile acceptance, exhaustive label clearance, parent iframe integration and pinned build pending. Public VERSION 1.1.10 unchanged; no notebook integration or deployment. Next .06 after author acceptance.
+
+
+### v1.1.11.05.01 — Increased product vector limits
+
+Both magnitudes now range from 0 to 8; fixed equal-scale grid spans −16 to +16, with major ticks 2 and minor ticks 1. Default vectors, product modes and gesture capture unchanged. Node: 13,367 assertions passed, including ±64 product extrema and invalid magnitude boundaries. Chromium: eight width/theme fixtures passed full-circle touch rotation at radius 8, zero, mouse drag, numeric boundaries, reset and overflow. Existing JS suites passed. Physical mobile readability and hosted integration remain pending. VERSION remains 1.1.10.
+
+
+### v1.1.11.05.02 — Compact coordinate grid
+Default ±14; cross-product corner exceeding either coordinate bound triggers ±16 after gesture release. Scale locked during drag; reserved SVG margins accommodate transient corners up to 16. Magnitudes remain 8; major/minor spacing 2/1. Scientific tests: 13,367 existing and 2,168 new assertions passed. Eight Chromium standalone fixtures passed. Physical mobile and exhaustive annotation clearance pending; full repository build not run. Public VERSION unchanged.
+
+
+### v1.1.11.05.03 — Compact controls and display precision
+Diagram left, controls and computed feedback right at all tested widths. Computed values and synchronized fields use two decimal places; internal Cartesian state remains unrounded, and editing one polar field uses the other internal quantity rather than its rounded display. Magnitude 8 and adaptive ±14/±16 grid unchanged. Node: 13,367 product and 2,168 grid assertions passed. Chromium: eight width/theme fixtures passed including touch rotation, mouse, boundaries, right-hand layout, two-decimal synchronized fields and overflow. Physical mobile readability and full book integration remain pending. Public VERSION remains 1.1.10; no notebook changes. Next .06.01 audit all four activities, .06.02 standardize layout and precision, .06.03 responsive regression, .06.04 standalone acceptance.
+
+
+### v1.1.11.05.04 — Products performance and compact controls
+
+Products activity: 29% control-column target (138 px minimum, 230 px maximum), compact inputs, single-row Reverse and Reset, persistent SVG nodes and animation-frame scheduling. Unicode product operators avoid TeX command concatenation. Public VERSION remains 1.1.10. Scientific tests: 13,367 product and 2,168 grid assertions passed. Chromium: eight width/theme fixtures passed, including touch rotation, mouse dragging, same-row actions and SVG node reuse. Physical mobile acceptance, measured frame latency and full book regression remain pending. Next: author acceptance then v1.1.11.06.01 layout inventory.
+
+
+### v1.1.11.05.05 — Direct vector selection
+Remove Drag A/B buttons. Select nearest tip on pointer down; tips within 12 CSS pixels alternate A then B on successive ambiguous gestures (including zero vectors). Highlight only the active tip; retain pointer capture, frame scheduling and numerical inputs. No notebook or VERSION changes. Physical mobile acceptance pending.
+
+
+### v1.1.11.05.06 — Graph framing and spacing
+Products grid span increases from 280 to 312 SVG units (+11.43% linear); viewBox height 350, hint margin 6 CSS px. Pointer inverse uses the same scale as rendering. Node: 13,367 product and 2,168 grid assertions passed. Chromium: eight width/theme fixtures passed across separate runs (initial run timed out after five passes; remaining three passed). Includes mouse, emulated touch, overlap, zero, adaptive grid, hint spacing and overflow checks. Physical mobile acceptance and exhaustive visual annotation audit pending. Next: author acceptance then .06.01 comprehensive layout inventory. Public VERSION and notebooks excluded from patch.
+
+
+### v1.1.11.05.07 — Distinct auxiliary geometry
+Dot-product projection and perpendicular construction use contrasting crimson (lighter crimson in dark mode), foreground rendering with primary arrowheads restored above it, and a right-angle marker only when both legs have sufficient clearance. Cross-product shading remains unchanged. Public VERSION remains 1.1.10. Physical mobile and hosted acceptance pending.
+
+
+### v1.1.11.05.08 — Projection geometry clarity
+Render a wide translucent crimson projection beneath primary vectors, with a dashed reference extension beyond the tip or opposite the reference direction. Identify the projected and reference operands explicitly. Preserve exact projection geometry and suppress degenerate right-angle markers. Public VERSION remains 1.1.10; physical mobile acceptance pending.
+
+## v1.1.11.06.01 — Interactive standards inventory
+
+All seven .05.08 author criteria accepted, including physical mobile. Current authoritative contracts and source findings: `Design/FigurePlans/02-interactive-compliance.md`. Six-stage .06.01–06 roadmap supersedes earlier shorter .06 schedules. Permanent standards reconciled in DESIGN_PRINCIPLES.md and FIGURE_GUIDE.md; historical test evidence retained in this planning/verification series. Chapter 1 audit deferred. Documentation only; no new browser tests, integration or deployment. Public VERSION 1.1.10.
+
+## v1.1.11.06.02 — Compact layout standardization
+
+Three activities opt into chapter02-compact.css; products and existing shared layout/bridge are unchanged. Feedback moves to right controls; distance actions share a row; component number fields use 72px widths. Graph SVG maximum-height restrictions removed without changing viewBox or physical geometry. Hints have 6px top margin. Control column targets 29%, minimum 138px, maximum content width 230px. Existing JavaScript remains byte-identical.
+
+Verification: Chromium standalone fixtures passed 24/24 (three activities, 320/375/768/1200 CSS px, light/dark); checked horizontal document overflow, right-hand control position, 6px hint gap, visible control heights >=44px, reset click and absence of page errors. Existing Node suites passed: distance 25 offsets plus edge/invalid cases; addition 100000 assertions; components 35049 including pointer mapping; products 13367 plus 2168 grid assertions. These are not exhaustive visual, physical mobile, iframe, or full repository checks. Narrow plots need author readability review. Numerical state, grid and gesture modernization remain .06.03–04. Public VERSION remains 1.1.10. No deployment or integration.
+
+## v1.1.11.06.02.01 — Author-directed layout refinement
+Components: complementary feedback, visually hidden accessible legends, two-decimal synchronized fields, edits retain the untouched exact coordinate. Addition: precise number inputs retain original 0–5 magnitude bounds, result row under plot, two-decimal direction, numbered 2-unit major and 1-unit minor grid. Existing construction selectors retained; direct dragging remains deferred. Distance: unchanged SVG and JS, larger feedback and distributed controls. Products unchanged. Standalone Chromium layout fixtures passed 24/24 at 320/375/768/1200 in both themes; existing Node scientific suites passed (100000 addition, 35049 components, 25 distance offsets plus edge cases, 13367 products and 2168 grid assertions). Physical mobile and exhaustive annotation checks remain pending. Public VERSION 1.1.10 unchanged; no notebook integration or deployment.
+
+## v1.1.11.06.02.02 — Direct manipulation
+Addition: both input tips draggable in all three constructions, translated origin and subtraction sign accounted for, nearest-tip selection with alternating overlap, exact state and two-decimal display. Distance: waypoint constrained to existing perpendicular offset path and slider increments (0.25 km). Both use SVG coordinate transforms, pointer capture and frame scheduling; addition reuses SVG slots. Direct manipulation moved forward from 06.04; retain performance and exhaustive edge-case audit there. Deferred Chapter 1 audit must assess direct graphical interaction and purposeful sliders. Standalone Chromium: 16 responsive fixtures passed at 320/375/768/1200 in both themes; mouse and emulated touch passed six construction/operation combinations for both vectors and waypoint straight-route gesture. Existing four scientific suites passed. Physical mobile, overlap/zero gesture and exhaustive performance verification pending. VERSION and notebook content unchanged.
+
+### v1.1.11.06.02.03 — Addition magnitude bounds
+
+Both input magnitudes now allow 0–6; resultant maximum 12 in addition and subtraction. Grid remains ±12 with 2-unit major and 1-unit minor ticks; SVG viewBox adds 10 units of framing on each side. Scientific suites passed (addition 156972 assertions, components 35049, distance 25 offsets plus edge cases, products 13367 and grid 2168). Chromium: 12 mouse/emulated-touch construction/operation cases including full-circle A rotation at magnitude 6, maximum resultant and invalid input rejection; eight viewport/theme overflow checks passed. Physical mobile and exhaustive rendered annotation inspection pending. Other activities and public VERSION unchanged.
+
+## v1.1.11.06.03 — Numerical and graphical consistency
+Author acceptance of .06.02.03: both magnitudes reach 6; resultant reaches 12; graph utilization improved; arrowheads and labels visible at maximum; both vectors rotate freely at maximum on desktop and physical mobile; all three constructions clear. All six confirmed.
+
+Source audit: distance retains one-km grid, fixed 6 km displacement and two-decimal feedback; products retains adaptive ±14/16 grid, two-decimal feedback, undefined angle and projection for zero reference, and operation buttons. Both assets unchanged. Addition retains ±12 grid, 2/1 ticks and magnitude 6; operation and construction use accessible pressed buttons backed by existing selectors. Components retains ±8 grid, 2/1 ticks, magnitude 8 and Cartesian/polar toggle. Addition and components normalize rounded negative zero, retain exact unedited state, synchronize on blur, and avoid reinterpreting unchanged displayed values. Components synchronizes other fields during valid edits.
+
+Verification: four existing Node suites passed (distance 25 offsets plus edge cases; addition 156972 assertions; components 35049; products 13367 and grid 2168). Standalone Chromium 32/32 width/theme cases at 320,375,768,1200; reset, overflow, no runtime errors; addition precision, negative zero, cancellation and construction buttons; components precision, repeated mode switching preserves endpoint and zero direction. No fresh gesture tests or exhaustive rendered typography/contrast inspection; products editing and exact-state repeated drag checks remain for .06.04–05. Physical mobile final acceptance remains .06.06. Public VERSION 1.1.10 unchanged. No integration or deployment.
+
+
+## v1.1.11.06.04
+All seven author-confirmed criteria for v1.1.11.06.03: two-decimal inputs after editing; Cartesian–polar switching preserves vector; complementary feedback clear; addition operation and construction controls organized; quantitative grids and labels readable; zero-vector and negative-zero feedback appropriate; dragging and compact layouts acceptable.
+
+v1.1.11.06.04: components now reuses SVG slots and coalesces pointer moves per animation frame, flushing final pointer-up; addition skips unchanged SVG attributes and pressed-state writes; distance skips unchanged offsets; products unchanged. Scientific suites passed: distance 25 offsets plus edge cases, addition 156972, components 35049, products 13367 plus 2168 grid assertions. Chromium mouse and emulated touch: components maximum-radius rotation and origin crossing, six addition operation/construction combinations, waypoint straight-route gesture passed. 22 responsive cases passed before timeout; remaining 10 not completed. Single 100-edit synchronous components benchmark: baseline 92.2 ms, 1000 SVG children added and 1000 removed; revised 109.8 ms, zero added or removed. Reduced DOM churn, not demonstrated wall-clock speedup. Dropped frames, physical mobile, scrolling, overlap/zero selection, product gesture regression and exhaustive maximum-magnitude rotation remain pending.
+
+
+## v1.1.11.06.05 — partial comprehensive regression
+
+All eight .06.04 author criteria confirmed. Fresh 32/32 standalone responsive cases and four scientific suites passed; targeted gestures and products smoke passed. Remaining gates and reproduction details: Design/CHAPTER02_REGRESSION_v1.1.11.06.05.md. Final standalone acceptance draft: Design/CHAPTER02_STANDALONE_ACCEPTANCE_v1.1.11.06.06.md. Do not promote yet. No implementation changes; VERSION 1.1.10.
