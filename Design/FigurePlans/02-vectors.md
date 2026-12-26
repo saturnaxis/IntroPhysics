@@ -213,3 +213,8 @@ The source-derived donor palette (#101820, native Manim constants) supersedes ea
 ## v1.1.10.01 — Remaining figure inventory
 
 Source inventory and figure-specific contracts recorded in Design/FigurePlans/02-remaining-figures.md. Seven native labels retained; no artwork or instructional changes. Exact archived 2.21 image and donor rights remain pre-replacement gates. Next .02 four-dog and three-dog figures, preserving givens and avoiding solution leakage. Public VERSION remains 1.1.09 during this planning-only update.
+
+
+## v1.1.10.07.01 — Corrective candidate
+
+Figure 2.21 presentation-only correction: coordinate-axis arrows share a common origin with zero shrinkage; magnitude labels omit redundant decimal zeros; A angle label lowered by 0.45 diagram units. Exact assigned geometry, colors, reference angles and notebook unchanged. Author acceptance of earlier figures retained; corrective preview and hosted acceptance pending. No deployment or consolidation. Next: v1.1.10.08 read-only hosted acceptance of the refreshed candidate.

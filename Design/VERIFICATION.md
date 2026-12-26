@@ -880,3 +880,21 @@ Figure 2.20 uses an original OpenAI-generated overhead metallic combination wren
 ## v1.1.10.06.02 — Assigned vectors
 
 Author accepted all five Figure 2.20 criteria in .06.01: realistic artwork, vector visibility, clear arcs and labels, consistent physical geometry, and composition/reduced-size readability. Preserve Figures 2.15–2.20. Figure 2.21 source geometry confirmed by author screenshot image(20261225-224029).webp: A=10 at 30°, B=5 at 53°, C=12 at −60°, D=20 at 143°, F=20 at 210°. Original reference angles 30°, 53°, 60°, 37°, 30° retained. Separate origins rearranged for compact layout; one equal physical scale, open heads, dashed horizontal references, no solutions. Reproduce with `python tools/generate_assigned_vectors.py`. Original Matplotlib adaptation credited to OpenStax Chapter 2 Problems. Native label vector-problems-fig retained. Notebook schema and unchanged code cells/outputs verified; only one markdown cell changed. Generator magnitude and direction assertions passed. Python regression 55 passed, 5 skipped; three JS suites passed, 6653 science assertions; source gate 14 chapters, 18 inherited candidates, zero new. Local raster preview inspected; author acceptance and full pinned build/hosted responsive verification pending. Public VERSION remains 1.1.09. No deployment or consolidation. Next: v1.1.10.07 cumulative candidate after visual acceptance.
+
+
+## v1.1.10.07.01 — Figure 2.21 corrective candidate
+
+Generator magnitude and direction assertions passed; DATA literal identical to .07. All other candidate figure assets and Chapter 2 notebook byte-identical to .07. Inspected 700 and 340 px raster previews; connected axes, integer labels and lowered A angle label visible. Python 60 tests: 55 passed, 5 skipped; all three JavaScript suites passed including 6653 science assertions. Source gate: 14 active chapters, 18 inherited candidates, zero new. Version validator passed. Full pinned JupyterBook unavailable; hosted rendering and corrective author acceptance pending. No deployment or consolidation.
+
+
+## v1.1.10.07.02
+Example 2.8 (cell 51) only: common equal physical scale, open arrows, smaller origin markers, horizontal magnitude labels retaining one decimal, signed −110° angle, separated arcs and labels. Executed plotting source with glue stub (myst_nb runtime unavailable); both stored PNG representations synchronized, glue key retained. All other notebook cells and numerical outputs identical. Raster audit of 17 other stored images: cells 19/21 legacy campsite constructions have crowded labels; cells 29/53 multi-panel verification diagrams have close resultant/segment labels near crossings; cell 68 torque verification has close lever-arm and angle annotations. Retain these pending targeted hosted review rather than change accepted outputs. Other inspected raster diagrams show no obvious label collisions at contact-sheet scale. Plotly rotation and actual browser widths not verified. No instructional prose changed.
+Corrective preview and hosted acceptance pending.
+
+Fresh checks: 60 Python tests, 55 pass/5 skip; all three JS suites pass, 6653 science assertions; source gate 14 chapters, 18 inherited candidates, zero new; release version and notebook schema pass. Full-size and 340px raster preview inspected; small text at 340px warrants hosted check. No full pinned build.
+
+## v1.1.10.07.03
+
+Author-directed Example 2.8 layout: supplied positions, rotations and font sizes retained exactly; both PNG outputs synchronized using local Agg rendering with a MyST glue stub. Numerical geometry assertions passed. Other notebook cells unchanged. Full pinned build and hosted acceptance pending.
+
+Fresh checks: 60 Python tests, 55 passed and 5 skipped; all three JS suites passed (6653 science assertions); source gate 14 chapters, 18 inherited candidates, zero new; release version and notebook schema pass. Only cell 51 differs from .02.

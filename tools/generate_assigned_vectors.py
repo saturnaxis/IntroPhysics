@@ -25,14 +25,16 @@ def generate():
         ax.plot(*p,'o',color=blue,ms=4)
         ax.add_patch(Arc(p,2*r,2*r,theta1=min(angle,ref),theta2=max(angle,ref),lw=1.3,color='#444444'))
         mid=np.deg2rad((angle+ref)/2); a=p+(r+1.5)*np.array([np.cos(mid),np.sin(mid)])
+        if name == 'A':
+            a[1] -= .45
         ax.text(*a,rf'${abs(angle-ref)}^\circ$',fontsize=13,ha='center',va='center')
         normal=np.array([-u[1],u[0]])
         side=1 if name in ('A','B','F') else -1
         m=p+.53*mag*u+side*1.6*normal
         rot=(angle+90)%180-90
-        ax.text(*m,rf'$\vec{{{name}}}$ = {mag:.1f}',rotation=rot,rotation_mode='anchor',fontsize=15,color=blue,ha='center',va='center')
+        ax.text(*m,rf'$\vec{{{name}}}$ = {mag:g}',rotation=rot,rotation_mode='anchor',fontsize=15,color=blue,ha='center',va='center')
     for end in [(7,29),(3,33)]:
-        ax.annotate('',xy=end,xytext=(3,29),arrowprops=dict(arrowstyle='->',lw=1.2,color='#333333'),annotation_clip=False)
+        ax.annotate('',xy=end,xytext=(3,29),arrowprops=dict(arrowstyle='->',lw=1.2,color='#333333',shrinkA=0,shrinkB=0),annotation_clip=False)
     ax.text(7.5,29,r'$x$',fontsize=13,va='center'); ax.text(3,33.3,r'$y$',fontsize=13,ha='center')
     ax.set_ylim(-1,35)
     fig.savefig(OUT,dpi=240,bbox_inches='tight',pad_inches=.12,facecolor='white')

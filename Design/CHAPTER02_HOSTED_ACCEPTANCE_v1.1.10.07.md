@@ -18,3 +18,5 @@ Apply cumulative archive to consolidated v1.1.09, not an arbitrary older source.
 - [ ] Chapter 1, Preamble, navigation and homepage unchanged; no new warnings/link regressions.
 
 Consolidate only after explicit author acceptance and successful hosted gates. Record any failures and corrective release separately.
+
+Superseded by the v1.1.10.07.01 checklist for the refreshed candidate.

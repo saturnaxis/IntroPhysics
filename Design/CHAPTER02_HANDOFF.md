@@ -194,3 +194,17 @@ Convoy Plotly: existing common ranges [-0.1, 1.1] retained; explicit cube aspect
 ## v1.1.10.01 — Remaining figure inventory
 
 Source inventory and figure-specific contracts recorded in Design/FigurePlans/02-remaining-figures.md. Seven native labels retained; no artwork or instructional changes. Exact archived 2.21 image and donor rights remain pre-replacement gates. Next .02 four-dog and three-dog figures, preserving givens and avoiding solution leakage. Public VERSION remains 1.1.09 during this planning-only update.
+
+
+## v1.1.10.07.01 — Corrective candidate
+
+Figure 2.21 presentation-only correction: coordinate-axis arrows share a common origin with zero shrinkage; magnitude labels omit redundant decimal zeros; A angle label lowered by 0.45 diagram units. Exact assigned geometry, colors, reference angles and notebook unchanged. Author acceptance of earlier figures retained; corrective preview and hosted acceptance pending. No deployment or consolidation. Next: v1.1.10.08 read-only hosted acceptance of the refreshed candidate.
+
+
+## v1.1.10.07.02
+Example 2.8 (cell 51) only: common equal physical scale, open arrows, smaller origin markers, horizontal magnitude labels retaining one decimal, signed −110° angle, separated arcs and labels. Executed plotting source with glue stub (myst_nb runtime unavailable); both stored PNG representations synchronized, glue key retained. All other notebook cells and numerical outputs identical. Raster audit of 17 other stored images: cells 19/21 legacy campsite constructions have crowded labels; cells 29/53 multi-panel verification diagrams have close resultant/segment labels near crossings; cell 68 torque verification has close lever-arm and angle annotations. Retain these pending targeted hosted review rather than change accepted outputs. Other inspected raster diagrams show no obvious label collisions at contact-sheet scale. Plotly rotation and actual browser widths not verified. No instructional prose changed.
+Corrective preview and hosted acceptance pending.
+
+## v1.1.10.07.03
+
+Author-directed Example 2.8 layout: supplied positions, rotations and font sizes retained exactly; both PNG outputs synchronized using local Agg rendering with a MyST glue stub. Numerical geometry assertions passed. Other notebook cells unchanged. Full pinned build and hosted acceptance pending.

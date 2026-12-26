@@ -1,5 +1,9 @@
 # IntroPhysics design principles
 
+## Connected axes and purpose-driven numerical labels
+
+Coordinate-axis arrow bases must meet at a common origin; explicitly disable endpoint shrinkage where necessary. Omit redundant decimal points and trailing zeros in illustrative magnitude labels unless measurement precision or significant figures are instructional requirements. Preserve assigned numerical values and reference angles.
+
 ## Accepted figure standards (v1.1.09)
 
 Current policy supersedes conflicting historical proposals: white Matplotlib figures/GIFs, open planar arrowheads and filled 3D cones; Manim only uses donor #101820, native palette and smooth filled planar/conical tips. Accepted Manim posters may serve as static companion tabs. Preserve exact endpoints and physical scales; use common dimensionless ranges and explicit equal scaling for nearly planar unit vectors, explicit ticks where necessary. Plotly minimum tick/title sizes 16/18 px. Verify actual mathematical accents in the renderer; screen-aligned separate glyphs are acceptable when combining accents fail. Place coordinate labels adjacent to large endpoint markers beneath arrowheads; use thin leaders when needed. Frame the physical origin, avoid label collisions and keep equations above playback controls. Educational construction code dropdowns must match executable source. Direct adapted-source section links in captions; retain provenance. Separate native 3D labels until alias fixture passes. Accepted Figure 2.4 white intermediate equations are a documented exception, not a new requirement.
@@ -195,3 +199,11 @@ For a hand-based cross-product diagram, prefer a common projected origin in the 
 
 ### Accepted composite and assigned-geometry continuity (v1.1.10.07)
 Retain original unannotated generated artwork and reproducible overlays. Reuse identical calibrated backgrounds when comparing force directions. Preserve separate origins, exact assigned magnitudes and reference angles, and one physical scale; never add problem solutions to assigned diagrams. For cyclic mnemonics distinguish forward, reverse and repeated products without implying a physical plane. Retain the rendered-size, transparent-surface and anatomical verification requirements above. Reproduce accepted raster assets in an isolated copy before packaging; do not overwrite accepted artwork merely to rerun checks. Author preview acceptance does not substitute for hosted responsive verification.
+
+
+### Worked-example diagram clearance (v1.1.10.07.02)
+Apply rendered-size annotation clearance to embedded worked-example and verification diagrams as well as numbered figures. Use one physical scale for directly compared vectors, avoid duplicate identifiers, preserve stated measurement precision and signed angle conventions, and synchronize glue and ordinary stored outputs with executable source.
+
+## Vector-label orientation
+
+For isolated vector diagrams, prefer magnitude labels parallel to their shafts when clearance permits. Rotate labels into readable orientation, calibrate positions individually, and use horizontal labels when rotation would cause collisions. Preserve scalar magnitude notation and meaningful precision.
