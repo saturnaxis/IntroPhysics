@@ -144,6 +144,11 @@ Follow [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) for the permanent five-stage
 `````
 
 
+
+## Natural Mathematical Exposition (v1.2.03.01)
+
+Standardize the five-stage worked-example organization, not its prose. Introduce each mathematical block with a complete, substantive sentence explaining the physical relationship, goal, or operation. Combine related algebraic steps in `align*` when they represent one physical idea; do not insert repetitive connectors between equations. Derive symbolically before numerical evaluation, name the quantity being evaluated, retain intermediate precision, and round final results appropriately. Preserve meaningful intermediate steps, mathematical depth, and authorial voice. Review examples individually rather than applying global phrase replacements. This supplements the canonical etamu-exercise template; it does not waive any of its requirements or the native verification-cell convention.
+
 ### Native Verification Cells and Fence Depth
 
 For every worked example that requires computational verification, place the two- or three-sentence Verification narrative inside the worked-solution dropdown. The corresponding Python code belongs in a separate native notebook code cell immediately after the exercise Markdown cell, outside both the exercise and dropdown. Retain visible code and computed output in the published chapter, and execute and check that output during revision.

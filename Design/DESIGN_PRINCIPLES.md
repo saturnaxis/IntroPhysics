@@ -1,5 +1,10 @@
 # IntroPhysics design principles
 
+## Natural Mathematical Exposition (v1.2.03.01)
+
+Standardize the five-stage worked-example organization, not its prose. Introduce each mathematical block with a complete, substantive sentence explaining the physical relationship, goal, or operation. Combine related algebraic steps in `align*` when they represent one physical idea; do not insert repetitive connectors between equations. Derive symbolically before numerical evaluation, name the quantity being evaluated, retain intermediate precision, and round final results appropriately. Preserve meaningful intermediate steps, mathematical depth, and authorial voice. Review examples individually rather than applying global phrase replacements. This supplements the canonical etamu-exercise template; it does not waive any of its requirements or the native verification-cell convention.
+
+
 ## Mathematical Readiness and Progressive Disclosure (v1.2.02.01)
 
 OpenStax University Physics is the instructional baseline. Target high-school seniors through college sophomores, typically concurrently enrolled in Calculus I. Maintain university-level calculus-based rigor, mathematical notation, derivations, symbolic reasoning, challenging applications and authorial voice. Mathematical readiness concerns sequencing, not reduced difficulty. Correct substantive scientific or computational errors; do not introduce formal qualifications or exceptional cases merely for mathematical exhaustiveness. Introduce techniques when physically motivated, with sufficient local explanation. Use existing collapsed admonitions selectively for self-contained mathematical subtleties that aid physical understanding; do not hide essential assumptions or derivations. Do not add CalculusGuide connections until its Calculus I chapters are complete; then review both books in a coordinated integration pass. This is not a prerequisite for IntroPhysics milestones.
