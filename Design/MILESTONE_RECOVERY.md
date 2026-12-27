@@ -36,3 +36,8 @@ gh release create "$tag" "/tmp/IntroPhysics-$tag-source.zip" --verify-tag --titl
 ```
 
 Never force-push a tag or overwrite an existing release asset without explicit review. The historical archive intentionally contains the historical workflow, not the later hotfix. Future milestones use the corrected workflow. Confirm the release asset and tag after publication.
+
+
+## Current publication procedure (v1.2.04.01 onward)
+
+The historical recovery procedure above is for the original v1.1.00 incident only. For ordinary development, push to main or manually run the Pages workflow with publication disabled (default). A skipped milestone job is expected. For a new accepted milestone, first verify the consolidated main commit and author acceptance. In Actions > Build and deploy IntroPhysics > Run workflow, select main, enable publish_milestone, enter the exact accepted VERSION and full commit SHA, then run. The build and deployment must succeed before publication. If main advances before dispatch, the SHA mismatch prevents publication; verify the intended source before retrying. Existing releases are not overwritten; inspect their assets separately if recovery is needed. Never delete or move an accepted tag to resolve a conflict. A failed publication can occur after a successful Pages deployment.

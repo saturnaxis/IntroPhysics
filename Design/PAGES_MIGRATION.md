@@ -10,3 +10,6 @@ The workflow deploys on main pushes and manual dispatch. A version ending `.00` 
 **Later status:** the author confirmed the v1.0.02 deployment on 2026-12-21 (see VERIFICATION.md). This is historical migration documentation, not current hosted acceptance; see DEVELOPMENT_NARRATIVE.md and the current milestone acceptance checklist.
 
 Current milestone status: author accepted v1.0.32.02 on 2026-12-22; v1.1.00 source prepared. The workflow remains unchanged and must deploy the milestone commit successfully before creating its release.
+
+
+**Current policy superseding historical automatic milestone publication:** v1.2.04.01 requires explicit manual publication authorization with exact accepted version and SHA. Main pushes and default manual dispatches deploy without publishing. See MILESTONE_RECOVERY.md.

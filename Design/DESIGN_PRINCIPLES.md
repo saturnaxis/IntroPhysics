@@ -283,3 +283,8 @@ Keep editable controls together in the desktop control column; use content-sized
 ### Rendering-state isolation for accepted figures
 
 Re-execution must reproduce accepted visual presentation, not only stored bytes. Keep figure-specific Matplotlib settings scoped with rc_context where necessary; never rely on inherited mutable typography. Exercise render-time regression at the actual display call under alternate inherited settings, retaining scientific geometry and saved outputs. An explicitly requested restoration may carry a documented narrow candidate exception with original archival hashes intact; verify the exact permitted source transformation and require renewed rendered acceptance before promoting it to a new accepted baseline. Do not globally reset typography or regenerate accepted baselines to suppress failures.
+
+
+## Explicit milestone publication authorization
+
+Public VERSION identifies the accepted chapter baseline, not authorization to publish a new release. Ordinary main pushes and default manual dispatches never publish milestones. After author acceptance and consolidation, explicitly dispatch the main Pages workflow with publication enabled, exact accepted version and full commit SHA. Successful build and deployment remain prerequisites; verify exact source and immutable remote tag identity. Never force or move tags; reruns leave existing releases unchanged. See MILESTONE_RECOVERY.md for current procedure.

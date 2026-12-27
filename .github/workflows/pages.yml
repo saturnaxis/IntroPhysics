@@ -3,6 +3,19 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_milestone:
+        description: Publish the explicitly accepted milestone after deployment
+        type: boolean
+        default: false
+      milestone_version:
+        description: Exact accepted VERSION (e.g. 1.3.00)
+        type: string
+        required: false
+      milestone_sha:
+        description: Full accepted commit SHA
+        type: string
+        required: false
 permissions:
   contents: read
 concurrency:
@@ -13,6 +26,10 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify exact source
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
@@ -64,31 +81,19 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
   milestone:
-    needs: deploy
+    if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.publish_milestone == true && github.ref_type == 'branch' && github.ref_name == 'main' }}
+    needs: [build, deploy]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
       - name: Publish accepted chapter milestone
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          version=$(python tools/release_version.py)
-          if [[ ! "$version" =~ ^1\.([1-9]|1[0-4])\.00$ ]]; then
-            echo "Minor release: no tag or GitHub Release."
-            exit 0
-          fi
-          tag="v$version"
-          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
-            test "$(git rev-list -n 1 "$tag")" = "$GITHUB_SHA" || { echo "Tag points to another commit; refusing to move it."; exit 1; }
-          fi
-          if gh release view "$tag" >/dev/null 2>&1; then
-            echo "Release already exists."
-            exit 0
-          fi
-          python tools/release_version.py --notes > /tmp/release-notes.md
-          python tools/milestone_archive.py "$GITHUB_SHA" "$version" "/tmp/IntroPhysics-$tag-source.zip"
-          gh release create "$tag" "/tmp/IntroPhysics-$tag-source.zip" --target "$GITHUB_SHA" --title "IntroPhysics $tag" --notes-file /tmp/release-notes.md
+          ACCEPTED_VERSION: ${{ inputs.milestone_version }}
+          ACCEPTED_SHA: ${{ inputs.milestone_sha }}
+        run: bash tools/publish_milestone.sh
