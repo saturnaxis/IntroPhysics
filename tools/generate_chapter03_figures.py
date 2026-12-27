@@ -33,10 +33,26 @@ def cart(ax,x,y,scale=1):
 def arrow(ax,x,y,dx,label,color=orange):
     ax.annotate('',(x+dx,y),(x,y),arrowprops=dict(arrowstyle='->',color=color,lw=2,shrinkA=0,shrinkB=0)); ax.text(x+dx/2,y+.12,label,ha='center',color=color,fontsize='large')
 def slope(name,velocity=False):
-    fig,ax=plt.subplots(figsize=(12,7),layout='constrained'); t=np.linspace(0,4,401); s=np.arange(0,4.01,.25); f=lambda t: 4*t-t*t if velocity else 4*t-t*t+1
-    graph(ax,t,f(t),s,f(s),r'Velocity, $v$ (m/s)' if velocity else r'Position, $x$ (m)')
-    q=3.; u=np.array([2.4,3.6]); ax.plot(u,f(q)+(4-2*q)*(u-q),'--',color=orange,lw=2,label='Tangent'); ax.scatter([q],[f(q)],s=70,facecolors='white',edgecolors=orange,zorder=5)
-    ax.plot([2,4],f(np.array([2,4])),':',color='#444444',lw=2,label='Secant'); ax.plot([2,4,4],[f(2),f(2),f(4)],color='#777777',lw=1,ls=':'); ax.text(3,f(2)+.35,r'$\Delta t$',ha='center',fontsize='large'); ax.text(4.03,(f(2)+f(4))/2,r'$\Delta v$' if velocity else r'$\Delta x$',va='center',fontsize='large'); ax.set_xlim(-.1,4.5); ax.set_ylim(f(0)-.4,f(2)+1.1); ax.legend(loc='upper center',bbox_to_anchor=(.5,1.18),ncol=3,fontsize='large'); save(fig,name)
+    fig, ax = plt.subplots(figsize=(12,7),layout='constrained')
+    t = np.linspace(0,4,401)
+    t_sample = np.arange(0,4.01,.25)
+    offset = 0 if velocity else 1
+    f = lambda t: 4*t-t*t+offset
+    graph(ax,t,f(t),t_sample,f(t_sample),r'Velocity, $v$ (m/s)' if velocity else r'Position, $x$ (m)')
+    q, h = 2., 1.
+    b = q+h
+    u = np.array([q-.75,q+.75])
+    ax.plot(u,f(q)+(4-2*q)*(u-q),color=orange,lw=lw,label='Tangent')
+    ax.plot([q,b],[f(q),f(b)],'--',color='#444444',lw=lw,label='Secant')
+    ax.plot([q,b,b],[f(q),f(q),f(b)],color='#777777',lw=1,ls=':')
+    ax.scatter([q,b],[f(q),f(b)],s=70,facecolors='white',edgecolors=[orange,'#444444'],linewidths=2,zorder=5)
+    ax.text(q+.5,f(q)+.23,r'$\Delta t$',ha='center',fontsize='large')
+    ax.text(b+.12,(f(q)+f(b))/2,r'$\Delta v$' if velocity else r'$\Delta x$',va='center',fontsize='large')
+    ax.set_xlim(-.1,4.5)
+    ax.set_ylim(f(0)-.4,f(2)+1.1)
+    ax.legend(loc='upper center',bbox_to_anchor=(.5,1.18),ncol=3,fontsize='large')
+    save(fig,name)
+
 slope('velocity-slope')
 fig,ax=plt.subplots(figsize=(11,6),layout='constrained')
 t=np.array([0,.5,1,2]); x=np.array([0,.5,.5,0]); samples=np.arange(0,2.01,.125)

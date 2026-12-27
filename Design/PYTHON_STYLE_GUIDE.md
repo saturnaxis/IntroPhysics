@@ -47,3 +47,7 @@ Use a 20-point Matplotlib base font (`plt.rcParams.update({'font.size': 20})`), 
 
 ### Authorial plotting style (v1.2.05.03)
 Use `from matplotlib import rcParams` and `rcParams.update({'font.size': 20})` for student plots. Define simple top-level `fs = 'x-large'`, `ms = 8`, `lw = 2`, `s = 50` and apply explicitly where relevant. Marker sizes are minima for data points; secondary guides may be thinner. Prefer procedural, readable single-line calls and explicit physical calculations, not configuration dictionaries or unnecessary wrappers. Preserve numerical methods and outputs. The author's publication script is a style reference only, not repository content.
+
+
+### v1.2.05.03.01 — Application plots and animations
+Apply the authorial plotting style to every native student-facing graphical cell, including animation axes and colorbars. Explicitly use the shared variables where relevant; event markers may be larger than the defaults. Keep analytical curves continuous rather than adding artificial data. Prefer direct panel-specific lines over configuration dictionaries. Adjust annotation and legend placements and figure space to achieve readable labels, and check actual curves, arrows, axes and artwork as well as rendered text bounds. Preserve numerical arrays, algorithms, problem data and visible outputs. Accepted figures stay protected; future Chapter 1–2 typography changes must retain exact axis limits.
