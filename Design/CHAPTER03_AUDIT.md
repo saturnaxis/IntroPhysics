@@ -137,3 +137,8 @@ Chapter 3 source inventory matches recorded counts: conceptual 4572, examples 35
 ## v1.2.02 disposition
 
 Main-text findings corrected in eleven cells. Original audit retained as baseline evidence. Figure-caption answer leakage, example solutions and code issues remain deferred to their authorized passes. Native reference tokens unchanged; remote targets and rendered numbering not independently checked. Source conceptual words 4741; all other counts unchanged.
+
+
+## v1.2.03.02 — Authorial style alignment (internal; public VERSION 1.2.00)
+
+Reviewed all 14 Chapter 3 worked examples individually. Consolidated the racehorse, airplane and dragster derivations, refined transitions in the remaining examples, clarified the acceleration interpretation and motorboat initial conditions. Adopted a self-contained worked-example style guide; continuous symbolic-to-numerical blocks and inline model conditions are permitted. Private instructional reference excluded. All problem statements, figures, native code and saved outputs retained. No new calculus cross-book links. Source-level structural and numerical comparison completed; display precision differences retained where values agree after rounding. Rendered dropdown association and animation playback remain pending.

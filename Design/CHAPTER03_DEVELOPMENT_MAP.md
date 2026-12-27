@@ -34,3 +34,8 @@ Donor source and rights must be checked before reuse. Candidate interactive and 
 ## v1.2.02 implementation status
 
 Local source pass complete; see CHANGELOG and VERIFICATION. Cells 1, 22, 23 retained without edits; cross-chapter link additions remain in .04. Next .03. Rendered acceptance pending.
+
+
+## v1.2.03.02 — Authorial style alignment (internal; public VERSION 1.2.00)
+
+Reviewed all 14 Chapter 3 worked examples individually. Consolidated the racehorse, airplane and dragster derivations, refined transitions in the remaining examples, clarified the acceleration interpretation and motorboat initial conditions. Adopted a self-contained worked-example style guide; continuous symbolic-to-numerical blocks and inline model conditions are permitted. Private instructional reference excluded. All problem statements, figures, native code and saved outputs retained. No new calculus cross-book links. Source-level structural and numerical comparison completed; display precision differences retained where values agree after rounding. Rendered dropdown association and animation playback remain pending.

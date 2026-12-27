@@ -705,3 +705,8 @@ Author screenshot showed overlapping labels, exposed accessibility-only text and
 ## v1.1.12.07.02.07 — Fine alignment and bold vector notation
 
 Author screenshot showed corrected two-column Resultant presentation. Move the desktop control panel 6 CSS px right and up to 12 CSS px up from its prior vertically centered placement, clamping upward shift at the top of the SVG. Bold only dynamically generated vector labels A, B (including −B), R; retain italic mathematical type, unchanged axes, exact SVG, mobile stacking, scientific JS and all other accepted content. Source validator passed (14 chapters, 18 inherited candidates, zero new); registry passed; 156972 addition numerical assertions passed. Browser fixture updated for new offsets and font weights; attempted execution blocked by missing Chromium executable. New visual layout confirmation remains pending. No deployment, consolidation or public VERSION change.
+
+
+## v1.2.03.02 — Authorial style alignment (internal; public VERSION 1.2.00)
+
+Reviewed all 14 Chapter 3 worked examples individually. Consolidated the racehorse, airplane and dragster derivations, refined transitions in the remaining examples, clarified the acceleration interpretation and motorboat initial conditions. Adopted a self-contained worked-example style guide; continuous symbolic-to-numerical blocks and inline model conditions are permitted. Private instructional reference excluded. All problem statements, figures, native code and saved outputs retained. No new calculus cross-book links. Source-level structural and numerical comparison completed; display precision differences retained where values agree after rounding. Rendered dropdown association and animation playback remain pending.

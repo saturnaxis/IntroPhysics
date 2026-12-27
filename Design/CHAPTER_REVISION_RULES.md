@@ -147,7 +147,7 @@ Follow [DESIGN_PRINCIPLES.md](DESIGN_PRINCIPLES.md) for the permanent five-stage
 
 ## Natural Mathematical Exposition (v1.2.03.01)
 
-Standardize the five-stage worked-example organization, not its prose. Introduce each mathematical block with a complete, substantive sentence explaining the physical relationship, goal, or operation. Combine related algebraic steps in `align*` when they represent one physical idea; do not insert repetitive connectors between equations. Derive symbolically before numerical evaluation, name the quantity being evaluated, retain intermediate precision, and round final results appropriately. Preserve meaningful intermediate steps, mathematical depth, and authorial voice. Review examples individually rather than applying global phrase replacements. This supplements the canonical etamu-exercise template; it does not waive any of its requirements or the native verification-cell convention.
+Standardize the five-stage worked-example organization, not its prose. Introduce each mathematical block with a complete, substantive sentence explaining the physical relationship, goal, or operation. Combine related algebraic steps in `align*` when they represent one physical idea; do not insert repetitive connectors between equations. Derive symbolically before numerical evaluation, name the quantity being evaluated, retain intermediate precision, and round final results appropriately. Preserve meaningful intermediate steps, mathematical depth, and authorial voice. Review examples individually rather than applying global phrase replacements. The [Worked-example style guide](WORKED_EXAMPLE_STYLE_GUIDE.md) governs exposition and supersedes conflicting earlier external template wording rules. The five-stage structure and native verification-cell convention remain mandatory. Symbolic-to-numerical evaluation may share an aligned block; closely related governing equations may be grouped. Inline notation may define physical conditions in Models without calculations.
 
 ### Native Verification Cells and Fence Depth
 
@@ -180,7 +180,7 @@ Requirements:
 - State the coordinate system and sign conventions.
 - Define vector directions explicitly using the chosen coordinate system.
 - State which direction each important force, velocity, acceleration, or constraint points.
-- Identify all forces and constraints.
+- Identify relevant forces and constraints when they are part of the physical model.
 - Preserve any direct URL references already present in the problem or model unless they are broken.
 - Do not perform numerical substitution.
 - Do not include algebra.
@@ -192,7 +192,7 @@ Useful direction-language pattern:
 The Model must not:
 
 - Reference parts **(a)**, **(b)**, etc.
-- Include equations.
+- Include displayed governing equations or algebra. Inline notation defining conditions is permitted.
 - Include calculations.
 
 ### Math Rules
@@ -247,8 +247,8 @@ Multi-part rules:
 - Explain the physical reasoning and introduce the equations for each part without repeating an already-established derivation.
 - Derive the governing equation once.
 - Reuse equations across parts rather than re-deriving them.
-- Each part must end with a clearly evaluated numerical result including units.
-- For constant-speed or constant-velocity cases, explicitly state that constant speed implies $a=0$ before substitution.
+- Each part must answer the requested quantity, function or graph, with units where applicable.
+- For constant velocity, acceleration is zero; constant speed alone does not imply zero acceleration in general.
 
 ### Conclusion Rules
 
