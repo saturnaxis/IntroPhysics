@@ -270,3 +270,7 @@ Re-execution must reproduce accepted visual presentation, not only stored bytes.
 ## Measurement-Centered Graph Design (v1.2.05)
 
 When teaching graph reading or experimental reasoning, emphasize discrete measurement markers and use thinner, fainter model curves. Identify illustrative samples as simulated rather than experimental observations. Retain full computational resolution independently of display sampling. Never draw solid vertical connections across discontinuities; use gaps or distinct dashed transition guides. Use open endpoints where the derivative is undefined. Continuous analytical curves remain appropriate when the function itself is the focus. Distinguish tangent and secant constructions from the model.
+
+## Graph Typography and Tick Readability (v1.2.05.01)
+
+Use relative font sizes `large` or `x-large` for graph labels, legends and annotations; axis labels default to `fs = 'x-large'`. Use `tick_params(axis='both', which='major', labelsize='large', length=6, width=3, direction='out')` and `tick_params(axis='both', which='minor', length=3, width=2, direction='out')`. Enable minor ticks only when useful. Resolve crowding by layout or tick density, not shrinking labels. Check actual rendered width. Preserve accepted figure protections and measurement-centered design.
