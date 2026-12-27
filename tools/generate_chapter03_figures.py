@@ -5,9 +5,11 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, FancyBboxPatch, Ellipse, Polygon
 OUT = Path('Chapter03/figures')
 OUT.mkdir(exist_ok=True)
-plt.rcParams.update({'font.size':12,'svg.fonttype':'path','figure.facecolor':'white','axes.facecolor':'white'})
+plt.rcParams.update({'font.size':20,'svg.fonttype':'path','figure.facecolor':'white','axes.facecolor':'white'})
 blue='#2166a5'; orange='#b34d12'
+from check_graph_layout import check_graph_layout
 def save(fig,name):
+    check_graph_layout(fig)
     fig.savefig(OUT/f'{name}.svg',bbox_inches='tight',pad_inches=.15)
     fig.savefig('/mnt/data/'+name+'.png',dpi=140,bbox_inches='tight',pad_inches=.15) if Path('/mnt/data').exists() else None
     plt.close(fig)
@@ -27,27 +29,28 @@ def cart(ax,x,y,scale=1):
 def arrow(ax,x,y,dx,label,color=orange):
     ax.annotate('',(x+dx,y),(x,y),arrowprops=dict(arrowstyle='->',color=color,lw=2,shrinkA=0,shrinkB=0)); ax.text(x+dx/2,y+.12,label,ha='center',color=color,fontsize='large')
 def slope(name,velocity=False):
-    fig,ax=plt.subplots(figsize=(8,4.5),layout='constrained'); t=np.linspace(0,4,401); s=np.arange(0,4.01,.25); f=lambda t: 4*t-t*t if velocity else 4*t-t*t+1
+    fig,ax=plt.subplots(figsize=(12,7),layout='constrained'); t=np.linspace(0,4,401); s=np.arange(0,4.01,.25); f=lambda t: 4*t-t*t if velocity else 4*t-t*t+1
     graph(ax,t,f(t),s,f(s),r'Velocity, $v$ (m/s)' if velocity else r'Position, $x$ (m)')
     q=3.; u=np.array([2.4,3.6]); ax.plot(u,f(q)+(4-2*q)*(u-q),'--',color=orange,lw=2,label='Tangent'); ax.scatter([q],[f(q)],s=70,facecolors='white',edgecolors=orange,zorder=5)
-    ax.plot([2,4],f(np.array([2,4])),':',color='#444444',lw=2,label='Secant'); ax.plot([2,4,4],[f(2),f(2),f(4)],color='#777777',lw=1,ls=':'); ax.text(3,f(2)+.2,r'$\Delta t$',ha='center'); ax.text(4.03,(f(2)+f(4))/2,r'$\Delta v$' if velocity else r'$\Delta x$',va='center'); ax.set_xlim(-.1,4.5); ax.legend(loc='lower left',fontsize='large'); save(fig,name)
+    ax.plot([2,4],f(np.array([2,4])),':',color='#444444',lw=2,label='Secant'); ax.plot([2,4,4],[f(2),f(2),f(4)],color='#777777',lw=1,ls=':'); ax.text(3,f(2)+.35,r'$\Delta t$',ha='center',fontsize='large'); ax.text(4.03,(f(2)+f(4))/2,r'$\Delta v$' if velocity else r'$\Delta x$',va='center',fontsize='large'); ax.set_xlim(-.1,4.5); ax.set_ylim(f(0)-.4,f(2)+1.1); ax.legend(loc='upper center',bbox_to_anchor=(.5,1.18),ncol=3,fontsize='large'); save(fig,name)
 slope('velocity-slope')
-fig,(track,ax)=plt.subplots(2,1,figsize=(8,5.8),gridspec_kw={'height_ratios':[1.4,3]},layout='constrained')
+fig,ax=plt.subplots(figsize=(11,6),layout='constrained')
 t=np.array([0,.5,1,2]); x=np.array([0,.5,.5,0]); samples=np.arange(0,2.01,.125)
 graph(ax,t,x,samples,np.interp(samples,t,x),r'Position, $x$ (m)'); ax.set_xticks(np.arange(0,2.01,.5)); ax.set_ylim(-.06,.62)
-for center,label,dx in [(1,'0–0.5 s: east',.65),(3,'0.5–1 s: rest',0),(5,'1–2 s: west',-.65)]:
-    track.plot([center-.8,center+.8],[0,0],color='#777777'); cart(track,center,0,1.3)
-    if dx: arrow(track,center,.48,dx,r'$v$',blue)
-    else: track.text(center,.55,r'$v=0$',ha='center',fontsize='large')
-    track.text(center,-.22,label,ha='center',fontsize='large')
-track.set(xlim=(0,6),ylim=(-.4,.85)); track.set_aspect('equal'); track.axis('off'); save(fig,'position-graph')
-fig,ax=plt.subplots(figsize=(7,8),layout='constrained'); ts=np.arange(5); xs=4*ts-ts**2; ys=2*(4-ts)
-for t,x,y in zip(ts,xs,ys):
-    ax.plot([-.5,4.6],[y,y],color='#bbbbbb'); cart(ax,x,y,1.2); ax.text(-.8,y+.15,fr'$t={t}$ s',ha='right',fontsize='large'); v=4-2*t
-    if v: arrow(ax,x,y+.55,v*.24,r'$v$',blue)
-    else: ax.text(x,y+.65,r'$v=0$',ha='center',fontsize='large',color=blue)
-    arrow(ax,x,y-.45,-.65,r'$a$',orange)
-ax.set(xlim=(-2,5.3),ylim=(-1,9)); ax.set_aspect('auto'); ax.axis('off'); ax.text(4.5,-.8,'East (+)',ha='right',fontsize='large'); save(fig,'acceleration-direction')
+save(fig,'position-graph')
+fig,ax=plt.subplots(figsize=(14,6.8),layout='constrained')
+for times,y,title in [(range(3),3,'Forward trip'),(range(2,5),0,'Return trip')]:
+    ax.plot([-.9,4.9],[y,y],color='#999999',lw=1.5)
+    ax.text(-.9,y+1.65,title,fontsize='x-large',weight='bold')
+    for t in times:
+        x=4*t-t*t; v=4-2*t
+        before=len(ax.patches); cart(ax,x,y,1.35)
+        for patch in ax.patches[before:]: patch.set_alpha(.25+.75*t/4)
+        ax.text(x,y-.28,fr'$t={t}$ s',ha='center',va='top',fontsize='large')
+        if v: arrow(ax,x,y+1.05,v*.18,r'$v$',blue)
+        else: ax.text(x,y+1.17,r'$v=0$',ha='center',fontsize='large',color=blue)
+        arrow(ax,x,y+.52,-.55,r'$a$',orange)
+ax.set(xlim=(-1.15,5.15),ylim=(-.85,5.15)); ax.axis('off'); ax.text(4.9,-.68,'East (+)',ha='right',fontsize='large'); save(fig,'acceleration-direction')
 def horse(ax,x,y,opacity,phase):
     # Original stylized side-view horse, facing west. No external artwork.
     c='#815033'; dark='#493023'
@@ -61,7 +64,7 @@ def horse(ax,x,y,opacity,phase):
     for u,d in [(-.35,-1),(-.19,1),(.28,1),(.43,-1)]:
         k=.22*d*phase
         poly([(u-.09,.55),(u+.08,.55),(u+k+.04,.28),(u+2*k+.06,.04),(u+2*k-.08,.04),(u+k-.06,.28)],dark if d==1 else c)
-fig,ax=plt.subplots(figsize=(9,3.4),layout='constrained'); ax.annotate('',(8.5,0),(.1,0),arrowprops={'arrowstyle':'->','color':'#555555'}); ax.text(8.5,-.25,'East (+)',ha='right',fontsize='large')
+fig,ax=plt.subplots(figsize=(13,5),layout='constrained'); ax.annotate('',(8.5,0),(.1,0),arrowprops={'arrowstyle':'->','color':'#555555'}); ax.text(8.5,-.25,'East (+)',ha='right',fontsize='large')
 for x,opacity,phase in [(7.2,.22,0),(5.5,.42,.65),(3.8,.68,-.7),(2.1,1,1)]: horse(ax,x,0,opacity,phase)
 ax.text(7.2,1.65,'Gate: $t=0$ s\n$v_i=0$',ha='center',fontsize='large'); ax.text(2.1,1.65,'$t=1.80$ s\n$v_f=-15.0$ m/s',ha='center',fontsize='large')
 arrow(ax,2.1,1.4,-.9,'',blue); ax.text(4.5,-.55,'Snapshots schematic; distance not specified',ha='center',fontsize='large'); ax.set(xlim=(0,8.8),ylim=(-.75,2.2)); ax.set_aspect('equal'); ax.axis('off'); save(fig,'acceleration-example')

@@ -274,3 +274,8 @@ When teaching graph reading or experimental reasoning, emphasize discrete measur
 ## Graph Typography and Tick Readability (v1.2.05.01)
 
 Use relative font sizes `large` or `x-large` for graph labels, legends and annotations; axis labels default to `fs = 'x-large'`. Use `tick_params(axis='both', which='major', labelsize='large', length=6, width=3, direction='out')` and `tick_params(axis='both', which='minor', length=3, width=2, direction='out')`. Enable minor ticks only when useful. Resolve crowding by layout or tick density, not shrinking labels. Check actual rendered width. Preserve accepted figure protections and measurement-centered design.
+
+
+### Graph typography, instructional discovery and motion sequences (v1.2.05.02)
+
+Use a 20-point Matplotlib base font (`plt.rcParams.update({'font.size': 20})`), relative large or x-large labels, and outward major ticks (length 6, width 3) and minor ticks (length 3, width 2) where appropriate. Resolve crowding by layout and tick density. Preserve instructional discovery: problem figures and captions must not disclose the requested interpretation or result. Use compact spatially aligned motion sequences, with progressive opacity and separate forward/return rows when positions repeat. Keep vector labels opaque. Before release, render the canvas and check text bounding boxes for clipping and overlap using `tools/check_graph_layout.py`; inspect actual artwork for collisions with arrows, curves and illustrations. Check desktop and mobile rendered widths before hosted acceptance. Do not alter accepted artwork without authorization.
