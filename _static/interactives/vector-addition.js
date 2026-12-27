@@ -32,7 +32,7 @@ if(typeof document!=='undefined') {
     for(const [a,b,n,c,w,d] of vectors)arrow(a,b,c,w,d);
     for(const [a,b,n,c] of vectors)label(a,b,n,c);
     for(const [i,v] of [s.a,end].entries()){const q=p(v);el('circle',{cx:q[0],cy:q[1],r:6,fill:'none',stroke:i?'var(--b)':'var(--a)','stroke-width':active?.i===i?2.5:1});}while(g.children.length>cursor)g.lastElementChild.remove();
-    $('components').textContent=s.r.map(fmt).join(', ');$('magnitude').textContent=fmt(s.magnitude);$('direction').textContent=s.direction===null?'Undefined':fmt(s.direction).replace('-','−')+'°';
+    $('rx').textContent=fmt(s.r[0]);$('ry').textContent=fmt(s.r[1]);$('magnitude').textContent=fmt(s.magnitude);$('direction').textContent=s.direction===null?'Undefined':fmt(s.direction).replace('-','−')+'°';
     $('special').textContent=s.magnitude===0?'The resultant is zero; its direction is undefined.':(values[0]===0||values[2]===0?'A zero vector is shown as a circle.':'');
     $('explanation').textContent='Drag either vector tip. '+({head:'Translate the second vector to the head of A.',para:'The diagonal of the parallelogram is the resultant.',comp:`Add signed components: (${fmt(s.a[0])}, ${fmt(s.a[1])}) + (${fmt(s.c[0])}, ${fmt(s.c[1])}).`})[method]+(sub?' Subtraction uses −B.':'');
   }

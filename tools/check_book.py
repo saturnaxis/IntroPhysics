@@ -313,6 +313,8 @@ def rendered():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--html', action='store_true'); ap.add_argument('--report', type=Path); args = ap.parse_args()
+    from check_accepted_figures import check_accepted_figures
+    check_accepted_figures(ROOT)
     check_activity_styles()
     findings, chapters = inventory()
     baseline = json.loads(BASE.read_text())

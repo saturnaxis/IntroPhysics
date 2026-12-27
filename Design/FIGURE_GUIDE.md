@@ -252,3 +252,17 @@ Static-first native numbered tab-sets retain one figure label and caption, exist
 ### Reading classification for interactive figures
 
 Instructional captions retain their inherited reading category when moved into numbered tab figures. Explicit `etamu-explore` wrappers classify optional prompts and links as multimedia within conceptual or worked-example content. Compare source and parsed inventories separately; never silently revise accepted reading baselines.
+
+
+## Accepted figure immutability
+
+After explicit author visual acceptance, protect figure source, assets, stored graphical outputs, captions, labels, attribution and presentation settings. Integration, re-execution and global styling are not authorization to revise a figure. Require figure-specific author authorization and renewed visual acceptance before replacing a baseline. Never regenerate accepted hashes automatically. Compare against historical archives, not a potentially regressed deployment. Verify rendered dimensions and annotation clearance in the hosted build; identical source and output bytes do not prove identical presentation. Preserve graph dimensions when reorganizing controls; group related editable quantities and resultant feedback in compact rows.
+
+
+### Compact control panels and mobile placement
+
+Keep editable controls together in the desktop control column; use content-sized numeric inputs rather than full-width fields, reserving space for signs, decimal points and accepted display precision. Group related vector inputs side by side with each vector's quantities stacked. Keep complementary read-only results with the controls when they improve comparison without requiring more graph space. On narrow screens, move the entire panel beneath the graph instructions as a wide compact block. Remove redundant legends when labeled graph marks already identify vectors. Retain accessible names, visible focus and 44 px touch targets. Do not shrink the accepted desktop plot or change quantitative geometry to accommodate controls; verify responsive sizing separately.
+
+### Rendering-state isolation for accepted figures
+
+Re-execution must reproduce accepted visual presentation, not only stored bytes. Keep figure-specific Matplotlib settings scoped with rc_context where necessary; never rely on inherited mutable typography. Exercise render-time regression at the actual display call under alternate inherited settings, retaining scientific geometry and saved outputs. An explicitly requested restoration may carry a documented narrow candidate exception with original archival hashes intact; verify the exact permitted source transformation and require renewed rendered acceptance before promoting it to a new accepted baseline. Do not globally reset typography or regenerate accepted baselines to suppress failures.

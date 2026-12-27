@@ -502,3 +502,7 @@ v1.1.11.06.04: components now reuses SVG slots and coalesces pointer moves per a
 ## v1.1.11.06.05 — partial comprehensive regression
 
 All eight .06.04 author criteria confirmed. Fresh 32/32 standalone responsive cases and four scientific suites passed; targeted gestures and products smoke passed. Remaining gates and reproduction details: Design/CHAPTER02_REGRESSION_v1.1.11.06.05.md. Final standalone acceptance draft: Design/CHAPTER02_STANDALONE_ACCEPTANCE_v1.1.11.06.06.md. Do not promote yet. No implementation changes; VERSION 1.1.10.
+
+## v1.1.12.07.02.08 — Corrective candidate complete; milestone review pending
+
+Cumulative update from deployed v1.1.12.07. Final vector addition compact control layout, bold labels, and two-column results; restored dog/wrench typography using scoped rendering context while preserving the archival hash and saved output. Tested pixel and numerical equivalence under alternate inherited font settings, protected-source registry, full source validation and seven scientific JS suites. 43 Python tests (5 skipped) plus one render-context test passed. No pinned build or new browser evidence (Chromium unavailable). See CHAPTER02_CORRECTIONS_v1.1.12.07.02.md and CHAPTER02_HOSTED_ACCEPTANCE_v1.1.12.07.02.08.md. Public VERSION 1.1.10. Explicit hosted corrective acceptance and standard workflow/metadata evidence remain required before the Chapter 2 milestone v1.2.00; no deployment or official release.

@@ -550,3 +550,12 @@ Generate unannotated artwork separately from quantitative overlays. Record asset
 ## v1.1.08 acceptance status
 
 The combined v1.1.07–08 figure cycle is accepted; see CHAPTER02_FIGURE_ACCEPTANCE.md and VERIFICATION.md for provenance and limitations. Existing permanent rules remain in force. Earlier pending acceptance statements for these two cycles are historical. Next figure work: v1.1.09, baseline Figures 2.10–2.14.
+
+
+## Accepted figure immutability
+
+After explicit author visual acceptance, protect figure source, assets, stored graphical outputs, captions, labels, attribution and presentation settings. Integration, re-execution and global styling are not authorization to revise a figure. Require figure-specific author authorization and renewed visual acceptance before replacing a baseline. Never regenerate accepted hashes automatically. Compare against historical archives, not a potentially regressed deployment. Verify rendered dimensions and annotation clearance in the hosted build; identical source and output bytes do not prove identical presentation. Preserve graph dimensions when reorganizing controls; group related editable quantities and resultant feedback in compact rows.
+
+### Rendering-state isolation for accepted figures
+
+Re-execution must reproduce accepted visual presentation, not only stored bytes. Keep figure-specific Matplotlib settings scoped with rc_context where necessary; never rely on inherited mutable typography. Exercise render-time regression at the actual display call under alternate inherited settings, retaining scientific geometry and saved outputs. An explicitly requested restoration may carry a documented narrow candidate exception with original archival hashes intact; verify the exact permitted source transformation and require renewed rendered acceptance before promoting it to a new accepted baseline. Do not globally reset typography or regenerate accepted baselines to suppress failures.

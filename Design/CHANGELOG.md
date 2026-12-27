@@ -1,5 +1,9 @@
 # IntroPhysics revision history
 
+## v1.1.12.07.02.08 — Final corrective candidate
+
+Cumulative vector addition layout corrections, protected-figure registry and scoped restoration of four-dog and wrench verification typography. Original source and output hashes retained as archival evidence; no other notebook cells changed. Local source, scientific and rendering-state regressions passed; hosted corrective acceptance and pinned build review remain pending. Public VERSION 1.1.10.
+
 ## v1.1.12.07 — Chapter 2 interactive deployment candidate
 
 # v1.1.12.07 — Cumulative deployment candidate
@@ -631,3 +635,45 @@ Author selected preview proportions 3/21/25 degrees/5. Reusable draw_vector uses
 
 ### v1.1.07.05.02 — Final comparison poster
 Remove preparation headings; reset comparison geometry directly under the next vocabulary heading. End with six simultaneous comparison panels and a zero-vector note, held for six seconds. Export the actual final video frame as a PNG poster using FFmpeg. Author rendering and visual acceptance remain pending. Follow hearing.ipynb HTML video + myst_nb.glue(display=False) convention for subsequent integration, preserving native figure numbering and using published static asset paths. No textbook or build changes in this subrelease. Notebook schema and Python syntax checked; Manim not executed.
+
+
+## v1.1.12.07.02 — Partial corrective candidate
+
+Both worked-example cells (four dogs and wrench) are exactly identical, including outputs, to author-accepted v1.1.06.20. No archival source regression during integration established; do not replace with unaccepted older versions. Hosted presentation issue remains open; request the exact earlier accepted screenshot or commit and inspect actual rendered CSS/size before figure-specific correction. No notebook edits. Registry protects 49 archival files and 25 Chapter 2 code cells; unresolved archival differences: []. Authorized integration markdown changes relative to consolidated baseline: [12, 27, 34, 66]. Caption/presentation-specific rendered verification remains pending; registry does not yet independently protect shared CSS or individual integrated captions. Vector addition inputs moved to full-width rows below graph and results to a single row; original SVG and grid sizing rules retained. Browser acceptance pending. Public VERSION unchanged. No deployment.
+
+
+## v1.1.12.07.02.01 — Compact vector addition controls
+
+Author-directed layout correction only. On desktop, place every editable control and the resultant in the right column; place Vector A and Vector B beside one another, with stacked Mag. and Angle inputs. Size magnitude fields to approximately five characters and angle fields to their content (up to seven characters plus padding to show signed two-decimal angles); retain 44 px control height. Place resultant components beneath the groups, with magnitude and direction below; on mobile use a full-width panel after the graph instructions, with a single three-column resultant row. Remove the redundant line-style legend; consolidate the angle guidance into the existing instructions. No changes to SVG geometry, coordinate range, shared CSS, JavaScript, scientific behavior, accepted figure registry, notebook or public VERSION (1.1.10). Desktop grid sizing unchanged; mobile stacking explicitly uses one column, so the graph follows its existing full-width responsive sizing rather than reserving space for a side panel.
+
+Local checks: exact SVG and script references identical; all controls and result IDs unique and located in the controls section; source validator passed (14 active chapters, 18 inherited candidates, zero new), accepted-figure registry passed, 12 source and two registry unit tests passed, all four scientific JS suites passed (207556 numerical/grid assertions plus distance cases). Chromium launch was attempted but its installed wrapper references a missing binary; responsive test runner supplied but not executed. No hosted or physical-mobile verification; require visual author acceptance at 320/375/768/1200 px in both themes, including signed angle visibility, touch targets, results clearance, and unchanged desktop graph size. Prior figure presentation blockers in v1.1.12.07.02 remain outstanding. No deployment or consolidation.
+
+
+## v1.1.12.07.02.02 — Numeric field clearance
+
+Author screenshot showed clipping at magnitude 6.00 and requested a smaller graph-to-control gap. Shift the desktop control panel 8 CSS px left without changing grid tracks or SVG dimensions. Keep mobile stacking unchanged. Remove all numeric input padding, suppress both native number-spinner pseudo-elements, center the values, and use fixed five-character magnitude and seven-character signed-angle widths plus border allowance. Retain 44 px minimum input height, original precision, and all scientific behavior. Source validator passed (14 chapters, 18 inherited candidates, zero new); accepted figure registry passed; 156972 addition numerical assertions passed. Extended browser fixture checks both computed padding and numerical text width at extremes; attempted run blocked by missing Chromium executable. Hosted/physical mobile visual confirmation pending. No public VERSION change or deployment.
+
+
+## v1.1.12.07.02.03 — Align vector input rows
+
+Author screenshot showed mismatched magnitude/angle alignment and requested a narrower graph-to-panel gap. Use a two-column grid for each input row, compact theta-in-degrees labels with existing accessible names, right-aligned box edges, zero padding and unchanged 5/7-character widths. Move the panel 18 CSS px left from its original grid position at 601–720 px and 22 px left at wider desktop sizes (previous offset 8 px). This uses only part of the SVG's right-side blank margin; actual axis-label clearance requires visual/browser confirmation. Preserve exact SVG, graph sizing rules, mobile stacking, touch targets, scientific JS and protected content. Source validation passed (14 chapters, 18 inherited candidates, zero new); registry passed; 156972 addition numerical assertions passed. Browser runner extended to check transition widths, axis-label clearance and row alignment; execution blocked by missing Chromium binary. No hosted acceptance, deployment or public VERSION change.
+
+
+## v1.1.12.07.02.04 — Matching numeric field dimensions
+
+Author requested larger Mag. and theta labels, matching value boxes and right-aligned numbers. Use 14 px labels and identical seven-character-plus-border 44 px high boxes for all four inputs, with zero padding and tabular digits. At control widths of 210 px or less, stack both sets of labels consistently above their boxes rather than clipping enlarged labels; retain side-by-side A/B groups. Preserve desktop panel offset, graph sizing, exact SVG and existing scientific JS, mobile stacking, accessible names and touch targets. Source validation passed (14 chapters, 18 inherited candidates, zero new); registry passed; 156972 addition numerical assertions passed. Browser tests extended to verify matching dimensions, alignment and enlarged labels; attempted execution blocked by missing Chromium executable. No hosted acceptance, deployment or public VERSION change.
+
+
+## v1.1.12.07.02.05 — Borderless numeric controls and resultant grouping
+
+Author requested removal of visible value-box white space and borders, Reset beside Components, a matching two-column stacked Resultant group, and lower desktop control-column placement. Use transparent zero-border, zero-padding right-aligned editable values with dotted text underline and retained keyboard focus outlines. Keep the A/B group and 44 px input targets. Put Reset in the second cell of the Components row. Display signed R_x and R_y as two separate rows in the left half of a Resultant fieldset and resultant magnitude and direction in the right half. Only the display bindings change in JavaScript; solve, geometry, dragging and numerical precision unchanged. Vertically center the desktop panel against the SVG height using its unchanged grid track width; no vertical offset on mobile. Preserve all other content, exact SVG, and strict gates. Source validator passed (14 chapters, 18 inherited candidates, zero new); registry passed; 156972 addition numerical assertions passed. Browser test extended for borderlessness, reset alignment, resultant values and vertical placement; attempted execution blocked by missing Chromium binary. Hosted/physical mobile confirmation remains pending. No public VERSION change, deployment or consolidation.
+
+
+## v1.1.12.07.02.06 — Correct resultant layout regression
+
+Author screenshot showed overlapping labels, exposed accessibility-only text and vertically broken numeric values in the Resultant fieldset. Replace inherited description-list/result-row layout with an isolated two-column grid of four flex label/value pairs: R_x and R_y on the left, magnitude and direction on the right. Use programmatic accessible names directly on output elements, without visually hidden label text; keep numeric strings unbroken and wrap each whole value below its label only when necessary. Retain borderless editable inputs, reset placement, desktop vertical alignment, mobile stacking, exact SVG and all scientific JavaScript. Source validator passed (14 chapters, 18 inherited candidates, zero new); registry passed; 156972 addition numerical assertions passed. Extended browser fixture to check two-column placement and label/value bounds; attempted execution blocked by missing Chromium executable. Actual visual acceptance remains pending. No deployment, consolidation or public VERSION change.
+
+
+## v1.1.12.07.02.07 — Fine alignment and bold vector notation
+
+Author screenshot showed corrected two-column Resultant presentation. Move the desktop control panel 6 CSS px right and up to 12 CSS px up from its prior vertically centered placement, clamping upward shift at the top of the SVG. Bold only dynamically generated vector labels A, B (including −B), R; retain italic mathematical type, unchanged axes, exact SVG, mobile stacking, scientific JS and all other accepted content. Source validator passed (14 chapters, 18 inherited candidates, zero new); registry passed; 156972 addition numerical assertions passed. Browser fixture updated for new offsets and font weights; attempted execution blocked by missing Chromium executable. New visual layout confirmation remains pending. No deployment, consolidation or public VERSION change.
