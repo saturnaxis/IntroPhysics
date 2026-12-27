@@ -1,5 +1,10 @@
 # IntroPhysics | Revision protocol
 
+## v1.2.00 — Chapter 2: Vectors milestone consolidation
+
+Author explicitly accepted all five hosted corrective criteria for v1.1.12.07.02.08 on December 27, 2026, including reported Actions success, both restored figures, vector addition desktop/mobile and overall content continuity. All prior author acceptance records retained. Prepare milestone source, preserve all accepted content and strict deployment gates. Registry retains both original and restored hashes, now records explicit acceptance and protects all 73 Chapter 2 cells. Fresh regression: 60 Python tests passed, 6 skipped; seven scientific JS suites passed; 14 chapters, 18 inherited candidates, zero new. All fourteen source reading inventories reconcile (only four authorized font-isolation code lines differ). Exact hosted workflow logs, pinned parsed build and native embedded/security fixture evidence not independently available; see [milestone review](CHAPTER02_MILESTONE_v1.2.00.md). No deployment, tag or official release initiated. Next: read-only Chapter 3 inventory following FigurePlans/03-motion-along-1d.md.
+
+
 ## v1.1.11.01 — Interactive inventory (planning only)
 
 Source inventory completed against consolidated v1.1.10. See [activity-specific contracts](FigurePlans/02-interactives.md) for exact targets, controls, science fixtures, donor assessment, accessibility and publication gates. Four local standalone activities in .02–.05; .06 local candidate, .12 notebook integration. Preserve all accepted assets and runtime infrastructure. Public VERSION remains 1.1.10. No deployment or handoff. Direct oPhysics runtime/license and browser integration remain unverified.

@@ -1,5 +1,9 @@
 # Chapter 2 interactive development — v1.1.11
 
+## Milestone status v1.2.00
+
+Author confirmed all five final corrective hosted criteria. Source consolidation complete; historic acceptance evidence retained. See ../CHAPTER02_MILESTONE_v1.2.00.md for technical evidence limits and publication boundary. Do not reopen accepted figures or activities without specific authorization.
+
 Baseline: accepted consolidated v1.1.10. Four core activities approved in CHAPTER02_DEVELOPMENT_MAP.md. The following serial implementation sequence is proposed; confirm inventory before modifying instruction. No PhET. Prefer local JS and existing bridge/layout infrastructure; evaluate oPhysics or CollegePhysics donors only if they satisfy the exact learning objective and accessibility/provenance requirements.
 
 | Subrelease | Scope | Acceptance contract |

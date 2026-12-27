@@ -1,5 +1,7 @@
 # Corrective hosted acceptance and Chapter 2 milestone readiness
 
+**Resolution:** Author explicitly confirmed all five user-facing corrective criteria on December 27, 2026. See [v1.2.00 milestone review](CHAPTER02_MILESTONE_v1.2.00.md) for the exact five confirmations and unresolved independent technical evidence. Checklist below retained as historical detailed gate list.
+
 Upload root-relative changed files over deployed v1.1.12.07; no deletions in this corrective ZIP. Do not change public VERSION (1.1.10) or create a milestone release yet. The earlier isolated validation workflow remains omitted.
 Record exact commit and standard Actions run; hard-refresh the hosted site.
 

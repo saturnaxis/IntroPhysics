@@ -1,5 +1,9 @@
 # Chapter 2 interactive standardization inventory — v1.1.11.06.01
 
+## Milestone status v1.2.00
+
+Author confirmed all five final corrective hosted criteria. Source consolidation complete; historic acceptance evidence retained. See ../CHAPTER02_MILESTONE_v1.2.00.md for technical evidence limits and publication boundary. Do not reopen accepted figures or activities without specific authorization.
+
 Baseline: consolidated 1.1.10 plus incremental 1.1.11.01–05.08 archives in order. Source-only inspection; no new browser or physical-device tests. Public VERSION stays 1.1.10.
 
 ## Author acceptance of 1.1.11.05.08

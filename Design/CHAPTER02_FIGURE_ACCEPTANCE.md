@@ -1,5 +1,10 @@
 # Chapter 2 figures — v1.1.07.06.03 hosted acceptance
 
+## v1.2.00 — Chapter 2: Vectors milestone consolidation
+
+Author explicitly accepted all five hosted corrective criteria for v1.1.12.07.02.08 on December 27, 2026, including reported Actions success, both restored figures, vector addition desktop/mobile and overall content continuity. All prior author acceptance records retained. Prepare milestone source, preserve all accepted content and strict deployment gates. Registry retains both original and restored hashes, now records explicit acceptance and protects all 73 Chapter 2 cells. Fresh regression: 60 Python tests passed, 6 skipped; seven scientific JS suites passed; 14 chapters, 18 inherited candidates, zero new. All fourteen source reading inventories reconcile (only four authorized font-isolation code lines differ). Exact hosted workflow logs, pinned parsed build and native embedded/security fixture evidence not independently available; see [milestone review](CHAPTER02_MILESTONE_v1.2.00.md). No deployment, tag or official release initiated. Next: read-only Chapter 3 inventory following FigurePlans/03-motion-along-1d.md.
+
+
 ## v1.1.10 — Accepted figure cycle consolidation
 
 Accepted v1.1.10.07.03 following v1.1.10.08 read-only review. All 19 hosted criteria author-confirmed; Actions #75 (4e85a0d, main, 4m 7s) successful per supplied screenshot. See [final acceptance](CHAPTER02_HOSTED_ACCEPTANCE_v1.1.10.md) for exact criteria and evidence limits. All seven remaining figures and Example 2.8 accepted; no corrective releases required. Historical pending statements are superseded. Preserve all notebook bytes, media, reproducible sources, provenance, README and strict gates. Fresh local checks: 55 Python pass/5 skip, three JS suites/6653 science assertions, 14 chapters/18 inherited candidates/0 new. No fresh full build. Inherited warnings, rendered-link candidate and alias fixture remain backlog. Next: v1.1.11.01 read-only interactive inventory, followed by four bounded activities per Design/FigurePlans/02-interactives.md. No deployment or official release.

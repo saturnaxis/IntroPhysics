@@ -1,5 +1,9 @@
 # Chapter 2 notebook integration contract — v1.1.12.01
 
+## Milestone status v1.2.00
+
+Author confirmed all five final corrective hosted criteria. Source consolidation complete; historic acceptance evidence retained. See ../CHAPTER02_MILESTONE_v1.2.00.md for technical evidence limits and publication boundary. Do not reopen accepted figures or activities without specific authorization.
+
 Planning only. Baseline: reconstructed consolidated 1.1.10 plus accepted 1.1.11.06.06 and CSS hotfix .06.06.01. Public VERSION remains 1.1.10. No deployment, consolidation or notebook edits. Existing standalone acceptance and limitations are retained; see CHAPTER02_STANDALONE_ACCEPTANCE_v1.1.11.06.06.md.
 
 ## Source inventory and exact placement
