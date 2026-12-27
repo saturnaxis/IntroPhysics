@@ -7,6 +7,10 @@ OUT = Path('Chapter03/figures')
 OUT.mkdir(exist_ok=True)
 plt.rcParams.update({'font.size':20,'svg.fonttype':'path','figure.facecolor':'white','axes.facecolor':'white'})
 blue='#2166a5'; orange='#b34d12'
+fs = 'x-large'
+ms = 8
+lw = 2
+s = 50
 from check_graph_layout import check_graph_layout
 def save(fig,name):
     check_graph_layout(fig)
@@ -14,8 +18,8 @@ def save(fig,name):
     fig.savefig('/mnt/data/'+name+'.png',dpi=140,bbox_inches='tight',pad_inches=.15) if Path('/mnt/data').exists() else None
     plt.close(fig)
 def graph(ax,t,y,ts,ys,label):
-    ax.plot(t,y,color=blue,alpha=.42,lw=1.5)
-    ax.scatter(ts,ys,color=blue,s=28,zorder=4,label='Illustrative samples')
+    ax.plot(t,y,color=blue,alpha=.42,lw=lw)
+    ax.scatter(ts,ys,color=blue,s=s,zorder=4,label='Illustrative samples')
     ax.set_xlabel(r'Time, $t$ (s)', fontsize='x-large'); ax.set_ylabel(label, fontsize='x-large'); ax.grid(alpha=.18)
     ax.tick_params(axis='both', which='major', labelsize='large', length=6, width=3, direction='out')
     ax.tick_params(axis='both', which='minor', length=3, width=2, direction='out')

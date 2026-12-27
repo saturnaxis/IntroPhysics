@@ -572,3 +572,6 @@ Revised five SVG figures and executed three computational plots (cells 5, 9, 19)
 ### v1.2.05.02 — corrective artwork and typography
 
 Removed the answer-revealing strip and caption from Figure 3.2; Figure 3.3 uses two aligned tracks with a repeated turning point and progressive opacity. Applied 20-point base font and existing outward tick requirements to all eight outputs. All eight passed rendered text bounding-box checks; numerical stream outputs unchanged for cells 5, 9, 19. Five notebook cells changed, 49 unchanged. Source check: 14 chapters, zero new candidates; Python 68 passed, 6 skipped; seven JS suites passed; accepted registry check passed. Local PNG inspection only; hosted and mobile rendering pending. Shared tangent interactive development deferred to v1.2.05.03, integration to v1.2.05.04; no new artwork locked. Public VERSION remains 1.2.00.
+
+### v1.2.11 — Chapter 1 and 2 typography harmonization (scheduled before v1.3.00)
+Typography-only migration: preserve exact axis limits, scales, aspect ratios, dimensions, tick locations, data, geometry, captions and behavior. Record before/after properties, check collisions and clipping, require figure-specific author reacceptance before updating registry. Flag conflicts rather than silently changing geometry.
