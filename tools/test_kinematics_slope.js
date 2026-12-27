@@ -19,14 +19,20 @@ const vm=require('node:vm'),fs=require('node:fs');
 const script=fs.readFileSync(require('node:path').join(__dirname,'../_static/interactives/kinematics-slope.js'),'utf8');
 for(const mode of ['position','acceleration']){
  const els=Object.fromEntries(['graph','heading','q','h','qv','hv','end','average','instant','reset'].map(id=>[id,{value:'',textContent:'',events:{},attrs:{},addEventListener(k,v){this.events[k]=v;},setAttribute(k,v){this.attrs[k]=v;}}]));
- els.q.value=2;els.h.value=1;
+ els.q.value=1;els.h.value=1;
  vm.runInNewContext(script,{document:{getElementById:id=>els[id]},location:{search:'?mode='+mode},URLSearchParams});
- assert.match(els.average.textContent,/-1.00/);assert.match(els.instant.textContent,/0.00/);
+ assert.match(els.average.textContent,/1.00/);assert.match(els.instant.textContent,/2.00/);
+ assert.match(els.graph.innerHTML,/x1="160.25"[^>]*x2="251.75"[^>]*stroke="#d97706" stroke-width="5"/);
+ assert.equal(els.graph.innerHTML.split('stroke-width="2"/>').length-1,12);
+ els.q.value=1.1;els.q.events.input();
+ assert.match(els.graph.innerHTML,/x1="190.75"[^>]*x2="251.75"[^>]*stroke="#d97706" stroke-width="5"/);
  els.q.value=1;els.q.events.input();els.h.value=-.5;els.h.events.input();
  assert.match(els.average.textContent,/2.50/);
  els.h.value=0;els.h.events.input();assert.match(els.average.textContent,/undefined/);assert.doesNotMatch(els.graph.innerHTML,/data-handle="end"/);
  els.q.value=0;els.h.value=-1;els.q.events.input();assert.equal(els.h.value,0);
- els.reset.events.click();assert.equal(els.q.value,2);assert.equal(els.h.value,1);
+ assert.match(els.graph.innerHTML,/x1="84"[^>]*x2="129.75"[^>]*stroke="#d97706" stroke-width="5"/);
+ els.q.value=4;els.q.events.input();assert.match(els.graph.innerHTML,/x1="526.25"[^>]*x2="572"[^>]*stroke="#d97706" stroke-width="5"/);
+ els.reset.events.click();assert.equal(els.q.value,1);assert.equal(els.h.value,1);
  assert.match(els.graph.attrs['aria-label'],/Secant slope/);
 }
 console.log('Both activity DOM control fixtures passed');

@@ -32,7 +32,7 @@ def main():
                     assert '1.95' in page.locator('#average').inner_text()
                     set_range(q,4);assert float(h.input_value())<=0
                     page.locator('#reset').click()
-                    assert q.input_value()=='2' and h.input_value()=='1'
+                    assert q.input_value()=='1' and h.input_value()=='1'
                     # Drag second point left, within plot.
                     handle=page.locator('[data-handle="end"]'); box=handle.bounding_box()
                     graph=page.locator('#graph').bounding_box()

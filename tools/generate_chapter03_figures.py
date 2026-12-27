@@ -2,6 +2,7 @@
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MultipleLocator
 from matplotlib.patches import Rectangle, Circle, FancyBboxPatch, Ellipse, Polygon
 OUT = Path('Chapter03/figures')
 OUT.mkdir(exist_ok=True)
@@ -35,28 +36,37 @@ def arrow(ax,x,y,dx,label,color=orange):
 def slope(name,velocity=False):
     fig, ax = plt.subplots(figsize=(12,7),layout='constrained')
     t = np.linspace(0,4,401)
-    t_sample = np.arange(0,4.01,.25)
+    sample_step = .25
+    t_sample = np.arange(0,4.01,sample_step)
     offset = 0 if velocity else 1
     f = lambda t: 4*t-t*t+offset
     graph(ax,t,f(t),t_sample,f(t_sample),r'Velocity, $v$ (m/s)' if velocity else r'Position, $x$ (m)')
-    q, h = 2., 1.
+    q, h = 1., 1.
     b = q+h
-    u = np.array([q-.75,q+.75])
-    ax.plot(u,f(q)+(4-2*q)*(u-q),color=orange,lw=lw,label='Tangent')
+    u = np.array([q-1.5*sample_step,q+1.5*sample_step])
+    ax.plot(u,f(q)+(4-2*q)*(u-q),color=orange,lw=2*lw,label='Tangent')
     ax.plot([q,b],[f(q),f(b)],'--',color='#444444',lw=lw,label='Secant')
     ax.plot([q,b,b],[f(q),f(q),f(b)],color='#777777',lw=1,ls=':')
     ax.scatter([q,b],[f(q),f(b)],s=70,facecolors='white',edgecolors=[orange,'#444444'],linewidths=2,zorder=5)
-    ax.text(q+.5,f(q)+.23,r'$\Delta t$',ha='center',fontsize='large')
+    ax.text(q+.5,f(q)-.30,r'$\Delta t$',ha='center',fontsize='large')
     ax.text(b+.12,(f(q)+f(b))/2,r'$\Delta v$' if velocity else r'$\Delta x$',va='center',fontsize='large')
-    ax.set_xlim(-.1,4.5)
-    ax.set_ylim(f(0)-.4,f(2)+1.1)
+    ax.set_xlim(-.035,4.035)
+    ax.set_ylim(f(0)-.08,f(2)+.09)
+    ax.xaxis.set_major_locator(MultipleLocator(1))
+    ax.xaxis.set_minor_locator(MultipleLocator(0.25))
+    ax.yaxis.set_major_locator(MultipleLocator(1))
+    ax.yaxis.set_minor_locator(MultipleLocator(0.25))
     ax.legend(loc='upper center',bbox_to_anchor=(.5,1.18),ncol=3,fontsize='large')
     save(fig,name)
 
 slope('velocity-slope')
 fig,ax=plt.subplots(figsize=(11,6),layout='constrained')
 t=np.array([0,.5,1,2]); x=np.array([0,.5,.5,0]); samples=np.arange(0,2.01,.125)
-graph(ax,t,x,samples,np.interp(samples,t,x),r'Position, $x$ (m)'); ax.set_xticks(np.arange(0,2.01,.5)); ax.set_ylim(-.06,.62)
+graph(ax,t,x,samples,np.interp(samples,t,x),r'Position, $x$ (m)'); ax.set_xlim(-.02,2.02); ax.set_ylim(-.015,.515)
+ax.xaxis.set_major_locator(MultipleLocator(0.5))
+ax.xaxis.set_minor_locator(MultipleLocator(0.125))
+ax.yaxis.set_major_locator(MultipleLocator(0.1))
+ax.yaxis.set_minor_locator(MultipleLocator(0.05))
 save(fig,'position-graph')
 fig,ax=plt.subplots(figsize=(14,6.8),layout='constrained')
 for times,y,title in [(range(3),3,'Forward trip'),(range(2,5),0,'Return trip')]:

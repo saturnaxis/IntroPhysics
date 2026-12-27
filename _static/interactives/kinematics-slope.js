@@ -23,14 +23,19 @@
    markup+=line(i,offset,i,offset+4,'#999','2 4',1)+line(0,offset+i,4,offset+i,'#999','2 4',1);
    markup+=`<path d="M${X(i)},293 v7 M84,${Y(offset+i)} h-7" stroke="currentColor" stroke-width="3"/><text x="${X(i)}" y="325" text-anchor="middle">${i}</text><text x="70" y="${Y(offset+i)+6}" text-anchor="end">${offset+i}</text>`;
   }
+  for(let i=1;i<16;i++){
+   if(i%4===0)continue;
+   const t=i/4;
+   markup+=`<path d="M${X(t)},293 v4 M84,${Y(offset+t)} h-4" stroke="currentColor" stroke-width="2"/>`;
+  }
   markup+=line(0,offset,4,offset,'currentColor')+line(0,offset,0,offset+4.5,'currentColor');
   let points=[];for(let i=0;i<=160;i++){let t=i/40;points.push(`${X(t)},${Y(f(t,offset))}`);}
   markup+=`<polyline points="${points.join(' ')}" fill="none" stroke="#2678b8" opacity=".5" stroke-width="2.5"/>`;
   for(let i=0;i<=16;i++)markup+=dot(i/4,f(i/4,offset));
   if(h!==0)markup+=line(q,yq,b,yb,'#777','7 4',3)+line(q,yq,b,yq,'#777','2 4',1.5)+line(b,yq,b,yb,'#777','2 4',1.5);
   // Clip the tangent to the plot, so steep endpoint tangents cannot obscure labels.
-  const l=Math.max(0,q-.75),r=Math.min(4,q+.75);
-  markup+=`<g clip-path="url(#plot-clip)">${line(l,yq+tangent(q)*(l-q),r,yq+tangent(q)*(r-q),'#d97706','',3)}</g>`;
+  const l=Math.max(0,(Math.ceil(q*4)-1)/4-.125),r=Math.min(4,(Math.floor(q*4)+1)/4+.125);
+  markup+=`<g clip-path="url(#plot-clip)">${line(l,yq+tangent(q)*(l-q),r,yq+tangent(q)*(r-q),'#d97706','',5)}</g>`;
   if(h!==0)markup+=`<circle cx="${X(b)}" cy="${Y(yb)}" r="8" fill="none" stroke="#777" stroke-width="3"/>`;
   markup+=`<circle cx="${X(q)}" cy="${Y(yq)}" r="7" fill="#d97706"/><circle class="handle" data-handle="base" cx="${X(q)}" cy="${Y(yq)}" r="15" fill="transparent"/>`;
   if(h!==0)markup+=`<circle class="handle" data-handle="end" cx="${X(b)}" cy="${Y(yb)}" r="15" fill="transparent"/>`;
@@ -43,7 +48,7 @@
   svg.setAttribute('aria-label',quantity+' model. '+$('average').textContent+'; '+$('instant').textContent+'. Adjust the points with the time sliders.');
  }
  qInput.addEventListener('input',draw);hInput.addEventListener('input',draw);
- $('reset').addEventListener('click',()=>{qInput.value=2;hInput.min=-2;hInput.max=2;hInput.value=1;draw();});
+ $('reset').addEventListener('click',()=>{qInput.value=1;hInput.min=-1;hInput.max=3;hInput.value=1;draw();});
  let drag=null;
  svg.addEventListener('pointerdown',e=>{const handle=e.target.dataset.handle;if(!handle)return;drag=handle;svg.setPointerCapture(e.pointerId);e.preventDefault();});
  svg.addEventListener('pointermove',e=>{if(!drag)return;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const local=p.matrixTransform(svg.getScreenCTM().inverse());const t=clamp(Math.round((local.x-84)/122*20)/20,0,4);if(drag==='base')qInput.value=t;else hInput.value=interval(+qInput.value,t-+qInput.value);draw();});
