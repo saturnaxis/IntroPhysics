@@ -37,7 +37,8 @@ def classify(notebook):
         stack = []
         math = None
         html_media = None
-        for line in source.splitlines():
+        lines = source.splitlines()
+        for line_index, line in enumerate(lines):
             stripped = line.strip()
             category = stack[-1][1] if stack else section
             if html_media:
@@ -63,7 +64,18 @@ def classify(notebook):
                         del stack[matches[-1]:]; continue
                 if not directive and not title and fence.startswith(':'):
                     diagnostics.append(f'cell {index}: unmatched colon fence'); continue
-                if directive == 'exercise':
+                # Inspect only the directive's leading option block, not nested content.
+                options = {}
+                for option_line in lines[line_index + 1:]:
+                    option = re.match(r'^\s*:([\w-]+):\s*(.*)$', option_line)
+                    if not option: break
+                    options[option[1]] = option[2]
+                if directive == 'etamu-tab-figure' and category not in ('math', 'code'):
+                    counts[category] += words(options.get('caption', ''))
+                if directive == 'admonition' and 'etamu-explore' in options.get('class', '').split() and category in ('conceptual', 'examples', 'multimedia'):
+                    if category != 'multimedia': counts['media_blocks'] += 1
+                    category = 'multimedia'
+                elif directive == 'exercise':
                     category = 'examples' if category == 'conceptual' else category
                     if category == 'examples': counts['example_count'] += 1
                 elif directive in MEDIA or (directive == 'admonition' and MEDIA_TITLE.search(title)) or (directive == 'tab-item' and re.search('interactive|simulation', title, re.I)):
@@ -253,6 +265,8 @@ def parsed_inventory(tree, evidence=None):
             elif tag in ('exercise', 'exercise_enumerable_node') or 'exercise' in classes:
                 if category == 'conceptual': counts['example_count'] += 1
                 category, reason = 'examples', 'exercise wrapper'
+            elif 'etamu-explore' in classes:
+                category, reason = 'multimedia', 'explicit Explore wrapper'
             elif (isinstance(node, nodes.Admonition) or tag == 'admonition' or 'admonition' in classes or tag in ('tab_item', 'tab-item')) and (MEDIA_TITLE.search(title) or MEDIA_PROVIDER.fullmatch(title) or (contains_media(node) and not any(isinstance(c, (nodes.paragraph, nodes.caption, nodes.math_block, nodes.figure, nodes.section)) for c in node.children))):
                 category, reason = 'multimedia', 'dedicated media wrapper'
         if reason != 'inherited' or isinstance(node, nodes.section): record(node, category, reason, trail)

@@ -216,4 +216,53 @@ class PublicationTests(unittest.TestCase):
         self.assertEqual(tree[1].astext(), 'Instructional prose')
         with self.assertRaises(ValueError): replace_native_metadata(tree, entry)
 
+
+class InteractiveClassificationTests(unittest.TestCase):
+    def test_caption_and_explicit_explore(self):
+        source = '''``````{etamu-tab-figure}
+:label: sample
+:caption: Instructional caption
+
+`````{tab-set}
+````{tab-item} Interactive
+```{admonition} Explore
+:class: tip etamu-explore
+
+Optional prompt
+```
+````
+`````
+``````
+```{admonition} Explore
+:class: etamu-explore
+
+Standalone prompt
+[Open activity](activity.html)
+```
+Required prose'''
+        result = classify({'cells':[{'cell_type':'markdown','source':source}]})
+        self.assertEqual(result['counts']['conceptual'],4)
+        self.assertEqual(result['counts']['multimedia'],6)
+        self.assertEqual(result['counts']['media_blocks'],2)
+        self.assertFalse(result['diagnostics'])
+
+    def test_caption_inherits_example(self):
+        source = '````{exercise}\n```{etamu-tab-figure}\n:label: example\n:caption: Example caption\n```\n````'
+        result = classify({'cells':[{'cell_type':'markdown','source':source}]})
+        self.assertEqual(result['counts']['examples'],2)
+        self.assertEqual(result['counts']['example_count'],1)
+
+    def test_parsed_explore_and_caption(self):
+        try:
+            from docutils import nodes
+        except ImportError:
+            self.skipTest('approved build dependencies unavailable')
+        from etamu_reading_metadata import parsed_inventory
+        tree = nodes.container()
+        figure = nodes.figure(); figure += nodes.caption('', 'Instructional caption')
+        explore = nodes.admonition(classes=['etamu-explore']); explore += nodes.title('', 'Explore')
+        explore += nodes.paragraph('', 'Optional prompt'); figure += explore; tree += figure
+        result = parsed_inventory(tree)
+        self.assertEqual((result['conceptual'],result['multimedia']), (2,2))
+
 if __name__ == '__main__': unittest.main()

@@ -89,3 +89,35 @@ Nonblocking limitations proposed for author disposition: exhaustive arbitrary ed
 - [ ] All four: keyboard alternatives, reset, outside-graph scrolling and stable drag behavior.
 - [ ] Accept documented standalone limitations or request targeted corrections.
 - [ ] Explicitly authorize subsequent notebook integration; same-origin bridge and full build remain mandatory.
+
+
+### Final author acceptance — 15/15 confirmed
+
+Distance versus displacement:
+- [x] Fixed 6 km northeast displacement remains correct.
+- [x] Waypoint dragging, slider synchronization and reset remain acceptable.
+
+Vector addition and subtraction:
+- [x] All three construction methods and both operations remain clear.
+- [x] Both vectors reach magnitude 6 and the resultant reaches 12.
+- [x] Overlapping and zero-vector dragging remain acceptable.
+
+Components and direction angles:
+- [x] Cartesian–polar switching preserves the vector.
+- [x] Two-decimal numerical feedback remains appropriate.
+- [x] Continuous dragging and rotation remain acceptable.
+
+Dot and cross products:
+- [x] Re-entering unchanged displayed values preserves the vector.
+- [x] The corrected y-axis label is fully visible.
+- [x] Projection, cross-product geometry and operand reversal remain acceptable.
+- [x] Desktop and physical mobile dragging remain acceptable.
+
+Overall standalone acceptance:
+- [x] Controls, mathematical labels and contrast are acceptable in both themes.
+- [x] Keyboard alternatives, reset and normal page scrolling remain acceptable.
+- [x] The documented standalone verification limitations are acceptable.
+
+Historical criteria retained: .02 5; .03 6; .04.03 7; .05.08 7; .06.02.03 6; .06.03 7; .06.04 8; .06.05.03 6. Total 52 + 15 = 67 confirmations (not independent test cases). Author acceptance does not certify iframe integration. CSS isolation hotfix .06.06.01 included; hosted rerun evidence not supplied.
+
+This supersedes the earlier unchecked draft and conditional author status; historical evidence remains unchanged.

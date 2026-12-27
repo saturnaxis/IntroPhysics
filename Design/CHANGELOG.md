@@ -1,5 +1,16 @@
 # IntroPhysics revision history
 
+## v1.1.12.07 — Chapter 2 interactive deployment candidate
+
+# v1.1.12.07 — Cumulative deployment candidate
+
+Apply the root-relative ZIP over the last uploaded v1.1.10.07.03 candidate. Public VERSION remains 1.1.10. No official release or consolidation. The author skipped isolated validation; do not upload its workflow. If already present, manually delete `.github/workflows/chapter02-integration-validation.yml` only. Retain pages.yml, reading-validation.yml, rendered audit and embedded regression scripts.
+
+Fresh tests: 14 chapters, 18 inherited source candidates, zero new; four scientific suites (207556 assertions plus distance cases); Python 35 passed, 5 skipped; four-cell integration audit passed, conceptual 4893 and examples 5188 unchanged under corrected classifier. All 67 historical standalone confirmations retained. Pinned build, parsed metadata and actual embedded browser checks remain pending; previous 32 embedded attempts blocked. No accepted baseline replacement. See CHAPTER02_HOSTED_ACCEPTANCE_v1.1.12.07.01.md. Review standard Actions run and exact commit; run retained audits against matching rendered build separately. No deployment initiated.
+
+Archive comparison uses reconstructed consolidated tree overlaid with exact last-upload candidate archive, not a live Git checkout. Deletion manifests from earlier releases are not replayed; inspect actual Git diff before committing.
+
+
 ## v1.1.10 — Accepted figure cycle consolidation
 
 Accepted v1.1.10.07.03 following v1.1.10.08 read-only review. All 19 hosted criteria author-confirmed; Actions #75 (4e85a0d, main, 4m 7s) successful per supplied screenshot. See [final acceptance](CHAPTER02_HOSTED_ACCEPTANCE_v1.1.10.md) for exact criteria and evidence limits. All seven remaining figures and Example 2.8 accepted; no corrective releases required. Historical pending statements are superseded. Preserve all notebook bytes, media, reproducible sources, provenance, README and strict gates. Fresh local checks: 55 Python pass/5 skip, three JS suites/6653 science assertions, 14 chapters/18 inherited candidates/0 new. No fresh full build. Inherited warnings, rendered-link candidate and alias fixture remain backlog. Next: v1.1.11.01 read-only interactive inventory, followed by four bounded activities per Design/FigurePlans/02-interactives.md. No deployment or official release.

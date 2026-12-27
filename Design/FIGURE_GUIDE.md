@@ -243,3 +243,12 @@ Evaluate essential translucent graphical marks using their composited foreground
 
 ### Numerical synchronization and outer label clearance
 Re-entering an unchanged rounded display value must preserve the authoritative full-precision state. Verify text bounding boxes against the SVG viewport at representative sizes, in addition to visually inspecting collisions and composited contrast.
+
+
+## Integration verification and packaging
+
+Static-first native numbered tab-sets retain one figure label and caption, existing media, and matching accessible standalone links. Combined activities whose scope exceeds a figure caption use one standalone Explore. Verify actual same-origin iframe sizing, theme synchronization and tab activation in rendered book, not only inline previews. Run existing full source-validation command before packaging each interactive subrelease; retain strict gates and report unavailable checks. See Chapter 2 integration contract for release-specific details.
+
+### Reading classification for interactive figures
+
+Instructional captions retain their inherited reading category when moved into numbered tab figures. Explicit `etamu-explore` wrappers classify optional prompts and links as multimedia within conceptual or worked-example content. Compare source and parsed inventories separately; never silently revise accepted reading baselines.

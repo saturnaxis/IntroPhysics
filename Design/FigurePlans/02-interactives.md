@@ -195,3 +195,8 @@ Fresh Node suites: distance 25 offsets plus edge cases; addition 156972; compone
 Defects found in products: re-entering rounded values changed geometry; y label exceeded SVG bounds. Corrected only products JS: unchanged formatted inputs preserve state, y label baseline 12→18. All 16 targeted fixtures passed after correction. Projection .70 unchanged; positive/negative/zero regression passed, background contrast 3.429 light and 3.691 dark. Pixel-level intersection contrast remains unverified. Targeted author acceptance of products correction required before final sign-off.
 
 Nonblocking limitations proposed for author disposition: exhaustive arbitrary editing, all possible annotation intersections, screen-reader audit, physical-device frame timing. Earlier performance, responsive and gesture evidence retained. Mandatory integration gates: actual same-origin iframe messaging, height/theme synchronization, static-first tabs and native numbering, pinned build and hosted regression, complete source-tree continuity including deletion manifests. No deployment or integration.
+
+
+## v1.1.12.01 — Integration planning
+
+Standalone author acceptance 67/67 (52 historical + 15 final). See `Design/CHAPTER02_STANDALONE_ACCEPTANCE_v1.1.11.06.06.md` for exact final criteria. Authoritative integration placement and .02–07 contracts: `Design/FigurePlans/02-interactive-integration.md`. Earlier pending standalone author status superseded. CSS hotfix .06.06.01 included; hosted rerun pending. Chapter 1 audit deferred; public VERSION 1.1.10. Planning only.
