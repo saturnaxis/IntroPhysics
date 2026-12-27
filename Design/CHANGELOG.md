@@ -742,3 +742,6 @@ Removed the answer-revealing strip and caption from Figure 3.2; Figure 3.3 uses 
 
 ### v1.2.05.03 — plotting corrections and standalone slope prototype
 Cells 5, 9, 19 regenerated with explicit plotting parameters; stdout unchanged. Five static figures regenerated; eight figures pass text bounding-box checks. Shared standalone slope activity supports both position and velocity models, endpoint and tangent sliders, reset and numerical slopes. Native integration deferred. Remaining computational-cell style corrections, donor interactive comparison, visual/browser acceptance and direct manipulation remain outstanding; candidate is not fully accepted. Public VERSION unchanged.
+
+### v1.2.05.03 corrective review
+CSS isolation fixed; source and local regressions pass. See VERIFICATION.md for remaining coding-style and browser acceptance gates. Do not advance until accepted.

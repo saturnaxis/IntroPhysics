@@ -575,3 +575,6 @@ Removed the answer-revealing strip and caption from Figure 3.2; Figure 3.3 uses 
 
 ### v1.2.11 — Chapter 1 and 2 typography harmonization (scheduled before v1.3.00)
 Typography-only migration: preserve exact axis limits, scales, aspect ratios, dimensions, tick locations, data, geometry, captions and behavior. Record before/after properties, check collisions and clipping, require figure-specific author reacceptance before updating registry. Flag conflicts rather than silently changing geometry.
+
+### v1.2.05.03 corrective review
+CSS isolation fixed; source and local regressions pass. See VERIFICATION.md for remaining coding-style and browser acceptance gates. Do not advance until accepted.
