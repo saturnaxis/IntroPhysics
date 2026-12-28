@@ -234,3 +234,6 @@ Author explicitly authorized hosted deployment testing, not final visual accepta
 Python inputs wrap to the cell width by default. Wrap toggles the preference across pages when local storage is available. Both slope tabs place the legend above the graph and separate labels from measurements. Closed notes suppress residual display math padding. The shared slope HTML candidate alone changed among the four exceptions. Accepted hashes and public VERSION remain unchanged.
 
 Hosted review remains open. Check Wrap beside Copy, copied indentation, both notes closed and expanded, both slope tabs with both sidebars visible, iframe resizing, dark mode and mobile. Require author approval before promoting hashes or consolidating.
+
+## v1.2.10.06.03 — Word wrap icon
+An inline SVG beside Copy replaces the Wrap label. Blue indicates wrapping and gray indicates horizontal scrolling. The tooltip reads “Toggle word wrap”. Keyboard activation, accessible name, pressed state and stored preference remain available. Check both controls on the hosted book before approval.

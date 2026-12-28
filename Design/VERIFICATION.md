@@ -1477,3 +1477,8 @@ Hosted review remains open. Check Wrap beside Copy, copied indentation, both not
 Source validation found 18 inherited findings across 14 chapters and zero new ones. The unittest modules passed 76 tests with six skips. Run browser scripts separately because several consume command-line arguments on import. All 12 Node suites passed. Candidate validation passed and final-only validation rejected pending status as intended.
 
 Chromium passed 28 slope cases across seven widths, both themes and both modes. Inspected mobile light and desktop dark outputs. A same-origin fixture resized the acceleration iframe through five width changes without overflow. A separate DOM fixture checked wrapping at three widths, keyboard toggling, cross-page persistence, unchanged innerText and textContent, and collapsed versus expanded equation height. Actual theme Copy behavior and native hosted rendering still need review. No native book build performed.
+
+## v1.2.10.06.03 — Word wrap icon
+An inline SVG beside Copy replaces the Wrap label. Blue indicates wrapping and gray indicates horizontal scrolling. The tooltip reads “Toggle word wrap”. Keyboard activation, accessible name, pressed state and stored preference remain available. Check both controls on the hosted book before approval.
+
+Local Chromium fixture passed with light and dark colors, keyboard and pointer activation, persistence, and simulated Copy clearance at 320, 665 and 1050 px. Source validation recorded zero new findings. Candidate registry passed. Python passed 76 with six skips and all 12 Node suites passed. Hosted acceptance remains pending.
