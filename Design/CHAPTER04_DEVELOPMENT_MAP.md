@@ -226,3 +226,8 @@ Author explicitly reopened cells 18 and 22 only. Responsive Plotly candidate (50
 ## v1.3.06.01.02 — Figure 4.4 static and animation integration
 
 Figure 4.4 uses a static-first native tab-set with the unchanged original GIF and SVG, one stable label and unchanged shared caption. During v1.3.09 evaluate M02 Manim replacement only if it adds instructional value; during v1.3.10 evaluate an Interactive tab if useful, without duplicating I02. Both corrected computational cells and Figure 4.4 remain pending acceptance.
+
+
+## v1.3.06.01.03 — Figure 4.4 animation sizing correction
+
+Reduce only the Figure 4.4 Animation tab GIF display width to 75%, retaining centered alignment, original aspect ratio, static SVG at 100%, shared caption and stable numbering. Author screenshot prompted correction. Combined author and hosted acceptance remains pending before Figure 4.5.

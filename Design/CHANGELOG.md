@@ -1064,3 +1064,8 @@ Corrected Chapter 4 Plotly container sizing and skier graph proportions; authori
 ## v1.3.06.01.02 — Figure 4.4 static and animation integration
 
 Integrate Figure 4.4 static SVG and original GIF in a native numbered tab-set. No artwork changes; VERSION remains 1.3.00.
+
+
+## v1.3.06.01.03 — Figure 4.4 animation sizing correction
+
+Reduce Figure 4.4 GIF display width from 100% to 75%; retain centered alignment and original assets. Public VERSION remains 1.3.00.

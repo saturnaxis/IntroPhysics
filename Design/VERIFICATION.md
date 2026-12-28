@@ -1665,3 +1665,8 @@ Source validation 14 chapters, 18 inherited findings, zero new; accepted registr
 ## v1.3.06.01.02 — Figure 4.4 integration
 
 Source validation: 14 chapters, 18 inherited findings, zero new. Normal accepted registry validation passed; final-only correctly blocked by pending cell 18. Four accepted-figure tests and eleven milestone tests passed. Only cell 11 changed; all assets and registry unchanged. Pinned build and hosted tab behavior not checked; author acceptance pending.
+
+
+## v1.3.06.01.03 — Figure 4.4 animation sizing correction
+
+Source validation passed: 14 active chapters, 18 inherited findings, zero new. Normal accepted-figure validation passed; final-only correctly blocked by pending cell 18. Four accepted-figure tests and eleven milestone tests passed. Exact single-attribute notebook change verified; other 53 cells and all graphical assets unchanged. Hosted sizing and pinned build not checked. Archive reconstruction verified before packaging completion.
