@@ -1690,3 +1690,7 @@ Restored original circular markers, explanatory text, dashed paths and constant 
 ## v1.3.06.02.01.02 — Animation Annotation Refinement
 
 Color-matched upper-left horizontal and upper-right vertical motion annotations; neutral lower-left equal-time guide note. Motion annotation font reduced from 16 to 14 pt to avoid overlap. All 41 motion frames passed rendered bounding-box checks against annotations, arrows, paths, guides and markers. GIF 840 × 720, 41 frames, 6200 ms loop, 1000/1300 ms holds unchanged. Source validation 14 chapters, 18 inherited findings, zero new; accepted-figure validation passed; final-only gate correctly blocked; 4 accepted-figure and 11 milestone tests passed. Notebook, static assets and original GIF unchanged. Renewed author and hosted acceptance pending; pinned build not run. VERSION 1.3.00. No deployment.
+
+
+### v1.3.06.02.02 — Author-supplied skier artwork
+Author accepted Figure 4.4 animation v1.3.06.02.01.02; generator, GIF, frames and tab-set protected; hosted verification pending. Author supplied Gemini composite for Figure 4.5, used unchanged (lossless PNG conversion), replacing candidate schematic reference only. Embedded annotations are not editable separately; layered workflow deferred for this figure by author direction. Prior candidate assets retained. VERSION remains 1.3.00.
