@@ -420,3 +420,13 @@ Responsive computational outputs: size interactive plots to their content contai
 ## v1.3.06.01.02 — Figure 4.4 static and animation integration
 
 Retain effective existing animations in static-first figure tab-sets. Replace with Manim only when justified by instructional benefit; preserve numbering, attribution and accepted assets.
+
+
+### Reproducible animations (v1.3.06.02.01)
+
+Prefer Matplotlib for straightforward animated graphs and motion diagrams; use Manim when scene composition or mathematical storytelling adds instructional value. Retain editable source, explicit export settings and compact margins. Preserve accepted static assets and synchronize physical parameters.
+
+
+### Preserve instructional elements in regenerated animations
+
+Retain effective original vector semantics, colors, explanatory wording and visual conventions when regenerating an animation. Verify constant vector magnitude and direction across frames where the physical model requires it.

@@ -1670,3 +1670,23 @@ Source validation: 14 chapters, 18 inherited findings, zero new. Normal accepted
 ## v1.3.06.01.03 — Figure 4.4 animation sizing correction
 
 Source validation passed: 14 active chapters, 18 inherited findings, zero new. Normal accepted-figure validation passed; final-only correctly blocked by pending cell 18. Four accepted-figure tests and eleven milestone tests passed. Exact single-attribute notebook change verified; other 53 cells and all graphical assets unchanged. Hosted sizing and pinned build not checked. Archive reconstruction verified before packaging completion.
+
+
+## v1.3.06.02 — Skier physical schematic
+
+Author explicitly confirmed all six hosted visual criteria for v1.3.06.01.03. Protected corrected cells 18 and 22 and Figure 4.4 tab directive, generator, SVG, PNG and original GIF. Independent hosted technical logs and pinned build remain outstanding. Figure 4.5 original qualitative schematic retains lodge origin, 15-degree downhill slope and acceleration projections; course problem and verification unchanged. OpenStax textual image description inspected; original raster retrieval unavailable. Source checks: 14 chapters, 18 inherited findings, zero new; final-only registry passes; 4 accepted-figure and 11 milestone tests pass; tab width tamper and surrounding prose checks pass. Candidate awaits author acceptance. VERSION 1.3.00. No deployment.
+
+
+## v1.3.06.02.01 — Reproducible Figure 4.4 animation
+
+Authorized Figure 4.4 animation-only replacement. Matplotlib FuncAnimation/PillowWriter, static generator literal parameters read without execution or modification; 6.5 × 5 in at 120 dpi (8 × 5 trial narrowed to reduce whitespace), 41 GIF frames, 6.2 s loop, 1.0 s release and 1.3 s landing holds, six equal-time snapshots, regular ticks and compact margins. Original GIF, static assets, caption, numbering and all other cells preserved. Candidate directive and animation source/GIF hash-protected; final-only gate blocks pending renewed author and hosted acceptance. Manim replacement optional. Source check 14 chapters, 18 inherited, zero new; 4 accepted-figure tests and 11 milestone tests pass. Hosted build not checked. VERSION 1.3.00. Next: realistic layered skier artwork.
+
+
+## v1.3.06.02.01.01 — Original animation style restoration
+
+Restored original circular markers, explanatory text, dashed paths and constant green horizontal velocity and purple downward acceleration arrows. Release-relative y coordinate matches original; static physical parameters retained. 7 × 6 in, 120 dpi, 41 frames, 6.2 s loop. All frame vector endpoint assertions passed. Source validation 14 chapters, 18 inherited, zero new; accepted-figure validation passed, final-only blocked pending renewed acceptance; 4 accepted-figure and 11 milestone tests passed. Notebook and static assets unchanged. Hosted build pending. VERSION 1.3.00.
+
+
+## v1.3.06.02.01.02 — Animation Annotation Refinement
+
+Color-matched upper-left horizontal and upper-right vertical motion annotations; neutral lower-left equal-time guide note. Motion annotation font reduced from 16 to 14 pt to avoid overlap. All 41 motion frames passed rendered bounding-box checks against annotations, arrows, paths, guides and markers. GIF 840 × 720, 41 frames, 6200 ms loop, 1000/1300 ms holds unchanged. Source validation 14 chapters, 18 inherited findings, zero new; accepted-figure validation passed; final-only gate correctly blocked; 4 accepted-figure and 11 milestone tests passed. Notebook, static assets and original GIF unchanged. Renewed author and hosted acceptance pending; pinned build not run. VERSION 1.3.00. No deployment.

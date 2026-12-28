@@ -28,9 +28,13 @@ def deployment_candidates(root, registry):
             raise ValueError('Candidate restoration baseline mismatch: ' + e['path'])
     return {e['path']: e['candidate_sha256'] for e in entries}
 
-def figure_directive(cells, label):
+def figure_directive(cells, label, kind="figure-md"):
     """Locate exactly one complete figure-md block by stable label, not cell index."""
     opening = re.compile(r"^[ \t]*(`{3,}|~{3,})\{figure-md\}[ \t]+" + re.escape(label) + r"[ \t]*$")
+    if kind == "etamu-tab-figure":
+        opening = re.compile(r"^[ \t]*(`{3,}|~{3,})\{etamu-tab-figure\}[ \t]*$")
+    elif kind != "figure-md":
+        raise ValueError("Unsupported protected directive kind")
     blocks = []
     for cell in cells:
         if cell.get('cell_type') != 'markdown':
@@ -39,6 +43,8 @@ def figure_directive(cells, label):
         for i, line in enumerate(lines):
             match = opening.fullmatch(line.rstrip('\r\n'))
             if not match:
+                continue
+            if kind == "etamu-tab-figure" and (i+1 >= len(lines) or lines[i+1].strip() != ":label: " + label):
                 continue
             closing = re.compile(r"^[ \t]*" + re.escape(match[1]) + r"[ \t]*$")
             for j in range(i + 1, len(lines)):
@@ -86,8 +92,10 @@ def check_accepted_figures(root=ROOT, *, require_final=False):
                 data = json.dumps(original, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
             verify(data, cell['sha256'], label)
     for item in registry.get('markdown_directives', []):
+        if require_final and item.get('pending_acceptance'):
+            raise ValueError(f"Corrected directive acceptance pending: {item['label']}")
         cells = json.loads((root / item['path']).read_text())['cells']
-        verify(figure_directive(cells, item['label']), item['sha256'], item['label'])
+        verify(figure_directive(cells, item['label'], item.get('kind', 'figure-md')), item['sha256'], item['label'])
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser()

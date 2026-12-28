@@ -30,8 +30,12 @@ class AcceptedFigures(unittest.TestCase):
                 shutil.copyfile(ROOT/name, dest)
             check_accepted_figures(root)
             pending = any(c.get("pending_acceptance") for n in registry["notebooks"] for c in n["cells"])
+            pending_directive = any(d.get("pending_acceptance") for d in registry.get("markdown_directives", []))
             if pending:
                 with self.assertRaisesRegex(ValueError, "Corrected cell acceptance pending"):
+                    check_accepted_figures(root, require_final=True)
+            elif pending_directive:
+                with self.assertRaisesRegex(ValueError, "Corrected directive acceptance pending"):
                     check_accepted_figures(root, require_final=True)
             else:
                 check_accepted_figures(root, require_final=True)
