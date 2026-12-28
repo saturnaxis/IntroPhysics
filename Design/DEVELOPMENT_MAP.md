@@ -743,3 +743,7 @@ Wrap measures each cell and prefers the penultimate visible outer comma when it 
 
 ## v1.2.10.07 — Final Chapter 3 author acceptance
 Author confirmed all eight final acceptance criteria for v1.2.10.06.04 on 2026-12-28. Promoted exactly four authorized HTML hashes, retained historical restoration hashes, closed responsive exceptions and retired the active authorization fingerprint. Protected accepted code-wrap.js, custom.css and all Chapter 3 notebook cells; no instructional or presentation implementation changed. Future shared CSS changes require explicit scope and acceptance. Final-only validation required. Chapter 1–2 typography inventory: Design/CHAPTER01_02_TYPOGRAPHY_PLAN.md; planning only, no earlier figures changed. Public VERSION remains 1.2.00. No deployment, consolidation or handoff.
+
+## v1.2.11.02 — Typography trials
+
+Eight runtime trials; cells 10, 24, 29, 33 rejected for new text overlap/clipping. Cells 38, 41, 49, 53 candidate: axis labels 28.8 pt, ticks 24 pt, major 6/3, minor 3/2 outward, existing point markers 8; annotation size 24 pt retained. Existing layout before styling, arrow widths and data retained. Accepted hashes unchanged; exact candidate cell hashes authorized for deployment only. Hosted acceptance pending. Chapter 1 and other cells unchanged.

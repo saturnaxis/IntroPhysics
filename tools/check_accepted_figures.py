@@ -30,7 +30,20 @@ def deployment_candidates(root, registry):
 def check_accepted_figures(root=ROOT, *, require_final=False):
     registry = json.loads((root / 'Design/accepted-figure-registry.json').read_text())
     candidates = deployment_candidates(root, registry)
-    if require_final and candidates:
+    typography = {}
+    typography_path = root / 'Design/CHAPTER02_TYPOGRAPHY_CANDIDATE.json'
+    if typography_path.exists():
+        raw = typography_path.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != '779cf21895fc748e9e4e44e7399ab087f6284e7e41863a880146585c2929baed':
+            raise ValueError('Unauthorized typography candidate record')
+        record = json.loads(raw)
+        accepted = {c['index']: c['sha256'] for n in registry['notebooks'] if n['path'] == 'Chapter02/vectors.ipynb' for c in n['cells']}
+        for entry in record['exceptions']:
+            index = entry['index']
+            if index not in (38, 41, 49, 53) or accepted.get(index) != entry['accepted_sha256']:
+                raise ValueError('Unauthorized typography scope')
+            typography[('Chapter02/vectors.ipynb', index)] = entry['candidate_sha256']
+    if require_final and (candidates or typography):
         raise ValueError('Hosted visual acceptance pending; milestone prohibited')
     def verify(data, expected, label):
         if hashlib.sha256(data).hexdigest() != expected:
@@ -55,7 +68,7 @@ def check_accepted_figures(root=ROOT, *, require_final=False):
                     raise ValueError(f'Unexpected restoration wrapper: {label}')
                 original['source'] = source[:3] + [line[4:] if line.strip() else line for line in source[5:]]
                 data = json.dumps(original, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
-            verify(data, cell['sha256'], label)
+            verify(data, typography.get((item['path'], index), cell['sha256']), label)
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser()

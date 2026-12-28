@@ -23,18 +23,20 @@ class AcceptedFigures(unittest.TestCase):
             root = Path(tmp)
             registry = json.loads((ROOT/'Design/accepted-figure-registry.json').read_text())
             paths = {e['path'] for e in registry['files'] + registry['notebooks']}
-            paths.update({'Design/accepted-figure-registry.json', CANDIDATE_RECORD})
+            paths.update({'Design/accepted-figure-registry.json', CANDIDATE_RECORD, 'Design/CHAPTER02_TYPOGRAPHY_CANDIDATE.json'})
             for name in paths:
                 dest = root/name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT/name, dest)
-            check_accepted_figures(root, require_final=True)
+            check_accepted_figures(root)
+            with self.assertRaises(ValueError):
+                check_accepted_figures(root, require_final=True)
             for name in sorted(CANDIDATE_PATHS) + ['_static/code-wrap.js', '_static/custom.css']:
                 p = root/name
                 original = p.read_bytes()
                 p.write_bytes(original + b' ')
                 with self.assertRaises(ValueError):
-                    check_accepted_figures(root, require_final=True)
+                    check_accepted_figures(root)
                 p.write_bytes(original)
             p = root/CANDIDATE_RECORD
             record = json.loads(p.read_text())
