@@ -1,5 +1,9 @@
 # JupyterBook Chapter Revision Rules
 
+## Chapter 4 current development status
+
+The author-approved [Chapter 4 development map](CHAPTER04_DEVELOPMENT_MAP.md) governs v1.3.02.01 onward. Earlier proposed roadmap wording is historical; approval of scope does not constitute acceptance of future rendered assets. Public VERSION remains 1.3.00.
+
 ## Current milestone — v1.3.00
 
 See [milestone acceptance](CHAPTER03_MILESTONE_v1.3.00.md) and [Chapter 4 handoff](CHAPTER04_HANDOFF.md). Earlier release-specific status and next-step statements are historical. Preserve accepted source and output hashes; narrowly authorized candidates may deploy for hosted review, but final acceptance is required for milestone publication. Figure typography targets are conditional on clearance and geometry preservation. Responsive code presentation uses width-dependent argument-boundary wrapping, not source reformatting. Preserve original copied code and the persistent Wrap icon preference. No blanket font changes or retrospective science edits.

@@ -1,5 +1,9 @@
 # Chapter 4 · Motion in 2D and 3D
 
+## Chapter 4 current development status
+
+The author-approved [Chapter 4 development map](../CHAPTER04_DEVELOPMENT_MAP.md) governs v1.3.02.01 onward. Earlier proposed roadmap wording is historical; approval of scope does not constitute acceptance of future rendered assets. Public VERSION remains 1.3.00.
+
 ## Starting baseline
 
 Chapter 4 begins from v1.3.00. See [handoff](../CHAPTER04_HANDOFF.md). The figure proposals below are provisional until the read-only inventory confirms current source, provenance and author priorities.

@@ -1,5 +1,9 @@
 # IntroPhysics design principles
 
+## Chapter 4 current development status
+
+The author-approved [Chapter 4 development map](CHAPTER04_DEVELOPMENT_MAP.md) governs v1.3.02.01 onward. Earlier proposed roadmap wording is historical; approval of scope does not constitute acceptance of future rendered assets. Public VERSION remains 1.3.00.
+
 ## Current milestone — v1.3.00
 
 See [milestone acceptance](CHAPTER03_MILESTONE_v1.3.00.md) and [Chapter 4 handoff](CHAPTER04_HANDOFF.md). Earlier release-specific status and next-step statements are historical. Preserve accepted source and output hashes; narrowly authorized candidates may deploy for hosted review, but final acceptance is required for milestone publication. Figure typography targets are conditional on clearance and geometry preservation. Responsive code presentation uses width-dependent argument-boundary wrapping, not source reformatting. Preserve original copied code and the persistent Wrap icon preference. No blanket font changes or retrospective science edits.
@@ -368,3 +372,7 @@ Prefer visual breaks between complete arguments with indented continuations. Rec
 
 ## v1.2.10.07 — Final Chapter 3 author acceptance
 Author confirmed all eight final acceptance criteria for v1.2.10.06.04 on 2026-12-28. Promoted exactly four authorized HTML hashes, retained historical restoration hashes, closed responsive exceptions and retired the active authorization fingerprint. Protected accepted code-wrap.js, custom.css and all Chapter 3 notebook cells; no instructional or presentation implementation changed. Future shared CSS changes require explicit scope and acceptance. Final-only validation required. Chapter 1–2 typography inventory: Design/CHAPTER01_02_TYPOGRAPHY_PLAN.md; planning only, no earlier figures changed. Public VERSION remains 1.2.00. No deployment, consolidation or handoff.
+
+## Pedagogical sequencing and author-approved simplifications
+
+Preserve deliberate introductory wording and state-vector framing. Do not introduce qualifications or terminology from later chapters merely to generalize a statement; in Chapter 4 retain the original independence of perpendicular motions and defer coupled-equation terminology to Chapter 5 or later. Flag concerns for author review rather than overriding accepted pedagogical wording. Author direction v1.3.02.02.01.

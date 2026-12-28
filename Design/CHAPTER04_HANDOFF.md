@@ -1,5 +1,9 @@
 # Chapter 4 — Motion in 2D and 3D handoff
 
+## Chapter 4 current development status
+
+The author-approved [Chapter 4 development map](CHAPTER04_DEVELOPMENT_MAP.md) governs v1.3.02.01 onward. Earlier proposed roadmap wording is historical; approval of scope does not constitute acceptance of future rendered assets. Public VERSION remains 1.3.00.
+
 Baseline: accepted v1.3.00 full-source archive. Target milestone v1.4.00. Begin with read-only inventory, not implementation. Use Instant only; ask explicit permission before any agentic handoff. Preserve Preamble and Chapters 1–3, all accepted registry entries, shared CSS/JS, workflows and dependency pins. Do not change protected files without exact author authorization.
 
 ## Read first

@@ -1,5 +1,19 @@
 # Verification
 
+## v1.3.02.02 — Vector kinematics editorial and scientific pass
+
+Reviewed explanatory cells 3, 8, 11, 13 and 17 (zero-based). Edited only 3, 8, 11 and 17: position-vector terminology, displacement versus trajectory, conditional independence of component equations, simultaneous release and explicit no-drag assumption, and surface grammar. Instantaneous acceleration derivatives in cell 13 are already correct; retained unchanged. Existing velocity typography, equations, figures, captions, checkpoints, examples, assignments and native code/output cells retained. The typesetting note receives only an article correction. No new scientific scope authorized or needed; projectile range, circular derivatives and relative frames deferred to their scheduled passes. No public VERSION change or deployment.
+
+Fresh check_book and final-only accepted-figure validator passed. All non-target notebook cells and metadata unchanged; figure blocks in edited cells identical. Cumulative ZIP reconstruction checked against original archive plus previous delta; no deletions. Pinned build, rendered links, hosted checks and broader suites not run.
+
+
+## v1.3.02.01 — Approved Chapter 4 development contract (internal; public VERSION 1.3.00)
+
+Author approved all seven inventory decisions: four-section organization, bounded scientific/editorial corrections, two new numbered circular-motion figures, four primary Manim animations, five primary JS activities, preservation of assignments and accepted Chapters 1–3, and v1.3.02–v1.3.12 roadmap. See [Chapter 4 development map](CHAPTER04_DEVELOPMENT_MAP.md). Documentation only; no instructional, registry, infrastructure or VERSION changes. Optional fifth animation and sixth interactive remain conditional. No deployment or handoff.
+
+Fresh checks: baseline ZIP CRC clean; SHA-256 `55b4f59411abbc5d83ff244a7aa64158dc7649c0217ff6383a82af99dd8354ad`. `python tools/check_book.py` passed (14 active chapters, 18 inherited candidates, zero new; rendered links not checked). `python tools/check_accepted_figures.py --require-final` passed (exit 0). Exact byte comparison and cumulative ZIP overlay reconstruction passed; eight Design Markdown files only, no deletions. No pinned build, hosted review, computational execution or broader test suite run for this documentation-only release.
+
+
 ## v1.3.00 — Chapter 3: Motion Along a Line milestone
 
 Consolidates accepted v1.2.11.04. Chapter 3: 14 worked examples, narrative symbolic-first solutions, 15 computational cells, main-text checkpoints, Watch/Explore, realistic illustrations, three accepted Manim animations and five signed-kinematics interactive presentations. Sidebar-aware controls, legends above graphs, two-line result boxes, collapsed-note spacing and parameter-aware responsive Python wrapping are retained. Chapter 1 unchanged; Chapter 2 typography accepted only in cells 38, 41, 49, 53; rejected trials 10, 24, 29, 33 retained. Author accepted all eight Chapter 3 and seven typography criteria. Hosted workflow #108 (main, a15e2ea, 3m14s) successful per author screenshot; individual logs not independently inspected. All candidate exceptions closed; accepted registry unchanged. Historical pending statements describe earlier candidates, not current author acceptance. Next: Chapter 4 read-only inventory. No deployment or official release performed.
@@ -1511,3 +1525,15 @@ Author approved all seven criteria, including retaining cells 10, 24, 29, 33 unc
 ## Final local verification
 
 Exact 422-file v1.2.11.04 input manifest verified. Final-only registry and source checks passed: 14 active chapters, 18 inherited candidates, zero new. Python 82 tests: 76 passed, 6 skipped; all 12 JavaScript suites passed. VERSION validation passed. Pinned JupyterBook unavailable; rendered links and parsed build not rerun. No workflow or instructional source changes.
+
+## v1.3.02.02.01 — Author-directed pedagogical restoration
+
+Author rejected the velocity-state rewording and coupled-equation qualifications. Restore Chapter 4 notebook cells 8 and 11 verbatim from v1.3.00, including the original state language and independence of perpendicular motions. Retain v1.3.02.02 surface corrections in cells 3 and 17 only. This supersedes the earlier editorial decisions; no other instructional changes. Public VERSION remains 1.3.00.
+
+Fresh checks: check_book.py passed (14 chapters, 18 inherited candidates, zero new); check_accepted_figures.py --require-final passed. Cells 8 and 11 exactly match milestone; all other cells match preceding release. Pinned build and hosted review not run.
+
+## v1.3.02.03 — Projectile motion editorial and scientific pass
+
+Edited explanatory cells 20, 23 and 25 only (zero-based): corrected vertical unit vector, angle symbol consistency, lunar flight-time factor (6 rather than 1/6), missing factor 2 in calculus range derivation, equal-height wording, and minor grammar/notation. Retained the original independence framing and optional calculus derivations; clarified the existing forward launch-angle selection and distinguished stationary points from maxima without new calculus. Existing ideal-model assumptions suffice. Deferred figure 4.7 caption typo (a_x = x rather than 0), figure 4.9 ideal/drag mismatch and range plot domain to figure releases; no caption or code changes. Author review before any expanded discussion of vertical-only/downward launches, quadrant-aware inverse tangent, or drag-model qualifications. All examples, checkpoints, figures, assignments and code/output cells unchanged. Next: v1.3.02.04. Public VERSION 1.3.00.
+
+Fresh checks: check_book.py passed (14 active chapters, 18 inherited candidates, zero new; rendered links not checked); check_accepted_figures.py --require-final passed. Exact cell comparison against v1.3.02.02.01: 41 unchanged, 3 changed; notebook metadata unchanged. Cumulative archive reconstruction verified against milestone and prior delta. Pinned build, hosted review and broader suites not run.

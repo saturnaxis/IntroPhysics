@@ -1,5 +1,10 @@
 # IntroPhysics | Revision protocol
 
+## v1.3.02.01 — Approved Chapter 4 development contract (internal; public VERSION 1.3.00)
+
+Author approved all seven inventory decisions: four-section organization, bounded scientific/editorial corrections, two new numbered circular-motion figures, four primary Manim animations, five primary JS activities, preservation of assignments and accepted Chapters 1–3, and v1.3.02–v1.3.12 roadmap. See [Chapter 4 development map](CHAPTER04_DEVELOPMENT_MAP.md). Documentation only; no instructional, registry, infrastructure or VERSION changes. Optional fifth animation and sixth interactive remain conditional. No deployment or handoff.
+
+
 ## v1.3.00 — Chapter 3: Motion Along a Line milestone
 
 Consolidates accepted v1.2.11.04. Chapter 3: 14 worked examples, narrative symbolic-first solutions, 15 computational cells, main-text checkpoints, Watch/Explore, realistic illustrations, three accepted Manim animations and five signed-kinematics interactive presentations. Sidebar-aware controls, legends above graphs, two-line result boxes, collapsed-note spacing and parameter-aware responsive Python wrapping are retained. Chapter 1 unchanged; Chapter 2 typography accepted only in cells 38, 41, 49, 53; rejected trials 10, 24, 29, 33 retained. Author accepted all eight Chapter 3 and seven typography criteria. Hosted workflow #108 (main, a15e2ea, 3m14s) successful per author screenshot; individual logs not independently inspected. All candidate exceptions closed; accepted registry unchanged. Historical pending statements describe earlier candidates, not current author acceptance. Next: Chapter 4 read-only inventory. No deployment or official release performed.
