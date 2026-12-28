@@ -358,3 +358,5 @@ Separate deployment authorization from final visual acceptance. Explicitly autho
 Wrap Python visually at the available cell width by default. Provide a keyboard-accessible Wrap toggle beside Copy with a shared, locally remembered preference. Preserve indentation, original line breaks, notebook source and clipboard text. Never impose an 80-column rewrite. Use hanging continuation indents where supported.
 
 Place the legend above its graph. Reserve the control panel for controls. In bottom result cards, put the label above the value and keep each number with its unit. Reflow cards before splitting a measurement. Check with both sidebars, inside tabs, and on mobile. Hidden equations must contribute no spacing to closed notes. Verify ink clearance after expansion.
+
+Prefer visual breaks between complete arguments with indented continuations. Recalculate on resize and preserve source text. Use a solid blue active wrap control with a white glyph.

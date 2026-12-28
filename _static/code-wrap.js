@@ -1,6 +1,87 @@
 // One reading preference across chapters. Never rewrite highlighted code or clipboard text.
 (() => {
   const key = 'IntroPhysics.codeWrap';
+  // Mark only separators in the outer call. Brackets, strings and comments
+  // can contain commas that do not separate arguments.
+  function separators(line) {
+    const ends = [];
+    let depth = 0, quote = '';
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (quote) {
+        if (c === '\\') i++;
+        else if (c === quote) quote = '';
+      } else if (c === '"' || c === "'") quote = c;
+      else if (c === '#') break;
+      else if ('([{'.includes(c)) depth++;
+      else if (')]}'.includes(c)) depth--;
+      else if (c === ',' && depth === 1) ends.push(i + 1);
+    }
+    return ends;
+  }
+
+  function prepare(pre) {
+    const walker = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    let offset = 0;
+    while (walker.nextNode()) {
+      nodes.push({node: walker.currentNode, offset});
+      offset += walker.currentNode.length;
+    }
+    const lines = [];
+    offset = 0;
+    let index = 0;
+    for (const text of pre.textContent.split('\n')) {
+      const points = separators(text).map(end => {
+        while (nodes[index].offset + nodes[index].node.length < offset + end) index++;
+        return {end, ...nodes[index], local: offset + end - nodes[index].offset};
+      });
+      if (points.length) lines.push({text, points});
+      offset += text.length + 1;
+    }
+    // Insert empty markers backwards so the syntax spans and text stay intact.
+    for (const point of lines.flatMap(line => line.points).reverse()) {
+      const mark = document.createElement('span');
+      mark.setAttribute('aria-hidden', 'true');
+      point.node.splitText(point.local).before(mark);
+      point.mark = mark;
+    }
+    return lines;
+  }
+
+  function trackWidth(pre) {
+    const lines = prepare(pre);
+    const context = document.createElement('canvas').getContext('2d');
+    let previous = 0;
+    function layout() {
+      const style = getComputedStyle(pre);
+      context.font = style.fontSize + ' ' + style.fontFamily;
+      const width = pre.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const columns = Math.floor(width / context.measureText('0').width);
+      if (columns < 1 || columns === previous) return;
+      previous = columns;
+      for (const {text, points} of lines) {
+        for (const point of points) point.mark.className = '';
+        let start = 0;
+        const indent = Math.min(text.search(/\S/) + 4, Math.floor(columns / 4));
+        while (start < text.length) {
+          const available = columns - (start ? indent : 0);
+          if (text.length - start < available) break;
+          const visible = points.filter(p => p.end > start && p.end - start <= available);
+          if (!visible.length) break; // Native wrapping handles oversized arguments.
+          const last = visible.at(-1), prior = visible.at(-2);
+          // Avoid a sparse line if the preceding argument is unusually long.
+          const cut = prior && prior.end - start >= .75 * available ? prior : last;
+          cut.mark.className = 'etamu-break';
+          cut.mark.style.setProperty('--continuation', indent + 'ch');
+          start = cut.end;
+        }
+      }
+    }
+    new ResizeObserver(layout).observe(pre);
+    document.fonts.ready.then(layout);
+  }
+
   function install() {
     const blocks = document.querySelectorAll('.cell_input .highlight pre, .highlight-ipython3 pre, .highlight-python pre');
     if (!blocks.length) return;
@@ -17,6 +98,7 @@
     for (const pre of blocks) {
       const box = pre.closest('.highlight');
       if (!box || box.classList.contains('etamu-code')) continue;
+      trackWidth(pre);
       box.classList.add('etamu-code');
       const button = document.createElement('button');
       button.type = 'button';

@@ -1482,3 +1482,8 @@ Chromium passed 28 slope cases across seven widths, both themes and both modes. 
 An inline SVG beside Copy replaces the Wrap label. Blue indicates wrapping and gray indicates horizontal scrolling. The tooltip reads “Toggle word wrap”. Keyboard activation, accessible name, pressed state and stored preference remain available. Check both controls on the hosted book before approval.
 
 Local Chromium fixture passed with light and dark colors, keyboard and pointer activation, persistence, and simulated Copy clearance at 320, 665 and 1050 px. Source validation recorded zero new findings. Candidate registry passed. Python passed 76 with six skips and all 12 Node suites passed. Hosted acceptance remains pending.
+
+## v1.2.10.06.04 — Python argument wrapping
+Wrap measures each cell and prefers the penultimate visible outer comma when it fills at least three quarters of the available line. Otherwise it uses the last fitting separator. Oversized arguments fall back to browser wrapping. The active control has a white icon on solid blue. Check the hosted toolbar and clipboard before approval.
+
+Chromium verified the scatter example at 94 columns, removal at 105, keyboard and pointer toggling, theme colors, storage and unchanged DOM text. The widths are test inputs only. Source checks found zero new issues. Registry and 12 Node suites passed. Python passed 76 with six skips. No hosted build or deployment.

@@ -737,3 +737,6 @@ Hosted review remains open. Check Wrap beside Copy, copied indentation, both not
 
 ## v1.2.10.06.03 — Word wrap icon
 An inline SVG beside Copy replaces the Wrap label. Blue indicates wrapping and gray indicates horizontal scrolling. The tooltip reads “Toggle word wrap”. Keyboard activation, accessible name, pressed state and stored preference remain available. Check both controls on the hosted book before approval.
+
+## v1.2.10.06.04 — Python argument wrapping
+Wrap measures each cell and prefers the penultimate visible outer comma when it fills at least three quarters of the available line. Otherwise it uses the last fitting separator. Oversized arguments fall back to browser wrapping. The active control has a white icon on solid blue. Check the hosted toolbar and clipboard before approval.
