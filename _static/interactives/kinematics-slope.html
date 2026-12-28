@@ -3,12 +3,17 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kinematics slopes</title>
 <style>
 html{color-scheme:light dark}body{font:16px system-ui;margin:12px}main{max-width:780px;margin:auto}svg{width:100%;height:auto;touch-action:pan-y}h1{font-size:1.2rem}label{display:grid;grid-template-columns:9em minmax(70px,1fr) 3.8em;align-items:center;gap:8px;min-height:44px}input{width:100%;min-width:0}output{text-align:right;font-variant-numeric:tabular-nums}button{min-height:44px;font:inherit}p{margin:.5em 0}.legend{display:flex;gap:8px 20px;flex-wrap:wrap;font-size:.94rem}.legend span::before{content:'';display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:6px}.legend .secant::before{border-top-style:dashed;color:#777}.legend .tangent::before{color:#d97706;border-top-width:5px}.legend .model::before{color:#2678b8}.handle{cursor:ew-resize;touch-action:none}.results{display:grid;gap:4px;font-variant-numeric:tabular-nums}@media(max-width:420px){#graph g[font-size]{font-size:26px}label{grid-template-columns:7em minmax(60px,1fr) 3.5em;gap:5px}.legend{font-size:.85rem}}
-html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}</style></head>
+html[data-theme="light"]{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+/* Display-first layout; preserve SVG typography and native controls. */
+main{max-width:none}.layout{display:grid;grid-template-columns:minmax(0,75%) minmax(0,20%);column-gap:5%;align-items:start}.display{min-width:0}.display svg{display:block}.controls{display:grid;gap:3px;min-width:0;font-size:.875rem;line-height:1.25}.controls label{grid-template-columns:minmax(0,1fr) auto;gap:0 4px;min-height:0}.controls input{grid-column:1/-1;height:44px;margin:0}.controls output{white-space:nowrap}.controls button{justify-self:end;background:transparent;border:0;color:inherit;padding:0 4px}.controls button:focus-visible{outline:2px solid currentColor;outline-offset:2px}.legend{display:grid;gap:6px;font-size:.8rem}.results{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}.results>div{border:1px solid #8888;border-radius:4px;padding:6px;text-align:center;font-size:.875rem;overflow-wrap:anywhere}.results output{display:block;text-align:center;font-weight:600}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:4px}.legend{display:flex;flex-wrap:wrap;gap:6px 16px}.controls{font-size:.875rem}}@media(max-width:600px){.results{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:320px){.results{grid-template-columns:1fr}}
+</style></head>
 <body><main id="etamu-activity"><h1 id="heading">Kinematics slopes</h1><p>Choose a base time and a signed time interval. Move the second point toward the base point to compare the secant with the tangent.</p>
-<svg id="graph" viewBox="0 0 600 370" role="img" aria-label="Illustrative samples on a model curve, dashed secant and orange tangent. Adjust the points using the time sliders."><text x="15" y="25" fill="currentColor">Enable JavaScript to display the activity.</text></svg>
+<div class="layout"><div class="display"><svg id="graph" viewBox="0 0 600 370" role="img" aria-label="Illustrative samples on a model curve, dashed secant and orange tangent. Adjust the points using the time sliders."><text x="15" y="25" fill="currentColor">Enable JavaScript to display the activity.</text></svg></div>
+<div class="controls"><button id="reset" type="button">Reset</button>
 <div class="legend"><span class="model">Illustrative samples / model</span><span class="secant">Secant</span><span class="tangent">Tangent</span></div>
-<label>Base time (s)<input id="q" type="range" min="0" max="4" step=".05" value="1"><output id="qv" for="q"></output></label>
-<label>Interval h (s)<input id="h" type="range" min="-1" max="3" step=".05" value="1"><output id="hv" for="h"></output></label>
-<div class="results" id="result" aria-live="polite"><div id="end"></div><div id="average"></div><div id="instant"></div></div>
-<button id="reset" type="button">Reset</button>
+<label><span>Base time (s)</span><output id="qv" for="q"></output><input id="q" type="range" min="0" max="4" step=".05" value="1"></label>
+<label><span>Interval h (s)</span><output id="hv" for="h"></output><input id="h" type="range" min="-1" max="3" step=".05" value="1"></label>
+</div></div>
+<div class="results" id="result" aria-live="polite"><div id="end"></div><div id="change"></div><div id="average"></div><div id="instant"></div></div>
 </main><script src="kinematics-slope.js"></script><script src="bridge.js"></script></body></html>

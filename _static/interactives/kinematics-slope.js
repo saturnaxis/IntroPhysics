@@ -42,7 +42,8 @@
   svg.innerHTML=`<defs><clipPath id="plot-clip"><rect x="84" y="45" width="488" height="248"/></clipPath></defs><g fill="currentColor" font-size="20">${markup}<text x="328" y="360" text-anchor="middle">Time (s)</text><text transform="translate(23 168) rotate(-90)" text-anchor="middle">${quantity} (${mode?'m/s':'m'})</text></g>`;
   $('qv').textContent=q.toFixed(2);$('hv').textContent=h.toFixed(2);
   qInput.setAttribute('aria-valuetext',q.toFixed(2)+' seconds');hInput.setAttribute('aria-valuetext',h.toFixed(2)+' seconds');
-  $('end').textContent=`Second time: ${b.toFixed(2)} s; change in ${quantity.toLowerCase()}: ${(yb-yq).toFixed(2)} ${mode?'m/s':'m'}`;
+  $('end').textContent=`Second time: ${b.toFixed(2)} s`;
+  $('change').textContent=`Change in ${quantity.toLowerCase()}: ${(yb-yq).toFixed(2)} ${mode?'m/s':'m'}`;
   $('average').textContent=h===0?'Secant slope: undefined (h = 0)':`Secant slope: ${secant(q,b).toFixed(2)} ${unit}`;
   $('instant').textContent=`Tangent slope: ${tangent(q).toFixed(2)} ${unit}`;
   svg.setAttribute('aria-label',quantity+' model. '+$('average').textContent+'; '+$('instant').textContent+'. Adjust the points with the time sliders.');

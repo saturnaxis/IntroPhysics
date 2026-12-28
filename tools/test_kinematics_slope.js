@@ -18,9 +18,10 @@ console.log('Kinematics slope fixtures passed:',checks,'signed endpoint pairs');
 const vm=require('node:vm'),fs=require('node:fs');
 const script=fs.readFileSync(require('node:path').join(__dirname,'../_static/interactives/kinematics-slope.js'),'utf8');
 for(const mode of ['position','acceleration']){
- const els=Object.fromEntries(['graph','heading','q','h','qv','hv','end','average','instant','reset'].map(id=>[id,{value:'',textContent:'',events:{},attrs:{},addEventListener(k,v){this.events[k]=v;},setAttribute(k,v){this.attrs[k]=v;}}]));
+ const els=Object.fromEntries(['graph','heading','q','h','qv','hv','end','change','average','instant','reset'].map(id=>[id,{value:'',textContent:'',events:{},attrs:{},addEventListener(k,v){this.events[k]=v;},setAttribute(k,v){this.attrs[k]=v;}}]));
  els.q.value=1;els.h.value=1;
  vm.runInNewContext(script,{document:{getElementById:id=>els[id]},location:{search:'?mode='+mode},URLSearchParams});
+ assert.equal(els.end.textContent,'Second time: 2.00 s');assert.equal(els.change.textContent,mode==='position'?'Change in position: 1.00 m':'Change in velocity: 1.00 m/s');
  assert.match(els.average.textContent,/1.00/);assert.match(els.instant.textContent,/2.00/);
  assert.match(els.graph.innerHTML,/x1="160.25"[^>]*x2="251.75"[^>]*stroke="#d97706" stroke-width="5"/);
  assert.equal(els.graph.innerHTML.split('stroke-width="2"/>').length-1,12);
