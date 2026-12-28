@@ -4,8 +4,11 @@
     document.documentElement.dataset.embedded = String(window.parent !== window);
     const root = document.getElementById('etamu-activity');
     if (!root) return;
+    const compact = /\/(signed-motion|free-fall|signed-area|kinematics-slope)\.html$/.test(location.pathname);
     const report = () => {
-      if (window.parent !== window && location.origin !== "null") window.parent.postMessage({type:'etamu:height', height: Math.ceil(root.getBoundingClientRect().height + root.getBoundingClientRect().top + window.scrollY)}, location.origin);
+      const rect = root.getBoundingClientRect();
+      const bottom = compact ? Math.max(0, parseFloat(getComputedStyle(root).marginBottom) || 0) + Math.max(0, parseFloat(getComputedStyle(document.body).marginBottom) || 0) : 0;
+      if (window.parent !== window && location.origin !== "null") window.parent.postMessage({type:'etamu:height', height: Math.ceil(rect.bottom + window.scrollY + bottom)}, location.origin);
     };
     window.addEventListener('message', e => {
       if (location.origin === "null" || e.origin !== location.origin || e.source !== window.parent || e.data?.type !== 'etamu:layout') return;
@@ -14,6 +17,11 @@
     });
     new ResizeObserver(report).observe(root);
     window.addEventListener('resize', report);
+    if (compact) {
+      window.addEventListener('load', report);
+      document.fonts?.ready.then(report);
+      root.addEventListener('load', report, true);
+    }
     report();
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

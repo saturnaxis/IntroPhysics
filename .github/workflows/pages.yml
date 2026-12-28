@@ -52,6 +52,7 @@ jobs:
           python tools/release_version.py --check-html
           python tools/check_book.py --html --report rendered-check.json
           python tools/check_reading_validation.py
+          python tools/check_chapter03_publication.py _build/html
       - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
