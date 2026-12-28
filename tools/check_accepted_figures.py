@@ -1,6 +1,7 @@
 """Fail closed on drift from archival figure baselines. Never regenerate the registry in CI."""
 import hashlib
 import json
+import re
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CANDIDATE_RECORD = 'Design/CHAPTER03_RESPONSIVE_CORRECTION.json'
@@ -26,6 +27,29 @@ def deployment_candidates(root, registry):
         if accepted.get(e['path']) != e['accepted_sha256']:
             raise ValueError('Candidate restoration baseline mismatch: ' + e['path'])
     return {e['path']: e['candidate_sha256'] for e in entries}
+
+def figure_directive(cells, label):
+    """Locate exactly one complete figure-md block by stable label, not cell index."""
+    opening = re.compile(r"^[ \t]*(`{3,}|~{3,})\{figure-md\}[ \t]+" + re.escape(label) + r"[ \t]*$")
+    blocks = []
+    for cell in cells:
+        if cell.get('cell_type') != 'markdown':
+            continue
+        lines = ''.join(cell['source']).splitlines(keepends=True)
+        for i, line in enumerate(lines):
+            match = opening.fullmatch(line.rstrip('\r\n'))
+            if not match:
+                continue
+            closing = re.compile(r"^[ \t]*" + re.escape(match[1]) + r"[ \t]*$")
+            for j in range(i + 1, len(lines)):
+                if closing.fullmatch(lines[j].rstrip('\r\n')):
+                    blocks.append(''.join(lines[i:j+1]).rstrip('\r\n').encode())
+                    break
+            else:
+                raise ValueError(f'Unclosed accepted figure directive: {label}')
+    if len(blocks) != 1:
+        raise ValueError(f'Expected exactly one accepted figure directive: {label}; found {len(blocks)}')
+    return blocks[0]
 
 def check_accepted_figures(root=ROOT, *, require_final=False):
     registry = json.loads((root / 'Design/accepted-figure-registry.json').read_text())
@@ -59,6 +83,9 @@ def check_accepted_figures(root=ROOT, *, require_final=False):
                 original['source'] = source[:3] + [line[4:] if line.strip() else line for line in source[5:]]
                 data = json.dumps(original, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
             verify(data, cell['sha256'], label)
+    for item in registry.get('markdown_directives', []):
+        cells = json.loads((root / item['path']).read_text())['cells']
+        verify(figure_directive(cells, item['label']), item['sha256'], item['label'])
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser()

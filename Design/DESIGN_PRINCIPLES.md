@@ -386,3 +386,27 @@ Milestone closure requires explicit author acceptance, exact consolidated commit
 ## Analytical and computational precision
 
 Analytical final answers follow significant-figure rules; Python verification may display additional digits. Preserve full intermediate precision and compare underlying values, not identical display rounding. In the car example, 110 km/h and 106 km/h agree under this rule (author clarification).
+
+## Distinct instructional roles and refinement over replacement (v1.3.05.05.01)
+
+Physical schematics establish the situation and model; computational plots communicate calculated results; interactive visualizations enable exploration beyond static figures. Avoid redundant representations unless each offers a distinct instructional benefit. Preserve existing effective visualization designs and make only justified accuracy, readability and presentation refinements. Keep verification code approachable. Accepted assets remain protected.
+
+
+## Colormap contrast (v1.3.05.05.02)
+
+Choose colormap endpoints and intermediate colors with sufficient contrast against the plotting background, especially for small scatter markers. Avoid pale endpoints that obscure data. Preserve the physical normalization when changing the color range; use a colorbar when hue encodes a numerical variable. Review actual rendered markers before author acceptance.
+
+
+## Colorbar alignment (v1.3.05.05.03)
+
+Colorbars should align with their associated plotting axes and should not dictate figure proportions. Preserve physically meaningful spatial scaling and verify alignment after rendering.
+
+
+## v1.3.05.05.04 — Skier figure layout correction
+
+Choose figure dimensions to fit physical geometry rather than artificially expanding coordinate limits. Compact horizontal colorbars may sit above the graph when appropriate; align with the axes, preserve normalization, and match graph typography and major/minor outward tick styling. The standard 10 × 5 canvas remains the default, with justified compact exceptions. Verify rendered spacing and clipping.
+
+
+## v1.3.05.06 — Integrated vector-figure audit
+
+Accepted Markdown figure directives are protected by stable label and exact block hash, including artwork reference, options, alt text, caption and credit, without freezing surrounding exposition. Existing executable-cell and file protections remain. The validator rejects missing, duplicate, renamed, unclosed or altered protected figure-md blocks. Author acceptance does not substitute for hosted verification.

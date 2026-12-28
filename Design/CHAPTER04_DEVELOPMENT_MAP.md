@@ -163,3 +163,51 @@ Audited all 13 exercises against Chapter 3 and the canonical native verification
 ## v1.3.04.04 — Reading metadata and presentation audit
 
 Chapter 4 source revision registered as 2026-12-28 (actual source revision in preceding subreleases, not build date); Chapter 2 and 3 dates unchanged. Existing TOC integration already includes Chapter 4. Source counts relative to v1.3.00: conceptual 3466→3476, examples 4473→4128, checkpoints 199→412, assignments 668→668, multimedia 41→125, reference 0→0, examples 13→13, code lines 624→594, output records 11→25, media blocks 13→13 (not unique media). Legacy implicit code closure diagnostic removed. Rates unchanged at 150/120 wpm, ceiling to five minutes: conceptual 25→25 min, example 40→35 min. Changes reflect accumulated editorial and exercise revisions, checkpoint reasoning, Watch introductions and native code migration; source counts are heuristic, not parsed baselines. Formal captions inherit surrounding conceptual/example/assignment category; code and outputs excluded, checkpoints and Watch excluded, assignments excluded. Source checks: nine checkpoint wrappers, six Watch wrappers, thirteen exercises with ordered headings, collapsed dropdown and immediate native code/output. No notebook or shared classifier changes; all other chapter source estimates identical. Reading tests 28 run, 23 passed, five dependency skips; source 14 chapters, 18 inherited candidates, zero new; final-only accepted figure validation passed; milestone tests 11 passed. No parsed audit artifact or pinned JupyterBook executable available locally; parsed caption classification, exact published metadata, responsive layout, dropdowns, Copy/Wrap, external video playback and rendered links remain pending hosted acceptance. Do not treat provisional estimates as accepted rendered baseline. No deployment, consolidation or handoff. VERSION 1.3.00. Next v1.3.05.01 position vector figure (4.1), bounded vector figure development per FigurePlans/04-motion-in-2d-and-3d.md.
+
+
+## v1.3.05.01 — Figure 4.1 position vector candidate. Original Matplotlib orthographic schematic, ground reference O, particle P and dashed coordinate projections; azimuth −28°, elevation 15°, projected r/y separation 31.25°. Label above vector midpoint; neutral axes and thicker blue arrow. Only figure block in cell 3 replaced; all other cells and metadata preserved. SVG and PNG preview reproducible from tools/generate_chapter04_position.py. Source validator: 14 chapters, 18 inherited candidates, zero new; final-only accepted figure validation passed; 11 milestone tests passed. Candidate not accepted; author visual approval and pinned build/hosted responsive and theme checks pending. VERSION unchanged; no deployment or handoff.
+
+
+## v1.3.05.02 — Figure 4.2 displacement vector
+
+Author explicitly approved all five Figure 4.1 criteria; its generator, SVG and PNG now protected by registry file hashes. Hosted verification remains pending. Figure 4.1 directive block unchanged (SHA-256 `321b46876567a77ce3c122e211637a56dfa823f55514471cf95217335a5705f4`); block hash documented here, not automatically enforced by existing registry because cell 3 contains other figures and exposition. Figure 4.2 candidate uses same orthographic camera, ground plane, typography and blue position arrows, with orange displacement from P1 to P2 and dashed vertical projections. Original label retained; only Figure 4.2 block changed. Geometry checks passed; source validator 14 chapters, 18 inherited candidates, zero new; accepted-figure final-only check passed; 11 milestone tests passed. Figure 4.2 author acceptance, pinned build and hosted visual verification pending. VERSION unchanged. No deployment or handoff.
+
+
+## v1.3.05.03 — Path difference and tangent velocity
+
+Author explicitly accepted Figure 4.2; generator, SVG and PNG protected by registry file hashes, hosted verification pending. Figure 4.2 directive SHA-256 dfbb1804175e2ac0e51dd99488f5b1e3a90c8830d96718025a9f866615e156eb recorded but not automatically enforced. Both earlier figure blocks unchanged. Figure 4.3 candidate uses same orthographic camera, blue position vectors, orange long and short chords, gray trajectory and green analytic tangent. Original label retained; only figure block changed. Projected closure and derivative limit checks passed. Source validator: 14 chapters, 18 inherited candidates, zero new; final-only registry check passed; 11 milestone tests passed. Existing prose unchanged, including potentially ambiguous path versus displacement sentence; flag for author review. Pinned build and hosted checks pending; candidate not accepted. VERSION unchanged. No deployment or handoff.
+
+
+## v1.3.05.04 — Displacement and satellite verification plots
+
+Author explicitly accepted all five Figure 4.3 criteria; three files protected in registry, hosted verification pending. Figure 4.3 directive SHA-256 bf2169ff47a9c0b25dedfb300a834a0028c0513b2053ca07e2e62ba764846a85 recorded (not automatically enforced). Only code cells 4 and 7 and their saved graphical outputs changed; all 52 other cells unchanged, including accepted figure directives. Original 3D components retained, equal box aspect and accepted camera, fixed xy projection appended. Satellite uses Earth-centered xy orbital plane, true Earth/orbit radii, blue positions and orange displacement; original calculation prefix and stdout exactly preserved. Both cells executed locally with Agg and 16 pt rc context for previews; notebook full execution and hosted typography/layout not verified. Source validation 14 chapters, 18 inherited candidates, zero new; final-only registry check passed; 11 milestone tests passed. Candidate plots await author acceptance. VERSION unchanged. No deployment or handoff. Next v1.3.05.05 particle acceleration and skier visualizations.
+
+
+## v1.3.05.05 — Particle acceleration and skier visualizations
+
+Author accepted all five v1.3.05.04 criteria; complete cells 4 and 7 (including saved outputs) protected by existing notebook registry hashes, hosted pending. Only cells 17 and 22 changed; optional Plotly cell 18 and skier calculator cell 21 unchanged. Particle static 3D and xy projection show t=5 s, vx=0; original stdout identical. Skier uses unrounded acceleration from 2.1 m/s² and 15 degrees, equal coordinate scaling, position projections and illustrative acceleration arrows (not displacement scale). Both modified cells executed locally with Agg and explicit 20 pt context; three PNG outputs captured. Source validation 14 chapters, 18 inherited candidates, zero new; final-only registry passed; 11 milestone tests passed. Candidate visual acceptance, pinned build, hosted layout/theme/rotation and independent directive hash enforcement pending. VERSION unchanged. No deployment or handoff. Next v1.3.05.06 integrated vector-figure audit.
+
+
+## v1.3.05.05.01 — Computational visualization corrections
+
+Author rejected the preceding candidate plots. Removed redundant static 3D particle output, retained fixed xy projection and numerical stdout; changed only initial Plotly camera (eye 0.35, -1.65, 1.25; orthographic) and regenerated HTML. Restored milestone skier plot design with unrounded acceleration, equal spatial scaling, plasma, markers every 2 s including 10 s, 20 pt typography, no title or legend. OpenStax figure, calculator and all other 51 cells unchanged. Added distinct instructional roles and refinement principles. Source validation: 14 chapters, 18 inherited candidates, zero new; final-only registry passed; 11 milestone tests passed. Two Matplotlib previews generated and inspected; Plotly HTML generated but browser rendering/rotation not verified. Pinned build and hosted checks pending. Candidates await author acceptance. VERSION 1.3.00; no deployment or handoff. Next v1.3.05.06 after acceptance.
+
+
+## v1.3.05.05.02 — Skier colormap correction
+
+Author requested modified cool (#0099bb to #cc0088) instead of plasma. Only notebook cell 22 source and PNG output changed; full 0–10 s normalization, equal aspect, trajectory, marker positions and other plotting settings retained. Added colormap contrast principle. Agg execution and endpoint/normalization/aspect assertions passed. Source validation: 14 chapters, 18 inherited candidates, zero new; final-only accepted-figure validation passed; 11 milestone tests passed. All 53 other cells and accepted registry unchanged. Pinned build, hosted checks and author acceptance pending. VERSION 1.3.00; no deployment or handoff.
+
+
+## v1.3.05.05.03 — Skier plot proportion correction
+
+Author requested taller plotting area and matching colorbar height. Only notebook cell 22 changed: y limits −110 to −20 m, axes-aligned colorbar using make_axes_locatable. Equal aspect and 0–10 s normalization verified; rendered axes heights and lower boundaries agree to floating-point precision. Modified cool, trajectory, markers, typography and physical parameters retained. Actual Agg preview inspected. Strict source validation: 14 chapters, 18 inherited candidates, zero new; final-only accepted-figure validation passed; 11 milestone tests passed. All other cells and registry unchanged. Pinned build, hosted checks and author acceptance pending. VERSION 1.3.00; no deployment or handoff.
+
+
+## v1.3.05.05.04 — Skier figure layout correction
+
+Restored data-driven limits; 10 × 3.5 inch canvas, centered horizontal colorbar at 60% axes width, matched tick styling. Candidate awaits author acceptance; next v1.3.05.06 integrated audit.
+
+
+## v1.3.05.06 — Integrated vector-figure audit
+
+Author explicitly approved all five v1.3.05.05.04 criteria. Registered complete cells 17, 18 and 22; cells 4 and 7 and nine figure files remain protected. All three recorded directive hashes match and are now enforced by stable label. Integrated source audit: physical schematics, calculation plots and optional rotation have distinct roles; skier refinement retains modified cool, equal scaling, compact canvas and horizontal colorbar. Notebook unchanged. Hosted build, responsive layout and Plotly browser verification pending; ambiguous path/displacement prose remains for author review. Next v1.3.06.01 Figure 4.4 synchronized two-ball printable sequence; preserve Figure 4.5 pending separate physical schematic review.
