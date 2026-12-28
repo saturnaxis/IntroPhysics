@@ -830,3 +830,36 @@ Author explicitly approved all five rendered acceptance criteria for v1.2.07.05 
 ## v1.2.07.07 — Hide redundant pursuit player (internal; public VERSION 1.2.00)
 
 Author requested hiding the legacy Matplotlib pursuit player after accepted Manim integration. Added `remove-output` to Chapter 3 cell 40 only; retained executable source and saved outputs. Cell 39 retains numerical verification and static plot; accepted Watch cell 41 and registry remain unchanged. Notebook schema and exact metadata-only comparison passed. Hosted output suppression pending.
+
+## v1.2.08.01 — Signed motion standalone (internal; public VERSION 1.2.00)
+Author approved three activities: signed motion, signed area, free fall, followed by standalone audit (.08.04) and integration (.09). Added signed-motion HTML/JS using existing cart and iframe bridge, display-first 75/20/5 layout, text-color toggles, three results and responsive stacking. Native range controls and reset; optional velocity graph; no notebook integration. Next .08.02 signed area. Existing accepted assets and presentation cells unchanged.
+
+
+## v1.2.08.01.01 — Signed-motion arrow proportions
+Author preview showed arrowheads dominating short vectors. Increased velocity scale from 7 to 11 and acceleration scale from 22 to 36 SVG units per physical unit. Open heads use user-space sizing capped at 10 SVG units and 35% of vector length; zero vectors remain hidden. All 6,273 sampled states pass endpoint and head proportion checks. Source validation: 14 chapters, 18 inherited candidates, zero new; accepted registry passes. Browser visual acceptance pending. Layout, artwork, notebook and public VERSION unchanged. No integration or deployment.
+
+
+## v1.2.08.02 — Signed-area kinematics (internal; public VERSION 1.2.00)
+Author approved signed-motion v1.2.08.01.01 including corrected arrow proportions; protect its HTML and JS hashes. Added standalone signed-area HTML/JS with existing bridge, fixed axes, exact piecewise trapezoid integration split at zero, signed shading, adjustable ordered bounds, text-color mode buttons, reset and units. Velocity mode uses four full-width results; acceleration mode uses three below controls. Bounds crossing moves the other bound to the same value. Native range controls rather than graph dragging; mobile stacking at 700px. 131,733 numerical cases passed, all existing JS suites passed, 79 Python tests (73 passed, 6 skipped), source validation 14 chapters/18 inherited/zero new. Browser visual and keyboard acceptance not performed; author preview required. Notebook and prior activity files unchanged. Next v1.2.08.03 vertical free fall. No integration, deployment or consolidation.
+
+## v1.2.08.03 — Vertical free fall (internal; public VERSION 1.2.00)
+Author accepted signed-area v1.2.08.02; protect HTML and JS hashes. Added standalone free-fall HTML/JS using existing building artwork and bridge, fixed g=9.81, signed launch velocity, exact apex and impact selection, normalized time slider, synchronized height graph, adaptive vector heads and display-first layout. Building illustrative, ball gradient SVG. 33,936 sampled states passed energy, bounds and vector checks. Browser visual and keyboard review pending. No notebook integration or deployment. Next .08.04 standalone audit.
+
+
+## v1.2.08.04 — Standalone audit and acceptance
+Author accepted free fall v1.2.08.03; protect HTML/JS and referenced building/cart artwork. All three activity sources and notebook unchanged. See Design/CHAPTER03_STANDALONE_AUDIT.md for source compliance, 171,942 numerical cases, browser limitations, potential vector visibility defect and v1.2.09 integration plan. No integration or deployment.
+
+## v1.2.08.04.01 — Authorized vector visibility candidate
+
+Author explicitly authorized only vector-group visibility correction. DOM fixtures executing actual scripts reproduce visible child arrows with Vectors off in both original activities; corrected scripts pass toggle, slider redraw, graph toggle, free-fall apex/impact and reset checks. Only the vectors group uses display none/inline; graph visibility and all other code unchanged. Accepted hashes remain unchanged pending author reacceptance; strict registry and check_book intentionally fail on candidate. No bypass or deployment permitted. Browser rendering not verified; DOM fixture models SVG inheritance, not a browser. All 12 JS suites passed; candidate Python 77 tests: 70 pass, 6 skip, 1 expected registry error; baseline registry tests 2 pass and baseline source validation 14 chapters/18 inherited/0 new.
+
+Authorized exception ledger (old accepted hash -> candidate hash):
+- `_static/interactives/signed-motion.js`: `59f23422f8cbb63b00fc0f20d54704a9191aa8273e85620b69ed0d0b592bf452` -> `34d1da56096adc2eb8de118b8749e8802d578b4a843a3aa66eaaad412ee4a481`
+- `_static/interactives/free-fall.js`: `7417dd74d56432d03053e00c7fc26d38e605a3369d2f579540552e3de740245e` -> `e12ac72d5232ba83a09cd30451b480cba14888293beeca415bf1b6f115799468`
+
+Reaccept both corrected previews before updating only these two protected hashes and rerunning strict checks. Public VERSION unchanged; no notebook integration, deployment, consolidation or handoff.
+
+
+## v1.2.08.04.01 — Final author reacceptance
+Author confirmed all six corrective criteria. Only the two authorized JavaScript hashes were updated; all other registry fields and source assets retained. Exception closed. Cumulative checkpoint relative to v1.2.03.01 reconstructed from v1.2.00 plus its cumulative archive. No integration, deployment, consolidation or handoff. Public VERSION remains 1.2.00.
+Strict registry passed (79 protected files); check_book: 14 chapters, 18 inherited candidates, zero new. Python: 73 passed, 6 skipped; all 12 JS suites passed, including 171942 new-activity numerical cases and vector visibility fixtures. Hosted rendering, keyboard, mobile and native build remain unverified.
