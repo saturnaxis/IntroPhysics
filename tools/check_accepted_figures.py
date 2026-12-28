@@ -68,6 +68,8 @@ def check_accepted_figures(root=ROOT, *, require_final=False):
         cells = json.loads((root / item['path']).read_text())['cells']
         for cell in item['cells']:
             index = cell['index']
+            if require_final and cell.get('pending_acceptance'):
+                raise ValueError(f'Corrected cell acceptance pending: {item["path"]} cell {index}')
             data = json.dumps(cells[index], sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
             label = f"{item['path']} cell {index}"
             if 'restoration' in cell:

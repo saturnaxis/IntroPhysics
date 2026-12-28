@@ -1650,3 +1650,13 @@ Agg rendering inspected; equal aspect, 0–10 s normalization and 60% colorbar w
 ## v1.3.05.06 — Integrated vector-figure audit
 
 Source validator: 14 active chapters, 18 inherited candidates, zero new; rendered links not checked. Final-only accepted-figure validator passed. Four accepted-figure test methods passed, including seven directive tamper cases and surrounding prose edits; 11 milestone tests passed. Existing figure assets, notebook and outputs unchanged. Pinned build and hosted verification pending. No deployment or consolidation.
+
+
+## v1.3.06.01 — Figure 4.4 independent motion
+
+Agg rendering generated; equal time spacing, horizontal increments, monotonic vertical fall and simultaneous landing asserted. Hosted build and author acceptance pending.
+
+
+## v1.3.06.01.01 — Computational visualization hosted layout correction
+
+Source validation 14 chapters, 18 inherited findings, zero new; accepted registry normal validation passed; final-only intentionally rejects pending cell 18. Four accepted-figure/directive tests and eleven milestone tests passed. Local Chromium standalone Plotly container widths 900, 650, 350, 900 px matched rendered widths and parent scroll widths, height 500 throughout. Matplotlib tight bounds (0.1344, 0.1042, 9.6392, 4.4583) inches inside 10 × 5 canvas. Hosted build/sidebar integration, rotation interaction and mobile visual clearance remain pending. No deployment.

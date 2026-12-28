@@ -410,3 +410,8 @@ Choose figure dimensions to fit physical geometry rather than artificially expan
 ## v1.3.05.06 — Integrated vector-figure audit
 
 Accepted Markdown figure directives are protected by stable label and exact block hash, including artwork reference, options, alt text, caption and credit, without freezing surrounding exposition. Existing executable-cell and file protections remain. The validator rejects missing, duplicate, renamed, unclosed or altered protected figure-md blocks. Author acceptance does not substitute for hosted verification.
+
+
+## v1.3.06.01.01 — Computational visualization hosted layout correction
+
+Responsive computational outputs: size interactive plots to their content container, not viewport; observe container changes including sidebar toggles, preserve controls and colorbar clearance. Purpose-driven aspect ratios: use equal scaling when geometry is instructional; computational coordinate graphs may use independent scales for readability, retaining data-driven limits and labeled axes.

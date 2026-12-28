@@ -1049,3 +1049,13 @@ Corrected skier figure geometry and horizontal colorbar layout; preserved physic
 ## v1.3.05.06 — Integrated vector-figure audit
 
 Record author acceptance of corrected vector visualizations; protect three additional executable cells and three Markdown figure directives; add targeted regression tests. No instructional or graphical changes. Public VERSION 1.3.00.
+
+
+## v1.3.06.01 — Figure 4.4 independent motion
+
+Replace Figure 4.4 display with printable equal-time SVG and reproducible generator; retain original GIF and all other instructional content. VERSION remains 1.3.00.
+
+
+## v1.3.06.01.01 — Computational visualization hosted layout correction
+
+Corrected Chapter 4 Plotly container sizing and skier graph proportions; authorized candidate hashes, final acceptance gate retained. Public VERSION unchanged.

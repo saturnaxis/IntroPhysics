@@ -211,3 +211,13 @@ Restored data-driven limits; 10 × 3.5 inch canvas, centered horizontal colorbar
 ## v1.3.05.06 — Integrated vector-figure audit
 
 Author explicitly approved all five v1.3.05.05.04 criteria. Registered complete cells 17, 18 and 22; cells 4 and 7 and nine figure files remain protected. All three recorded directive hashes match and are now enforced by stable label. Integrated source audit: physical schematics, calculation plots and optional rotation have distinct roles; skier refinement retains modified cool, equal scaling, compact canvas and horizontal colorbar. Notebook unchanged. Hosted build, responsive layout and Plotly browser verification pending; ambiguous path/displacement prose remains for author review. Next v1.3.06.01 Figure 4.4 synchronized two-ball printable sequence; preserve Figure 4.5 pending separate physical schematic review.
+
+
+## v1.3.06.01 — Figure 4.4 independent motion
+
+Figure 4.4 candidate: retain red/blue paths and synchronized guides from original GIF; static SVG with six equal-time snapshots, shared release and simultaneous landing, equal spatial scale. Original GIF retained. Figure 4.5 next, author acceptance and hosted checks pending.
+
+
+## v1.3.06.01.01 — Computational visualization hosted layout correction
+
+Author explicitly reopened cells 18 and 22 only. Responsive Plotly candidate (500px height, ResizeObserver, modified cool); skier 10 × 5, automatic aspect, horizontal colorbar. Figure 4.4 candidate and all other cells unchanged. Both corrected hashes protected as pending; renewed author and hosted acceptance required before milestone. Next: hosted correction acceptance and Figure 4.4 acceptance before Figure 4.5.
