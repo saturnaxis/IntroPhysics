@@ -15,3 +15,29 @@ class AcceptedFigures(unittest.TestCase):
             with self.assertRaises(ValueError):check_accepted_figures(root)
             (root/'asset').write_bytes(b'accepted');cell['outputs']=[{'changed':True}];(root/'book.ipynb').write_text(json.dumps({'cells':[cell]}))
             with self.assertRaises(ValueError):check_accepted_figures(root)
+
+    def test_deployment_candidate_scope(self):
+        import shutil
+        from check_accepted_figures import ROOT, CANDIDATE_RECORD, CANDIDATE_PATHS
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            registry = json.loads((ROOT/'Design/accepted-figure-registry.json').read_text())
+            paths = {e['path'] for e in registry['files'] + registry['notebooks']}
+            paths.update({'Design/accepted-figure-registry.json', CANDIDATE_RECORD})
+            for name in paths:
+                dest = root/name
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT/name, dest)
+            check_accepted_figures(root)
+            with self.assertRaisesRegex(ValueError, 'milestone prohibited'):
+                check_accepted_figures(root, require_final=True)
+            for name in sorted(CANDIDATE_PATHS) + [next(e['path'] for e in registry['files'] if e['path'] not in CANDIDATE_PATHS), CANDIDATE_RECORD]:
+                p = root/name
+                original = p.read_bytes()
+                p.write_bytes(original + b' ')
+                with self.assertRaises(ValueError):
+                    check_accepted_figures(root)
+                p.write_bytes(original)
+            (root/CANDIDATE_RECORD).unlink()
+            with self.assertRaises(ValueError):
+                check_accepted_figures(root)

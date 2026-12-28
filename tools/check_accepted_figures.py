@@ -3,13 +3,40 @@ import hashlib
 import json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
-def check_accepted_figures(root=ROOT):
+CANDIDATE_RECORD = 'Design/CHAPTER03_RESPONSIVE_CORRECTION.json'
+CANDIDATE_RECORD_SHA256 = 'a23979fad14edd2e1da9450571ce57799b3800dc8b9cd93394cf130c0cfaa567'
+CANDIDATE_PATHS = frozenset(('_static/interactives/signed-motion.html', '_static/interactives/free-fall.html', '_static/interactives/signed-area.html', '_static/interactives/kinematics-slope.html'))
+
+def deployment_candidates(root, registry):
+    path = root / CANDIDATE_RECORD
+    if not path.exists():
+        return {}
+    raw = path.read_bytes()
+    record = json.loads(raw)
+    if record['status'] != 'deployment-authorized; hosted visual acceptance pending':
+        # No exception applies to any other state.
+        return {}
+    if hashlib.sha256(raw).hexdigest() != CANDIDATE_RECORD_SHA256:
+        raise ValueError('Unauthorized candidate record change')
+    entries = record['exceptions']
+    accepted = {item['path']: item['sha256'] for item in registry['files']}
+    if len(entries) != len(CANDIDATE_PATHS) or {e['path'] for e in entries} != CANDIDATE_PATHS:
+        raise ValueError('Unauthorized candidate scope')
+    for e in entries:
+        if accepted.get(e['path']) != e['accepted_sha256']:
+            raise ValueError('Candidate restoration baseline mismatch: ' + e['path'])
+    return {e['path']: e['candidate_sha256'] for e in entries}
+
+def check_accepted_figures(root=ROOT, *, require_final=False):
     registry = json.loads((root / 'Design/accepted-figure-registry.json').read_text())
+    candidates = deployment_candidates(root, registry)
+    if require_final and candidates:
+        raise ValueError('Hosted visual acceptance pending; milestone prohibited')
     def verify(data, expected, label):
         if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError(f'Unauthorized accepted figure change: {label}')
     for item in registry['files']:
-        verify((root / item['path']).read_bytes(), item['sha256'], item['path'])
+        verify((root / item['path']).read_bytes(), candidates.get(item['path'], item['sha256']), item['path'])
     for item in registry['notebooks']:
         cells = json.loads((root / item['path']).read_text())['cells']
         for cell in item['cells']:
@@ -30,4 +57,7 @@ def check_accepted_figures(root=ROOT):
                 data = json.dumps(original, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
             verify(data, cell['sha256'], label)
 if __name__ == '__main__':
-    check_accepted_figures()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--require-final', action='store_true')
+    check_accepted_figures(require_final=parser.parse_args().require_final)
