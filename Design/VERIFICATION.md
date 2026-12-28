@@ -1,5 +1,10 @@
 # Verification
 
+## v1.3.00 — Chapter 3: Motion Along a Line milestone
+
+Consolidates accepted v1.2.11.04. Chapter 3: 14 worked examples, narrative symbolic-first solutions, 15 computational cells, main-text checkpoints, Watch/Explore, realistic illustrations, three accepted Manim animations and five signed-kinematics interactive presentations. Sidebar-aware controls, legends above graphs, two-line result boxes, collapsed-note spacing and parameter-aware responsive Python wrapping are retained. Chapter 1 unchanged; Chapter 2 typography accepted only in cells 38, 41, 49, 53; rejected trials 10, 24, 29, 33 retained. Author accepted all eight Chapter 3 and seven typography criteria. Hosted workflow #108 (main, a15e2ea, 3m14s) successful per author screenshot; individual logs not independently inspected. All candidate exceptions closed; accepted registry unchanged. Historical pending statements describe earlier candidates, not current author acceptance. Next: Chapter 4 read-only inventory. No deployment or official release performed.
+
+
 ## v1.2.03.01 — Natural mathematical exposition (internal; public VERSION 1.2.00)
 
 Individually revised Math sections of cells 4, 8, 11, 15, 18, 24, 27, 30, 33, 35, 38, 43, 45, 49. Removed repetitive connectors, explained equation selection and operations, combined related pursuit and booster equations, retained unrounded spaceship, impact, booster and boat intermediate values. All other sections, original problem data, figures, native code cells and 27 saved outputs are identical to v1.2.03. Source review confirms ordered sections, equation-free Models, balanced math fences, and preserved Verification narratives. Independent arithmetic checks confirm impact time 3.998187 s, booster rise 2038.735984 m and crossing speed 142.758537 m/s. Inherited precision ambiguity in problem givens and differing display precision in saved outputs remain; no code or output edits authorized. Full canonical compliance is not certified: separate numerical-evaluation blocks and exact significant-figure conventions require further review, and rendered association/playback remain unverified. No new CalculusGuide connections. Source validator, registry, 60 Python tests (6 skipped), seven JS suites passed. Pinned JupyterBook unavailable. No deployment or handoff.
@@ -1498,3 +1503,11 @@ Final-only registry passed; check_book: 14 chapters, 18 inherited, zero new; 82 
 Eight runtime trials; cells 10, 24, 29, 33 rejected for new text overlap/clipping. Cells 38, 41, 49, 53 candidate: axis labels 28.8 pt, ticks 24 pt, major 6/3, minor 3/2 outward, existing point markers 8; annotation size 24 pt retained. Existing layout before styling, arrow widths and data retained. Accepted hashes unchanged; exact candidate cell hashes authorized for deployment only. Hosted acceptance pending. Chapter 1 and other cells unchanged.
 
 Verification: 76 Python tests passed, 6 skipped; 12 JS suites passed; 14 chapters, zero new source findings. Four candidate PNGs reproduced pixel-identically in sequential Agg execution with MyST glue substitute. Strict candidate registry passed; final-only gate rejected pending acceptance. Native hosted build not run.
+
+## v1.2.11.03–v1.2.11.04 — Final typography acceptance and registry reconciliation
+
+Author approved all seven criteria, including retaining cells 10, 24, 29, 33 unchanged. Author-provided GitHub Actions screenshot confirms workflow #108 Typography trials, main commit a15e2ea, successful in 3m14s. Individual hosted logs and artifact not supplied; overall workflow success accepted as evidence, not independent job-level verification. Promoted only cell hashes 38, 41, 49, 53; archived restoration hashes in closed typography record. Removed candidate validation path. No notebook or artwork changes. Next: v1.3.00 milestone preparation subject to explicit authorization.
+
+## Final local verification
+
+Exact 422-file v1.2.11.04 input manifest verified. Final-only registry and source checks passed: 14 active chapters, 18 inherited candidates, zero new. Python 82 tests: 76 passed, 6 skipped; all 12 JavaScript suites passed. VERSION validation passed. Pinned JupyterBook unavailable; rendered links and parsed build not rerun. No workflow or instructional source changes.

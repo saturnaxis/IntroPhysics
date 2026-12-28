@@ -1,5 +1,10 @@
 # Chapter 3 · Motion along 1D
 
+## v1.3.00 — Chapter 3: Motion Along a Line milestone
+
+Consolidates accepted v1.2.11.04. Chapter 3: 14 worked examples, narrative symbolic-first solutions, 15 computational cells, main-text checkpoints, Watch/Explore, realistic illustrations, three accepted Manim animations and five signed-kinematics interactive presentations. Sidebar-aware controls, legends above graphs, two-line result boxes, collapsed-note spacing and parameter-aware responsive Python wrapping are retained. Chapter 1 unchanged; Chapter 2 typography accepted only in cells 38, 41, 49, 53; rejected trials 10, 24, 29, 33 retained. Author accepted all eight Chapter 3 and seven typography criteria. Hosted workflow #108 (main, a15e2ea, 3m14s) successful per author screenshot; individual logs not independently inspected. All candidate exceptions closed; accepted registry unchanged. Historical pending statements describe earlier candidates, not current author acceptance. Next: Chapter 4 read-only inventory. No deployment or official release performed.
+
+
 PHYS 2425 figure development plan · [Published chapter](https://saturnaxis.github.io/IntroPhysics/Chapter03/motion-along-1D.html)
 
 ## Development priority

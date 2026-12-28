@@ -18,9 +18,11 @@ The primary conceptual framework is based on [OpenStax: *University Physics Volu
 
 ## How to Use This Book
 
+[Read the online book](https://saturnaxis.github.io/IntroPhysics/home.html).
+
 ### For students
 - Read sections **before or after lecture** to reinforce core ideas.
-- Work through examples line by line; most include **Python verification cells**.
+- Work through examples line by line; most include **Python verification cells**. Use the word-wrap icon beside Copy to adapt code display to your screen.
 - Use the notebooks as a reference when preparing homework and exams.
 - Import notebooks into tools such as [NotebookLM](https://notebooklm.google.com/) or Jupyter to create personalized study guides.
 

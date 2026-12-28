@@ -29,8 +29,13 @@ class AcceptedFigures(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT/name, dest)
             check_accepted_figures(root)
+            check_accepted_figures(root, require_final=True)
+            t = root / "Design/CHAPTER02_TYPOGRAPHY_CANDIDATE.json"
+            original = t.read_bytes()
+            t.write_bytes(original + b" ")
             with self.assertRaises(ValueError):
-                check_accepted_figures(root, require_final=True)
+                check_accepted_figures(root)
+            t.write_bytes(original)
             for name in sorted(CANDIDATE_PATHS) + ['_static/code-wrap.js', '_static/custom.css']:
                 p = root/name
                 original = p.read_bytes()

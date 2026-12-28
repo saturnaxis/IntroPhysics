@@ -1,5 +1,10 @@
 # Worked-example style guide
 
+## Current milestone — v1.3.00
+
+See [milestone acceptance](CHAPTER03_MILESTONE_v1.3.00.md) and [Chapter 4 handoff](CHAPTER04_HANDOFF.md). Earlier release-specific status and next-step statements are historical. Preserve accepted source and output hashes; narrowly authorized candidates may deploy for hosted review, but final acceptance is required for milestone publication. Figure typography targets are conditional on clearance and geometry preservation. Responsive code presentation uses width-dependent argument-boundary wrapping, not source reformatting. Preserve original copied code and the persistent Wrap icon preference. No blanket font changes or retrospective science edits.
+
+
 Use this guide with the canonical exercise/dropdown structure in CHAPTER_REVISION_RULES.md. It is the repository authority for authorial exposition; earlier external template wording requirements are superseded where they conflict. The five stages and native verification-cell convention remain unchanged.
 
 ## Problem

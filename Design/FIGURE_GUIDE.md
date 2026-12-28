@@ -1,5 +1,10 @@
 # Figure and animation design standards
 
+## Current milestone — v1.3.00
+
+See [milestone acceptance](CHAPTER03_MILESTONE_v1.3.00.md) and [Chapter 4 handoff](CHAPTER04_HANDOFF.md). Earlier release-specific status and next-step statements are historical. Preserve accepted source and output hashes; narrowly authorized candidates may deploy for hosted review, but final acceptance is required for milestone publication. Figure typography targets are conditional on clearance and geometry preservation. Responsive code presentation uses width-dependent argument-boundary wrapping, not source reformatting. Preserve original copied code and the persistent Wrap icon preference. No blanket font changes or retrospective science edits.
+
+
 ## v1.1.10 — Accepted figure standards
 
 Retain the established realistic unannotated artwork plus calibrated reproducible overlays; exact assigned geometry and equal physical scaling; transparent surface depth ordering; anatomical and projected perpendicularity verification; connected axis origins; meaningful numerical precision; readable shaft-parallel scalar labels where clearance permits; open 2D and filled conical 3D heads; reduced-size annotation clearance for numbered and worked-example diagrams alike. Keep source and stored outputs synchronized. Preserve accepted assets; verify regeneration in isolated copies. Static-first equivalent interactive tabs share native numbering and caption; standalone Explore only where not equivalent. Historical development notes below remain evidence, not new requirements.

@@ -1,4 +1,9 @@
 # Chapter 3 interactive plan
+
+## v1.3.00 — Chapter 3: Motion Along a Line milestone
+
+Consolidates accepted v1.2.11.04. Chapter 3: 14 worked examples, narrative symbolic-first solutions, 15 computational cells, main-text checkpoints, Watch/Explore, realistic illustrations, three accepted Manim animations and five signed-kinematics interactive presentations. Sidebar-aware controls, legends above graphs, two-line result boxes, collapsed-note spacing and parameter-aware responsive Python wrapping are retained. Chapter 1 unchanged; Chapter 2 typography accepted only in cells 38, 41, 49, 53; rejected trials 10, 24, 29, 33 retained. Author accepted all eight Chapter 3 and seven typography criteria. Hosted workflow #108 (main, a15e2ea, 3m14s) successful per author screenshot; individual logs not independently inspected. All candidate exceptions closed; accepted registry unchanged. Historical pending statements describe earlier candidates, not current author acceptance. Next: Chapter 4 read-only inventory. No deployment or official release performed.
+
 - .08.01 Signed velocity and acceleration: vary initial velocity, acceleration and time; compare signs and reversal. Standalone first.
 - .08.02 Signed areas: velocity/time and acceleration/time, adjustable bounds and four-result row where applicable.
 - .08.03 Free fall: fixed gravity, launch height and signed velocity, stop at impact.

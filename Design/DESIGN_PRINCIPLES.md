@@ -1,5 +1,10 @@
 # IntroPhysics design principles
 
+## Current milestone — v1.3.00
+
+See [milestone acceptance](CHAPTER03_MILESTONE_v1.3.00.md) and [Chapter 4 handoff](CHAPTER04_HANDOFF.md). Earlier release-specific status and next-step statements are historical. Preserve accepted source and output hashes; narrowly authorized candidates may deploy for hosted review, but final acceptance is required for milestone publication. Figure typography targets are conditional on clearance and geometry preservation. Responsive code presentation uses width-dependent argument-boundary wrapping, not source reformatting. Preserve original copied code and the persistent Wrap icon preference. No blanket font changes or retrospective science edits.
+
+
 ## Natural Mathematical Exposition (v1.2.03.01)
 
 Standardize the five-stage worked-example organization, not its prose. Introduce each mathematical block with a complete, substantive sentence explaining the physical relationship, goal, or operation. Combine related algebraic steps in `align*` when they represent one physical idea; do not insert repetitive connectors between equations. Derive symbolically before numerical evaluation, name the quantity being evaluated, retain intermediate precision, and round final results appropriately. Preserve meaningful intermediate steps, mathematical depth, and authorial voice. Review examples individually rather than applying global phrase replacements. The [Worked-example style guide](WORKED_EXAMPLE_STYLE_GUIDE.md) governs exposition and supersedes conflicting earlier external template wording rules. The five-stage structure and native verification-cell convention remain mandatory. Symbolic-to-numerical evaluation may share an aligned block; closely related governing equations may be grouped. Inline notation may define physical conditions in Models without calculations.

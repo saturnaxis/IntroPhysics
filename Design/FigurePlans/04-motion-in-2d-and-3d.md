@@ -1,5 +1,10 @@
 # Chapter 4 · Motion in 2D and 3D
 
+## Starting baseline
+
+Chapter 4 begins from v1.3.00. See [handoff](../CHAPTER04_HANDOFF.md). The figure proposals below are provisional until the read-only inventory confirms current source, provenance and author priorities.
+
+
 PHYS 2425 figure development plan · [Published chapter](https://saturnaxis.github.io/IntroPhysics/Chapter04/motion-in-2D-3D.html)
 
 ## Development priority

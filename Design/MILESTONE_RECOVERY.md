@@ -1,5 +1,10 @@
 # Recovering the accepted v1.1.00 release
 
+## Current milestone — v1.3.00
+
+See [milestone acceptance](CHAPTER03_MILESTONE_v1.3.00.md) and [Chapter 4 handoff](CHAPTER04_HANDOFF.md). Earlier release-specific status and next-step statements are historical. Preserve accepted source and output hashes; narrowly authorized candidates may deploy for hosted review, but final acceptance is required for milestone publication. Figure typography targets are conditional on clearance and geometry preservation. Responsive code presentation uses width-dependent argument-boundary wrapping, not source reformatting. Preserve original copied code and the persistent Wrap icon preference. No blanket font changes or retrospective science edits.
+
+
 The Pages workflow publishes milestones only after successful build and deployment. The reported failure occurred in the subsequent archive step. Do not rerun the old workflow expecting a different result. The hotfix uses a commit-specific archive filter, including for historical commits without export-ignore attributes.
 
 After merging the hotfix, use a clean local clone with Git, Python and authenticated GitHub CLI. First inspect the failed workflow run and confirm its exact head SHA, successful build and deploy jobs, and author acceptance. If either gate failed, stop and resolve it before publication. Do not use the current minor-release HEAD as the milestone target.
