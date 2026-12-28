@@ -1,0 +1,99 @@
+# v1.2.11 — Read-only Chapter 1–2 typography inventory and roadmap
+
+Status: planning only; no earlier figure changes authorized.
+
+## Asset inventory
+
+| Asset | Format / dimensions | Protected | Proposed disposition |
+|---|---|---|---|
+| `Chapter01/accuracy_precision.svg` | SVG viewBox 0 0 800 590 | Yes | Review typography only |
+| `Chapter01/accuracy_precision_mobile.svg` | SVG viewBox 0 0 400 1120 | Yes | Review typography only |
+| `Chapter01/measurement_ruler.svg` | SVG viewBox 0 0 480 230 | Yes | Review typography only |
+| `Chapter01/mks_length.svg` | SVG viewBox 0 0 1000 500 | Yes | Review typography only |
+| `Chapter01/mks_length_mobile.svg` | SVG viewBox 0 0 420 790 | Yes | Review typography only |
+| `Chapter01/mks_mass.svg` | SVG viewBox 0 0 1000 500 | Yes | Review typography only |
+| `Chapter01/mks_mass_mobile.svg` | SVG viewBox 0 0 420 790 | Yes | Review typography only |
+| `Chapter01/mks_scales.svg` | SVG viewBox 0 0 720 850 | Yes | Review typography only |
+| `Chapter01/mks_time.svg` | SVG viewBox 0 0 1000 500 | Yes | Review typography only |
+| `Chapter01/mks_time_mobile.svg` | SVG viewBox 0 0 420 790 | Yes | Review typography only |
+| `Chapter01/sig_figs_example.png` | PNG 3264 × 1312 | Yes | Preserve; exclude unless separately justified |
+| `Chapter01/significant_figures.svg` | SVG viewBox 0 0 800 490 | Yes | Review typography only |
+| `Chapter01/significant_figures_mobile.svg` | SVG viewBox 0 0 400 755 | Yes | Review typography only |
+| `Chapter02/figures/campsite-background.png` | PNG 1254 × 1254 | Yes | Preserve; exclude unless separately justified |
+| `Chapter02/figures/cartesian-3d-basis.png` | PNG 1170 × 1026 | Yes | Review typography only |
+| `Chapter02/figures/cartesian-3d-components.png` | PNG 1170 × 1026 | Yes | Review typography only |
+| `Chapter02/figures/cartesian-construction.gif` | GIF 620 × 520 (40 frames) | Yes | Preserve; exclude unless separately justified |
+| `Chapter02/figures/cartesian-stage-1.png` | PNG 1054 × 884 | Yes | Review typography only |
+| `Chapter02/figures/cartesian-stage-2.png` | PNG 1054 × 884 | Yes | Review typography only |
+| `Chapter02/figures/cartesian-stage-3.png` | PNG 1054 × 884 | Yes | Review typography only |
+| `Chapter02/figures/cross-product.png` | PNG 800 × 737 | Yes | Review typography only |
+| `Chapter02/figures/cross-unit-vectors.png` | PNG 1638 × 882 | Yes | Review typography only |
+| `Chapter02/figures/displacement-ac.png` | PNG 1200 × 1200 | Yes | Review typography only |
+| `Chapter02/figures/displacement-cd.png` | PNG 1200 × 1200 | Yes | Review typography only |
+| `Chapter02/figures/displacement-db.png` | PNG 1200 × 1200 | Yes | Review typography only |
+| `Chapter02/figures/displacement-example.png` | PNG 3000 × 1040 | Yes | Review typography only |
+| `Chapter02/figures/displacement-path.png` | PNG 1200 × 1200 | Yes | Review typography only |
+| `Chapter02/figures/dog-pull.png` | PNG 1360 × 1309 | Yes | Review typography only |
+| `Chapter02/figures/dog-scenes-original.png` | PNG 1536 × 1024 | Yes | Preserve; exclude unless separately justified |
+| `Chapter02/figures/dogs-stick.png` | PNG 1360 × 1309 | Yes | Review typography only |
+| `Chapter02/figures/geometric-construction.gif` | GIF 672 × 567 (32 frames) | Yes | Preserve; exclude unless separately justified |
+| `Chapter02/figures/geometric-construction.png` | PNG 1800 × 827 | Yes | Review typography only |
+| `Chapter02/figures/geometric-problem.png` | PNG 2000 × 840 | Yes | Review typography only |
+| `Chapter02/figures/polar-construction.gif` | GIF 620 × 520 (70 frames) | Yes | Preserve; exclude unless separately justified |
+| `Chapter02/figures/polar-stage-1.png` | PNG 1054 × 884 | Yes | Review typography only |
+| `Chapter02/figures/polar-stage-2.png` | PNG 1054 × 884 | Yes | Review typography only |
+| `Chapter02/figures/polar-stage-3.png` | PNG 1054 × 884 | Yes | Review typography only |
+| `Chapter02/figures/quadrant-angles.png` | PNG 1368 × 1170 | Yes | Review typography only |
+| `Chapter02/figures/right-hand-rule-original.png` | PNG 1536 × 1024 | Yes | Preserve; exclude unless separately justified |
+| `Chapter02/figures/right-hand-rule.png` | PNG 1639 × 1100 | Yes | Review typography only |
+| `Chapter02/figures/vector-problems.png` | PNG 1437 × 1092 | Yes | Review typography only |
+| `Chapter02/figures/vector-relations.png` | PNG 1980 × 2090 | Yes | Review typography only |
+| `Chapter02/figures/wrench-original.png` | PNG 2172 × 724 | Yes | Preserve; exclude unless separately justified |
+| `Chapter02/figures/wrench-torque.png` | PNG 1200 × 1037 | Yes | Review typography only |
+| `Chapter02/vectors.png` | PNG 2820 × 657 | No | Review typography only |
+| `Chapter02/vectors_files/vectors_11_0.png` | PNG 548 × 537 | No | Review typography only |
+| `Chapter02/vectors_files/vectors_13_0.png` | PNG 548 × 537 | No | Review typography only |
+| `Chapter02/vectors_files/vectors_15_0.png` | PNG 548 × 537 | No | Review typography only |
+| `Chapter02/vectors_files/vectors_17_0.png` | PNG 548 × 537 | No | Review typography only |
+| `Chapter02/vectors_files/vectors_20_0.png` | PNG 2122 × 1545 | No | Review typography only |
+| `Chapter02/vectors_files/vectors_23_0.png` | PNG 1968 × 840 | No | Review typography only |
+| `Chapter02/vectors_files/vectors_32_1.png` | PNG 2849 × 687 | No | Review typography only |
+| `Chapter02/vectors_files/vectors_5_0.png` | PNG 1790 × 635 | No | Review typography only |
+| `Chapter02/vectors_files/vectors_7_0.png` | PNG 570 × 538 | No | Review typography only |
+
+## Notebook plot inventory
+
+| Notebook / cell (zero-based) | Saved graphic outputs | Style indicators (source only) |
+|---|---:|---|
+| `Chapter02/vectors.ipynb` / 8 | 1 | figsize, fontsize, linewidth, tick_params |
+| `Chapter02/vectors.ipynb` / 10 | 1 | figsize, fontsize, markersize |
+| `Chapter02/vectors.ipynb` / 15 | 1 | figsize, fontsize |
+| `Chapter02/vectors.ipynb` / 17 | 1 | figsize, fontsize |
+| `Chapter02/vectors.ipynb` / 19 | 1 | figsize, fontsize |
+| `Chapter02/vectors.ipynb` / 21 | 1 | figsize, fontsize |
+| `Chapter02/vectors.ipynb` / 24 | 1 | figsize, fontsize, markersize, linewidth, tick_params |
+| `Chapter02/vectors.ipynb` / 26 | 0 | figsize, font.size, fontsize |
+| `Chapter02/vectors.ipynb` / 29 | 1 | figsize, fontsize, markersize, tick_params |
+| `Chapter02/vectors.ipynb` / 33 | 1 | figsize, fontsize, markersize, tick_params |
+| `Chapter02/vectors.ipynb` / 35 | 1 | figsize, font.size |
+| `Chapter02/vectors.ipynb` / 38 | 1 | figsize, fontsize, markersize, tick_params |
+| `Chapter02/vectors.ipynb` / 41 | 1 | figsize, fontsize, markersize, tick_params |
+| `Chapter02/vectors.ipynb` / 45 | 0 | plotly |
+| `Chapter02/vectors.ipynb` / 49 | 1 | figsize, fontsize, tick_params |
+| `Chapter02/vectors.ipynb` / 51 | 1 | figsize, fontsize |
+| `Chapter02/vectors.ipynb` / 53 | 1 | figsize, fontsize, tick_params |
+| `Chapter02/vectors.ipynb` / 55 | 1 | figsize, font.size, fontsize, tick_params |
+| `Chapter02/vectors.ipynb` / 60 | 0 | plotly |
+| `Chapter02/vectors.ipynb` / 64 | 0 | plotly |
+| `Chapter02/vectors.ipynb` / 68 | 1 | figsize, font.size, fontsize, tick_params |
+
+## Proposed sequence
+
+1. Author approves figure-specific scope after reviewing this inventory. Map each selected asset to its generator and presentation cell; record actual font sizes, marker sizes, line widths, tick styles, axis limits, tick locations, data, aspect ratio, dimensions and output hashes. Exclude photographs, source artwork, animations, interactives and unrelated cells by default.
+2. Chapter 1 typography-only candidate: inspect vector labels, superscripts and responsive variants; preserve integer order-of-magnitude locations, ruler geometry, significant-figure semantics and accuracy/precision diagrams.
+3. Chapter 2 typography-only candidate: inspect coordinate, displacement, vector construction and worked-example plots. Preserve vector endpoints, arrow geometry, scales, angles, artwork, labels and captions. Explicitly review restored cells 55 and 68; do not remove restoration wrappers without authorization.
+4. Apply Chapter 3 defaults only where suitable: font size 20, x-large axis labels, ms=8, lw=2, s=50, major ticks length 6 width 3 and minor ticks length 3 width 2. Preserve existing canvas dimensions, axis limits, tick locations and data; no blanket style rewrite. Compare before/after properties and actual rendered text clearance.
+5. Author-authorized exact candidate hashes may deploy for hosted review; keep restoration hashes and strict unrelated gates. Verify both themes and sidebars, mobile, captions, numbering and no clipping. Promote only explicitly accepted hashes.
+6. Final regression and v1.3.00 milestone preparation only after acceptance. No source edits to Chapters 1–2 in this release.
+
+Inventory is source-based, not a rendered visual audit; specific typography defects and generator mappings require confirmation before editing.

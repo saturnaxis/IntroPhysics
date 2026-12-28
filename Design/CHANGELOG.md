@@ -907,3 +907,6 @@ An inline SVG beside Copy replaces the Wrap label. Blue indicates wrapping and g
 
 ## v1.2.10.06.04 — Python argument wrapping
 Wrap measures each cell and prefers the penultimate visible outer comma when it fills at least three quarters of the available line. Otherwise it uses the last fitting separator. Oversized arguments fall back to browser wrapping. The active control has a white icon on solid blue. Check the hosted toolbar and clipboard before approval.
+
+## v1.2.10.07 — Final Chapter 3 author acceptance
+Author confirmed all eight final acceptance criteria for v1.2.10.06.04 on 2026-12-28. Promoted exactly four authorized HTML hashes, retained historical restoration hashes, closed responsive exceptions and retired the active authorization fingerprint. Protected accepted code-wrap.js, custom.css and all Chapter 3 notebook cells; no instructional or presentation implementation changed. Future shared CSS changes require explicit scope and acceptance. Final-only validation required. Chapter 1–2 typography inventory: Design/CHAPTER01_02_TYPOGRAPHY_PLAN.md; planning only, no earlier figures changed. Public VERSION remains 1.2.00. No deployment, consolidation or handoff.

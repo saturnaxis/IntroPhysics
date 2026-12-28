@@ -360,3 +360,6 @@ Wrap Python visually at the available cell width by default. Provide a keyboard-
 Place the legend above its graph. Reserve the control panel for controls. In bottom result cards, put the label above the value and keep each number with its unit. Reflow cards before splitting a measurement. Check with both sidebars, inside tabs, and on mobile. Hidden equations must contribute no spacing to closed notes. Verify ink clearance after expansion.
 
 Prefer visual breaks between complete arguments with indented continuations. Recalculate on resize and preserve source text. Use a solid blue active wrap control with a white glyph.
+
+## v1.2.10.07 — Final Chapter 3 author acceptance
+Author confirmed all eight final acceptance criteria for v1.2.10.06.04 on 2026-12-28. Promoted exactly four authorized HTML hashes, retained historical restoration hashes, closed responsive exceptions and retired the active authorization fingerprint. Protected accepted code-wrap.js, custom.css and all Chapter 3 notebook cells; no instructional or presentation implementation changed. Future shared CSS changes require explicit scope and acceptance. Final-only validation required. Chapter 1–2 typography inventory: Design/CHAPTER01_02_TYPOGRAPHY_PLAN.md; planning only, no earlier figures changed. Public VERSION remains 1.2.00. No deployment, consolidation or handoff.

@@ -1487,3 +1487,8 @@ Local Chromium fixture passed with light and dark colors, keyboard and pointer a
 Wrap measures each cell and prefers the penultimate visible outer comma when it fills at least three quarters of the available line. Otherwise it uses the last fitting separator. Oversized arguments fall back to browser wrapping. The active control has a white icon on solid blue. Check the hosted toolbar and clipboard before approval.
 
 Chromium verified the scatter example at 94 columns, removal at 105, keyboard and pointer toggling, theme colors, storage and unchanged DOM text. The widths are test inputs only. Source checks found zero new issues. Registry and 12 Node suites passed. Python passed 76 with six skips. No hosted build or deployment.
+
+## v1.2.10.07 — Final Chapter 3 author acceptance
+Author confirmed all eight final acceptance criteria for v1.2.10.06.04 on 2026-12-28. Promoted exactly four authorized HTML hashes, retained historical restoration hashes, closed responsive exceptions and retired the active authorization fingerprint. Protected accepted code-wrap.js, custom.css and all Chapter 3 notebook cells; no instructional or presentation implementation changed. Future shared CSS changes require explicit scope and acceptance. Final-only validation required. Chapter 1–2 typography inventory: Design/CHAPTER01_02_TYPOGRAPHY_PLAN.md; planning only, no earlier figures changed. Public VERSION remains 1.2.00. No deployment, consolidation or handoff.
+
+Final-only registry passed; check_book: 14 chapters, 18 inherited, zero new; 82 Python tests (76 passed, 6 skipped), 12 JavaScript suites passed. Native JupyterBook build and rendered links not checked locally. Author acceptance recorded, not an independent hosted audit.

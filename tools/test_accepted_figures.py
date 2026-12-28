@@ -16,7 +16,7 @@ class AcceptedFigures(unittest.TestCase):
             (root/'asset').write_bytes(b'accepted');cell['outputs']=[{'changed':True}];(root/'book.ipynb').write_text(json.dumps({'cells':[cell]}))
             with self.assertRaises(ValueError):check_accepted_figures(root)
 
-    def test_deployment_candidate_scope(self):
+    def test_closed_candidate_scope(self):
         import shutil
         from check_accepted_figures import ROOT, CANDIDATE_RECORD, CANDIDATE_PATHS
         with tempfile.TemporaryDirectory() as tmp:
@@ -28,16 +28,17 @@ class AcceptedFigures(unittest.TestCase):
                 dest = root/name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT/name, dest)
-            check_accepted_figures(root)
-            with self.assertRaisesRegex(ValueError, 'milestone prohibited'):
-                check_accepted_figures(root, require_final=True)
-            for name in sorted(CANDIDATE_PATHS) + [next(e['path'] for e in registry['files'] if e['path'] not in CANDIDATE_PATHS), CANDIDATE_RECORD]:
+            check_accepted_figures(root, require_final=True)
+            for name in sorted(CANDIDATE_PATHS) + ['_static/code-wrap.js', '_static/custom.css']:
                 p = root/name
                 original = p.read_bytes()
                 p.write_bytes(original + b' ')
                 with self.assertRaises(ValueError):
-                    check_accepted_figures(root)
+                    check_accepted_figures(root, require_final=True)
                 p.write_bytes(original)
-            (root/CANDIDATE_RECORD).unlink()
+            p = root/CANDIDATE_RECORD
+            record = json.loads(p.read_text())
+            record['status'] = 'deployment-authorized; hosted visual acceptance pending'
+            p.write_text(json.dumps(record))
             with self.assertRaises(ValueError):
                 check_accepted_figures(root)
