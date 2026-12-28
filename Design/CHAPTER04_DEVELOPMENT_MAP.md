@@ -121,3 +121,25 @@ Use Problem/Model/Math/Conclusion/Verification, equation-free Model, narrative s
 ## v1.3.02.05.01 — Author-approved angular kinematics analogy
 
 Author explicitly approved the concise introductory sentence and parallel linear/angular equations in cell 30. The inconsistent intermediate equality is resolved; historical pending entries above are superseded for this issue only. No extra explanatory sentence. Other scientific candidates remain unchanged and unapproved. Next: v1.3.03.01 vector kinematics worked examples. Public VERSION 1.3.00.
+
+## v1.3.03.01 — Vector kinematics worked examples
+
+Reviewed five examples in cells 6, 9, 14, 15 and 18. Added canonical solution dropdowns to 6, 9 and 15; retained existing dropdowns in 14 and 18. Revised narrative and symbolic displacement, normalization and skier evaluation to retain guard digits. Simplified native velocity verification (cell 10) to match existing inline calculator and refreshed stdout; retained optional SymPy tip. Preserved all other native cells and graphical outputs, problem statements and figure blocks. Numerical checks: satellite 12509 km approximately, direction -67.5 degrees; velocity (8,3,5) km/s, speed sqrt(98); acceleration (5,4,-24) km/s², norm sqrt(617); particle turnaround 5 s, x=25 m, return x=0 at 10 s; skier position approximately (217,-88.2) m and velocity (24.4,-6.54) m/s. Skier plot uses rounded acceleration coefficients; defer synchronization to figure pass. Existing inline verification and native plots retained; native verification migration for examples 14,15,18 remains pending integrated verification. Source and final-only accepted figure checks passed; milestone tests 11 passed. No pinned build or hosted review. Public VERSION 1.3.00. Next v1.3.03.02 projectile examples.
+
+
+## v1.3.03.02 — Projectile motion worked examples
+
+Three projectile examples (cells 21, 22, 26): symbolic-first narrative, unrounded apex and catch calculations, explicit descending root, exact range-based golf trajectory coefficients. Existing problem statements, figures, dropdowns, inline verification code and all native cells preserved. Executed all three fenced Python checks using Agg; independent scalar checks agree. Native verification organization remains pending integrated review. Golf rolling explanation retained; actual rolling depends on impact and surface, not modeled here. No hosted build or deployment. Next v1.3.03.03 circular examples.
+
+
+## v1.3.03.03 — Circular motion worked examples
+
+Revised Math sections in cells 29, 31, 33 only; retained canonical dropdowns, equation-free Models, problem data, conclusions, verification code and plots. Symbolic-first radius, proton phase and perpendicular acceleration components retain guard digits. Next v1.3.03.04 relative motion; native verification migration remains pending integrated review.
+
+
+## v1.3.03.04 — Relative motion worked examples
+
+Revised Math in cells 39 and 40; added canonical collapsed airplane solution with problem figure remaining visible. Preserved both problem statements, figure blocks, Models, Conclusions, verification code, all other cells and metadata. Symbolic frame subtraction and wind cancellation retain full precision. Executed car inline calculator and airplane native cell with Agg; independent scalar checks agree: car 106.301458 km/h at 41.185925 degrees north of east (existing analytical 110 km/h is coarser rounding than Python 106 km/h); airplane 12.247324 degrees east of north, 229.532694 km/h northward, zero east-west component. Retain existing final rounding; reconcile display precision and native car verification in v1.3.03.05. Source validation: 14 chapters, 18 inherited candidates, zero new; final-only accepted figure check passed; milestone tests 11 passed. No pinned build or hosted checks. Public VERSION unchanged. Next v1.3.03.05 integrated verification of all 13 examples.
+
+
+## v1.3.03.05 — Integrated verification: 13 examples have ordered sections and collapsed solution directives, 13 immediate native verification cells, ten migrated snippets and one duplicate removed. All 13 executed with Agg; independent scalar spot checks for each passed. Existing native cells and outputs retained. New outputs captured for migrated snippets. Particle example retains both original Matplotlib method and existing Plotly visualization; added numerical turnaround check. Skier plot still uses rounded coefficients; defer to figure phase. Analytical final answers follow significant-figure rules; Python verification may display additional digits. Preserve full intermediate precision and compare underlying values, not identical display rounding. In the car example, 110 km/h and 106 km/h agree under this rule (author clarification). Source validation: 14 chapters, 18 inherited candidates, zero new; final-only registry passed; 11 milestone tests passed. Pinned build and hosted checks pending. VERSION unchanged. Next: v1.3.04.01 checkpoints.

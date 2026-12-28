@@ -28,3 +28,8 @@ Read each example individually. Match explanatory depth to the physical and math
 ## Narrative Mathematical Reasoning
 
 The Math section is a written explanation of how to solve the physical problem, not a collection of annotated calculations. Develop connected paragraphs that explain the physical motivation for equation selection, the significance of intermediate results, and how earlier results inform later parts. Use complete sentences and integrate display equations into the argument; avoid a recurring pattern of short introductory clauses ending in colons followed by equations. Routine algebra may remain in a continuous aligned block, with symbolic relationships preceding numerical evaluation. Interpret intermediate results when they advance the solution; reserve synthesis for the Conclusion. Match explanatory depth to the problem, without mandatory sentence counts, compulsory commentary after each equation, or redundant prose. Preserve mathematical rigor, original problem data and meaningful steps. Ordinary transitions are acceptable when natural. Review each example individually for narrative continuity. Private instructional references remain outside the repository; CalculusGuide integration remains deferred.
+
+
+## Analytical and computational precision
+
+Analytical final answers follow significant-figure rules; Python verification may display additional digits. Preserve full intermediate precision and compare underlying values, not identical display rounding. In the car example, 110 km/h and 106 km/h agree under this rule (author clarification).

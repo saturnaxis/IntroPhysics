@@ -381,3 +381,8 @@ Preserve deliberate introductory wording and state-vector framing. Do not introd
 ## Milestone publication closure gate
 
 Milestone closure requires explicit author acceptance, exact consolidated commit SHA, successful build and Pages deployment, immutable remote tag pointing to that SHA, and a published non-draft/non-prerelease GitHub Release with nonempty notes and both uploaded nonempty source and cumulative changed-files ZIP assets. Record workflow run URL, SHA, tag, release URL and asset evidence in VERIFICATION.md before closing the milestone or starting the next chapter. Ordinary pushes and default dispatches remain nonpublishing; skipped publication is not closure. For new milestones the publisher derives the delta from the previous milestone tag (which must exist, have the expected VERSION and be an ancestor); deletions are listed in MILESTONE-DELETIONS.txt when present. Existing incomplete releases fail verification without mutation; repair manually with explicit authorization and reverify. The API gate checks metadata and asset presence, not downloaded asset hashes; retain local archive verification and author review of notes and assets. Do not retrospectively modify accepted releases. Author reports v1.3.00 manually published before Chapter 4 commits; remote evidence not independently inspected.
+
+
+## Analytical and computational precision
+
+Analytical final answers follow significant-figure rules; Python verification may display additional digits. Preserve full intermediate precision and compare underlying values, not identical display rounding. In the car example, 110 km/h and 106 km/h agree under this rule (author clarification).
