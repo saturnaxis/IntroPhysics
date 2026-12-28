@@ -34,3 +34,25 @@ class ArchiveTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class DeltaTest(unittest.TestCase):
+    def test_delta_reconstruction(self):
+        from milestone_archive import delta
+        old = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                def git(*args):
+                    return subprocess.check_output(['git', *args])
+                git('init', '-q'); git('config', 'user.email', 'test@example.invalid'); git('config', 'user.name', 'Test')
+                for name, value in {'VERSION':'1.3.00','old':'remove','keep':'same','edit':'before'}.items():
+                    Path(name).write_text(value)
+                git('add', '.'); git('commit', '-qm', 'base'); git('tag', 'v1.3.00')
+                Path('VERSION').write_text('1.4.00'); Path('old').unlink(); Path('edit').write_text('after'); Path('new').write_text('new')
+                git('add', '-A'); git('commit', '-qm', 'next')
+                delta('HEAD', '1.4.00', 'delta.zip', 'v1.3.00')
+                with zipfile.ZipFile('delta.zip') as z:
+                    self.assertEqual(set(z.namelist()), {'VERSION','edit','new','MILESTONE-DELETIONS.txt'})
+                    self.assertEqual(z.read('edit'), b'after'); self.assertEqual(z.read('MILESTONE-DELETIONS.txt'), b'old\n')
+            finally:
+                os.chdir(old)

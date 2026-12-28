@@ -1,6 +1,6 @@
-# Chapter 4 development map — v1.3.02.03
+# Chapter 4 development map — v1.3.02.05.01
 
-Baseline: v1.3.00; target v1.4.00. Author approved all seven decisions following the v1.3.01 read-only inventory. The contract is recorded; the vector kinematics pass is complete. Use Instant; no handoff or publication without explicit authorization.
+Baseline: v1.3.00; target v1.4.00. Author approved all seven decisions following the v1.3.01 read-only inventory. The contract is recorded; the explanatory-text editorial phase is complete subject to outstanding author decisions and rendered verification. Use Instant; no handoff or publication without explicit authorization.
 
 ## Inventory
 
@@ -55,8 +55,10 @@ I01 displacement/tangent; I02 projectile components; I03 range/drag; I04 circula
 | 1.3.02.01 | Documentation contract; exact preservation and strict validators |
 | 1.3.02.02 | Complete: vector kinematics exposition; strict validators passed |
 | 1.3.02.03 | Complete: projectile exposition; strict validators passed |
-| 1.3.02.04 | Circular and relative exposition; derivations and frames |
-| 1.3.02.05 | Integrated editorial review; stable labels, no new findings |
+| 1.3.02.04 | Complete: circular and relative exposition; authorized Figure 4.7 caption fix |
+| 1.3.02.04.01 | Complete: milestone publication closure gate; local regression passed |
+| 1.3.02.05 | Complete: integrated editorial source review; stable labels, no new findings; author decisions pending at that release |
+| 1.3.02.05.01 | Complete: author-approved parallel linear/angular equations; next v1.3.03.01 |
 | 1.3.03 | Five subreleases: four section example batches and integrated numerical verification |
 | 1.3.04 | Four subreleases: checkpoints, Watch, exercise presentation, reading metadata |
 | 1.3.05 | Four or more vector-kinematics figure subreleases |
@@ -86,3 +88,36 @@ Author rejected the velocity-state rewording and coupled-equation qualifications
 ## v1.3.02.03 — Projectile motion editorial and scientific pass
 
 Edited explanatory cells 20, 23 and 25 only (zero-based): corrected vertical unit vector, angle symbol consistency, lunar flight-time factor (6 rather than 1/6), missing factor 2 in calculus range derivation, equal-height wording, and minor grammar/notation. Retained the original independence framing and optional calculus derivations; clarified the existing forward launch-angle selection and distinguished stationary points from maxima without new calculus. Existing ideal-model assumptions suffice. Deferred figure 4.7 caption typo (a_x = x rather than 0), figure 4.9 ideal/drag mismatch and range plot domain to figure releases; no caption or code changes. Author review before any expanded discussion of vertical-only/downward launches, quadrant-aware inverse tangent, or drag-model qualifications. All examples, checkpoints, figures, assignments and code/output cells unchanged. Next: v1.3.02.04. Public VERSION 1.3.00.
+
+## v1.3.02.04 — Circular and relative motion editorial and scientific pass
+
+Corrected Figure 4.7 caption only (cell 20, author authorized: a_x = x to a_x = 0). Cell 28: repaired malformed velocity derivative, corrected finite chord magnitudes to 2r sin(Delta theta/2) and 2v sin(Delta theta/2), retaining the original similar-triangle ratio and limit derivation; minor grammar. Cells 32, 35 and 36: surface grammar only. Cell 30 reviewed unchanged. No other captions, figures, examples, assignments, code or outputs changed. Author review pending: whether to remove the dimensionally inconsistent intermediate angular equation using v_parallel in cell 30 or replace it with an explicit analogy; whether to incorporate initial phase in position/velocity/acceleration equations; whether to clarify radial acceleration as the direction-change contribution rather than literally the rate of change of direction, signed tangential component, and aligned nonrotating reference-frame assumptions. These substantive wording/model changes are not implemented. Public VERSION remains 1.3.00. No deployment or handoff.
+
+
+## v1.3.02.04.01 — Milestone publication gate
+
+Milestone closure requires explicit author acceptance, exact consolidated commit SHA, successful build and Pages deployment, immutable remote tag pointing to that SHA, and a published non-draft/non-prerelease GitHub Release with nonempty notes and both uploaded nonempty source and cumulative changed-files ZIP assets. Record workflow run URL, SHA, tag, release URL and asset evidence in VERIFICATION.md before closing the milestone or starting the next chapter. Ordinary pushes and default dispatches remain nonpublishing; skipped publication is not closure. For new milestones the publisher derives the delta from the previous milestone tag (which must exist, have the expected VERSION and be an ancestor); deletions are listed in MILESTONE-DELETIONS.txt when present. Existing incomplete releases fail verification without mutation; repair manually with explicit authorization and reverify. The API gate checks metadata and asset presence, not downloaded asset hashes; retain local archive verification and author review of notes and assets. Do not retrospectively modify accepted releases. Author reports v1.3.00 manually published before Chapter 4 commits; remote evidence not independently inspected.
+
+Next: v1.3.02.05 integrated editorial review; no instructional changes in this patch.
+
+## v1.3.02.05 — Integrated editorial review
+
+Documentation-only closure of the explanatory-text editing phase; not final scientific or rendered acceptance. Reviewed cells 3, 8, 11, 13, 17, 20, 23, 25, 28, 30, 32, 35 and 36. No new author approval for the outstanding scientific candidates was supplied. Preserve cell 30 intermediate angular equation (dimensionally inconsistent if v_parallel denotes linear velocity; explicit decision still required before milestone), zero-phase assumption, tangential/radial terminology and aligned-frame assumptions. No expanded launch cases, inverse-tangent discussion or drag qualifications. Preserve author-restored cells 8 and 11 exactly as in v1.3.00; retain established roman velocity and initial-subscript conventions. Figure 4.7 caption a_x = 0 confirmed; earlier deferral superseded. All figure identifiers and numref/eq/ref occurrences unchanged from milestone; fig-vector-2D has two inherited source candidates despite its glue name, requiring rendered verification in relative-figure batch. No blanket notation rewrite. Notebook unchanged from v1.3.02.04.01; nine cells differ from milestone (3, 17, 20, 23, 25, 28, 32, 35, 36). No new instructional edits.
+
+Figure dependencies: v1.3.05 vector figures and tangent geometry; v1.3.06 ideal/drag caption alignment (4.9), physical range-angle plot domain (cell 24), projectile component artwork (4.7 caption already fixed); v1.3.07 two approved new circular figures, native renumbering and exact chord geometry; v1.3.08 relative-frame glue reference, triangle geometry and wind figure. Preserve stable labels, assignments, donor provenance and author visual acceptance requirements. Pinned build and hosted cross-reference review remain pending.
+
+Worked-example sequence (zero-based cells):
+
+| Release | Scope |
+|---|---|
+| 1.3.03.01 | Vector kinematics: satellite (6/7), velocity (9/10), acceleration vector (14), particle acceleration (15/16), skier (18/19). |
+| 1.3.03.02 | Projectile examples: fireworks (21), tennis (22), golf (26). |
+| 1.3.03.03 | Circular examples: 1 g (29), proton (31), total acceleration (33). |
+| 1.3.03.04 | Relative motion: car/truck (39), airplane (40/41). |
+| 1.3.03.05 | Integrated independent numerical verification of all 13 examples; review outputs, precision, units, canonical dropdowns and figure dependencies. |
+
+Use Problem/Model/Math/Conclusion/Verification, equation-free Model, narrative symbolic-first Math, concise calculator-style Python, full intermediate precision and units. Preserve original problem data and figures; flag substantive scientific changes for approval. Convert exposed solutions in 6, 9, 15, 40. Execute revised verification and compare numerical results independently; preserve unrelated native cells and stored outputs. Figure redesign remains separate. Public VERSION 1.3.00; milestone publication closure gate remains mandatory. No deployment or handoff.
+
+## v1.3.02.05.01 — Author-approved angular kinematics analogy
+
+Author explicitly approved the concise introductory sentence and parallel linear/angular equations in cell 30. The inconsistent intermediate equality is resolved; historical pending entries above are superseded for this issue only. No extra explanatory sentence. Other scientific candidates remain unchanged and unapproved. Next: v1.3.03.01 vector kinematics worked examples. Public VERSION 1.3.00.

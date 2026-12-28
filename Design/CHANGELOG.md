@@ -941,3 +941,21 @@ Author rejected the velocity-state rewording and coupled-equation qualifications
 ## v1.3.02.03 — Projectile motion editorial and scientific pass
 
 Edited explanatory cells 20, 23 and 25 only (zero-based): corrected vertical unit vector, angle symbol consistency, lunar flight-time factor (6 rather than 1/6), missing factor 2 in calculus range derivation, equal-height wording, and minor grammar/notation. Retained the original independence framing and optional calculus derivations; clarified the existing forward launch-angle selection and distinguished stationary points from maxima without new calculus. Existing ideal-model assumptions suffice. Deferred figure 4.7 caption typo (a_x = x rather than 0), figure 4.9 ideal/drag mismatch and range plot domain to figure releases; no caption or code changes. Author review before any expanded discussion of vertical-only/downward launches, quadrant-aware inverse tangent, or drag-model qualifications. All examples, checkpoints, figures, assignments and code/output cells unchanged. Next: v1.3.02.04. Public VERSION 1.3.00.
+
+## v1.3.02.04 — Circular and relative motion editorial and scientific pass
+
+Corrected Figure 4.7 caption only (cell 20, author authorized: a_x = x to a_x = 0). Cell 28: repaired malformed velocity derivative, corrected finite chord magnitudes to 2r sin(Delta theta/2) and 2v sin(Delta theta/2), retaining the original similar-triangle ratio and limit derivation; minor grammar. Cells 32, 35 and 36: surface grammar only. Cell 30 reviewed unchanged. No other captions, figures, examples, assignments, code or outputs changed. Author review pending: whether to remove the dimensionally inconsistent intermediate angular equation using v_parallel in cell 30 or replace it with an explicit analogy; whether to incorporate initial phase in position/velocity/acceleration equations; whether to clarify radial acceleration as the direction-change contribution rather than literally the rate of change of direction, signed tangential component, and aligned nonrotating reference-frame assumptions. These substantive wording/model changes are not implemented. Public VERSION remains 1.3.00. No deployment or handoff.
+
+
+## v1.3.02.04.01 — Milestone publication verification gate
+
+Require published release metadata and both archive assets, generate cumulative delta from previous milestone tag, recheck remote tag, and document closure evidence. Public VERSION unchanged.
+
+
+## v1.3.02.05 — Integrated editorial review
+
+Documentation-only reconciliation of Chapter 4 exposition, author decisions, stable references and figure dependencies. No notebook or infrastructure changes. Figure 4.7 correction confirmed; unresolved scientific candidates retained pending approval. Five worked-example subreleases scheduled. Public VERSION 1.3.00.
+
+## v1.3.02.05.01 — Angular kinematics analogy
+
+Explicit author approval: replace the inconsistent intermediate equality in Chapter 4 cell 30 with parallel linear and angular constant-velocity equations and the approved introductory sentence. Preserve remaining exposition, examples, figures and code. Public VERSION 1.3.00.

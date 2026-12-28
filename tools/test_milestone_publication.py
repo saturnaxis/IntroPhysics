@@ -31,20 +31,24 @@ echo "$name $*" >> "$LOG"
 case "$name:$1" in
 python:tools/release_version.py) echo "$VERSION";;
 python:tools/milestone_archive.py) touch "$4";;
+python:tools/verify_milestone_release.py) exec "$REAL_PYTHON" "$ROOT/tools/verify_milestone_release.py" "$2";;
 git:rev-parse) echo "$GITHUB_SHA";;
 git:fetch) :;;
 git:show-ref) [[ "$MODE" != new ]];;
 git:rev-list) if [[ "$MODE" == conflict ]]; then echo wrong; else echo "$GITHUB_SHA"; fi;;
 git:tag|git:push) :;;
 git:ls-remote) printf '%s\\trefs/tags/v%s\\n' "$GITHUB_SHA" "$VERSION";;
-gh:api) case "$MODE" in existing) echo '{}';; api_error) echo 'HTTP 403'; exit 1;; *) echo 'HTTP 404'; exit 1;; esac;;
-gh:release) :;;
+gh:api) if [[ "$MODE" == existing || -f "$LOG.created" ]]; then
+  if [[ "$MODE" == incomplete ]]; then echo '{}'; else
+  printf '{"tag_name":"v%s","draft":false,"prerelease":false,"published_at":"now","body":"notes","assets":[{"name":"IntroPhysics-v%s-source.zip","state":"uploaded","size":1},{"name":"IntroPhysics-v%s-changed-files.zip","state":"uploaded","size":1}]}\\n' "$VERSION" "$VERSION" "$VERSION"; fi
+elif [[ "$MODE" == api_error ]]; then echo 'HTTP 403'; exit 1; else echo 'HTTP 404'; exit 1; fi;;
+gh:release) touch "$LOG.created";;
 *) exit 99;;
 esac
 '''
             for name in ('git', 'gh', 'python'):
                 f = p / name; f.write_text(stub); f.chmod(0o755)
-            env = dict(os.environ, PATH=f'{tmp}:'+os.environ['PATH'], LOG=str(p/'log'), MODE=mode, VERSION=version, ACCEPTED_VERSION=accepted, ACCEPTED_SHA=accepted_sha, GITHUB_SHA=SHA, GITHUB_REPOSITORY='test/repo')
+            env = dict(os.environ, REAL_PYTHON=__import__('sys').executable, ROOT=str(ROOT), PATH=f'{tmp}:'+os.environ['PATH'], LOG=str(p/'log'), MODE=mode, VERSION=version, ACCEPTED_VERSION=accepted, ACCEPTED_SHA=accepted_sha, GITHUB_SHA=SHA, GITHUB_REPOSITORY='test/repo')
             r = subprocess.run(['bash', str(ROOT/'tools/publish_milestone.sh')], env=env, capture_output=True, text=True)
             return r.returncode, (p/'log').read_text()
 
@@ -68,3 +72,6 @@ esac
 
     def test_api_failure(self):
         rc, log = self.run_case('api_error'); self.assertNotEqual(rc, 0); self.assertNotIn('gh release create', log)
+
+    def test_incomplete_release(self):
+        rc, log = self.run_case('incomplete'); self.assertNotEqual(rc, 0)
