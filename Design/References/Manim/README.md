@@ -24,3 +24,12 @@ Author-supplied STR_manim.ipynb preserved verbatim under Design/References/Manim
 
 ### Current Manim standard (v1.1.09.08.08)
 The source-derived donor palette (#101820, native Manim constants) supersedes earlier approximate colors and open-tip Manim guidance. Use shared smooth planar filled tips and 3D cones, exact endpoints, readable fixed-orientation labels and fixed-frame equations above controls. Match component colors in equations where pedagogically useful; the accepted Figure 2.4 render retains white intermediate equations. Keep Matplotlib static figures and GIFs white. The accepted Cartesian scene includes dotted xy projection and a final orbit with zoom 1.00 to 0.85. Both author renders are integrated; hosted acceptance is pending. Retain separate 3D figures until native alias compatibility is proven.
+
+## External realistic Manim assets (v1.2.07.01)
+Use separately supplied transparent PNG illustrations for realistic physical objects, animals and apparatus when native geometry cannot represent them adequately. Reuse existing candidate/accepted assets without modifying them. Keep graphs, trajectories, vectors, labels, axes and simple geometry native to Manim or Python. Do not embed Base64 artwork in authoring notebooks. Provide an external asset bundle and explicit missing/invalid-file validation before rendering; no silent schematic fallback. Document provenance, illustrative scale and pose limitations. Realistic artwork refinement precedes animation development; author rendering and acceptance precede integration.
+
+
+### v1.2.07.02 - Standalone Manim helper cell
+The Colab notebook writes smooth_arrows.py in a dedicated %%writefile cell after asset validation and before scene preparation. Helper and scene source are unchanged. Continue using the v1.2.07.01 asset ZIP. Notebook schema and Python syntax validated; rendering and hosted acceptance remain pending.
+
+Current Chapter 3 workflow (v1.2.07.04): direct native Manim poster/video commands, 1080p30, caching enabled; see tools/manim/CHAPTER03_RENDER.md.
