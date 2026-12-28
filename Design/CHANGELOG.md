@@ -1059,3 +1059,8 @@ Replace Figure 4.4 display with printable equal-time SVG and reproducible genera
 ## v1.3.06.01.01 — Computational visualization hosted layout correction
 
 Corrected Chapter 4 Plotly container sizing and skier graph proportions; authorized candidate hashes, final acceptance gate retained. Public VERSION unchanged.
+
+
+## v1.3.06.01.02 — Figure 4.4 static and animation integration
+
+Integrate Figure 4.4 static SVG and original GIF in a native numbered tab-set. No artwork changes; VERSION remains 1.3.00.

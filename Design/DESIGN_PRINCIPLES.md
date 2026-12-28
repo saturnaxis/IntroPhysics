@@ -415,3 +415,8 @@ Accepted Markdown figure directives are protected by stable label and exact bloc
 ## v1.3.06.01.01 — Computational visualization hosted layout correction
 
 Responsive computational outputs: size interactive plots to their content container, not viewport; observe container changes including sidebar toggles, preserve controls and colorbar clearance. Purpose-driven aspect ratios: use equal scaling when geometry is instructional; computational coordinate graphs may use independent scales for readability, retaining data-driven limits and labeled axes.
+
+
+## v1.3.06.01.02 — Figure 4.4 static and animation integration
+
+Retain effective existing animations in static-first figure tab-sets. Replace with Manim only when justified by instructional benefit; preserve numbering, attribution and accepted assets.

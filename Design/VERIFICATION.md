@@ -1660,3 +1660,8 @@ Agg rendering generated; equal time spacing, horizontal increments, monotonic ve
 ## v1.3.06.01.01 — Computational visualization hosted layout correction
 
 Source validation 14 chapters, 18 inherited findings, zero new; accepted registry normal validation passed; final-only intentionally rejects pending cell 18. Four accepted-figure/directive tests and eleven milestone tests passed. Local Chromium standalone Plotly container widths 900, 650, 350, 900 px matched rendered widths and parent scroll widths, height 500 throughout. Matplotlib tight bounds (0.1344, 0.1042, 9.6392, 4.4583) inches inside 10 × 5 canvas. Hosted build/sidebar integration, rotation interaction and mobile visual clearance remain pending. No deployment.
+
+
+## v1.3.06.01.02 — Figure 4.4 integration
+
+Source validation: 14 chapters, 18 inherited findings, zero new. Normal accepted registry validation passed; final-only correctly blocked by pending cell 18. Four accepted-figure tests and eleven milestone tests passed. Only cell 11 changed; all assets and registry unchanged. Pinned build and hosted tab behavior not checked; author acceptance pending.

@@ -221,3 +221,8 @@ Figure 4.4 candidate: retain red/blue paths and synchronized guides from origina
 ## v1.3.06.01.01 — Computational visualization hosted layout correction
 
 Author explicitly reopened cells 18 and 22 only. Responsive Plotly candidate (500px height, ResizeObserver, modified cool); skier 10 × 5, automatic aspect, horizontal colorbar. Figure 4.4 candidate and all other cells unchanged. Both corrected hashes protected as pending; renewed author and hosted acceptance required before milestone. Next: hosted correction acceptance and Figure 4.4 acceptance before Figure 4.5.
+
+
+## v1.3.06.01.02 — Figure 4.4 static and animation integration
+
+Figure 4.4 uses a static-first native tab-set with the unchanged original GIF and SVG, one stable label and unchanged shared caption. During v1.3.09 evaluate M02 Manim replacement only if it adds instructional value; during v1.3.10 evaluate an Interactive tab if useful, without duplicating I02. Both corrected computational cells and Figure 4.4 remain pending acceptance.
