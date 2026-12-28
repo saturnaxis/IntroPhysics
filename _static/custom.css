@@ -838,3 +838,33 @@ html[data-theme="dark"] .bd-content .etamu-reading-metadata {
 
 /* Preserve Chapter 3 slope artwork sizing inside native figure tabs. */
 .bd-content figure.etamu-wide-figure img.etamu-kinematics-slope-static { max-width: min(100%, 650px); margin-inline: auto; }
+
+/* Hidden equations must collapse with their note. Keep expanded ink clearance. */
+.bd-content .admonition.toggle-hidden > div.math {
+  padding-block: 0;
+  margin-block: 0;
+}
+.highlight.etamu-code { position: relative; }
+.highlight.etamu-code > pre { padding-top: 2.6rem; }
+.etamu-wrap .highlight.etamu-code > pre,
+.etamu-wrap .highlight.etamu-code > pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+@supports (text-indent: 1em hanging each-line) {
+  .etamu-wrap .highlight.etamu-code > pre { text-indent: 2ch hanging each-line; }
+}
+.etamu-wrap-button {
+  position: absolute;
+  inset: .22rem 2.7rem auto auto;
+  padding: .15rem .5rem;
+  min-height: 30px;
+  background: transparent;
+  color: var(--pst-color-text-muted, inherit);
+  font: 600 .85rem/1.2 system-ui;
+  border: 0;
+  cursor: pointer;
+}
+.etamu-wrap-button[aria-pressed="true"] { color: var(--pst-color-primary, #1765ac); text-decoration: underline; }
+.etamu-wrap-button:focus-visible { outline: 2px solid currentColor; }

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CANDIDATE_RECORD = 'Design/CHAPTER03_RESPONSIVE_CORRECTION.json'
-CANDIDATE_RECORD_SHA256 = 'a23979fad14edd2e1da9450571ce57799b3800dc8b9cd93394cf130c0cfaa567'
+CANDIDATE_RECORD_SHA256 = '5d607daa2d8502cb375d64684ebd3a295f678477eccd7f2d60475fe9b5893435'
 CANDIDATE_PATHS = frozenset(('_static/interactives/signed-motion.html', '_static/interactives/free-fall.html', '_static/interactives/signed-area.html', '_static/interactives/kinematics-slope.html'))
 
 def deployment_candidates(root, registry):

@@ -10,7 +10,7 @@ def main():
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
         count = 0
-        for width in [320,375,768,1200]:
+        for width in [320,375,480,601,665,768,1200]:
             for theme in ['light','dark']:
                 for mode in ['position','acceleration']:
                     page = browser.new_page(viewport={'width':width,'height':850},color_scheme=theme)
@@ -18,6 +18,9 @@ def main():
                     page.on('pageerror',lambda error: errors.append(str(error)))
                     page.goto(URL+'?mode='+mode)
                     assert page.locator('#heading').inner_text().startswith('Velocity' if mode=='acceleration' else 'Position')
+                    assert page.locator('.legend').bounding_box()['y'] < page.locator('#graph').bounding_box()['y']
+                    assert page.locator('.results strong').count()==4
+                    assert page.evaluate("[...document.querySelectorAll('.results strong')].every(e=>e.scrollWidth<=e.clientWidth)")
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     assert page.locator('html').get_attribute('class')=='etamu-activity-document'
                     q=page.locator('#q'); h=page.locator('#h')

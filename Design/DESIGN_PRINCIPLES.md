@@ -353,3 +353,8 @@ Four shared HTML implementations (five presentations) retain side-by-side layout
 
 ## Hosted Verification Before Final Acceptance
 Separate deployment authorization from final visual acceptance. Explicitly authorized candidates may deploy after exact candidate-hash validation, with accepted restoration hashes retained unchanged. Pin the permitted paths, scope and authorization record; reject unlisted drift and changes to candidate hashes without renewed authorization. Preserve all other source, scientific, asset and cell checks. Hosted review must use the actual built book with both sidebars, nested tabs and Explore padding; standalone previews are insufficient. Pending candidates prohibit milestone consolidation and publication. Promote accepted hashes only after explicit author approval, close the exception and restore final-only validation. Historical descriptions of blocked candidates are superseded by this protocol.
+
+## Responsive Code Presentation and graph layout
+Wrap Python visually at the available cell width by default. Provide a keyboard-accessible Wrap toggle beside Copy with a shared, locally remembered preference. Preserve indentation, original line breaks, notebook source and clipboard text. Never impose an 80-column rewrite. Use hanging continuation indents where supported.
+
+Place the legend above its graph. Reserve the control panel for controls. In bottom result cards, put the label above the value and keep each number with its unit. Reflow cards before splitting a measurement. Check with both sidebars, inside tabs, and on mobile. Hidden equations must contribute no spacing to closed notes. Verify ink clearance after expansion.

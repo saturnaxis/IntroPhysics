@@ -10,13 +10,32 @@ main{max-width:none}.layout{display:grid;grid-template-columns:minmax(0,75%) min
 /* Sidebar-aware layout: iframe viewport is the available content width. */
 @media(min-width:480px){.layout{grid-template-columns:minmax(0,1fr) minmax(156px,20%);column-gap:clamp(8px,3vw,5%);align-items:start}.controls label{grid-template-columns:minmax(0,1fr) auto}.controls label span{overflow-wrap:normal}.toolbar{grid-template-columns:repeat(3,minmax(44px,1fr))}.controls{min-width:0}.display{min-width:0}.controls button{min-width:44px}.results.three{grid-template-columns:1fr}}
 @media(min-width:480px) and (max-width:720px){body{margin:8px}.controls label{grid-template-columns:1fr;gap:0}.controls label output{text-align:left}.controls label input{grid-column:1/-1}.value{overflow-wrap:anywhere}.toolbar button{font-size:.75rem}.controls .value{padding:3px 4px}}
+main .display .legend{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 14px}
+.legend span{white-space:nowrap}
+.results>div{display:flex;flex-direction:column;justify-content:space-between;overflow-wrap:normal}
+.results strong{white-space:nowrap;font-weight:600}
+@media(max-width:360px){.results{grid-template-columns:1fr}}
 </style></head>
 <body><main id="etamu-activity"><h1 id="heading">Kinematics slopes</h1><p>Choose a base time and a signed time interval. Move the second point toward the base point to compare the secant with the tangent.</p>
-<div class="layout"><div class="display"><svg id="graph" viewBox="0 0 600 370" role="img" aria-label="Illustrative samples on a model curve, dashed secant and orange tangent. Adjust the points using the time sliders."><text x="15" y="25" fill="currentColor">Enable JavaScript to display the activity.</text></svg></div>
+<div class="layout"><div class="display"><div class="legend"><span class="model">Illustrative samples / model</span><span class="secant">Secant</span><span class="tangent">Tangent</span></div><svg id="graph" viewBox="0 0 600 370" role="img" aria-label="Illustrative samples on a model curve, dashed secant and orange tangent. Adjust the points using the time sliders."><text x="15" y="25" fill="currentColor">Enable JavaScript to display the activity.</text></svg></div>
 <div class="controls"><button id="reset" type="button">Reset</button>
-<div class="legend"><span class="model">Illustrative samples / model</span><span class="secant">Secant</span><span class="tangent">Tangent</span></div>
 <label><span>Base time (s)</span><output id="qv" for="q"></output><input id="q" type="range" min="0" max="4" step=".05" value="1"></label>
 <label><span>Interval h (s)</span><output id="hv" for="h"></output><input id="h" type="range" min="-1" max="3" step=".05" value="1"></label>
 </div></div>
 <div class="results" id="result" aria-live="polite"><div id="end"></div><div id="change"></div><div id="average"></div><div id="instant"></div></div>
-</main><script src="kinematics-slope.js"></script><script src="bridge.js"></script></body></html>
+</main><script src="kinematics-slope.js"></script><script>
+// Format the protected renderer's text without changing the underlying calculations.
+const results = document.getElementById('result');
+function formatResult(box) {
+  if (box.childElementCount) return;
+  const [label, value] = box.textContent.split(': ');
+  if (!value) return;
+  const line = document.createElement('strong');
+  line.textContent = value;
+  box.replaceChildren(label + ': ', line);
+}
+for (const box of results.children) formatResult(box);
+new MutationObserver(records => {
+  for (const record of records) formatResult(record.target);
+}).observe(results, {subtree:true, childList:true});
+</script><script src="bridge.js"></script></body></html>
