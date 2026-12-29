@@ -437,3 +437,8 @@ Use `from matplotlib import rcParams` and `rcParams.update({'font.size': 20})` n
 ## Purpose-driven realistic artwork selection (v1.3.06.05.01)
 
 Prefer realistic layered artwork when recognizing the physical environment, object, apparatus or observer helps students construct a mathematical model. Generate unannotated backgrounds and isolated foreground objects separately. Construct all scientific geometry, vectors, axes, labels and quantitative annotations programmatically. Keep clean mathematical schematics and computational verification plots when realism would distract from the instructional objective. Calibrate asset anchors and spatial scaling explicitly; the illustration is not measured data. Use adequate contrast without unnecessary text outlines. Preserve already accepted artwork, including explicitly approved composite-art exceptions. Complete justified realistic artwork before animation development so the assets can be reused.
+
+
+## v1.3.06.06.01 — Range-angle graph domain restoration
+
+Preserve mathematical context when restricting physical domains: show complete mathematical behavior when it supports instruction, and distinguish the physically relevant interval with subtle shading rather than truncating essential comparisons.

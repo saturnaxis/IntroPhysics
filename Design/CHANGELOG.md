@@ -1121,3 +1121,12 @@ Author explicitly confirmed all five Figure 4.7 author and hosted visual criteri
 ## v1.3.06.05.01 — Realistic Layered Fireworks Artwork
 
 Adopted Chapter 4 purpose-driven realistic artwork audit and permanent design rule; Figure 4.8 candidate now uses separately generated evening field and transparent ignition burst with a reproducible Matplotlib overlay. Exact ideal trajectory, consistent velocity scale, 75-degree launch angle, symbolic height, apex event, accessible contrast and native figure identity. Prior candidate and all accepted assets preserved. Figure-specific author and hosted acceptance pending; public VERSION 1.3.00.
+
+## v1.3.06.06 — Projectile Range and Air Resistance
+
+Recorded explicit author acceptance and exact protections for Figure 4.8. Figure 4.9 candidate replaces legacy image with three reproducible equal-scale plots separating speed, angle and illustrative quadratic-drag effects on level ground. Caption reconciled with model; range-angle code and adjacent wording restricted to physical forward-launch angles, with refreshed saved output. Existing figure label, accepted assets and public VERSION 1.3.00 preserved. Author/hosted review required.
+
+
+## v1.3.06.06.01 — Range-angle graph domain restoration
+
+Restored full range-angle comparison to show one versus two cycles, shaded physical domain and retained π/4 maximum. Public VERSION unchanged.

@@ -285,3 +285,16 @@ Author explicitly confirmed all five Figure 4.7 author and hosted visual criteri
 Author authorized the Chapter 4 realistic artwork audit and purpose-driven selection rule. Adopted detailed figure dispositions in FigurePlans/04-motion-in-2d-and-3d.md: realistic 4.8, 4.10, 4.12, 4.13 and new nonuniform circular motion; hybrid new uniform circular motion with separate mathematical triangles; retain accepted 4.1–4.7, clean 4.9/4.11, assignment 4.14 and computational plots. Figure 4.12's apparent truck orientation reversal is deferred to its own release.
 
 Figure 4.8 now uses separate original AI-generated landscape and transparent burst assets imported by a Matplotlib generator. Exact ideal trajectory, launch angle and velocity, shared velocity-arrow scale, horizontal apex velocity, symbolic height and ground datum. Old candidate SVG, PNG and generator retained. Changed only the Figure 4.8 image reference, alt text and provenance credit in notebook cell 24; caption teaching text, stable figure label, problem data, solution, every other cell and stored output unchanged. No registry change; visual acceptance pending. Next: v1.3.06.06 projectile range and air resistance after author acceptance. VERSION 1.3.00; no publication, consolidation or handoff.
+
+## v1.3.06.06 — Figure 4.9 Projectile Range and Air Resistance
+
+Author explicitly approved all five visual criteria for v1.3.06.05.01. Figure 4.8's landscape, burst, generator, SVG, preview and complete Markdown directive registered with exact predecessor hashes; hosted technical verification remains pending. Existing protections unchanged.
+
+Figure 4.9 candidate: three equally scaled quantitative panels on level ground, (a) ideal trajectories at 45 degrees with speeds 20 and 30 m/s, (b) ideal 15/45/75-degree trajectories at 25 m/s, (c) ideal versus illustrative quadratic drag at 30 m/s and 45 degrees in still air. Generator uses analytical ideal kinematics and SciPy event-terminated integration for drag, k=0.012 1/m; no additional student-facing mathematics introduced. Exact equal range for complementary ideal angles, greater range at fixed 45 degrees with larger speed, and shorter/lower drag trajectory verified. Drag maximum below 45 degrees confirmed for this specific model (40.70 degrees); no universal drag angle asserted. Reconciled adjacent exposition and caption.
+
+Range-angle native cell 29 restricted to physical 0–90 degree forward-launch domain, keeping both sine curves and highlighting pi/4; refined only associated sentences in cells 28 and 30. Retained reference to 225-degree mathematical maximum outside physical domain. Updated the cell's saved PNG output and restored incoming font state. Other cells, assignments, calculations and accepted figure outputs exact. Figure 4.9 and range-angle candidate pending author and hosted acceptance; no registry entry for unaccepted candidates. PhET replacement deferred to v1.3.10. Next: v1.3.07.01 uniform circular motion after acceptance. Public VERSION 1.3.00; no deployment, consolidation or handoff.
+
+
+## v1.3.06.06.01 — Range-angle graph domain restoration
+
+Restore full 0–2π range-angle comparison, shaded forward-launch domain, π/4 maximum. Figure 4.9 panels unchanged. Renewed author and hosted acceptance pending.
