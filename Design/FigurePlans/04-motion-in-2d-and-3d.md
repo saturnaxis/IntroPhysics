@@ -99,3 +99,20 @@ Figure 4.8 asset provenance: ChatGPT image generation, 2026-12-29; original unan
 ## v1.3.06.06 — Projectile-range figure candidate
 
 Figure 4.8 author visual acceptance recorded and protected, hosted technical verification pending. Figure 4.9 (air-resistance-fig) uses one native figure number, three stacked Matplotlib panels with identical x/y limits and equal physical scaling. Separate initial speed, launch angle, and model comparisons, all same launch/landing elevation. Ideal curves analytical; air resistance illustrative quadratic drag in stationary air (no wind, coefficient 0.012 1/m). No numerical optimum displayed in figure; source verifies the illustrative drag maximum below 45 degrees. Range-angle notebook plot retains sine comparison and marks ideal pi/4 maximum only over forward launch domain. Preserve accepted assets, defer Explore/Interactive work. Author and hosted review pending.
+
+
+### v1.3.06.06.02
+
+Figure 4.9: Initial speed, Launch angle, Air resistance tabs; shared caption and scale; interactive deferred to v1.3.10.
+
+
+### v1.3.07.01 — Uniform circular motion
+Figure 4.9 renewed author acceptance registered, including original and tab artwork; range-angle protection unchanged. New numbered disk figure uses separate AI-generated overhead asset and exact Matplotlib radial, tangent and inward vectors. Similar triangles deferred. Author visual and hosted technical acceptance pending. VERSION 1.3.00.
+
+
+### v1.3.07.02 — Circular motion similar triangles
+Figure 4.10 author acceptance registered with four file hashes and directive protection; hosted verification pending. New numbered schematic shows exact finite-angle displacement and velocity triangles, tangent vectors and equal angular changes. Candidate requires author and hosted acceptance. Public VERSION 1.3.00.
+
+
+### v1.3.07.02.01 — Similar-triangle layout refinement
+Tightened panel bounds and brought axes closer together on the existing 10 × 5 inch canvas. Vector geometry, colors, typography, caption and notebook unchanged. Geometry assertions, source validation (14 chapters, 18 inherited, zero new), final accepted-figure gate, 3 protection tests and 11 milestone tests passed. Preview visually inspected; renewed author and hosted acceptance pending. VERSION 1.3.00.

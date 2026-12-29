@@ -105,3 +105,35 @@ for ax in [ax1,ax2,ax3]:
 out = Path(__file__).resolve().parents[1]/'Chapter04/figures'
 fig.savefig(out/'projectile-range-comparisons.svg',metadata={'Date':None})
 fig.savefig(out/'projectile-range-comparisons-preview.png')
+
+# Full-width comparison tabs; retain the original combined artwork.
+for original, name in [(ax1,'speed'),(ax2,'angle'),(ax3,'drag')]:
+    panel_fig = plt.figure(figsize=(10,5),dpi=120)
+    ax = panel_fig.add_subplot(111)
+    for line in original.lines:
+        ax.plot(*line.get_data(),color=line.get_color(),ls=line.get_linestyle(),lw=line.get_linewidth(),label=line.get_label())
+    ax.set_xlim(0,100)
+    ax.set_ylim(0,35)
+    ax.set_aspect('equal')
+    ax.set_xlabel('$x$ (m)',fontsize='large')
+    ax.set_ylabel('$y$ (m)',fontsize='large')
+    ax.xaxis.set_major_locator(MultipleLocator(20))
+    ax.yaxis.set_major_locator(MultipleLocator(10))
+    ax.xaxis.set_minor_locator(MultipleLocator(10))
+    ax.yaxis.set_minor_locator(MultipleLocator(5))
+    ax.tick_params(axis='both',which='major',labelsize='large',length=6,width=3,direction='out')
+    ax.tick_params(axis='both',which='minor',length=3,width=2,direction='out')
+    ax.grid(alpha=.19)
+    ax.text(.015,1.04,original.texts[0].get_text(),transform=ax.transAxes,ha='left',va='bottom')
+    ax.text(.105,1.04,original.texts[1].get_text(),transform=ax.transAxes,ha='left',va='bottom',fontsize='large')
+    ax.legend(loc='lower right',bbox_to_anchor=(1,1.025),ncol=len(ax.lines),fontsize=20,frameon=False,borderaxespad=0,columnspacing=.8,handlelength=1.5)
+    panel_fig.subplots_adjust(left=.13,right=.95,bottom=.16,top=.83)
+    panel_fig.canvas.draw()
+    renderer = panel_fig.canvas.get_renderer()
+    boxes = [a.get_window_extent(renderer) for a in ax.texts]+[ax.get_legend().get_window_extent(renderer),ax.xaxis.label.get_window_extent(renderer),ax.yaxis.label.get_window_extent(renderer)]
+    assert all(panel_fig.bbox.contains(*b.p0) and panel_fig.bbox.contains(*b.p1) for b in boxes)
+    assert not any(a.overlaps(b) for i,a in enumerate(boxes) for b in boxes[i+1:])
+    assert all(np.array_equal(a.get_data(),b.get_data()) for a,b in zip(ax.lines,original.lines))
+    assert np.isclose(ax.transData.transform((1,1))[0]-ax.transData.transform((0,0))[0],ax.transData.transform((1,1))[1]-ax.transData.transform((0,0))[1])
+    panel_fig.savefig(out/f'projectile-range-{name}.svg',metadata={'Date':None})
+    panel_fig.savefig(out/f'projectile-range-{name}-preview.png')

@@ -298,3 +298,28 @@ Range-angle native cell 29 restricted to physical 0–90 degree forward-launch d
 ## v1.3.06.06.01 — Range-angle graph domain restoration
 
 Restore full 0–2π range-angle comparison, shaded forward-launch domain, π/4 maximum. Figure 4.9 panels unchanged. Renewed author and hosted acceptance pending.
+
+
+### v1.3.06.06.02
+
+Figure 4.9 presentation reopened by author; three full-width tabs, original combined artwork retained. Range-angle cell 29 accepted and protected. Renewed Figure 4.9 acceptance pending; interactive reserved for v1.3.10; circular motion follows acceptance.
+
+
+### v1.3.07.01 — Uniform circular motion
+Figure 4.9 renewed author acceptance registered, including original and tab artwork; range-angle protection unchanged. New numbered disk figure uses separate AI-generated overhead asset and exact Matplotlib radial, tangent and inward vectors. Similar triangles deferred. Author visual and hosted technical acceptance pending. VERSION 1.3.00.
+
+
+### v1.3.07.01.01 — Circular motion vector separation
+Radius shown 60 degrees clockwise from tracked particle, same magnitude; velocity and inward acceleration unchanged. Caption distinguishes angular positions. Disk asset unchanged. Rendered preview visually inspected for label clearance and contrast; geometry assertions, source validation (14 chapters, 18 inherited, zero new), accepted-figure final gate, 3 protection tests, 11 milestone tests and Python style test passed. Renewed author and hosted acceptance pending. VERSION 1.3.00.
+
+
+### v1.3.07.01.02 — Radial guide
+Added a dashed radial guide from the origin to the tracked particle beneath the acceleration arrow. Other geometry unchanged. Author and hosted acceptance pending.
+
+
+### v1.3.07.02 — Circular motion similar triangles
+Figure 4.10 author acceptance registered with four file hashes and directive protection; hosted verification pending. New numbered schematic shows exact finite-angle displacement and velocity triangles, tangent vectors and equal angular changes. Candidate requires author and hosted acceptance. Public VERSION 1.3.00.
+
+
+### v1.3.07.02.01 — Similar-triangle layout refinement
+Tightened panel bounds and brought axes closer together on the existing 10 × 5 inch canvas. Vector geometry, colors, typography, caption and notebook unchanged. Geometry assertions, source validation (14 chapters, 18 inherited, zero new), final accepted-figure gate, 3 protection tests and 11 milestone tests passed. Preview visually inspected; renewed author and hosted acceptance pending. VERSION 1.3.00.

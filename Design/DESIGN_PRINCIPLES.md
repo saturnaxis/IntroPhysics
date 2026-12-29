@@ -442,3 +442,8 @@ Prefer realistic layered artwork when recognizing the physical environment, obje
 ## v1.3.06.06.01 — Range-angle graph domain restoration
 
 Preserve mathematical context when restricting physical domains: show complete mathematical behavior when it supports instruction, and distinguish the physically relevant interval with subtle shading rather than truncating essential comparisons.
+
+
+### v1.3.06.06.02
+
+Use native tab-sets for related comparison plots when stacked panels compromise readability; retain common scales and one shared caption.

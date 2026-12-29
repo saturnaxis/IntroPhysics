@@ -1738,3 +1738,28 @@ Author explicitly confirmed all five Figure 4.7 author and hosted visual criteri
 ## v1.3.06.06.01 — Range-angle graph domain restoration
 
 Cell 29 executed with Agg; full domain, both sin(2θ) maxima, sin(θ) extrema, font restoration, text bounds and pairwise label clearance passed. Only cell 29 source and PNG output changed. Hosted build and author acceptance pending.
+
+
+### v1.3.06.06.02
+
+Figure 4.9 tab-set candidate; numerical arrays unchanged, equal scaling and annotation bounds checked by generator. Hosted build and visual acceptance pending.
+
+
+### v1.3.07.01 — Uniform circular motion
+Figure 4.9 renewed author acceptance registered, including original and tab artwork; range-angle protection unchanged. New numbered disk figure uses separate AI-generated overhead asset and exact Matplotlib radial, tangent and inward vectors. Similar triangles deferred. Author visual and hosted technical acceptance pending. VERSION 1.3.00.
+
+
+### v1.3.07.01.01 — Circular motion vector separation
+Radius shown 60 degrees clockwise from tracked particle, same magnitude; velocity and inward acceleration unchanged. Caption distinguishes angular positions. Disk asset unchanged. Rendered preview visually inspected for label clearance and contrast; geometry assertions, source validation (14 chapters, 18 inherited, zero new), accepted-figure final gate, 3 protection tests, 11 milestone tests and Python style test passed. Renewed author and hosted acceptance pending. VERSION 1.3.00.
+
+
+### v1.3.07.01.02 — Radial guide
+Added a dashed radial guide from the origin to the tracked particle beneath the acceleration arrow. Other geometry unchanged. Author and hosted acceptance pending.
+
+
+### v1.3.07.02 — Circular motion similar triangles
+Figure 4.10 author acceptance registered with four file hashes and directive protection; hosted verification pending. New numbered schematic shows exact finite-angle displacement and velocity triangles, tangent vectors and equal angular changes. Candidate requires author and hosted acceptance. Public VERSION 1.3.00.
+
+
+### v1.3.07.02.01 — Similar-triangle layout refinement
+Tightened panel bounds and brought axes closer together on the existing 10 × 5 inch canvas. Vector geometry, colors, typography, caption and notebook unchanged. Geometry assertions, source validation (14 chapters, 18 inherited, zero new), final accepted-figure gate, 3 protection tests and 11 milestone tests passed. Preview visually inspected; renewed author and hosted acceptance pending. VERSION 1.3.00.
