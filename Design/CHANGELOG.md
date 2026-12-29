@@ -1175,3 +1175,11 @@ Figure 4.13 replaces the external subscripts image with a compact programmatic P
 ### v1.3.08.01.01 — Reference-frame physical context and annotation refinement
 
 Revised only the unaccepted Figure 4.13 candidate: realistic trackside, cutaway carriage and walking-person PNG layers; exact Matplotlib velocity overlay; retained P/T/E equation with right-angle segmented U connector. Updated the existing figure directive's alt text and attribution only. Prior protected assets, executable cells, stored outputs, assignments, caption teaching text, figure label, cross-reference inventory and public VERSION 1.3.00 unchanged. Local validation passed; renewed author visual and hosted technical review pending. No deployment, consolidation or handoff.
+
+### v1.3.08.02 — Figure 4.14 Relative-Position Triangle
+
+Recorded explicit Figure 4.13 author acceptance and locked six files and the complete figure directive. Replaced Figure 4.14's glue presentation with a clean, reproducible, mathematically exact Matplotlib SVG, retaining coordinates, aligned axes, relative-position notation and the stable fig-vector-2D label. Preserved both references, hidden original code and outputs, and all other notebook cells. Retired the two stale Chapter 4 baseline allowances only. Local validation passed; author visual and hosted technical acceptance pending. Public VERSION 1.3.00; no deployment, consolidation or handoff.
+
+
+### v1.3.08.03 — Car and truck relative velocity
+Figure 4.14 author acceptance registered for generator, SVG, preview and complete directive; hosted verification pending. Figure 4.15 reuses separate masked overhead vehicle assets extracted from existing course artwork, with schematic intersection and programmatic velocity arrows. Both frames retain east-facing car and south-facing truck; common scale, vCE=(80,0), vTE=(0,-70), vCT=(80,70). Existing worked solution and significant figures unchanged; only figure asset, alt text and credit revised. Original artwork retained. Source validation 14 chapters, 18 inherited, zero new; accepted-figure gate, 4 protection, 11 milestone and 1 coding-style tests passed. Visual preview inspected; author and hosted acceptance pending. VERSION 1.3.00.
