@@ -71,3 +71,27 @@ Reference the same-time guide lines in 6.8 when drag is added. Reuse the circula
 1. Resolve the linked donor first. “Reuse artwork” means the visual can carry over with a PHYS 2425 caption. “Adapt” calls for the specific change in the row. Preserve the original creator, source figure and any adaptation credit when moving an asset between books. Keep existing Intro Physics figure labels so later references resolve.
 2. Put the physical setup beside its model in the same orientation. Use a short caption to tell the reader what to compare. Check the smallest labels on a phone and a projected slide. Give arrows, curves and states direct labels or distinct line styles as well as color. Keep problem-defining figures visible before the solution is opened.
 3. Use a controllable animation with a labeled poster and a static sequence that conveys the prediction and outcome. Match its geometry, signs, units and example parameters to the notebook. Verify the predicted behavior above against the calculation, then check figure links, credits, poster and playback in the built book.
+
+## Chapter 4 realistic artwork audit and adopted direction (v1.3.06.05.01)
+
+Author authorized the audit's adoption. Baseline numbering below precedes native insertion of the two circular figures. Existing accepted assets are not reopened.
+
+| Figure | Treatment |
+|---|---|
+| 4.1–4.3 | Preserve accepted mathematical vector schematics. |
+| 4.4 | Preserve accepted two-ball static and animated comparison. |
+| 4.5–4.6 | Preserve accepted realistic composites; no required retrofit of editable overlays. |
+| 4.7 | Preserve accepted projectile component static and animated diagrams. |
+| 4.8 | Separate realistic evening field and transparent ignition burst, calibrated Matplotlib overlay. |
+| 4.9 | Quantitative ideal/drag and range comparison; preserve clear graphic scales. |
+| New uniform circular motion | Hybrid: realistic disk/propeller physical context and separate clean similar-triangle construction. |
+| New nonuniform circular motion | Realistic overhead rotating platform with exact radial, tangential and resultant acceleration overlay. |
+| 4.10 | Realistic parallel-train scene and independently typeset reference-frame subscript chain. |
+| 4.11 | Retain clean relative-position triangle. |
+| 4.12 | Refine existing two-panel intersection comparison with separate overhead car/truck assets; preserve compass orientation and same vehicle orientation in both frames. |
+| 4.13 | Realistic overhead aircraft, subdued aerial background and Matplotlib wind triangle; no displayed numerical answers in the problem. |
+| 4.14 | Preserve existing photo/map assignment figure and attribution. |
+
+Preserve quantitative verification plots (displacement, satellite, particle, skier, range, golf shots, proton, frame and wind calculations). Distinct instructional roles: realistic physical setup vs. mathematical model or numerical check. Artwork refinement precedes Manim and JS development; author accepts each candidate separately. Audit was based on current local notebook, planning documents and available local images; external OpenStax raster originals were not independently inspected.
+
+Figure 4.8 asset provenance: ChatGPT image generation, 2026-12-29; original unannotated landscape and RGBA ignition burst preserved as PNG. The original v1.3.06.05 schematic and generator remain available; the layered composition uses the same ideal launch model, exact geometry, and symbolic height only. Ground anchor row 816, ignition anchor (768, 507), equal spatial scaling, common velocity scale, and unannotated artwork imported explicitly. Source: tools/generate_chapter04_fireworks_layered.py. Pending author and hosted visual acceptance.

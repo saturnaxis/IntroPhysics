@@ -275,3 +275,13 @@ Author accepted static Figure 4.7; generator, SVG, preview and directive protect
 
 ### v1.3.06.04.02 — Projectile figure scaling and animation integration
 Authorized Figure 4.7-only revision: common velocity and acceleration scales increased 25%, larger markers and arrowheads, 19 pt legend, compact margins. Native static-first tab-set, unchanged caption and label; interactive deferred to v1.3.10. Generated 61 motion states with arrow-to-text and endpoint assertions; renewed author and hosted acceptance pending. Public VERSION unchanged.
+
+
+## v1.3.06.05 — Fireworks apex schematic
+Author explicitly confirmed all five Figure 4.7 author and hosted visual criteria for v1.3.06.04.02; existing candidate hashes retained and acceptance flags cleared. Hosted technical logs and pinned build not independently verified. Figure 4.8 candidate replaces only its directive with reproducible Matplotlib artwork showing ground datum, given launch speed and angle, fuse event and nonzero horizontal velocity at apex, symbolic height only. Original source caption and problem inspected; external raster not retrieved. Schematic chosen for clarity over realistic assets. Text bounding-box and apex physics assertions passed; author and hosted acceptance pending. VERSION 1.3.00; no deployment.
+
+## v1.3.06.05.01 — Realistic Layered Fireworks Artwork
+
+Author authorized the Chapter 4 realistic artwork audit and purpose-driven selection rule. Adopted detailed figure dispositions in FigurePlans/04-motion-in-2d-and-3d.md: realistic 4.8, 4.10, 4.12, 4.13 and new nonuniform circular motion; hybrid new uniform circular motion with separate mathematical triangles; retain accepted 4.1–4.7, clean 4.9/4.11, assignment 4.14 and computational plots. Figure 4.12's apparent truck orientation reversal is deferred to its own release.
+
+Figure 4.8 now uses separate original AI-generated landscape and transparent burst assets imported by a Matplotlib generator. Exact ideal trajectory, launch angle and velocity, shared velocity-arrow scale, horizontal apex velocity, symbolic height and ground datum. Old candidate SVG, PNG and generator retained. Changed only the Figure 4.8 image reference, alt text and provenance credit in notebook cell 24; caption teaching text, stable figure label, problem data, solution, every other cell and stored output unchanged. No registry change; visual acceptance pending. Next: v1.3.06.06 projectile range and air resistance after author acceptance. VERSION 1.3.00; no publication, consolidation or handoff.

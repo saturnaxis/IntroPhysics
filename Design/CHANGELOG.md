@@ -1113,3 +1113,11 @@ Author accepted static Figure 4.7; generator, SVG, preview and directive protect
 
 ### v1.3.06.04.02 — Projectile figure scaling and animation integration
 Authorized Figure 4.7-only revision: common velocity and acceleration scales increased 25%, larger markers and arrowheads, 19 pt legend, compact margins. Native static-first tab-set, unchanged caption and label; interactive deferred to v1.3.10. Generated 61 motion states with arrow-to-text and endpoint assertions; renewed author and hosted acceptance pending. Public VERSION unchanged.
+
+
+## v1.3.06.05 — Fireworks apex schematic
+Author explicitly confirmed all five Figure 4.7 author and hosted visual criteria for v1.3.06.04.02; existing candidate hashes retained and acceptance flags cleared. Hosted technical logs and pinned build not independently verified. Figure 4.8 candidate replaces only its directive with reproducible Matplotlib artwork showing ground datum, given launch speed and angle, fuse event and nonzero horizontal velocity at apex, symbolic height only. Original source caption and problem inspected; external raster not retrieved. Schematic chosen for clarity over realistic assets. Text bounding-box and apex physics assertions passed; author and hosted acceptance pending. VERSION 1.3.00; no deployment.
+
+## v1.3.06.05.01 — Realistic Layered Fireworks Artwork
+
+Adopted Chapter 4 purpose-driven realistic artwork audit and permanent design rule; Figure 4.8 candidate now uses separately generated evening field and transparent ignition burst with a reproducible Matplotlib overlay. Exact ideal trajectory, consistent velocity scale, 75-degree launch angle, symbolic height, apex event, accessible contrast and native figure identity. Prior candidate and all accepted assets preserved. Figure-specific author and hosted acceptance pending; public VERSION 1.3.00.
