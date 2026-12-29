@@ -1763,3 +1763,27 @@ Figure 4.10 author acceptance registered with four file hashes and directive pro
 
 ### v1.3.07.02.01 — Similar-triangle layout refinement
 Tightened panel bounds and brought axes closer together on the existing 10 × 5 inch canvas. Vector geometry, colors, typography, caption and notebook unchanged. Geometry assertions, source validation (14 chapters, 18 inherited, zero new), final accepted-figure gate, 3 protection tests and 11 milestone tests passed. Preview visually inspected; renewed author and hosted acceptance pending. VERSION 1.3.00.
+
+
+### v1.3.07.03 — Nonuniform circular motion
+Figure 4.11 author acceptance registered (three files and directive). New nonuniform circular motion figure reuses protected disk asset; exact perpendicular acceleration components and resultant use common scale, with dotted parallelogram guides. Candidate author and hosted acceptance pending. Public VERSION 1.3.00.
+
+
+### v1.3.07.03.01 — Acceleration annotation refinement
+Moved only resultant and tangential acceleration labels closer to their arrow midpoints. Geometry, disk, notebook and protection registry unchanged. Preview visually inspected; source validation 14 chapters, 18 inherited findings, zero new; final protection gate, 3 protection tests, 11 milestone tests and 1 coding-style test passed. Renewed author and hosted acceptance pending. Public VERSION 1.3.00.
+
+
+### v1.3.07.04 — Integrated circular-motion audit
+Author explicitly approved all four renewed Figure 4.12 visual criteria for v1.3.07.03.01. Registered three file hashes and the complete figure-md directive; shared disk and Figures 4.10–4.11 remain protected. Circular-motion source order is 4.10 uniform, 4.11 similar triangles, 4.12 nonuniform; subsequent relative-motion figures are expected to be 4.13 subscripts, 4.14 glued relative-position triangle, 4.15 car/truck, 4.16 plane/wind, 4.17 assignment photo/map. This supersedes legacy figure numbers in the original planning inventory; stable labels remain unchanged. All three generators executed in an isolated temporary directory and geometry assertions passed. Source validation: 14 chapters, 18 inherited findings, zero new; final protection gate passed; 4 protection, 11 milestone, 12 source-validator and 1 Chapter 4 style tests passed; all 12 JavaScript suites passed. Annotation clearance accepted by author; no new quantitative contrast or collision measurements. Pinned build, rendered numbering, hosted responsive layout and cross-reference verification pending. Next: v1.3.08 relative-motion figures, beginning with frame/subscript schematic and inherited glue-reference audit. No artwork, notebook, assignments or public VERSION changes.
+
+
+### v1.3.08.01 — Reference frames and subscripts
+Figure 4.13 replaces the external subscripts image with a compact programmatic P/T/E equation schematic; green linked T subscripts identify the intermediate frame. Realistic vehicle assets evaluated but omitted to focus on notation rather than duplicate physical context. Existing caption retained except attribution; stable label and surrounding exposition preserved. Original external image URL retained in prior archive; image itself not independently retrieved for visual comparison. Inherited fig-vector-2D inventory: two numref uses and one glue:figure declaration with :name: fig-vector-2D, key vector_2D_diagram; source baseline counts two unresolved explicit-label candidates. No changes to glue or references; resolve in v1.3.08.02. Source validation 14 chapters, 18 inherited, zero new; final protection gate, 4 protection tests, 11 milestone tests and 1 Chapter 4 coding-style test passed. Preview visually inspected; author and hosted acceptance pending. VERSION 1.3.00.
+
+### v1.3.08.01.01 — Reference-frame physical context and annotation refinement
+
+- Reconstructed from v1.3.00 and v1.3.08.01 cumulative overlay. Only Figure 4.13 candidate assets, generator, cell 44 alt text/provenance and four development documents changed. All other notebook cells, stored outputs, accepted registry, prior assets and VERSION unchanged.
+- Matplotlib generator executed and independently regenerated in an isolated directory: SVG and PNG exact byte matches. Common velocity scale, signed addition and east/west directions, wheel/floor placement, right-angle U geometry, label/arrow bounding-box clearance and 4.5:1 minimum contrast on sampled sky, inset and white equation background passed. Actual 1200 × 852 preview inspected; realistic assets are illustrative rather than a scale-model scene.
+- Strict source gate: 14 active chapters, 18 inherited source candidates, zero new. Accepted-figure final gate passed; 4 protection tests, 11 milestone tests, 12 source-validator tests, 1 Chapter 4 coding-style test and all 12 JavaScript suites passed. Generator AST check confirmed explicit figure/axis construction and no with, plt.subplots or rc_context. Inherited fig-vector-2D findings untouched.
+- Exact cumulative archive reconstruction is checked against every file SHA-256, relative to v1.3.00. No source deletion. Public VERSION remains 1.3.00.
+- Pending: author visual review of physical context, arrows, equation connector and legibility; pinned JupyterBook build, hosted visual/technical verification, native rendered numbering, responsive sizing and cross-reference verification. No deployment, consolidation or agentic handoff.
