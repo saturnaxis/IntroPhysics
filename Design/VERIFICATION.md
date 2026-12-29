@@ -1694,3 +1694,14 @@ Color-matched upper-left horizontal and upper-right vertical motion annotations;
 
 ### v1.3.06.02.02 — Author-supplied skier artwork
 Author accepted Figure 4.4 animation v1.3.06.02.01.02; generator, GIF, frames and tab-set protected; hosted verification pending. Author supplied Gemini composite for Figure 4.5, used unchanged (lossless PNG conversion), replacing candidate schematic reference only. Embedded annotations are not editable separately; layered workflow deferred for this figure by author direction. Prior candidate assets retained. VERSION remains 1.3.00.
+
+
+## v1.3.06.03 — Soccer displacement schematic
+
+Author explicitly accepted Figure 4.5 Gemini artwork and directive; hashes registered, hosted verification pending. Figure 4.6 candidate uses original Matplotlib soccer player and ideal parabolic path with displacement triangle, equal spatial scale and phi, no velocity or acceleration vectors. OpenStax source description inspected; raster unavailable. College donor artwork not retrieved. Realistic assets considered but deferred in favor of editable uncluttered schematic. Label and surrounding exposition preserved. Generator checks geometry and text bounding boxes. VERSION 1.3.00; no deployment.
+
+### v1.3.06.03.01 — Figure 4.6 author acceptance
+Author explicitly accepted the realistic ChatGPT-generated soccer artwork. Replaced only the soccer-ball-fig directive; retained previous schematic and generator. Registered exact artwork and directive hashes. Embedded annotations are a specific author-approved artwork exception, not a Matplotlib overlay; caption reconciles r, delta x and delta y with course notation. Hosted build and rendering pending. VERSION remains 1.3.00. Source validation: 14 chapters, 18 inherited findings, zero new; final-only figure validation passed; 4 accepted-figure and 11 milestone tests passed. Other 53 notebook cells unchanged. No deployment or consolidation.
+
+## v1.3.06.03.02 — Python Coding Style Standardization
+Audited all Chapter 4 code cells; changed only zero-based cells 4, 7, 17, 22. Explicit figure/axes creation, flat plotting commands, explicit rcParams update and restoration in formerly scoped cells 17/22. Existing inherited typography retained in other cells to avoid appearance changes. Stored outputs and all other cells unchanged. Authorized protected source hashes updated. Sequential execution comparison of all 18 code cells at incoming font sizes 10 and 20: 11 Matplotlib renders per run pixel-identical to predecessor, stdout and font state identical after each cell. myst_nb glue stubbed if unavailable; no hosted build or browser verification. Public VERSION 1.3.00; no deployment.

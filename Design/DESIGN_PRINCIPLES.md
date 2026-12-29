@@ -430,3 +430,6 @@ Prefer Matplotlib for straightforward animated graphs and motion diagrams; use M
 ### Preserve instructional elements in regenerated animations
 
 Retain effective original vector semantics, colors, explanatory wording and visual conventions when regenerating an animation. Verify constant vector magnitude and direction across frames where the physical model requires it.
+
+## Student-facing Matplotlib construction (v1.3.06.03.02)
+Use `from matplotlib import rcParams` and `rcParams.update({'font.size': 20})` near the beginning of new plotting scripts. Create objects explicitly with `fig = plt.figure(figsize=(10,5),dpi=120)` and `ax = fig.add_subplot(111)` (or the appropriate subplot index/projection). Do not use `plt.subplots()`, `rc_context()` or `with` statements in student-facing plotting scripts. Prefer flat commands; indent only where programming constructs require it, such as loops and function definitions. Avoid unnecessary line breaks and semicolon chains. If global settings would affect later cells, restore the previous font size explicitly or use local `fontsize = 20`, `fontsize_large = 1.2*fontsize`, `fontsize_xlarge = 1.44*fontsize` and explicit artist sizes. Preserve accepted appearance; existing plots inheriting notebook typography must not be resized merely to enforce this rule.
