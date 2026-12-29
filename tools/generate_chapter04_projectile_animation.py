@@ -9,16 +9,16 @@ from matplotlib.lines import Line2D
 
 rcParams.update({'font.size': 20})
 g, vx, vy0 = 9.8, 14., 14.7
-scale, acc_scale = .22, .25
+scale, acc_scale = .275, .3125
 colors = {'vx':'#23763b','vy':'#205b9b','v':'#b54b10','a':'#81258e'}
 T = 2*vy0/g
 samples = np.linspace(0,T,7)
 u = np.linspace(0,T,301)
 fig = plt.figure(figsize=(10,5),dpi=120,facecolor='white')
 ax = fig.add_subplot(111)
-fig.subplots_adjust(left=.04,right=.98,bottom=.08,top=.84)
+fig.subplots_adjust(left=.035,right=.985,bottom=.06,top=.86)
 ax.set_aspect('equal')
-ax.set(xlim=(-3,47),ylim=(-5,16))
+ax.set(xlim=(-3,48),ylim=(-5,16))
 ax.axis('off')
 ax.plot(vx*u,vy0*u-g*u*u/2,'--',color='#b0b0b0',lw=1.3,zorder=1)
 ax.annotate('',(46.5,0),(0,0),arrowprops={'arrowstyle':'->','color':'#444444'})
@@ -28,12 +28,12 @@ ax.text(46.2,.5,'$x$')
 ax.text(-1.5,-.1,'$O$',ha='right')
 ax.text(21,-4.1,'Equal time intervals',ha='center',fontsize='large',color='#444444')
 handles = [Line2D([0],[0],color=colors[k],lw=2,linestyle='--' if k=='a' else '-',label=label) for k,label in [('vx',r'$v_x$ constant'),('vy',r'$v_y$'),('v',r'$\vec{v}$'),('a',r'$\vec{a}$ downward')]]
-fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.98),ncol=4,frameon=False,fontsize=17,columnspacing=1.1,handlelength=1.3)
+fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.98),ncol=4,frameon=False,fontsize=19,columnspacing=1.1,handlelength=1.3)
 trail = ax.scatter([],[],s=35,color='#999999',zorder=2)
-ball = ax.scatter([],[],s=60,color='#222222',zorder=6)
+ball = ax.scatter([],[],s=80,color='#222222',zorder=6)
 arrows = {}
 for k in colors:
-    patch = FancyArrowPatch((0,0),(1,0),arrowstyle='-|>',mutation_scale=15,shrinkA=0,shrinkB=0,color=colors[k],lw=3 if k=='vx' else 2,linestyle='--' if k=='a' else '-',zorder=4 if k=='vx' else 5)
+    patch = FancyArrowPatch((0,0),(1,0),arrowstyle='-|>',mutation_scale=17,shrinkA=0,shrinkB=0,color=colors[k],lw=3 if k=='vx' else 2.5,linestyle='--' if k=='a' else '-',zorder=4 if k=='vx' else 5)
     ax.add_patch(patch)
     arrows[k] = patch
 apex = ax.text(21,13.5,r'$v_y=0,\quad \vec{v}=v_x\hat{i}$',ha='center',fontsize='large',color=colors['vy'])
@@ -48,7 +48,7 @@ def update(t):
     for k,patch in arrows.items():
         start = p+np.array([-.85,0]) if k=='a' else p
         end = start+deltas[k]
-        assert -3<end[0]<47 and -5<end[1]<16
+        assert -3<end[0]<48 and -5<end[1]<16
         patch.set_positions(start,end)
         patch.set_visible(k!='vy' or not at_apex)
         patch.set_linestyle('--' if k=='a' or (k=='v' and at_apex) else '-')

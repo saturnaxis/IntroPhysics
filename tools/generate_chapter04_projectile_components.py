@@ -13,8 +13,8 @@ t = np.linspace(0, 2*vy0/g, 7)
 x = vx*t
 y = vy0*t - g*t**2/2
 vy = vy0-g*t
-scale = .22
-acc_scale = .25
+scale = .275
+acc_scale = .3125
 assert np.allclose(np.diff(t), .5)
 assert np.allclose(np.diff(x), 7)
 assert np.allclose(np.diff(vy), -g*.5)
@@ -23,23 +23,23 @@ assert np.allclose(y, y[::-1])
 
 fig = plt.figure(figsize=(10,5),dpi=120,facecolor='white')
 ax = fig.add_subplot(111)
-fig.subplots_adjust(left=.07,right=.97,bottom=.10,top=.83)
+fig.subplots_adjust(left=.035,right=.985,bottom=.06,top=.86)
 ax.set_aspect('equal')
-ax.set_xlim(-3,47)
+ax.set_xlim(-3,48)
 ax.set_ylim(-5,16)
 ax.axis('off')
 colors = {'vx':'#23763b','vy':'#205b9b','v':'#b54b10','a':'#81258e'}
 
-def arrow(start, delta, color, style='-', lw=2):
+def arrow(start, delta, color, style='-', lw=2.5):
     end = np.asarray(start)+np.asarray(delta)
-    assert -3 <= end[0] <= 47 and -5 <= end[1] <= 16
-    patch = FancyArrowPatch(start,end,arrowstyle='-|>',mutation_scale=13,
+    assert -3 <= end[0] <= 48 and -5 <= end[1] <= 16
+    patch = FancyArrowPatch(start,end,arrowstyle='-|>',mutation_scale=17,
                             shrinkA=0,shrinkB=0,color=color,lw=lw,linestyle=style,zorder=4)
     ax.add_patch(patch)
     return patch
 
 u = np.linspace(0,t[-1],301)
-ax.plot(vx*u,vy0*u-g*u*u/2,'--',color='#777777',lw=1.5,zorder=1)
+ax.plot(vx*u,vy0*u-g*u*u/2,'--',color='#aaaaaa',lw=1.5,zorder=1)
 ax.plot([0,45],[0,0],color='#555555',lw=1)
 arrow((0,0),(0,13),'#333333',lw=1.3)
 arrow((45,0),(1.5,0),'#333333',lw=1.3)
@@ -54,13 +54,13 @@ for X,Y,V in zip(x,y,vy):
         arrow(p,(scale*vx,scale*V),colors['v'])
         ax.plot([X+scale*vx,X+scale*vx],[Y,Y+scale*V],':',color='#999999',lw=1)
         ax.plot([X,X+scale*vx],[Y+scale*V,Y+scale*V],':',color='#999999',lw=1)
-    arrow(p+np.array([-.85,0]),(0,-acc_scale*g),colors['a'],style='--',lw=1.7)
-ax.scatter(x,y,s=50,color='#222222',zorder=5)
+    arrow(p+np.array([-.85,0]),(0,-acc_scale*g),colors['a'],style='--',lw=2.2)
+ax.scatter(x,y,s=80,color='#222222',zorder=5)
 ax.text(x[3],y[3]+1.05,r'$v_y=0$',ha='center',color=colors['vy'],fontsize='large')
 ax.text(21,-4.1,'Equal time intervals',ha='center',fontsize='large',color='#444444')
 from matplotlib.lines import Line2D
 handles = [Line2D([0],[0],color=colors[k],lw=2,linestyle='--' if k=='a' else '-',label=label) for k,label in [('vx',r'$v_x$ constant'),('vy',r'$v_y$'),('v',r'$\vec{v}$'),('a',r'$\vec{a}$ downward')]]
-fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.98),ncol=4,frameon=False,fontsize=17,columnspacing=1.1,handlelength=1.3)
+fig.legend(handles=handles,loc='upper center',bbox_to_anchor=(.5,.98),ncol=4,frameon=False,fontsize=19,columnspacing=1.1,handlelength=1.3)
 fig.canvas.draw()
 renderer=fig.canvas.get_renderer()
 boxes=[a.get_window_extent(renderer) for a in ax.texts]
