@@ -1,5 +1,10 @@
 # IntroPhysics revision history
 
+## v1.4.00 — Chapter 4: Motion in Two and Three Dimensions milestone
+
+Consolidates v1.3.12 acceptance on exact hosted commit `7d132328eb73e81b1e65f0adec02d5b6c59d44c2` (544 blobs; verified Git tree `482476e8eafb8b0db55215160e5fb3a04b68a702`). Four sections, 13 worked examples, nine checkpoints, six Watch videos, seven in-class and six homework exercises, accepted figures and computational plots, three Manim and two GIF animations, five primary interactives. All 15 hosted criteria author-confirmed; workflow 52829865205 successful. Optional wind interactive deferred. All instructional bytes, registry and workflows preserved from hosted source. Historical archive discrepancies resolved by retaining hosted files, including both Chapter 2 animation assets and hosted FAQ/root files; 19 absent legacy scripts not restored. Removed one tracked Python cache and ignored future caches. README retained. Historical pending entries superseded by final acceptance. Four earlier-chapter warnings and one inherited rendered link candidate remain maintenance backlog. No deployment or official release performed; milestone commit requires normal strict hosted validation before tagging. Next: Chapter 5 read-only inventory.
+
+
 ## v1.3.02.02 — Vector kinematics editorial and scientific pass
 
 Reviewed explanatory cells 3, 8, 11, 13 and 17 (zero-based). Edited only 3, 8, 11 and 17: position-vector terminology, displacement versus trajectory, conditional independence of component equations, simultaneous release and explicit no-drag assumption, and surface grammar. Instantaneous acceleration derivatives in cell 13 are already correct; retained unchanged. Existing velocity typography, equations, figures, captions, checkpoints, examples, assignments and native code/output cells retained. The typesetting note receives only an article correction. No new scientific scope authorized or needed; projectile range, circular derivatives and relative frames deferred to their scheduled passes. No public VERSION change or deployment.
