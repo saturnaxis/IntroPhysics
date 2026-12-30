@@ -1904,3 +1904,21 @@ Legend 1.5rem, result notation 1.4rem, values 1.6rem, units 1rem, proportional s
 
 ### v1.3.10.04.04 — I02 bottom whitespace correction
 Fixed SVG viewBox height 320 → 288, width 600 unchanged. Maximum downward endpoint at landing with initial vertical velocity 20 m/s: SVG y=282.134; marker tip extends 1.6 units. Remaining clearance 4.266 units plus existing 6px footer margin. No changes to JavaScript, typography, controls, scientific scales or accepted content. Candidate only; rendered browser acceptance pending. VERSION 1.3.00.
+
+
+### v1.3.10.05 — I02 acceptance and integration
+Author explicitly approved all three corrective criteria for v1.3.10.04.04 and reaffirmed prior scientific and graphical criteria. Registered exact HTML and JS fingerprints; appended Interactive tab to Figure 4.7, preserving existing Static figure and Animation tabs, caption and label. Fixed scales, compact single-line readouts and calculated fixed bottom clearance retained. Hosted exact-source build, cross-references, iframe resizing, theme synchronization, keyboard controls, playback and responsive viewport checks pending. VERSION 1.3.00; no deployment or consolidation.
+
+Verification: 30 targeted Python tests and 14 JavaScript suites passed; I02 9009 sampled states; strict registry and source passed (14 chapters, 18 inherited candidates, zero new). Both I02 file mutations rejected and restored. Hosted rendering not checked.
+
+
+### v1.3.10.06 — I03 standalone candidate
+Implemented fixed equal spatial scale (3.2 SVG units/m), 600 × 340 viewBox, 10–40 m/s and 0–90° sliders, default 30 m/s at 45°, ideal orange solid and optional green dashed quadratic drag (k=.012 m^-1, g=9.81), level ground and still air. RK4 step .01 s with bisection of apex and descending ground events; 0° immediate contact and 90° exact zero horizontal velocity. Three compact single-line results per active model (range, height, flight time). Existing bridge unchanged. 637 parameter pairs tested with half-step convergence, complementary angles, range/height reduction and endpoint bounds; 15 JS suites, 30 targeted Python tests, strict source (14 chapters, 18 inherited, zero new) and registry passed. Chromium navigation blocked by administrator; 20 viewport/theme cases pending. Author review pending; Figure 4.9 and PhET unchanged. VERSION 1.3.00; no integration, deployment or consolidation.
+
+
+### v1.3.10.06.01 — I03 axis label correction
+Centered x (m) at SVG x=308.5, baseline y=347 below tick baseline y=329. Extended fixed viewBox height from 340 to 353 only; width, axes, trajectory coordinates, JavaScript, sidebar and 6px footer margin unchanged. Added rendered label bounding-box separation assertion to all 20 viewport/theme cases. 637 scientific pairs, 15 JS suites, 30 Python tests (27 subtests), strict registry and source (14 chapters, 18 inherited, zero new) passed. Browser navigation blocked by administrator; rendered separation pending. Candidate only; PhET and notebook unchanged; VERSION 1.3.00.
+
+
+### v1.3.10.07 — I03 acceptance and integration
+Author explicitly approved all three corrective criteria for v1.3.10.06.01 and all prior scientific and graphical criteria. Registered exact accepted HTML/JS fingerprints; appended Interactive tab to Figure 4.9, retaining all three static tabs, caption and label. Removed only superseded PhET projectile activity. I01/I02 and shared infrastructure unchanged. Strict registry and source checks passed (14 chapters, 18 inherited findings, zero new); 30 targeted Python tests, 27 subtests and 15 JS suites passed, including 637 I03 parameter combinations. Both deliberate interactive file mutations rejected and restored. Hosted exact-source build, numbering, cross-references, default tab, iframe resizing, theme synchronization, keyboard/reset, axis label separation and responsive viewport checks remain pending. Public VERSION 1.3.00; no deployment or consolidation. Next: I04 standalone candidate v1.3.10.08.
