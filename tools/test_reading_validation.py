@@ -53,7 +53,12 @@ class ValidationTests(unittest.TestCase):
 
     def test_main_publication_gate(self):
         workflow = yaml.safe_load((Path(__file__).resolve().parents[1] / '.github/workflows/pages.yml').read_text())
-        self.assertIn("github.ref_name == 'main'", workflow['jobs']['deploy']['if'])
+        gate = workflow['jobs']['deploy']['if']
+        self.assertTrue("github.ref_name == 'main'" in gate or "github.ref == 'refs/heads/main'" in gate)
+        if "workflow_run" in gate:
+            self.assertIn("needs.build.result == 'success'", gate)
+            self.assertIn("github.event.workflow_run.conclusion == 'success'", gate)
+            self.assertIn("github.event.workflow_run.head_repository.full_name == github.repository", gate)
         self.assertEqual(workflow['jobs']['deploy']['needs'], 'build')
         steps = workflow['jobs']['build']['steps']
         self.assertTrue(any('python tools/check_reading_validation.py' in step.get('run', '') for step in steps))
