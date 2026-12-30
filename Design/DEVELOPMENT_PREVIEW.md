@@ -15,3 +15,5 @@ Accepted. Corrective preview run 52839169660 succeeded at 23bb3203ed651e549db34c
 ## v1.4.00.03 implementation
 
 Development uses execution-only Jupyter Cache, exact dependency and tracked execution-input fingerprint (no broad restore prefix), clean HTML rendering and existing strict source/rendered checks. Notebook code changes invalidate the entire execution cache conservatively; prose-only notebook edits can reuse it. All JS science suites run on preview. Separate PR promotion workflow uses clean execution, final registry and core Python/JS suites; browser matrix and required-check enforcement remain outstanding. Cold/warm timing recorded in artifact; baseline production mean 253 s, median 268 s. No performance claim until measured. Existing publisher unchanged.
+
+Cold run 52842018833: cache miss and save confirmed; build 117 s, workflow 175 s. Previous preview 252 s. Added cache regression under Design (excluded from execution key to preserve warm benchmark), fail-fast loops and promotion browser suite invocation. Warm benchmark pending. Browser coverage requires hosted execution and any fixture corrections before acceptance.

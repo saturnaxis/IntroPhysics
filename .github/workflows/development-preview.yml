@@ -30,6 +30,8 @@ jobs:
         run: python tools/check_book.py --report source-check.json
       - name: Test preview identification and assembly
         run: python -m unittest discover -s tools -p test_preview_site.py
+      - name: Test cache invalidation
+        run: PYTHONPATH=tools python -m unittest discover -s Design -p test_notebook_cache_key.py
       - name: Compute execution cache identity
         id: cache-key
         run: echo "key=$(python tools/notebook_cache_key.py)" >> "$GITHUB_OUTPUT"
@@ -40,6 +42,7 @@ jobs:
           key: notebook-v1-${{ runner.os }}-${{ steps.cache-key.outputs.key }}
       - name: Focused scientific regressions
         run: |
+          set -e
           for test in tools/test_*.js; do node "$test"; done
       - name: Configure preview
         run: |

@@ -20,10 +20,23 @@ jobs:
       - run: python tools/check_book.py --report source-check.json
       - run: python tools/check_accepted_figures.py --require-final
       - run: |
+          set -e
           for test in tools/test_*.js; do node "$test"; done
-          for test in test_check_book test_accepted_figures test_accepted_directives test_reading_metadata test_reading_validation test_release_version test_preview_site test_milestone_archive test_milestone_publication; do
+          for test in test_check_book test_accepted_figures test_accepted_directives test_reading_metadata test_reading_validation test_release_version test_preview_site test_milestone_archive test_milestone_publication test_chapter04_python_style; do
             python -m unittest discover -s tools -p "$test.py"
           done
+      - name: Cache identity regression
+        run: PYTHONPATH=tools python -m unittest discover -s Design -p test_notebook_cache_key.py
+      - name: Browser regressions
+        run: |
+          set -e
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          export CHROMIUM_PATH=$(python -c 'from playwright.sync_api import sync_playwright; p=sync_playwright().start(); print(p.chromium.executable_path); p.stop()')
+          python -m http.server 8765 > browser-server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for test in tools/test_*browser.py; do python "$test"; done
       - run: |
           set -o pipefail
           jupyter-book build . --all 2>&1 | tee build.log
