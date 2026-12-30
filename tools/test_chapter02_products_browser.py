@@ -1,3 +1,4 @@
+import os
 from playwright.sync_api import sync_playwright
 from pathlib import Path
 import math
@@ -5,7 +6,7 @@ assets=Path(__file__).resolve().parents[1]/'_static/interactives'
 preview=(assets/'vector-products.html').read_text().replace('<link rel="stylesheet" href="layout.css">','<style>'+ (assets/'layout.css').read_text()+'</style>')
 for f in ['vector-products.js','bridge.js']: preview=preview.replace(f'<script src="{f}" defer></script>','<script>'+ (assets/f).read_text()+'</script>')
 with sync_playwright() as p:
- b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
  for w in [320,375,768,1200]:
   for theme in ['light','dark']:
    c=b.new_context(viewport={'width':w,'height':900},has_touch=True,color_scheme=theme);page=c.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content(preview);page.wait_for_timeout(150);cdp=c.new_cdp_session(page)

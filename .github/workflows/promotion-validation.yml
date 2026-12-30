@@ -36,7 +36,7 @@ jobs:
           python -m http.server 8765 > browser-server.log 2>&1 &
           server=$!
           trap 'kill "$server"' EXIT
-          for test in tools/test_*browser.py; do python "$test"; done
+          python tools/run_promotion_browser.py
       - run: |
           set -o pipefail
           jupyter-book build . --all 2>&1 | tee build.log
