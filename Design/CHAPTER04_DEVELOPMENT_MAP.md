@@ -432,3 +432,29 @@ Author requested larger single-line vector legend, Velocity Comp. and Reset text
 
 ### v1.3.10.02.04 — I01 sidebar typography and compact layout
 Author authorized three borderless readouts with vector magnitude notation, orange average speed, green instantaneous speed, neutral velocity difference, larger type and compact units. Removed redundant interval result and internal title; retained slider interval display, text actions, exact model and projection. Legend 1.25rem (1.1rem at <=360px); crop 42 SVG units of unused top space without changing vector coordinates; single inset heading and shortened footer. Preserve these presentation principles for I02–I05: avoid duplicate values, use matching vector colors and mathematical labels, prioritize readable numeric typography over boxes, place text actions atop sidebar, retain responsive stacking and accessible names. Only DOM output formatting changed in JS, not scientific functions or geometry. 401 interval samples, 30 targeted Python tests, 13 JS suites, strict source (14 chapters, 18 inherited, zero new) and registry passed. Browser navigation blocked by administrator; actual layout, clipping, theme and keyboard checks remain pending. VERSION 1.3.00; no integration, deployment or consolidation.
+
+
+### v1.3.10.03 — I01 acceptance and integration
+Author explicitly approved all five corrective criteria for v1.3.10.02.04 and reaffirmed prior I01 criteria. Accepted HTML and JS registered byte-for-byte. Figure 4.3 retains its Diagram and Animation tabs, caption and label; appended Interactive tab using native Explore iframe and direct link. Preserve compact mathematical legend, blue/gray text toggle, text Reset, logarithmic interval, three borderless color-matched readouts, neutral difference and compact units for subsequent activities. Hosted verification remains outstanding: exact-source build, numbering/cross-references, default tab, iframe height/theme synchronization, keyboard/reset, clipping and responsive sidebar/zoom cases specified in the interactive plan. No deployment or consolidation; public VERSION 1.3.00. Next: I02 standalone candidate v1.3.10.04.
+
+Verification: 30 targeted Python tests and 13 JavaScript suites passed (including 401 I01 interval samples); strict registry and source checks passed (14 chapters, 18 inherited findings, zero new). Prior tabs verified byte-for-byte; two deliberate interactive file mutations rejected and restored. Browser/build acceptance pending.
+
+
+### v1.3.10.04 — I02 standalone candidate
+Implemented projectile-components HTML/JS using Figure 4.7 defaults (14, 14.7 m/s; g=9.8), accepted green/blue/orange/purple palette, equal spatial scaling per run, velocity scale .275 and acceleration scale .3125 with offset .85 m. Controls: initial vx 5–25 (0.5 step), initial vy 5–20 (0.1 step), normalized time 0–1000, Play/Pause, Components and Reset. Parameter changes pause and retain normalized flight fraction; playback stops at landing and restarts from launch if replayed. Three color-coded unboxed velocity readouts; time displayed only at slider. Dashed path, seven equal-time markers, no historical vectors; apex zero vertical component and dashed resultant overlay. Author review: arrow clarity through apex, equal spatial scale, controls/reset/playback, legible sidebar and legend, both themes and narrow layouts. 9009 sampled scientific states, 30 targeted Python tests, 14 JS suites, strict source and registry passed. Chromium navigation blocked by administrator; 20-case browser test supplied but not passed. No integration, deployment or consolidation; VERSION 1.3.00.
+
+
+### v1.3.10.04.01 — I02 fixed scale and compact layout
+Incorporated preview-only duplicate marker ID correction and fixed bounds derived from maximum permitted initial velocities. Spatial and velocity scales are invariant across slider changes and playback; equal spatial scaling retained. SVG viewBox 600 × 450 rather than 600 × 390, with ground anchored near bottom. Three single-line borderless color-matched velocity results, compact units and reduced sidebar gaps. Reusable principles: do not auto-rescale magnitude-comparison activities as physical parameters change; choose interactive aspect ratio independently of static artwork; adapt result layout to control density while retaining consistent typography and colors. Scientific state function, playback, reset, accepted assets, notebook and shared infrastructure unchanged. 9009 scientific states, unique IDs and invariant bounds checks, 14 JS suites, 30 targeted Python tests, strict registry and source (14 chapters, 18 inherited, zero new) passed. Chromium file navigation blocked by administrator; 20 viewport/theme cases remain unverified. Author review pending; no integration or deployment; VERSION 1.3.00.
+
+
+### v1.3.10.04.02 — I02 graphical correction
+Fixed viewBox 600 × 320, top-aligned fixed bounds, independent velocity scale 1.0 (previously 0.275), smaller arrowheads and projectile marker, grouped nonbreaking result notation. Candidate only; browser and author acceptance pending.
+
+
+### v1.3.10.04.03 — I02 typography and footer refinement
+Legend 1.5rem, result notation 1.4rem, values 1.6rem, units 1rem, proportional subscripts and responsive narrow-sidebar sizing. Footer directly follows SVG with 6px top margin and concise wording. SVG and JavaScript unchanged; candidate only, author and hosted browser acceptance pending. Public VERSION 1.3.00; no integration or deployment.
+
+
+### v1.3.10.04.04 — I02 bottom whitespace correction
+Fixed SVG viewBox height 320 → 288, width 600 unchanged. Maximum downward endpoint at landing with initial vertical velocity 20 m/s: SVG y=282.134; marker tip extends 1.6 units. Remaining clearance 4.266 units plus existing 6px footer margin. No changes to JavaScript, typography, controls, scientific scales or accepted content. Candidate only; rendered browser acceptance pending. VERSION 1.3.00.
