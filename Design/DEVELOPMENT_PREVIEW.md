@@ -7,3 +7,7 @@ The assembly helper preserves every production file outside the reserved preview
 Next: validate artifact and assembly, obtain explicit authorization for publishing and necessary main workflow changes; then complete .03 caching and .04 promotion acceptance. No additional infrastructure subrelease required.
 
 Hosted run 52838377516 passed book build and rendered checks but failed identification on index.html. Corrective implementation handles omitted closing tags, preserves redirect targets and adds focused HTML/assembly tests before the next build. Publishing remains disabled pending successful hosted evidence.
+
+## v1.4.00.02 closure — 2026-12-30
+
+Accepted. Corrective preview run 52839169660 succeeded at 23bb3203ed651e549db34c488a31805006272e5f; preview artifact 18276218989. Main publisher dcdee92f02f9417f290bc781596b38f3330123bd, run 52840596516, successfully assembled exact production artifact 18275002722, passed production fingerprint gate, deployed Pages and retained generated site at 5c1be97939bea55e7c06649b6b4392efd6ad9961. Milestone job skipped. Author explicitly confirmed production homepage, preview identification and preview-scoped chapter navigation. Public VERSION remains 1.4.00. Branch protection, subsequent update and failure-isolation rehearsal remain within planned v1.4.00.04; validation profiles and caching remain v1.4.00.03. No official release. Closure documentation only.
