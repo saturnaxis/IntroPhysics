@@ -1,0 +1,39 @@
+# Chapter 4 integrated interactive audit — v1.3.10.12
+
+Public VERSION 1.3.00. Documentation-only audit of v1.3.10.11. All accepted implementations and registry bytes unchanged. Author acceptance of I01–I05 retained; hosted technical acceptance not yet granted.
+
+## Source evidence
+
+I01 cell 8 Figure 4.3 Diagram/Animation/Interactive; I02 cell 23 Figure 4.7 Static figure/Animation/Interactive; I03 cell 30 Figure 4.9 Initial speed/Launch angle/Air resistance/Interactive; I04 cell 34 Figure 4.10 Diagram/Animation/Interactive; I05 cell 45 standalone Explore immediately after M04 Watch. Each has a titled local iframe and direct link. No PhET text remains in Chapter 4. All ten accepted HTML/JS files independently match their original accepted candidate archives. All five HTML documents have unique IDs, labeled range inputs, described SVGs, native buttons and the activity root and bridge script. Parent and child bridge source checks confirm same-origin messaging and source validation. Actual accessibility, theme propagation and iframe height behavior are not certified by static inspection.
+
+| File | SHA-256 |
+|---|---|
+| `_static/interactives/displacement-tangent.html` | `a2d7fe5a68105b74e50c824759b85f8949900cd7cd7aed71a6f81fda8bfac40f` |
+| `_static/interactives/displacement-tangent.js` | `3fa934aa416a7fabf45eecb6a7ff666966803aeb9fe63cc6628ae6dc369675e7` |
+| `_static/interactives/projectile-components.html` | `ec224b22b395dbe3c8465c5fed971edd4e48736988003fb19d335472bf3f0625` |
+| `_static/interactives/projectile-components.js` | `a286639ff030f863fffff68d0b9caddaea66f72b5c5f94e6c16b7e76f20ca53a` |
+| `_static/interactives/projectile-range.html` | `11513b4ab382918bfe946c0bfe10f12c44cf4aed1ae525790b85b386bfeff910` |
+| `_static/interactives/projectile-range.js` | `17a5517d760198276138eac27b861fd22d98754c68207cb9b68cd4f8f6ac2adc` |
+| `_static/interactives/uniform-circular.html` | `4217c7d23524abc416f867434a0cf30c9d7213f44e81f4776d1fd6d599fac880` |
+| `_static/interactives/uniform-circular.js` | `5d4ea46de4851de095d5288e2d9af523593e96877db422df3244ba34105dc771` |
+| `_static/interactives/relative-frames.html` | `d670791a81f76471e2b93f6befbb6efc477037e9eb349715dca4b27a116104d1` |
+| `_static/interactives/relative-frames.js` | `ed0c305ea51d9f0e7b0a3d4095fa92d9e180a715599f5a1d90bcd1ea678d6176` |
+
+## Regression evidence
+
+`python tools/check_book.py`: 14 chapters, 18 inherited candidates, zero new; rendered links not checked. `python tools/check_accepted_figures.py --require-final`: pass, 178 files, 16 directives, zero unresolved. All 17 `tools/test*.js` suites passed, including I01 401, I02 9009, I03 637, I04 115413, I05 8241 cases. `python -m pytest -q tools/test_accepted*py tools/test_milestone*py tools/test_check_book.py tools/test_chapter04*py`: 30 passed, 27 subtests passed. Base plus prior cumulative ZIP exactly matches working source for all 556 tracked files.
+
+## Reconciliation and open findings
+
+The original planning descriptions are historical where later explicit author acceptance supersedes them: I01 three results plus slider interval; I02 fixed scales across parameter changes and three velocity results; I03 two groups of three results in accepted sidebar; I04 fixed reference radius at -30 degrees, dashed instantaneous radial guide, consolidated legend/footer; I05 nonnegative 0–4 m/s, asymmetric side-by-side equal-scale panels, compact left-aligned tuples. Responsive breakpoints are activity-specific, not a universal 480px rule. I06 deferred. No retroactive changes to accepted activities.
+
+The playback JS for I02, I04 and I05 contains no explicit visibilitychange/document.hidden or prefers-reduced-motion handling. The original plan calls for pause on hidden tab and reduced-motion preference. Manual opt-in playback is retained; do not claim those additional contracts pass. Request author decision on targeted corrections or explicit disposition before final acceptance. Do not modify protected files without authorization. Verify actual 44px touch targets, focus visibility, contrast and accessible result semantics in hosted review. Local JupyterBook import fails (missing dependency); attempted I05 Chromium loopback navigation fails ERR_BLOCKED_BY_ADMINISTRATOR. No rendered responsive cases certified in this audit.
+
+## Hosted verification checklist (v1.3.11)
+
+- [ ] Validate exact candidate commit and strict build/deployment gate; no deployment without separate authorization. Verify published local HTML/JS dependencies and all five direct links.
+- [ ] Confirm native numbering, captions, cross-references, static-first tabs and I05 placement after M04; no duplicate PhET; verify reading metadata using parsed build.
+- [ ] At browser widths 1024/1280/1440/1920 with book sidebar open/closed, 320/375/390/768 mobile/tablet, 100/120% zoom and both themes, record actual iframe widths; verify tab activation, height, no nested scrollbars, theme propagation, no clipping, readable labels and controls.
+- [ ] Run all five existing activity browser suites (20 standalone viewport/theme cases each); test embedded versions separately. Check keyboard traversal, visible focus, native slider labels, toggle states, reset, touch targets and contrast; verify reduced-motion and hidden-tab behavior and resolve source findings above.
+- [ ] I01 extremes h=.0001 and 1, comparison toggle; I02 launch/apex/landing, component visibility and fixed bounds; I03 0/45/90 degrees, drag toggle, label separation; I04 extreme radius/speed, reference radius, tangent/inward arrows; I05 u=0/4, aligned ground lines, equal scales, simultaneous landing, nonwrapping tuples and sidebar stacking.
+- [ ] Verify accepted MP4/GIF playback and posters, exact accepted asset fingerprints, no layout shifts during playback; record hosted evidence and author acceptance before milestone.
