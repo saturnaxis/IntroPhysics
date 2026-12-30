@@ -1,5 +1,6 @@
 """Run one theme/input batch: python tools/test_chapter02_gestures055.py light mouse."""
 from pathlib import Path
+import os
 from playwright.sync_api import sync_playwright
 import re,sys,math
 assets=Path(__file__).resolve().parents[1]/'_static/interactives'
@@ -7,7 +8,7 @@ theme,device=sys.argv[1:3]
 html=(assets/'vector-addition.html').read_text()
 html=re.sub(r'<script(?: defer="")? src="([^"]+)"(?: defer)?></script>',lambda m:'<script>'+(assets/m[1]).read_text()+'</script>',html)
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); p=b.new_page(viewport={'width':768,'height':900},color_scheme=theme,has_touch=device=='touch');p.set_default_timeout(3000);p.set_content(html)
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); p=b.new_page(viewport={'width':768,'height':900},color_scheme=theme,has_touch=device=='touch');p.set_default_timeout(3000);p.set_content(html)
  c=p.context.new_cdp_session(p)
  def point(x,y):return p.locator('#plot').evaluate('(e,p)=>{let q=new DOMPoint(180+14*p[0],180-14*p[1]).matrixTransform(e.getScreenCTM());return {x:q.x,y:q.y}}',[x,y])
  def gesture(x,y,tx,ty):

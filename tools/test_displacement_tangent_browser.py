@@ -17,7 +17,7 @@ with sync_playwright() as p:
             page.locator('#h').focus();page.keyboard.press('Home')
             assert page.locator('#error').inner_text()=='0.00016 m/s'
             assert page.locator('#average').inner_text()==page.locator('#instant').inner_text()
-            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (width, theme, page.evaluate("""()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>innerWidth+1).map(e=>({tag:e.tagName,id:e.id,cls:e.getAttribute('class'),right:e.getBoundingClientRect().right})).slice(0,20)})"""))
             assert page.locator('#compare').inner_text()=='Velocity Comp.'
             assert page.locator('#compare').get_attribute('aria-pressed')=='true'
             assert page.locator('.controls .results > div').count()==3

@@ -1,0 +1,84 @@
+name: Development preview (staged, no deployment)
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: introphysics-development-build
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.ref == 'refs/heads/development'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify exact source
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+      - run: python -m pip install -r requirements-build.txt
+      - name: Validate version
+        run: python tools/release_version.py
+      - name: Validate active sources
+        run: python tools/check_book.py --report source-check.json
+      - name: Test preview identification and assembly
+        run: python -m unittest discover -s tools -p test_preview_site.py
+      - name: Test cache invalidation
+        run: PYTHONPATH=tools python -m unittest discover -s Design -p test_notebook_cache_key.py
+      - name: Compute execution cache identity
+        id: cache-key
+        run: echo "key=$(python tools/notebook_cache_key.py)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: notebook-cache
+        with:
+          path: _build/.jupyter_cache
+          key: notebook-v1-${{ runner.os }}-${{ steps.cache-key.outputs.key }}
+      - name: Focused scientific regressions
+        run: |
+          set -e
+          for test in tools/test_*.js; do node "$test"; done
+      - name: Configure preview
+        run: |
+          python tools/preview_site.py configure
+          python -c 'import yaml; p="_config.yml"; c=yaml.safe_load(open(p)); c["execute"]["execute_notebooks"]="cache"; c["execute"]["allow_errors"]=False; open(p,"w").write(yaml.safe_dump(c,sort_keys=False))'
+      - name: Build book
+        run: |
+          set -o pipefail
+          start=$SECONDS
+          jupyter-book build . --all 2>&1 | tee build.log
+          echo "Build seconds: $((SECONDS-start)); cache hit: ${{ steps.notebook-cache.outputs.cache-hit }}" | tee build-timing.txt
+      - name: Verify deployment entry points
+        run: |
+          test -s _build/html/index.html
+          test -s _build/html/home.html
+          python tools/release_version.py --check-html
+          python tools/check_book.py --html --report rendered-check.json
+          python tools/check_reading_validation.py
+          python tools/check_chapter03_publication.py _build/html
+      - name: Retain diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-validation
+          path: |
+            build.log
+            build-timing.txt
+            source-check.json
+            rendered-check.json
+            _build/reading-parsed-audit.json
+          if-no-files-found: warn
+      - name: Identify preview
+        run: python tools/preview_site.py identify _build/html "$GITHUB_SHA"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-html
+          path: _build/html
+          include-hidden-files: true
+

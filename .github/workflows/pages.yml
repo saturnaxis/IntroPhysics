@@ -103,20 +103,37 @@ jobs:
           dev=$(gh api repos/$GITHUB_REPOSITORY/branches/development --jq .commit.sha)
           if [[ "$EVENT" == workflow_run ]]; then test "$TRIGGER_SHA" = "$dev"; fi
           preview=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/development-preview.yml/runs?branch=development&status=success&per_page=100" --jq ".workflow_runs[] | select(.head_sha == \"$dev\") | .id" | sed -n '1p')
-          test -n "$preview"
+          if [[ "$EVENT" == workflow_run ]]; then test -n "$preview"; fi
           echo "preview=$preview" >> "$GITHUB_OUTPUT"
           echo "sha=$dev" >> "$GITHUB_OUTPUT"
           # Bootstrap only from the exact previously deployed artifact.
-          if ! git ls-remote --exit-code origin refs/heads/gh-pages >/dev/null; then
+          set +e
+          git ls-remote --exit-code origin refs/heads/gh-pages >/dev/null
+          lookup=$?
+          set -e
+          if [[ "$lookup" == 2 ]]; then
             echo "bootstrap=true" >> "$GITHUB_OUTPUT"
             gh api repos/$GITHUB_REPOSITORY/actions/artifacts/18275002722/zip > baseline.zip
             unzip -q baseline.zip -d baseline
             mkdir production
             tar -xf baseline/artifact.tar -C production
+          elif [[ "$lookup" != 0 ]]; then
+            echo "Cannot verify retained branch" >&2; exit 1
           elif [[ "$EVENT" == workflow_run ]]; then
             git clone --depth 1 --branch gh-pages "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" retained
             mkdir production
             git -C retained archive HEAD | tar -xf - -C production
+            # Refuse preview publishing if the latest completed deployment was not retained.
+            retained_run=$(git -C retained log -1 --format=%s | sed -n 's/^Retain deployed site //p')
+            test -n "$retained_run"
+            # Failed or skipped publisher runs are not evidence of a deployment.
+            # Inspect completed deploy jobs until the most recent successful Deploy step.
+            deployed=""
+            for run in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/pages.yml/runs?per_page=100" --jq '.workflow_runs[] | select(.status == "completed") | .id'); do
+              count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/jobs" --jq '[.jobs[] | select(.name == "deploy") | .steps[] | select(.name == "Deploy" and .conclusion == "success")] | length')
+              if [[ "$count" != 0 ]]; then deployed=$run; break; fi
+            done
+            test "$deployed" = "$retained_run"
           else
             echo "fresh=true" >> "$GITHUB_OUTPUT"
           fi
@@ -125,21 +142,40 @@ jobs:
         with:
           name: production-html
           path: production
-      - uses: actions/download-artifact@v4
+      - if: steps.select.outputs.preview != ''
+        uses: actions/download-artifact@v4
         with:
           name: preview-html
           run-id: ${{ steps.select.outputs.preview }}
           github-token: ${{ github.token }}
           path: candidate
+      - name: Reuse retained preview for production-only publication
+        if: steps.select.outputs.preview == ''
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch gh-pages "https://github.com/$GITHUB_REPOSITORY.git" previous-site
+          cp -a previous-site/preview candidate
       - name: Assemble and verify
         env:
           EXPECTED_PREVIEW: ${{ steps.select.outputs.sha }}
         run: |
-          python -c 'import json,os; assert json.load(open("candidate/preview-source.json"))["sha"] == os.environ["EXPECTED_PREVIEW"]'
+          if [[ "${{ steps.select.outputs.preview }}" != "" ]]; then
+            python -c 'import json,os; assert json.load(open("candidate/preview-source.json"))["sha"] == os.environ["EXPECTED_PREVIEW"]'
+          fi
           python tools/preview_site.py assemble production candidate assembled
       - uses: actions/upload-pages-artifact@v3
         with:
           path: assembled
+      - name: Recheck branch heads before deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_PREVIEW: ${{ steps.select.outputs.sha }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/branches/main --jq .commit.sha)" = "$GITHUB_SHA"
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            test "$(gh api repos/$GITHUB_REPOSITORY/branches/development --jq .commit.sha)" = "$EXPECTED_PREVIEW"
+          fi
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
@@ -150,11 +186,18 @@ jobs:
           set -euo pipefail
           git init retained-site
           git -C retained-site remote add origin "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
-          if git -C retained-site fetch --depth 1 origin gh-pages; then
+          set +e
+          git -C retained-site ls-remote --exit-code origin refs/heads/gh-pages >/dev/null
+          lookup=$?
+          set -e
+          if [[ "$lookup" == 0 ]]; then
+            git -C retained-site fetch --depth 1 origin gh-pages
             git -C retained-site checkout -b gh-pages FETCH_HEAD
             git -C retained-site rm -rf .
-          else
+          elif [[ "$lookup" == 2 ]]; then
             git -C retained-site checkout --orphan gh-pages
+          else
+            echo "Cannot verify retained branch" >&2; exit 1
           fi
           cp -a assembled/. retained-site/
           git -C retained-site add -f .

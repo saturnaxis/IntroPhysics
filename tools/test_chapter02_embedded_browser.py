@@ -46,6 +46,8 @@ with sync_playwright() as p:
     page.locator('#outside').scroll_into_view_if_needed();assert page.evaluate('scrollY')>0
     assert not errors,errors
     print(json.dumps(dict(activity=name,width=width,theme=theme,status='pass')),flush=True)
-   except Exception as e: print(json.dumps(dict(activity=name,width=width,theme=theme,status='failed_or_blocked',detail=str(e))),flush=True)
+   except Exception as e:
+    print(json.dumps(dict(activity=name,width=width,theme=theme,status='failed_or_blocked',detail=str(e))),flush=True)
+    raise
    finally: page.close()
  b.close()

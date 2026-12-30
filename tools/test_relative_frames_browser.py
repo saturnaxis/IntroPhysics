@@ -1,7 +1,8 @@
+import os
 """Serve repository on port 8765."""
 from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
-    browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    browser=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
     page=browser.new_page()
     for width in (320,375,390,480,600,768,1024,1280,1440,1920):
         for theme in ('light','dark'):

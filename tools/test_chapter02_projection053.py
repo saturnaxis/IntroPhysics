@@ -1,5 +1,6 @@
 """Check actual computed SVG projection colors and layering in Chromium."""
 from pathlib import Path
+import os
 from playwright.sync_api import sync_playwright
 import re
 assets=Path(__file__).resolve().parents[1]/'_static/interactives'
@@ -9,7 +10,7 @@ for f in ['vector-products.js','bridge.js']:
 def lum(c):
     return sum(w*(v/255/12.92 if v/255<=.04045 else ((v/255+.055)/1.055)**2.4) for w,v in zip((.2126,.7152,.0722),c))
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+    b=p.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox'])
     for theme in ['light','dark']:
         page=b.new_page(viewport={'width':768,'height':900},color_scheme=theme)
         page.set_content(html)
