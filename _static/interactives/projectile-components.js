@@ -10,4 +10,11 @@ function pause(){if(frame!==null)cancelAnimationFrame(frame);frame=null;$('play'
 function tick(now){const T=2*+inputs[1].value/g;
 progress=Math.min(1000,progress+(now-prev)/T);prev=now;inputs[2].value=String(Math.round(progress));render();if(progress>=1000)pause();else frame=requestAnimationFrame(tick);}
 let progress=0,prev=0;function start(now){prev=now;tick(now);}
-$('play').addEventListener('click',()=>{if(frame!==null){pause();return;}if(+inputs[2].value===1000)inputs[2].value='0';progress=+inputs[2].value;$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');frame=requestAnimationFrame(start);});inputs.forEach(e=>e.addEventListener('input',()=>{pause();render()}));$('components').addEventListener('click',()=>{const b=$('components');b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));render()});$('reset').addEventListener('click',()=>{pause();inputs[0].value=defaults.vx;inputs[1].value=defaults.vy;inputs[2].value=0;$('components').setAttribute('aria-pressed','true');render()});render();})();
+// Manual playback remains available with reduced motion; preference changes pause.
+const motionPreference=window.matchMedia('(prefers-reduced-motion: reduce)');
+const onMotionChange=event=>{if(event.matches)pause();};
+if(motionPreference.addEventListener)motionPreference.addEventListener('change',onMotionChange);
+else if(motionPreference.addListener)motionPreference.addListener(onMotionChange);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
+window.addEventListener('pagehide',pause);
+$('play').addEventListener('click',()=>{if(frame!==null){pause();return;}if(document.hidden)return;if(+inputs[2].value===1000)inputs[2].value='0';progress=+inputs[2].value;$('play').textContent='Pause';$('play').setAttribute('aria-pressed','true');frame=requestAnimationFrame(start);});inputs.forEach(e=>e.addEventListener('input',()=>{pause();render()}));$('components').addEventListener('click',()=>{const b=$('components');b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));render()});$('reset').addEventListener('click',()=>{pause();inputs[0].value=defaults.vx;inputs[1].value=defaults.vy;inputs[2].value=0;$('components').setAttribute('aria-pressed','true');render()});render();})();
