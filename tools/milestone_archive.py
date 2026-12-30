@@ -44,7 +44,7 @@ def delta(commit, version, output, baseline):
     sha = git('rev-parse', '--verify', commit + '^{commit}').decode().strip()
     base = git('rev-parse', '--verify', baseline + '^{commit}').decode().strip()
     subprocess.run(['git', 'merge-base', '--is-ancestor', base, sha], check=True)
-    previous = f'1.{int(version.split('.')[1])-1}.00'
+    previous = f"1.{int(version.split('.')[1])-1}.00"
     if git('show', f'{base}:VERSION').decode().strip() != previous:
         raise ValueError('Previous milestone VERSION mismatch')
     if git('show', f'{sha}:VERSION').decode().strip() != version:

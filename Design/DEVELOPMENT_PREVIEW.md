@@ -19,3 +19,5 @@ Development uses execution-only Jupyter Cache, exact dependency and tracked exec
 Cold run 52842018833: cache miss and save confirmed; build 117 s, workflow 175 s. Previous preview 252 s. Added cache regression under Design (excluded from execution key to preserve warm benchmark), fail-fast loops and promotion browser suite invocation. Warm benchmark pending. Browser coverage requires hosted execution and any fixture corrections before acceptance.
 
 Warm run 52842848456 passed: primary cache hit, cached notebooks across 14 chapters, build 40 s versus cold 117 s, job 104 s versus cold 171 s. Draft PR #2 promotion run 52842999739 failed obsolete branch-condition assertion in test_reading_validation; updated test to recognize exact main ref and verify workflow_run success and same-repository gates. Browser validation still pending.
+
+Promotion run 52843479471 passed the corrected publisher gate but exposed a Python 3.11 f-string syntax error in milestone_archive.py. Corrected quoting only; archive validation semantics unchanged. Browser and clean promotion build still pending.
