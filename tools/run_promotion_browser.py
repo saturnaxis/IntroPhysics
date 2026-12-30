@@ -26,6 +26,7 @@ historical = {
 embedded = "test_chapter02_embedded_browser.py"
 assert set(active) | set(historical) | {embedded} == {p.name for p in Path("tools").glob("test_*browser.py")}
 cases = [[name] for name in active]
+cases.append(['test_chapter02_projection053.py'])
 for activity in ("distance-displacement", "vector-addition", "vector-components", "vector-products"):
     cases.append([embedded, "--activity", activity, "--chromium", os.environ["CHROMIUM_PATH"]])
 failures = []
