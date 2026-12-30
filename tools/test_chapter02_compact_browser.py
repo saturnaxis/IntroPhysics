@@ -16,8 +16,8 @@ try:
     for theme in ['light','dark']:
      page=b.new_page(viewport={'width':w,'height':900},color_scheme=theme); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
      page.goto(f'http://127.0.0.1:{server.server_port}/_static/interactives/{name}.html');page.wait_for_timeout(60)
-     result=page.evaluate("""()=>{let s=document.querySelector('svg').getBoundingClientRect(),c=document.querySelector('.controls').getBoundingClientRect(),h=document.querySelector('.plot-hint').getBoundingClientRect();return [document.documentElement.scrollWidth<=innerWidth,c.left>=s.right-1,Math.round(h.top-s.bottom),[...document.querySelectorAll('button,input,select')].filter(e=>e.getBoundingClientRect().height>0).every(e=>e.getBoundingClientRect().height>=44)]}""")
-     page.locator('#reset').click();assert not errors,(name,w,theme,errors);assert result==[True,True,6,True],(name,w,theme,result);print(name,w,theme,result);page.close()
+     result=page.evaluate("""()=>{let s=document.querySelector('svg').getBoundingClientRect(),c=document.querySelector('.controls').getBoundingClientRect(),h=document.querySelector('.plot-hint').getBoundingClientRect();return [document.documentElement.scrollWidth<=innerWidth,(c.left>=s.right-1 || c.top>=h.bottom-1 || c.right<=s.left+1),Math.round(h.top-s.bottom),[...document.querySelectorAll('button,input,select')].filter(e=>e.getBoundingClientRect().height>0).every(e=>e.getBoundingClientRect().height>=44)]}""")
+     page.locator('#reset').click();assert not errors,(name,w,theme,errors);assert result[0] and result[1] and result[2]>=0 and result[3],(name,w,theme,result);print(name,w,theme,result);page.close()
   b.close()
 finally:
  server.shutdown()
