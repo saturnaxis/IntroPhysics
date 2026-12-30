@@ -1,0 +1,68 @@
+# Chapter 4 interactive development plan — v1.3.10.01
+
+Planning only; public VERSION 1.3.00. No candidate implementation or integration authorized by this release. Historical pending author acceptance statements in earlier records are superseded by the accepted animation dispositions below; hosted technical acceptance remains open.
+
+## Animation closure
+
+M01 Figure 4.3 (3D-path-fig), M03 Figure 4.10 (uniform-circular-motion-fig): native static-first Diagram/Animation tabs. M02 Figure 4.4 (independent-path-fig), M05 Figure 4.7 (projectile-components-fig): retain accepted Matplotlib GIFs, no replacement. M04 standalone Watch in cell 45 after equal-acceleration derivation; preserve fig-vector-2D. All three MP4/poster pairs match approved Colab ZIP bytes; ffprobe confirms each H.264 1920x1080 30 fps 330 frames 11 s. Registry 168 files, 16 directives, zero unresolved; full strict check passed. Rendering notebook 23 cells, exact prefixes of archived 11- and 17-cell notebooks. The following hashes are independently computed from reconstructed v1.3.09.06; registry unchanged.
+
+| Artifact | SHA-256 |
+|---|---|
+| `tools/manim/smooth_arrows.py` | `1f1e1304c58713b384940341819f982539fc1a2c8a45509eac448918243b05c0` |
+| `Chapter04/figures/independent-motion-animation.gif` | `ef08d1fdf241506f7019d9d4e6c66c92a5bfac588396978702ead1fe9e784003` |
+| `Chapter04/figures/projectile-velocity-animation.gif` | `826e4a11fc98e475bbb064b43c6d3920cd9eb574613332061a8486933a6e0091` |
+| `_static/videos/DisplacementToTangent.mp4` | `db582c059e5b575e32fb8640c1a8acabd7ec2c44da96a6bf4d5772a01e7a0f68` |
+| `_static/images/DisplacementToTangent-poster.png` | `149e96e236fe440cc9cc288fc47cf92e7c680d8bfd0aba307c60e8f162e39a7c` |
+| `tools/manim/chapter04_manim.py` | `150bedf40b67d6bca03a5975578e0af7f77574a11d5cfb4c1efb40046920e79f` |
+| `tools/manim/Chapter04_manim_M01_accepted.ipynb` | `f72ac2974a2b0ae2a378397f2ee13f81696bdb74900841ad3da342f9d28afbc7` |
+| `tools/manim/Chapter04_manim.ipynb` | `d629aeca4dca09fba471a24b3faf936b9411b54568b13161f505affeb54020f7` |
+| `_static/videos/UniformCircularMotion.mp4` | `d98e70586c553cee09f35289790118ddcf8f87d432ed100c17f898c512f3ac41` |
+| `_static/images/UniformCircularMotion-poster.png` | `e3c1df4e74ffe62e0f908d3699bd379e26d97e0822ef2cce971845f3d2f18425` |
+| `tools/manim/chapter04_circular_manim.py` | `959392fbbb78430592e22a91781f5d93b8ff782d8374d0e5e0ebbc18a3c49aae` |
+| `tools/manim/Chapter04_manim_M01_M03_accepted.ipynb` | `a150a1fb3d35d24d51cba83de357a93b44113d9d09edf6e105a3591b10f1ff0c` |
+| `tools/manim/chapter04_relative_manim.py` | `72d87b3c1ef40fc2899ccfdb01d7cea9a56470e9ec6f6ec2d44f472852e3ce9c` |
+| `_static/videos/RelativeReferenceFrames.mp4` | `b3752976ffb05494613b9ffec276e37c97c93980fdab96fbd94f67d17b56bf92` |
+| `_static/images/RelativeReferenceFrames-poster.png` | `7cb34e3e2ceb36165e1f44f20e9e2cfdac13e2c706e6e193354e81d50869821b` |
+
+## Shared implementation contract
+
+Use independent local HTML/JS pairs in `_static/interactives/`, pure exported scientific functions testable with Node, native SVG or canvas with accessible text equivalents. Reuse `bridge.js` (#etamu-activity, same-origin etamu:layout / etamu:height, ResizeObserver), `_static/etamu-explore.js`, existing Explore directive conventions, `layout.css` where compatible; inspect `kinematics-slope.html/js`, `free-fall.html/js`, `vector-addition.html/js`, `vector-components.html/js` for native controls, scientific separation and theme handling. Existing bridge has a compact-path allowlist for four Chapter 3 activities; do not change it or other protected shared files merely to add Chapter 4. Verify height reporting with actual new pages; if needed use candidate-local sizing or seek explicit shared change authorization. No external libraries or PhET. Local direct link and fallback explanatory text. Preserve historical shared fingerprints.
+
+Display left ~75%, controls right ~20%, remaining gap; sidebar-aware minimum control width ~156px as in kinematics-slope; stack only below 480px available iframe width (not browser width). Legend above display, wrap without overlap; <=3 compact results under controls, >3 below display/controls; labels and values with units, two-line results where necessary. No fixed desktop height or nested scrollbars. Native labeled sliders with output, reset to exact defaults, keyboard/touch operable 44px targets, visible focus, no color-only encoding (line styles/labels), meaningful SVG description and accessible numerical results; no continuous screen-reader announcements during playback. No autoplay; optional play/pause with reduced-motion preference and pause on hidden tab; time slider always available. Test light/dark, standalone and embedded, tab activation, sidebar expanded/collapsed at 1024/1280/1440/1920 browser widths, 320/375/390/768 mobile/tablet, 100/120% zoom, actual iframe widths, keyboard traversal, reset, clipping and theme/height synchronization. No accepted figure changes except explicitly authorized integration directive; preserve old hash and exact existing tabs/caption/label, register only after author visual acceptance. Candidate standalone first, then integration release; hosted exact-source candidate verification and author acceptance required before milestone. No placeholder Interactive tabs now.
+
+## I01 — Displacement to instantaneous velocity
+
+Target Figure 4.3, append Interactive after Diagram/Animation. Reuse exact trajectory from `tools/generate_chapter04_path.py`: r(t)=(1.5+1.7t,0.8+2.8t,2.6+2.4t-1.6t²), t in seconds, positions in m (illustrative). Fixed orthographic azimuth -28°, elevation 15°. Base t=0 fixed, positive h slider 0.02–1 s (default 1), optional show average/tangent comparison toggle default on. r1/r2 blue, chord orange, tangent green, path neutral. Common-scale velocity comparison separate from position arrows; compute average=(1.7,2.8,2.4-1.6h), instantaneous=(1.7,2.8,2.4). Report h, average speed, instantaneous speed, error norm (four results below); clarify projected arrows versus full 3D magnitudes. No division by zero or artificial equality at finite h. Test projection linearity, chord closure, error=1.6h, monotonic convergence, reset, labels and arrow visibility at h=.02 and 1. Acceptance: shrinking chord and converging velocity vectors clearly visible, no false claim displacement equals velocity, accepted static/animation unchanged.
+
+## I02 — Projectile components
+
+Target Figure 4.7, append Interactive after existing static/GIF tabs. Ideal level-ground flight, g=9.8 m/s²; defaults vx=14, vy0=14.7 m/s matching accepted GIF. Sliders vx 5–25 m/s, vy0 5–20 m/s, normalized flight fraction 0–1 (display physical t), optional play/pause and component visibility. T=2vy0/g; x=vx*t, y=vy0*t-g*t²/2; v=(vx,vy0-g*t), a=(0,-g). Fixed equal x/y spatial scale within each run; common scale for velocity components/resultant, separate acceleration scale identified in legend. Use accepted GIF colors, dashed trajectory, equal-time markers, no historical vectors. At apex vertical component zero, resultant coincides with horizontal component (distinguishable dashed overlay); offset acceleration explicitly labeled. Results t, vx, vy, speed below display. Test endpoint, apex, component sum, derivative, constant acceleration, parameter changes and reset; ensure no motion after landing, no negative y except rounding clamp at endpoint. Acceptance: arrows and signs clear through apex, consistent scales, no duplication of I03 range comparison.
+
+## I03 — Range and drag comparison
+
+Target Figure 4.9 append Interactive after Initial speed / Launch angle / Air resistance. Replace only legacy PhET admonition in cell 30 at accepted integration, not before. g=9.81, level ground, still air, speed 10–40 m/s default 30, angle 0–90° default 45°, drag toggle default off, coefficient fixed illustrative k=.012 m^-1 matching static generator. Always show ideal trajectory, optionally drag overlay; no wind or adjustable mass. Ideal T=2v sin(theta)/g, R=v² sin(2theta)/g, H=(v sin(theta))²/(2g). Drag state derivatives (vx,vy,-k|v|vx,-g-k|v|vy); deterministic RK4 with step <=.01 s, interpolate/refine descending ground event, bound iteration and verify half-step convergence (<0.1% range/height or 0.01 m absolute near zero). At 0° immediate ground contact, no negative trajectory; 90° zero horizontal range within tolerance. Same axes/scales for both trajectories, distinct solid/dashed styles; report range, height and flight time for each active model below display. Test complementary angles, 45° ideal maximum, zero-drag limit, drag range/height reduction for defaults, endpoint handling, convergence and reset. Acceptance: comparison isolates parameters, model assumptions visible, no universal claim drag optimum is fixed, no duplicate PhET.
+
+## I04 — Uniform circular motion
+
+Target Figure 4.10 append Interactive after Diagram/Animation. Radius slider 1–4 m default 2, speed 1–6 m/s default 4, phase 0–360° default 45°, optional play/pause. omega=v/r, rvec=r(cosθ,sinθ), vvec=v(-sinθ,cosθ), avec=-(v²/r)(cosθ,sinθ). Blue position, green tangent, purple inward acceleration; equal spatial scale, fixed legend, separately identified vector display scales, no force or nonuniform motion. Results omega (rad/s), ac (m/s²), period (s) under controls. Time playback phase evolves at omega, with explicit slow-motion factor if used; changing sliders pauses and preserves phase. Test constant magnitudes, dot products, inward direction, period closure, v²/r scaling, radius and speed endpoints, frame bounds. Acceptance: constant-speed direction changes clear, arrows remain legible and no misleading equal physical units.
+
+## I05 — Relative reference frames
+
+Standalone Explore immediately after M04 Watch, preserve Figure 4.14. Same projectile and translating cart as M04: g=9.8, vy0=9.8 m/s fixed, T=2 s. Cart speed u slider -4–4 m/s default 4, time 0–2 s default 0, optional play/pause. Ground x=ut, cart x'=0, y=y'=vy0*t-g*t²/2; ground v=(u,vy0-gt), cart v'=(0,vy0-gt); both a=(0,-g). Equal panel scales and shared clock, schematic cart, dashed blue trajectories, green velocity, purple offset acceleration. Negative u reverses ground path, zero u identical vertical trajectories; no collision modeled. Results shared t and two frame velocity vectors, acceleration in legend. Test position/velocity transform, equal acceleration, apex, negative/zero u, landing and synchronization, common scales and reset. Acceptance: cart stays stationary in its own frame, both views return to cart simultaneously, no implied acceleration change, clear notation S/S′. Keep standalone rather than pairing with general position triangle.
+
+## I06 — optional evaluation only
+
+Airplane/wind triangle could vary wind and airspeed to illustrate heading feasibility (crosswind magnitude <= airspeed and positive along-track ground speed); however Figure 4.16 already supports worked example and I05 teaches frame transformation. Defer I06 unless author identifies additional learning need; no implementation or integration authorization. Avoid revealing worked-example answer in a visible problem.
+
+## Subrelease roadmap
+
+- v1.3.10.02 I01 standalone candidate; .03 acceptance/integration.
+- v1.3.10.04 I02 standalone candidate; .05 acceptance/integration.
+- v1.3.10.06 I03 standalone candidate; .07 acceptance/integration and PhET removal.
+- v1.3.10.08 I04 standalone candidate; .09 acceptance/integration.
+- v1.3.10.10 I05 standalone candidate; .11 acceptance/integration.
+- v1.3.10.12 integrated interactive audit, no I06 unless separately approved. Corrective suffixes as needed. v1.3.11 hosted integration/reading metadata and exact candidate validation; v1.3.12 final acceptance; v1.4.00 milestone only after gates.
+
+## Hosted outstanding checks
+
+Pinned JupyterBook 1.0.4 build unavailable locally. Verify actual rendered numbering and numrefs, static-first tabs, M01/M03 video and poster delivery and direct links, M04 standalone Watch, M02/M05 GIF playback, media responsiveness and no overflow in both themes and sidebar/mobile cases. Verify keyboard focus and tab switching, no duplicate captions/labels, no autoplay, no stale PhET after I03 integration. Run all mandatory existing hosted suites and candidate-specific scientific/browser tests; record exact source fingerprint, hosted logs and author acceptance before promotion. Recompute parsed reading metadata after final instructional integration, not this planning pass. No deployment or consolidation now.
