@@ -1,5 +1,6 @@
 """Small independent browser batches using actual HTTP assets and iframe bridge."""
 from pathlib import Path
+import os
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
@@ -10,7 +11,7 @@ threading.Thread(target=server.serve_forever,daemon=True).start()
 base=f'http://127.0.0.1:{server.server_port}'
 name,theme=sys.argv[1:3]
 with sync_playwright() as pw:
- b=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox']); p=b.new_page(viewport={'width':768,'height':900},color_scheme=theme);p.set_default_timeout(3000)
+ b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox']); p=b.new_page(viewport={'width':768,'height':900},color_scheme=theme);p.set_default_timeout(3000)
  # Route the fixture origin through Playwright; no network server access required.
  def route(r):
   path=root/r.request.url.split('/',3)[3]

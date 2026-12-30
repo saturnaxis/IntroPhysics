@@ -27,8 +27,13 @@ embedded = "test_chapter02_embedded_browser.py"
 assert set(active) | set(historical) | {embedded} == {p.name for p in Path("tools").glob("test_*browser.py")}
 cases = [[name] for name in active]
 cases.append(['test_chapter02_projection053.py'])
+cases.append(['test_chapter02_current_consistency.py'])
 for activity in ("distance-displacement", "vector-addition", "vector-components", "vector-products"):
     cases.append([embedded, "--activity", activity, "--chromium", os.environ["CHROMIUM_PATH"]])
+for theme in ('light', 'dark'):
+    cases.append(['test_chapter02_final052.py', 'vector-addition', theme, '--inline'])
+    for device in ('mouse', 'touch'):
+        cases.append(['test_chapter02_gestures055.py', theme, device])
 failures = []
 for case in cases:
     print("RUN", *case, flush=True)
