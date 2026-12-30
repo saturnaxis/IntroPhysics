@@ -540,3 +540,7 @@ Author explicitly approved all six I04 corrective visual criteria; hosted techni
 
 ### v1.3.10.12.06 — Playback accessibility and corrective closure
 Author explicitly approved all six I01/I05 criteria; all five Chapter 4 interactive presentations now author accepted, subject to hosted technical verification. I02/I04/I05 remain manual opt-in even when reduced motion is already preferred; a change to reduced motion pauses active playback. Hidden documents and pagehide pause without automatic restart; hidden documents cannot start playback. No changes to scientific functions, geometry, HTML, controls, reset or shared bridge. CSS-hidden iframe tabs do not necessarily change document visibility; hosted tab-switch behavior remains an open check. VERSION 1.3.00. No deployment or consolidation.
+
+
+### v1.3.12 - Final Chapter 4 acceptance
+Author confirms all 15 hosted criteria; workflow 52829865205 and exact Chapter 4 tree verified. Diagnostic artifact inspected; zero new source findings. See Design/CHAPTER04_ACCEPTANCE.md for acceptance reconciliation, earlier-chapter warnings and full-repository differences requiring milestone reconciliation. Historical pending visual/hosted checklist entries are superseded by author confirmation; independent browser matrix not repeated. No instructional or registry changes. VERSION 1.3.00; no deployment or consolidation.

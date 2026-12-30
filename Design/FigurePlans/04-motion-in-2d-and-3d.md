@@ -293,3 +293,7 @@ Author explicitly approved all six corrective visual criteria for v1.3.10.10.02 
 
 ### v1.3.10.12 — Integrated interactive audit
 All five accepted HTML/JS pairs match original candidate archives exactly; integration, static accessibility markup, bridge source contracts, PhET removal and strict registry verified. 30 Python tests (27 subtests), 17 JS suites, 14 chapters/18 inherited/zero new source findings. See [integrated audit and hosted checklist](../CHAPTER04_INTERACTIVE_AUDIT.md) for fingerprints, reconciled author-approved deviations and open playback visibility/reduced-motion contracts. Hosted rendering remains pending; no accepted implementation changes. VERSION 1.3.00; no deployment, consolidation or handoff. Next v1.3.11 after author disposition of open contracts.
+
+
+### v1.3.12 - Final Chapter 4 acceptance
+Author confirms all 15 hosted criteria; workflow 52829865205 and exact Chapter 4 tree verified. Diagnostic artifact inspected; zero new source findings. See Design/CHAPTER04_ACCEPTANCE.md for acceptance reconciliation, earlier-chapter warnings and full-repository differences requiring milestone reconciliation. Historical pending visual/hosted checklist entries are superseded by author confirmation; independent browser matrix not repeated. No instructional or registry changes. VERSION 1.3.00; no deployment or consolidation.

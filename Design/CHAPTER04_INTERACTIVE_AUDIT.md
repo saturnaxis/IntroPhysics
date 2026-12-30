@@ -70,3 +70,7 @@ Exact authorized fingerprints:
 - `_static/interactives/relative-frames.js`: `ed0c305ea51d9f0e7b0a3d4095fa92d9e180a715599f5a1d90bcd1ea678d6176` → `08ae676305763791a642c42161e6bbb00e353c0791caedf1a361ed6e129d01e2`
 
 Hosted verification checklist (v1.3.11): verify exact candidate source and strict build; all five activities in both themes, navigation expanded/collapsed, desktop 1024/1280/1440/1920, mobile 320/375/390/768, 100/120% zoom; keyboard focus, touch targets, contrast, no clipping or internal scrollbars; I03 drag toggle and resize parent height; tab activation/theme synchronization; I02/I04/I05 manual play, reduced-motion preference change, document hide and return without restart, pagehide, reset and slider pause; explicitly test CSS-hidden tab switching separately. Confirm accepted figures/media and earlier chapters unchanged. Record failures before milestone.
+
+
+### v1.3.12 - Final Chapter 4 acceptance
+Author confirms all 15 hosted criteria; workflow 52829865205 and exact Chapter 4 tree verified. Diagnostic artifact inspected; zero new source findings. See Design/CHAPTER04_ACCEPTANCE.md for acceptance reconciliation, earlier-chapter warnings and full-repository differences requiring milestone reconciliation. Historical pending visual/hosted checklist entries are superseded by author confirmation; independent browser matrix not repeated. No instructional or registry changes. VERSION 1.3.00; no deployment or consolidation.
