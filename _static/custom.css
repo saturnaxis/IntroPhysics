@@ -1,0 +1,874 @@
+/* docs/_static/custom.css */
+P {text-align: justify;}
+
+/* -----------------------------
+   ETAMU theme tokens
+   ----------------------------- */
+:root{
+  --etamu-blue:#0033A0;
+  --etamu-gold:#F2A900;
+  --etamu-gold-light: rgba(242,169,0,.15);
+
+  /* Let the browser know we support both */
+  color-scheme: light dark;
+}
+
+/* ETAMU Audio Player Theme */
+:root {
+    /* Main Accent: ETAMU Gold */
+    --plyr-color-main: #F2A900;
+
+    /* Player Background: ETAMU Blue */
+    --plyr-audio-controls-background: #0033A0;
+
+    /* Text and Icons: White for high contrast against the blue */
+    --plyr-audio-control-color: #FFFFFF;
+}
+/* -----------------------------
+   etamu-exercise styling
+   ----------------------------- */
+
+/* If sphinx_exercise renders as an admonition with extra classes */
+div.admonition.exercise{
+  background-color: var(--etamu-gold-light);
+  border-left: 5px solid var(--etamu-gold);
+}
+div.admonition.exercise > .admonition-title{
+  background-color: var(--etamu-gold);
+  color:#222;
+  font-weight:600;
+}
+
+/* If sphinx_exercise uses a custom wrapper class */
+div.exercise{
+  background-color: var(--etamu-gold-light);
+  border-left: 5px solid var(--etamu-gold);
+}
+div.exercise > .admonition-title,
+div.exercise > p.admonition-title{
+  background-color: var(--etamu-gold);
+  color:#222;
+  font-weight:600;
+}
+
+/* -----------------------------
+   ETAMU list-table styling
+   ----------------------------- */
+
+.etamu-table {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.etamu-table table {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.etamu-table table th:first-child,
+.etamu-table table td:first-child {
+  text-align: left !important;
+}
+
+.etamu-table table th:nth-child(n+2),
+.etamu-table table td:nth-child(n+2) {
+  text-align: right !important;
+  min-width: 170px;
+}
+
+.etamu-table table th {
+  vertical-align: bottom;
+}
+
+
+/* Default figure layout */
+.bd-content figure {
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.bd-content figure img {
+  max-height: 60vh;
+  width: auto;
+}
+
+.pronounce {
+  border-bottom: 1px dotted var(--pst-color-link);
+  cursor: help;
+}
+
+.large-reference-figure {
+  max-height: 80vh !important;
+  width: auto !important;
+}
+
+/* -----------------------------
+   etamu-dropdown styling
+   ----------------------------- */
+
+/* Outer dropdown wrapper */
+details.sd-dropdown.etamu-dropdown {
+  background-color: var(--etamu-gold-light) !important;
+  border-left: 6px solid var(--etamu-gold) !important;
+  border-radius: 10px !important;
+  margin: 1rem 0 !important;
+  overflow: hidden !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  border-top: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+/* Header row */
+details.sd-dropdown.etamu-dropdown > summary.sd-summary-title {
+  background-color: var(--etamu-blue) !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 1rem !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  cursor: pointer !important;
+  list-style: none !important;
+  border: none !important;
+}
+
+/* Remove default marker */
+details.sd-dropdown.etamu-dropdown > summary.sd-summary-title::-webkit-details-marker {
+  display: none;
+}
+
+/* Hover */
+details.sd-dropdown.etamu-dropdown > summary.sd-summary-title:hover {
+  background-color: #002a80 !important;
+}
+
+/* Body */
+details.sd-dropdown.etamu-dropdown > div.sd-summary-content,
+details.sd-dropdown.etamu-dropdown > .sd-card-body,
+details.sd-dropdown.etamu-dropdown > .etamu-dropdown-body {
+  background-color: #ffffff !important;
+  padding: 1rem 1.25rem !important;
+  line-height: 1.6;
+  border-top: 1px solid rgba(0, 51, 160, 0.12) !important;
+}
+
+/* Icon/text inside summary */
+details.sd-dropdown.etamu-dropdown > summary.sd-summary-title .sd-summary-text,
+details.sd-dropdown.etamu-dropdown > summary.sd-summary-title .sd-summary-state-marker {
+  color: #ffffff !important;
+}
+
+/* Smooth expand animation */
+details.sd-dropdown.etamu-dropdown[open] > div.sd-summary-content,
+details.sd-dropdown.etamu-dropdown[open] > .sd-card-body,
+details.sd-dropdown.etamu-dropdown[open] > .etamu-dropdown-body {
+  animation: etamuDropdownFade 0.2s ease-in-out;
+}
+
+@keyframes etamuDropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  details.sd-dropdown.etamu-dropdown {
+    background-color: rgba(242,169,0,0.10) !important;
+  }
+
+  details.sd-dropdown.etamu-dropdown > summary.sd-summary-title {
+    background-color: #001f66 !important;
+    color: #ffffff !important;
+  }
+
+  details.sd-dropdown.etamu-dropdown > summary.sd-summary-title:hover {
+    background-color: #002a80 !important;
+  }
+
+  details.sd-dropdown.etamu-dropdown > div.sd-summary-content,
+  details.sd-dropdown.etamu-dropdown > .sd-card-body,
+  details.sd-dropdown.etamu-dropdown > .etamu-dropdown-body {
+    background-color: #1e1e1e !important;
+    color: rgba(255,255,255,0.90) !important;
+    border-top: 1px solid rgba(255,255,255,0.08) !important;
+  }
+
+  details.sd-dropdown.etamu-dropdown > summary.sd-summary-title .sd-summary-text,
+  details.sd-dropdown.etamu-dropdown > summary.sd-summary-title .sd-summary-state-marker {
+    color: #ffffff !important;
+  }
+}
+/* -----------------------------
+   Blockquotes
+   ----------------------------- */
+blockquote{
+  border-left: 4px solid var(--etamu-blue);
+  padding: 0.75em 1em;
+  margin: 1em 0;
+  color: inherit;
+}
+
+/* -----------------------------
+   Figure captions (robust in mobile + dark mode)
+   ----------------------------- */
+
+/* Baseline: follow theme text when available */
+figure figcaption,
+figure figcaption p{
+  color: var(--pst-color-text-base, inherit);
+  opacity: 1;
+}
+
+/* Explicitly keep Fig. # and caption text visible */
+figure figcaption .caption-number{
+  color: inherit;
+  opacity: 1;
+  font-weight: 700;
+}
+figure figcaption .caption-text{
+  color: inherit;
+  opacity: 1;
+}
+
+/* Headerlink "#" should stay visible but not loud */
+figure figcaption a.headerlink{
+  color: inherit;
+  opacity: 0.7;
+}
+
+/* If the theme sets a data-theme attribute (Sphinx Book / PyData) */
+html[data-theme="light"] figure figcaption,
+html[data-theme="light"] figure figcaption p{
+  color: #222;
+}
+
+html[data-theme="dark"] figure figcaption,
+html[data-theme="dark"] figure figcaption p{
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Ensure captions inside admonitions stay readable */
+.admonition figure figcaption,
+.bd-content figure figcaption{
+  color: var(--pst-color-text-base, inherit);
+  opacity: 1;
+}
+
+/* Fallback for environments without data-theme */
+@media (prefers-color-scheme: dark){
+  figure figcaption,
+  figure figcaption p{
+    color: rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* -----------------------------
+   Dark-mode compatibility tweaks
+   ----------------------------- */
+@media (prefers-color-scheme: dark){
+  :root{
+    /* darker-tinted gold background so it doesn't glow */
+    --etamu-gold-light: rgba(242,169,0,.18);
+  }
+
+  /* Exercises/admonitions */
+  div.admonition.exercise,
+  div.exercise{
+    background-color: rgba(242,169,0,.10);
+    border-left-color: var(--etamu-gold);
+  }
+
+  /* Title bar */
+  div.admonition.exercise > .admonition-title,
+  div.exercise > .admonition-title,
+  div.exercise > p.admonition-title{
+    background-color: var(--etamu-gold);
+    color: #111;
+  }
+
+  /* Blockquotes: darker surface */
+  blockquote{
+    background-color: rgba(255,255,255,.06);
+    border-left-color: var(--etamu-blue);
+    color: rgba(255,255,255,.88);
+  }
+
+  /* Caption number visibility in dark mode */
+  figure figcaption .caption-number{
+    color: rgba(255,255,255,.90);
+  }
+}
+
+/* -----------------------------
+   Responsive video embed helper
+   ----------------------------- */
+.video-container{
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 1em auto;
+}
+
+.video-container iframe{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* Optional styling for video captions */
+.video-caption{
+  text-align: center;
+  font-size: 0.95em;
+  margin-top: 0.5em;
+  opacity: 0.85;
+  color: var(--pst-color-text-base, #666);
+}
+
+/* -----------------------------
+   Responsive YouTube embeds from sphinxcontrib.youtube
+   ----------------------------- */
+
+/* Target YouTube iframes generated by the {youtube} directive */
+.bd-content iframe[src*="youtube.com"],
+.bd-content iframe[src*="youtube-nocookie.com"],
+.bd-content iframe[src*="www.youtube.com"],
+.bd-content iframe[src*="youtu.be"] {
+  width: min(100%, 720px) !important;
+  max-width: 100% !important;
+  aspect-ratio: 16 / 9;
+  height: auto !important;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  border: 0;
+}
+
+/* Prevent videos from overflowing admonitions on mobile */
+.bd-content .admonition iframe[src*="youtube.com"],
+.bd-content .admonition iframe[src*="youtube-nocookie.com"] {
+  width: 100% !important;
+  max-width: 720px !important;
+}
+
+/* Extra mobile safety */
+@media screen and (max-width: 768px) {
+  .bd-content iframe[src*="youtube.com"],
+  .bd-content iframe[src*="youtube-nocookie.com"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* -----------------------------
+   Checkpoint margin boxes
+   ----------------------------- */
+
+/* Left-align body text, not the title */
+.bd-content div.admonition.checkpoint.margin > p:not(.admonition-title),
+.bd-content aside.margin div.admonition.checkpoint > p:not(.admonition-title),
+.bd-content div.margin div.admonition.checkpoint > p:not(.admonition-title) {
+  text-align: left !important;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Left-align lists if used inside checkpoint boxes */
+.bd-content div.admonition.checkpoint.margin li,
+.bd-content aside.margin div.admonition.checkpoint li,
+.bd-content div.margin div.admonition.checkpoint li {
+  text-align: left !important;
+}
+
+/* Keep the title layout unchanged */
+.bd-content div.admonition.checkpoint.margin > .admonition-title,
+.bd-content aside.margin div.admonition.checkpoint > .admonition-title,
+.bd-content div.margin div.admonition.checkpoint > .admonition-title {
+  text-align: left;
+}
+
+/* If display math is ever used in a checkpoint */
+.bd-content div.admonition.checkpoint.margin mjx-container[display="true"],
+.bd-content aside.margin div.admonition.checkpoint mjx-container[display="true"],
+.bd-content div.margin div.admonition.checkpoint mjx-container[display="true"] {
+  text-align: left !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+
+
+/* Main-text checkpoints: scoped separately from legacy margin checkpoints. */
+.admonition.etamu-checkpoint {
+  --cp-bg: #f5fbf7;
+  --cp-text: #173b28;
+  --cp-heading: #dcefe2;
+  --cp-accent: #276b45;
+  --cp-focus: #175b9c;
+  box-sizing: border-box;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  border-left: 4px solid var(--cp-accent);
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .admonition.etamu-checkpoint {
+  --cp-bg: #192b22;
+  --cp-text: #e2f4e8;
+  --cp-heading: #294b37;
+  --cp-accent: #91d5a8;
+  --cp-focus: #a8d5ff;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .admonition.etamu-checkpoint {
+    --cp-bg: #192b22;
+    --cp-text: #e2f4e8;
+    --cp-heading: #294b37;
+    --cp-accent: #91d5a8;
+    --cp-focus: #a8d5ff;
+  }
+}
+.admonition.etamu-checkpoint > .admonition-title {
+  background: var(--cp-heading);
+  color: var(--cp-text);
+}
+.admonition.etamu-checkpoint > .admonition-title::before {
+  color: var(--cp-accent);
+}
+.admonition.etamu-checkpoint p { text-align: left; }
+.admonition.etamu-checkpoint details.etamu-checkpoint-answer {
+  background: var(--cp-bg);
+  color: var(--cp-text);
+  border: 1px solid var(--cp-accent);
+  border-radius: .4rem;
+  margin: .75rem 0 0;
+  min-width: 0;
+  max-width: 100%;
+  box-shadow: none;
+}
+.admonition.etamu-checkpoint details.etamu-checkpoint-answer > summary {
+  background: var(--cp-heading);
+  color: var(--cp-text);
+  font-weight: 600;
+  min-height: 44px;
+  cursor: pointer;
+  white-space: normal;
+}
+.admonition.etamu-checkpoint details.etamu-checkpoint-answer > summary:focus-visible {
+  outline: 3px solid var(--cp-focus);
+  outline-offset: -3px;
+}
+.admonition.etamu-checkpoint .sd-summary-content {
+  background: var(--cp-bg);
+  color: var(--cp-text);
+}
+.admonition.etamu-checkpoint mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Opt-in wide scientific figures; do not alter default photo sizing. */
+.bd-content figure.etamu-wide-figure {
+  width: 100%; max-width: 100%; container-type: inline-size;
+}
+.bd-content figure.etamu-wide-figure img {
+  width: 100%; max-width: 100%; max-height: none; height: auto;
+}
+.etamu-wide-figure .sd-tab-content { padding: .25rem 0; min-width: 0; }
+.etamu-wide-figure img.etamu-scale-mobile { display: none; }
+.etamu-wide-figure .sd-tab-set > input:focus-visible + label {
+  outline: 2px solid currentColor; outline-offset: 2px;
+}
+@container (max-width: 740px) {
+  .etamu-wide-figure img.etamu-scale-desktop { display: none; }
+  .etamu-wide-figure img.etamu-scale-mobile { display: block; max-width: 480px; margin-inline: auto; }
+}
+
+/* Watch: opt-in video presentation; legacy embeds remain unchanged. */
+.bd-content .admonition.etamu-watch {
+  --watch-bg: #faf7fd;
+  --watch-heading: #eee3f7;
+  --watch-text: #30213f;
+  --watch-accent: #70429a;
+  --watch-link: #62358a;
+  background: var(--watch-bg);
+  color: var(--watch-text);
+  border-left: 4px solid var(--watch-accent);
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .bd-content .admonition.etamu-watch {
+  --watch-bg: #282033;
+  --watch-heading: #403052;
+  --watch-text: #f4eafa;
+  --watch-accent: #d6b3fa;
+  --watch-link: #e2c5ff;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content .admonition.etamu-watch {
+    --watch-bg: #282033;
+    --watch-heading: #403052;
+    --watch-text: #f4eafa;
+    --watch-accent: #d6b3fa;
+    --watch-link: #e2c5ff;
+  }
+}
+.bd-content .admonition.etamu-watch > .admonition-title {
+  background: var(--watch-heading);
+  color: var(--watch-text);
+}
+.bd-content .admonition.etamu-watch > .admonition-title::before {
+  content: "\25B6";
+  font-family: inherit;
+  color: var(--watch-accent);
+}
+.bd-content .admonition.etamu-watch a {
+  color: var(--watch-link);
+  text-decoration: underline;
+}
+.bd-content .admonition.etamu-watch :is(a, iframe):focus-visible {
+  outline: 3px solid var(--watch-accent);
+  outline-offset: 2px;
+}
+.bd-content .admonition.etamu-watch p { text-align: left; }
+.bd-content .admonition.etamu-watch .video-wrapper {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+.bd-content .admonition.etamu-watch .video-container {
+  margin: .75rem auto;
+  min-width: 0;
+}
+/* Override legacy !important height:auto on YouTube iframes only here. */
+.bd-content .admonition.etamu-watch .video-container iframe {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  border: 0;
+}
+
+
+/* Explore: scoped local demonstrations, independent of legacy video/PhET. */
+.bd-content .admonition.etamu-explore {
+  --explore-bg: #fff9ed; --explore-heading: #f7e7c3;
+  --explore-text: #39280e; --explore-accent: #80520c;
+  background: var(--explore-bg); color: var(--explore-text);
+  border-left: 4px solid var(--explore-accent); min-width: 0;
+  overflow-wrap: anywhere;
+}
+html[data-theme="dark"] .bd-content .admonition.etamu-explore {
+  --explore-bg: #30271a; --explore-heading: #49371e;
+  --explore-text: #fff1d5; --explore-accent: #f5c66c;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content .admonition.etamu-explore {
+    --explore-bg: #30271a; --explore-heading: #49371e;
+    --explore-text: #fff1d5; --explore-accent: #f5c66c;
+  }
+}
+.bd-content .etamu-explore > .admonition-title { background: var(--explore-heading); color: var(--explore-text); }
+.bd-content .etamu-explore > .admonition-title::before { content: "\25C7"; font-family: inherit; color: var(--explore-accent); }
+.bd-content .etamu-explore a { color: var(--explore-accent); text-decoration: underline; }
+.bd-content .etamu-explore :is(a, iframe):focus-visible { outline: 3px solid var(--explore-accent); outline-offset: 2px; }
+.bd-content iframe.etamu-interactive { display: block; width: 100%; max-width: 100%; height: 640px; border: 0; }
+
+/* Custom title glyphs replace, rather than supplement, the theme icon. */
+.bd-content .admonition:is(.etamu-explore, .etamu-watch) > .admonition-title::after {
+  content: none !important;
+  display: none !important;
+}
+.bd-content .admonition:is(.etamu-explore, .etamu-watch) > .admonition-title::before {
+  position: absolute;
+  left: .65rem;
+  top: .5rem;
+  line-height: 1.5;
+}
+.bd-content .admonition:is(.etamu-explore, .etamu-watch) > .admonition-title {
+  position: relative;
+  padding-left: 2rem;
+}
+.bd-content .admonition.etamu-checkpoint > .admonition-title::after { color: var(--cp-accent); }
+/* Keep the activity inset visually consistent with its Explore container. */
+.bd-content .etamu-explore iframe.etamu-interactive {
+  border: 1px solid color-mix(in srgb, var(--explore-accent) 25%, transparent);
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+/* Include borders in frame sizing and leave symmetrical inset. */
+.bd-content .etamu-explore > .admonition-title::before { content:"\25C6"; }
+.bd-content iframe.etamu-interactive { box-sizing:border-box; width:100%; max-width:100%; min-width:0; margin-inline:auto; height:320px; }
+.bd-content .etamu-explore { box-sizing:border-box; max-width:100%; }
+.bd-content .etamu-explore iframe.etamu-interactive { width:calc(100% - 12px); margin-inline:auto; }
+
+/* Keep native section headings on the page background, including fragment targets.
+   Override only their fill, not link/focus styling or colored admonition titles.
+   The scoped !important avoids theme specificity/order differences. */
+.bd-main .bd-content .bd-article-container .bd-article :is(section, div.section) > :is(h1, h2, h3, h4, h5, h6) {
+  background-color: transparent !important;
+}
+
+/* The deployed PyData theme uses sidebar classes, not a required checkbox.
+   Its desktop #pst-header contains only the redundant Search control. Hide
+   the entire strip while the under-logo search is available. Preserve the
+   header on mobile or if the primary sidebar is squeezed, hidden or absent.
+   The legacy checkbox guard also supports older Sphinx Book Theme versions. */
+@media (min-width: 992px) {
+  body:has(#pst-primary-sidebar:not(.pst-sidebar-hidden, .pst-squeeze, [hidden], [aria-hidden="true"]) .search-button-field):not(:has(#pst-primary-sidebar-checkbox:checked))
+  #pst-header:has(.search-button-field) {
+    display: none !important;
+  }
+}
+
+/* Keep the native Python practice margin note readable, without restyling other margins. */
+.bd-content .etamu-python-practice,
+.bd-content .margin:has(.etamu-python-practice) p {
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+/* Display math is part of the narrative. Retain one ink-clearance inset
+   and one horizontal scroll box, not cumulative padding on nested elements.
+   The 0.3em MathJax margin keeps equations close to the narrative
+   without removing the clipping protection. */
+.bd-content div.math,
+.bd-content mjx-container[display="true"],
+.bd-content .MathJax_Display {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-block: 0.45em;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+/* Outrank the MathJax-injected 1em display margin without !important.
+   Do not change paragraph spacing, inline math or equation numbering. */
+.bd-content mjx-container[jax][display="true"],
+.bd-content .MathJax_Display {
+  margin-block: 0.3em;
+}
+/* A nested renderer neither scrolls nor adds a second ink-clearance inset.
+   A standalone renderer retains the outer rule's padding and overflow. */
+.bd-content div.math mjx-container[display="true"],
+.bd-content div.math .MathJax_Display {
+  max-width: none;
+  padding-block: 0;
+  overflow: visible;
+}
+
+/* Native Sphinx Design warning disclosure, matching Component Matching Rule. */
+.bd-content details.sd-dropdown.etamu-common-mistake {
+  background: transparent !important;
+  padding: 0;
+}
+.bd-content details.sd-dropdown.etamu-common-mistake > summary {
+  margin-bottom: 0;
+}
+.bd-content details.sd-dropdown.etamu-common-mistake:not([open]) > :not(summary) {
+  display: none !important;
+}
+.bd-content details.sd-dropdown.etamu-common-mistake > .sd-summary-content {
+  background: transparent;
+}
+
+/* Worked-example surfaces: classic engineering pad; explicit theme wins. */
+.bd-content {
+  --example-paper: #FFF8CE;
+  --example-header: #F0EFC7;
+  --example-border: #54834A;
+  --example-icon: #45653A;
+  --example-heading-text: #151515;
+  --example-quote: #F1F2F3;
+  --example-quote-text: #222;
+  --example-hover: #E5E6B5;
+}
+html[data-theme="dark"] .bd-content {
+  --example-paper: #292B23;
+  --example-header: #353D2C;
+  --example-border: #91B781;
+  --example-icon: #B7D5A5;
+  --example-heading-text: #F5F5E9;
+  --example-quote: #303236;
+  --example-quote-text: #F0F0F0;
+  --example-hover: #414B36;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content {
+    --example-paper: #292B23;
+    --example-header: #353D2C;
+    --example-border: #91B781;
+    --example-icon: #B7D5A5;
+    --example-heading-text: #F5F5E9;
+    --example-quote: #303236;
+    --example-quote-text: #F0F0F0;
+    --example-hover: #414B36;
+  }
+}
+.bd-content :is(div.exercise.etamu-exercise, details.sd-dropdown.etamu-dropdown),
+.bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
+  background-color: var(--example-paper) !important;
+}
+.bd-content :is(div.exercise.etamu-exercise, details.sd-dropdown.etamu-dropdown) {
+  border-color: var(--example-border) !important;
+}
+.bd-content details.sd-dropdown.etamu-dropdown > :is(.sd-summary-content, .sd-card-body, .etamu-dropdown-body) {
+  color: inherit !important;
+}
+.bd-content div.exercise.etamu-exercise > .admonition-title,
+.bd-content details.sd-dropdown.etamu-dropdown > summary.sd-summary-title {
+  background-color: var(--example-header) !important;
+  color: var(--example-heading-text) !important;
+  font-weight: 800 !important;
+}
+.bd-content details.sd-dropdown.etamu-dropdown > summary.sd-summary-title:hover {
+  background-color: var(--example-hover) !important;
+}
+.bd-content div.exercise.etamu-exercise > .admonition-title::before,
+.bd-content div.exercise.etamu-exercise > .admonition-title::after,
+.bd-content details.sd-dropdown.etamu-dropdown > summary.sd-summary-title :is(.sd-summary-state-marker, .sd-octicon) {
+  color: var(--example-icon) !important;
+}
+.bd-content details.sd-dropdown.etamu-dropdown > summary.sd-summary-title .sd-summary-text {
+  color: var(--example-heading-text) !important;
+}
+.bd-content div.exercise.etamu-exercise blockquote {
+  background-color: var(--example-quote);
+  color: var(--example-quote-text);
+}
+
+
+/* Reading metadata: isolated component, not yet integrated into chapters. */
+.bd-content .etamu-reading-metadata {
+  --reading-surface: #f7f8fa;
+  --reading-text: #202630;
+  --reading-muted: #4b5563;
+  --reading-border: #c7cdd5;
+  background: var(--reading-surface);
+  color: var(--reading-text);
+  border: 1px solid var(--reading-border);
+  border-radius: .65rem;
+  padding: .85rem 1rem;
+  margin: .75rem 0 1.25rem;
+  box-sizing: border-box;
+  max-width: 100%;
+  container-type: inline-size;
+  text-align: left;
+}
+html[data-theme="dark"] .bd-content .etamu-reading-metadata {
+  --reading-surface: #252a32;
+  --reading-text: #f1f3f6;
+  --reading-muted: #c1c9d4;
+  --reading-border: #596474;
+}
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme="light"]):not([data-theme="dark"]) .bd-content .etamu-reading-metadata {
+    --reading-surface: #252a32;
+    --reading-text: #f1f3f6;
+    --reading-muted: #c1c9d4;
+    --reading-border: #596474;
+  }
+}
+.bd-content .etamu-reading-metadata .reading-metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem 1.25rem;
+}
+.bd-content .etamu-reading-metadata .reading-metadata-label {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.bd-content .etamu-reading-metadata svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bd-content .etamu-reading-metadata .reading-metadata-duration {
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+}
+.bd-content .etamu-reading-metadata :is(.reading-metadata-description, .reading-metadata-date) {
+  color: var(--reading-muted);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+.bd-content .etamu-reading-metadata .reading-metadata-date {
+  border-top: 1px solid var(--reading-border);
+  margin-top: .65rem;
+  padding-top: .5rem;
+}
+@container (max-width: 390px) {
+  .bd-content .etamu-reading-metadata .reading-metadata-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .bd-content .etamu-reading-metadata .reading-metadata-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Preserve Chapter 3 slope artwork sizing inside native figure tabs. */
+.bd-content figure.etamu-wide-figure img.etamu-kinematics-slope-static { max-width: min(100%, 650px); margin-inline: auto; }
+
+/* Hidden equations must collapse with their note. Keep expanded ink clearance. */
+.bd-content .admonition.toggle-hidden > div.math {
+  padding-block: 0;
+  margin-block: 0;
+}
+.highlight.etamu-code { position: relative; }
+.highlight.etamu-code > pre { padding-top: 2.6rem; }
+.etamu-wrap .highlight.etamu-code > pre,
+.etamu-wrap .highlight.etamu-code > pre code {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal;
+}
+.etamu-wrap .etamu-code .etamu-break::before { content: "\A"; white-space: pre; }
+.etamu-wrap .etamu-code .etamu-break::after { content: ""; display: inline-block; width: var(--continuation); }
+.highlight.etamu-code > .etamu-wrap-button {
+  position: absolute;
+  inset: .22rem 2.7rem auto auto;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--wrap-off, #626b75);
+  cursor: pointer;
+}
+html[data-theme="dark"] .etamu-code { --wrap-off: #adb5bf; --wrap-on: #1261cc; }
+.highlight.etamu-code > .etamu-wrap-button[aria-pressed="true"] { background: var(--wrap-on, #0056d6); color: white; }
+.etamu-wrap-button:hover { box-shadow: inset 0 0 0 1px currentColor; }
+.etamu-wrap-button:focus-visible { outline: 2px solid currentColor; }

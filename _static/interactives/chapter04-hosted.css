@@ -1,0 +1,10 @@
+/* Chapter 4 only: neutral scientific surface, independent of Explore tint. */
+:where(html.etamu-activity-document){--activity-canvas:#fff;--activity-ink:#20252b;background:var(--activity-canvas);color:var(--activity-ink)}
+:where(html.etamu-activity-document)[data-theme=dark]{--activity-canvas:#161d25;--activity-ink:#f2f4f7}
+@media(prefers-color-scheme:dark){:where(html.etamu-activity-document):not([data-theme]){--activity-canvas:#161d25;--activity-ink:#f2f4f7}}
+:where(html.etamu-activity-document) body{background:var(--activity-canvas)}
+:where(html.etamu-activity-document)[data-embedded=true] .standalone-instructions{display:none}
+@media(min-width:700px){:where(html.etamu-activity-document) .layout{grid-template-columns:minmax(0,1fr) minmax(170px,24%)}}
+@media(min-width:1000px){:where(html.etamu-activity-document) .layout{grid-template-columns:minmax(0,1fr) minmax(180px,22%)}}
+@media(min-width:700px){:where(html.etamu-activity-document):has(.panels) .layout{grid-template-columns:minmax(0,1fr) minmax(210px,24%)}}
+@media(min-width:1000px){:where(html.etamu-activity-document):has(.panels) .layout{grid-template-columns:minmax(0,1fr) minmax(210px,22%)}}

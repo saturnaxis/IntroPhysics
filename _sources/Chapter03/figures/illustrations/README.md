@@ -1,0 +1,9 @@
+# Chapter 3 reusable illustrations — candidate v1.2.06.01
+
+Original AI-generated transparent artwork, produced for IntroPhysics under Billy Quarles's direction using OpenAI image generation (2026-12-27). Not experimental measurements, not photographs, not OpenStax or CollegePhysics donor images. Existing figure captions credit the original schematic composition and OpenStax instructional adaptation where applicable; this manifest records the separate illustration provenance. No external asset copied. These candidates are not author-accepted or locked.
+
+- `sprite-atlas.png`: original 3-by-3 sprite sheet, with cart, aircraft, dragster, blue and red cars, unused short-building sprite, and three brown horse poses. Generated as realistic orthographic isolated objects, no annotations. 
+- `tower-original.png`: separate generated tall approximately 98 m office-tower illustration, isolated front elevation. Its number of floors is illustrative, not data.
+- Individual PNGs: lossless alpha-channel crops of those originals. Run `python tools/extract_chapter03_illustrations.py` from the repository root to recreate. The original atlas building is unused in the final compositions.
+- `python tools/generate_chapter03_realistic_figures.py --previews <directory>` produces just seven SVG candidates. Run with Matplotlib and Pillow. The embedded rasters are self-contained; positions, arrows, labels, coordinate references and ball marks are generated in vector layers. Earlier schematic generators are retained as historical sources; do not run them wholesale over these replacements or any accepted artwork.
+- The horse poses are illustrative, not a measured stride sequence. The ball is an enlarged vector marker; only its center is quantitative. Vehicle dimensions and horizontal schematic separations are not measured distances.
