@@ -1,0 +1,43 @@
+name: Comprehensive promotion validation
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  comprehensive:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+      - run: python -m pip install -r requirements-build.txt
+      - run: python tools/release_version.py
+      - run: python tools/check_book.py --report source-check.json
+      - run: python tools/check_accepted_figures.py --require-final
+      - run: |
+          for test in tools/test_*.js; do node "$test"; done
+          for test in test_check_book test_accepted_figures test_accepted_directives test_reading_metadata test_reading_validation test_release_version test_preview_site test_milestone_archive test_milestone_publication; do
+            python -m unittest discover -s tools -p "$test.py"
+          done
+      - run: |
+          set -o pipefail
+          jupyter-book build . --all 2>&1 | tee build.log
+      - run: |
+          python tools/release_version.py --check-html
+          python tools/check_book.py --html --report rendered-check.json
+          python tools/check_reading_validation.py
+          python tools/check_chapter03_publication.py _build/html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: promotion-validation
+          path: |
+            build.log
+            source-check.json
+            rendered-check.json
+            _build/reading-parsed-audit.json

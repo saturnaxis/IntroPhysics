@@ -30,12 +30,27 @@ jobs:
         run: python tools/check_book.py --report source-check.json
       - name: Test preview identification and assembly
         run: python -m unittest discover -s tools -p test_preview_site.py
+      - name: Compute execution cache identity
+        id: cache-key
+        run: echo "key=$(python tools/notebook_cache_key.py)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: notebook-cache
+        with:
+          path: _build/.jupyter_cache
+          key: notebook-v1-${{ runner.os }}-${{ steps.cache-key.outputs.key }}
+      - name: Focused scientific regressions
+        run: |
+          for test in tools/test_*.js; do node "$test"; done
       - name: Configure preview
-        run: python tools/preview_site.py configure
+        run: |
+          python tools/preview_site.py configure
+          python -c 'import yaml; p="_config.yml"; c=yaml.safe_load(open(p)); c["execute"]["execute_notebooks"]="cache"; c["execute"]["allow_errors"]=False; open(p,"w").write(yaml.safe_dump(c,sort_keys=False))'
       - name: Build book
         run: |
           set -o pipefail
+          start=$SECONDS
           jupyter-book build . --all 2>&1 | tee build.log
+          echo "Build seconds: $((SECONDS-start)); cache hit: ${{ steps.notebook-cache.outputs.cache-hit }}" | tee build-timing.txt
       - name: Verify deployment entry points
         run: |
           test -s _build/html/index.html
@@ -51,6 +66,7 @@ jobs:
           name: book-validation
           path: |
             build.log
+            build-timing.txt
             source-check.json
             rendered-check.json
             _build/reading-parsed-audit.json
