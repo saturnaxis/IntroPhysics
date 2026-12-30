@@ -20,10 +20,20 @@ def identify(root, sha):
         raise ValueError("Expected full source SHA")
     for p in root.rglob("*.html"):
         s = p.read_text(encoding="utf-8")
-        if "</head>" not in s or "</body>" not in s:
-            raise ValueError(f"Missing HTML entry points: {p}")
-        s = s.replace("</head>", '<meta name="robots" content="noindex,nofollow">\n</head>', 1)
-        s = s.replace("</body>", f'<aside style="padding:0.5rem;text-align:center">Development preview · v1.4.00.02 · {sha[:12]}</aside>\n</body>', 1)
+        meta = '<meta name="robots" content="noindex,nofollow">'
+        # Redirects and embedded fragments may omit closing tags.
+        # Do not wrap fragments or alter their relative URL semantics.
+        if re.search(r"</head\s*>", s, re.I):
+            s = re.sub(r"</head\s*>", lambda m: meta + "\n" + m.group(), s, count=1, flags=re.I)
+        elif re.search(r"<head(?:\s[^>]*)?>", s, re.I):
+            s = re.sub(r"<head(?:\s[^>]*)?>", lambda m: m.group() + "\n" + meta, s, count=1, flags=re.I)
+        else:
+            start = re.match(r"\s*<!doctype[^>]*>\s*(?:<html[^>]*>\s*)?", s, re.I)
+            pos = start.end() if start else 0
+            s = s[:pos] + meta + "\n" + s[pos:]
+        if re.search(r"</body\s*>", s, re.I) and not re.search(r'<meta\b[^>]*http-equiv\s*=\s*["\']?refresh', s, re.I):
+            banner = f'<aside style="padding:0.5rem;text-align:center">Development preview · v1.4.00.02 · {sha[:12]}</aside>'
+            s = re.sub(r"</body\s*>", lambda m: banner + "\n" + m.group(), s, count=1, flags=re.I)
         p.write_text(s, encoding="utf-8")
     (root / "preview-source.json").write_text(json.dumps({"sha": sha, "development": "1.4.00.02"}) + "\n")
 
