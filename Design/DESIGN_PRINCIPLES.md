@@ -447,3 +447,7 @@ Preserve mathematical context when restricting physical domains: show complete m
 ### v1.3.06.06.02
 
 Use native tab-sets for related comparison plots when stacked panels compromise readability; retain common scales and one shared caption.
+
+
+### v1.3.10.12.01 — Hosted presentation refinement
+Chapter 4 hosted presentation: neutral white / #161d25 scientific canvas independent of Explore tint; matching I01 inset; hide duplicate instructions only when embedded; adaptive 24% / 22% sidebar with existing minimum widths and mobile breakpoints. Scoped height bridge observes hidden-state changes, fonts, load and resize; retains same-origin validation. Scientific JS, notebook, earlier chapters and shared bridge unchanged. Renewed author acceptance required. Actual Chromium set_content previews at 705px in both themes; file navigation blocked by administrator, so true iframe synchronization and hosted responsive checks remain pending. Strict source 14 chapters, 18 inherited, zero new; registry passed; 30 Python tests, 27 subtests, 17 JS suites passed.
