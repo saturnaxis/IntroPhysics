@@ -1348,3 +1348,19 @@ All five accepted HTML/JS pairs match original candidate archives exactly; integ
 
 ### v1.3.10.12.01 — Hosted presentation refinement
 Chapter 4 hosted presentation: neutral white / #161d25 scientific canvas independent of Explore tint; matching I01 inset; hide duplicate instructions only when embedded; adaptive 24% / 22% sidebar with existing minimum widths and mobile breakpoints. Scoped height bridge observes hidden-state changes, fonts, load and resize; retains same-origin validation. Scientific JS, notebook, earlier chapters and shared bridge unchanged. Renewed author acceptance required. Actual Chromium set_content previews at 705px in both themes; file navigation blocked by administrator, so true iframe synchronization and hosted responsive checks remain pending. Strict source 14 chapters, 18 inherited, zero new; registry passed; 30 Python tests, 27 subtests, 17 JS suites passed.
+
+
+### v1.3.10.12.02 — I02 visibility
+Author approved all six v1.3.10.12.01 visual criteria; hosted technical verification remains pending. I02 only: vector strokes 3.2, arrowheads 10, trajectory stroke 2.5 and opacity .8, equal-time marker radius 3.4, axis text 19 with semibold weight. Fixed geometry, scientific JavaScript, controls, canvas and other activities unchanged. Candidate requires renewed visual acceptance. Playback accessibility findings remain open.
+
+
+### v1.3.10.12.03 — I03 typography
+Author approved all five I02 corrective criteria. I03 SVG text 13 to 16 (+23.1%), trajectory strokes 3 to 3.6, bottom clearance increased 10 SVG units and centered x label lowered 8 units to preserve separation. Scientific JS, coordinate mapping, controls and other activities unchanged. Renewed I03 visual acceptance and hosted technical verification pending. Public VERSION 1.3.00.
+
+
+### v1.3.10.12.04 — I04 graphical prominence
+Author approved all five I03 visual criteria; hosted iframe height verification pending. I04 orbit stroke 1.6 to 2.4, radial guide 1.4 to 2, vector stroke 3.2 to 4, maximum arrowhead 10 to 12, particle radius 3.5 to 5. Fixed position/velocity/acceleration scales 36/22.4/7 and viewBox unchanged; reference orientation, scientific state, controls and typography preserved. Renewed visual acceptance required. VERSION 1.3.00; no deployment or consolidation.
+
+
+### v1.3.10.12.05 — I01/I05 final presentation refinements
+Author explicitly approved all six I04 corrective visual criteria; hosted technical verification pending. I01 axis stroke 1.5 to 2.1; I05 heading clamp .7rem/2vw/1.25rem with narrow-screen cap, trajectory stroke 1.8 to 2.2 and opacity .65 to .85. No separators added. All scientific JS, scales, controls, notebook and other activities unchanged. Four actual Chromium screenshots at 705px; I05 headings checked at eight widths (320–1920px) in both themes, no heading overflow. Strict source 14 chapters, 18 inherited, zero new; registry passed; 30 Python tests and 27 subtests; all 17 JS suites passed. Renewed I01/I05 visual acceptance pending. Hosted iframe synchronization, full accessibility and playback findings remain open. VERSION 1.3.00; no deployment or consolidation.
