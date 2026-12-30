@@ -33,3 +33,7 @@ Run 52848586423: I01 20/20 passed; 21/22 browser invocations passed. Ported rema
 Run 52850421556: 24/25 invocations passed, all current historical replacements passed; 100 component updates 29.1ms, zero added/removed nodes. Compact test now explicitly exercises both pointer modes, verifies media query, retains 44px coarse-pointer targets and accepted fine-pointer minimums (28 range, 36 other). No asset changes. Clean promotion build pending.
 
 Run 52851823145: distance and addition pointer matrices passed; components 320 light touch failed height. Author authorized touch-only correction. Added activity-scoped coarse-pointer 44px minimum for numeric inputs and buttons; no model or graphics changes. Vector-components HTML was absent from file registry, so added exact corrected fingerprint and recorded prior source hash. Hosted verification pending.
+
+## v1.4.00.03 closure
+
+Hosted promotion run 52852901611, job 163614772051, accepted development source 667d7767f3086339ae6a08a578549d5c4eba6468: all 25 browser invocations, 48 compact pointer cases, I01 20 cases, final registry, source, scientific JS/Python, cache identity, clean build (four warnings) and rendered validation passed. Cold/warm evidence retained. Subrelease closed; public VERSION 1.4.00 unchanged. Draft PR remains unmerged. Next: v1.4.00.04 promotion/isolation acceptance per existing roadmap. Closure documentation only; tested source is the parent commit.
