@@ -2,6 +2,10 @@ name: Build and deploy IntroPhysics
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ['Development preview (staged, no deployment)']
+    types: [completed]
+    branches: [development]
   workflow_dispatch:
     inputs:
       publish_milestone:
@@ -23,6 +27,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    if: github.event_name != 'workflow_run'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -64,23 +69,97 @@ jobs:
             rendered-check.json
             _build/reading-parsed-audit.json
           if-no-files-found: warn
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-artifact@v4
         with:
+          name: production-html
           path: _build/html
+          include-hidden-files: true
+          retention-days: 90
   deploy:
-    if: github.ref_type == 'branch' && github.ref_name == 'main'
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/main' && ((github.event_name != 'workflow_run' && needs.build.result == 'success') || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)) }}
     needs: build
     runs-on: ubuntu-24.04
     permissions:
+      contents: write
+      actions: read
       pages: write
       id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Select validated sources
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          TRIGGER_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/branches/main --jq .commit.sha)" = "$GITHUB_SHA"
+          dev=$(gh api repos/$GITHUB_REPOSITORY/branches/development --jq .commit.sha)
+          if [[ "$EVENT" == workflow_run ]]; then test "$TRIGGER_SHA" = "$dev"; fi
+          preview=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/development-preview.yml/runs?branch=development&status=success&per_page=100" --jq ".workflow_runs[] | select(.head_sha == \"$dev\") | .id" | sed -n '1p')
+          test -n "$preview"
+          echo "preview=$preview" >> "$GITHUB_OUTPUT"
+          echo "sha=$dev" >> "$GITHUB_OUTPUT"
+          # Bootstrap only from the exact previously deployed artifact.
+          if ! git ls-remote --exit-code origin refs/heads/gh-pages >/dev/null; then
+            echo "bootstrap=true" >> "$GITHUB_OUTPUT"
+            gh api repos/$GITHUB_REPOSITORY/actions/artifacts/18275002722/zip > baseline.zip
+            unzip -q baseline.zip -d baseline
+            mkdir production
+            tar -xf baseline/artifact.tar -C production
+          elif [[ "$EVENT" == workflow_run ]]; then
+            git clone --depth 1 --branch gh-pages "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" retained
+            mkdir production
+            git -C retained archive HEAD | tar -xf - -C production
+          else
+            echo "fresh=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.select.outputs.fresh == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: production-html
+          path: production
+      - uses: actions/download-artifact@v4
+        with:
+          name: preview-html
+          run-id: ${{ steps.select.outputs.preview }}
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Assemble and verify
+        env:
+          EXPECTED_PREVIEW: ${{ steps.select.outputs.sha }}
+        run: |
+          python -c 'import json,os; assert json.load(open("candidate/preview-source.json"))["sha"] == os.environ["EXPECTED_PREVIEW"]'
+          python tools/preview_site.py assemble production candidate assembled
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: assembled
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Retain deployed website
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init retained-site
+          git -C retained-site remote add origin "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          if git -C retained-site fetch --depth 1 origin gh-pages; then
+            git -C retained-site checkout -b gh-pages FETCH_HEAD
+            git -C retained-site rm -rf .
+          else
+            git -C retained-site checkout --orphan gh-pages
+          fi
+          cp -a assembled/. retained-site/
+          git -C retained-site add -f .
+          git -C retained-site -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit --allow-empty -m "Retain deployed site $GITHUB_RUN_ID"
+          git -C retained-site push origin HEAD:gh-pages
   milestone:
     if: ${{ success() && github.event_name == 'workflow_dispatch' && inputs.publish_milestone == true && github.ref_type == 'branch' && github.ref_name == 'main' }}
     needs: [build, deploy]
