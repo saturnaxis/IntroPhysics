@@ -13,8 +13,6 @@ jobs:
     if: github.ref == 'refs/heads/development'
     runs-on: ubuntu-24.04
     steps:
-      - name: Controlled failed-preview isolation rehearsal
-        run: exit 1
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
