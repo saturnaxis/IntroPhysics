@@ -45,6 +45,7 @@ jobs:
           python tools/check_book.py --html --report rendered-check.json
           python tools/check_reading_validation.py
           python tools/check_chapter03_publication.py _build/html
+          python tools/review_markers.py _build/html Design/ACTIVE_REVIEW.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:

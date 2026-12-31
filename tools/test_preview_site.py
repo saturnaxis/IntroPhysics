@@ -62,5 +62,60 @@ class PreviewTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 identify(Path(tmp), "invalid")
 
+class ReviewTests(unittest.TestCase):
+    def fixture(self):
+        return '<html><head></head><body><section id="example"><div><details><summary>Show solution</summary><div class="etamu-dropdown-body"><p><strong>The Math</strong></p><div>Equation</div><hr/><p><strong>The Conclusion</strong></p><p>Unchanged</p><hr/><p><strong>The Verification</strong></p><p>Check</p></div></details></div><div class="cell"><details><summary>Code</summary><pre>print(1)</pre></details><div>Output</div></div></section></body></html>'
+
+    def entry(self, region="Math"):
+        return {"page": "chapter.html", "section": "example", "region": region}
+
+    def test_granular_review(self):
+        from review_markers import mark_html, TOKEN
+        source = self.fixture()
+        result = mark_html(source, [self.entry(r) for r in ("Math", "Verification", "Code")], "1.4.04.02.02")
+        self.assertEqual(result.count(f'class="{TOKEN}"'), 3)
+        self.assertEqual(result.count("Revised solution"), 1)
+        self.assertIn("<hr/><p><strong>The Conclusion</strong></p><p>Unchanged</p>", result)
+        self.assertIn('<details><summary>Code</summary>', result)
+        self.assertIn('[data-theme="dark"]', result)
+        self.assertNotIn("<details open", result)
+        self.assertEqual(mark_html(source, [], "1.0"), source)
+        with self.assertRaises(ValueError):
+            mark_html(result, [self.entry()], "1.0")
+
+    def test_missing_ambiguous_overlap(self):
+        from review_markers import mark_html
+        for entries, source in [
+            ([dict(self.entry(), section="missing")], self.fixture()),
+            ([self.entry()], self.fixture().replace('<body>', '<body><div id="example"></div>')),
+            ([self.entry(), self.entry("Section")], self.fixture()),
+        ]:
+            with self.assertRaises(ValueError):
+                mark_html(source, entries, "1.0")
+
+    def test_inventory_and_production(self):
+        from review_markers import apply, require_clean
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / "review.json"
+            page = root / "chapter.html"
+            page.write_text(self.fixture())
+            for entries in [[dict(self.entry(), page="../bad.html")], [self.entry(), self.entry()], [dict(self.entry(), page="missing.html")]]:
+                manifest.write_text(json.dumps({"revision": "1.0", "regions": entries}))
+                with self.assertRaises(ValueError):
+                    apply(root, manifest)
+                self.assertEqual(page.read_text(), self.fixture())
+            manifest.write_text(json.dumps({"revision": "1.0", "regions": [self.entry()]}))
+            with self.assertRaises(ValueError):
+                require_clean(root, manifest)
+            apply(root, manifest)
+            manifest.write_text(json.dumps({"revision": "1.0", "regions": []}))
+            with self.assertRaises(ValueError):
+                require_clean(root, manifest)
+            page.write_text(self.fixture())
+            apply(root, manifest)
+            require_clean(root, manifest)
+            self.assertEqual(page.read_text(), self.fixture())
+
 if __name__ == "__main__":
     unittest.main()

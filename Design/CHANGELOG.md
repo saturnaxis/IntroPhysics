@@ -1442,3 +1442,8 @@ Author explicitly approved all six I01/I05 criteria; all five Chapter 4 interact
 
 ### v1.3.12 - Final Chapter 4 acceptance
 Author confirms all 15 hosted criteria; workflow 52829865205 and exact Chapter 4 tree verified. Diagnostic artifact inspected; zero new source findings. See Design/CHAPTER04_ACCEPTANCE.md for acceptance reconciliation, earlier-chapter warnings and full-repository differences requiring milestone reconciliation. Historical pending visual/hosted checklist entries are superseded by author confirmation; independent browser matrix not repeated. No instructional or registry changes. VERSION 1.3.00; no deployment or consolidation.
+
+
+## v1.4.04.02.02 — Temporary development review markers
+
+Narrative run 52888456207 and publisher 52888652996 passed; exact preview SHA b06f14c and 27 production root fingerprints verified. Active inventory contains eight regions. Standard-library parser locates unique existing section IDs, direct solution stage boundaries and native code cells; inserts preview-only outlines and dropdown indicators without source reserialization. Fresh builds required for removal; duplicate, overlapping, missing and unsafe targets fail. Empty inventory and marker absence required in existing promotion and production build checks. No new workflows or dependencies. Hosted tests and author visual acceptance pending. Homework reference informs future student-level exposition and reproducible verification; private solutions not committed. VERSION 1.4.00.

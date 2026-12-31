@@ -76,7 +76,7 @@ jobs:
             _build/reading-parsed-audit.json
           if-no-files-found: warn
       - name: Identify preview
-        run: python tools/preview_site.py identify _build/html "$GITHUB_SHA"
+        run: python tools/preview_site.py identify _build/html "$GITHUB_SHA" --review Design/ACTIVE_REVIEW.json
       - uses: actions/upload-artifact@v4
         with:
           name: preview-html

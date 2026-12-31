@@ -65,6 +65,7 @@ if __name__ == "__main__":
     i = sub.add_parser("identify")
     i.add_argument("root", type=Path)
     i.add_argument("sha")
+    i.add_argument("--review", type=Path)
     a = sub.add_parser("assemble")
     for name in ("production", "preview", "output"):
         a.add_argument(name, type=Path)
@@ -72,6 +73,9 @@ if __name__ == "__main__":
     if args.cmd == "configure":
         configure()
     elif args.cmd == "identify":
+        if args.review is not None:
+            from review_markers import apply
+            apply(args.root, args.review)
         identify(args.root, args.sha)
     else:
         assemble(args.production, args.preview, args.output)
