@@ -4,6 +4,8 @@ import http.server
 import json
 from pathlib import Path
 import threading
+import os
+import time
 from playwright.sync_api import sync_playwright
 
 root = Path("_build/html").resolve()
@@ -11,12 +13,26 @@ manifest = json.loads((root/"preview-source.json").read_text())
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/Chapter05/newtons-laws.html"
+timing_path = Path("preview-case-timing.json")
+timings = []
+active_case = None
+
+def record_case(status):
+    global active_case
+    if active_case is None:
+        return
+    case, started = active_case
+    timings.append({**case, "seconds": round(time.monotonic()-started, 6), "status": status})
+    timing_path.write_text(json.dumps({"schema": 1, "sha": manifest["sha"], "development": manifest["development"], "run_id": os.environ.get("GITHUB_RUN_ID"), "cases": timings}, indent=2)+"\n")
+    active_case = None
+
 try:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         for width, height in ((1440,900),(768,1024),(390,844)):
             for zoom in (1,1.2,2):
                 for theme in ("light","dark"):
+                    active_case = ({"kind": "responsive", "width": width, "height": height, "zoom": zoom, "theme": theme}, time.monotonic())
                     page = browser.new_page(viewport={"width":width,"height":height}, color_scheme=theme)
                     page.goto(url+"#example-problem-mass-of-a-car", wait_until="domcontentloaded")
                     page.locator("html").evaluate("(e,t)=>e.dataset.theme=t",theme)
@@ -102,7 +118,9 @@ try:
                     assert "def draw_fbd" not in page.locator("#example-problem-applying-newton-s-1st-law-to-your-car .cell_input").text_content()
                     print(f'Responsive configuration passed: {width}x{height}, zoom={zoom}, theme={theme}; prototype + 10 Batch A/B examples', flush=True)
                     page.close()
+                    record_case("passed")
         print("18 responsive configurations and 180 Batch A/B example/case checks passed", flush=True)
+        active_case = ({"kind": "javascript_disabled"}, time.monotonic())
         page = browser.new_page(java_script_enabled=False)
         page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
         assert page.locator("details.etamu-verification-dropdown").count() == 12
@@ -124,9 +142,13 @@ try:
             assert "Show computational verification" in verification.locator("summary").inner_text(), anchor
             print(f"JavaScript-disabled concealment passed: {anchor}", flush=True)
         page.close()
+        record_case("passed")
         print("1 additional JavaScript-disabled concealment case passed (11 examples)", flush=True)
         print("180 Batch A/B example/viewport/theme/zoom checks passed", flush=True)
         browser.close()
 finally:
-    server.shutdown()
+    try:
+        record_case("failed")
+    finally:
+        server.shutdown()
 print("18 preview browser cases passed")

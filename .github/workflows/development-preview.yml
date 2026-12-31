@@ -16,6 +16,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+      - name: Timing checkpoint — checkout_complete
+        run: python3 Design/preview_timing.py checkout_complete
       - name: Verify exact source
         run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-python@v5
@@ -24,6 +26,8 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-build.txt
       - run: python -m pip install -r requirements-build.txt
+      - name: Timing checkpoint — dependencies_ready
+        run: python3 Design/preview_timing.py dependencies_ready
       - name: Validate version
         run: python tools/release_version.py
       - name: Validate active sources
@@ -34,6 +38,8 @@ jobs:
         run: python -m unittest discover -s tools -p test_preview_presentation.py
       - name: Test cache invalidation
         run: PYTHONPATH=tools python -m unittest discover -s Design -p test_notebook_cache_key.py
+      - name: Timing checkpoint — source_validation_complete
+        run: python3 Design/preview_timing.py source_validation_complete
       - name: Compute execution cache identity
         id: cache-key
         run: echo "key=$(python tools/notebook_cache_key.py)" >> "$GITHUB_OUTPUT"
@@ -42,6 +48,8 @@ jobs:
         with:
           path: _build/.jupyter_cache
           key: notebook-v1-${{ runner.os }}-${{ steps.cache-key.outputs.key }}
+      - name: Timing checkpoint — cache_restore_complete
+        run: python3 Design/preview_timing.py cache_restore_complete
       - name: Focused scientific regressions
         run: |
           set -e
@@ -51,12 +59,16 @@ jobs:
         run: |
           python tools/preview_site.py configure
           python -c 'import yaml; p="_config.yml"; c=yaml.safe_load(open(p)); c["execute"]["execute_notebooks"]="cache"; c["execute"]["allow_errors"]=False; open(p,"w").write(yaml.safe_dump(c,sort_keys=False))'
+      - name: Timing checkpoint — scientific_and_configuration_complete
+        run: python3 Design/preview_timing.py scientific_and_configuration_complete
       - name: Build book
         run: |
           set -o pipefail
           start=$SECONDS
           jupyter-book build . --all 2>&1 | tee build.log
           echo "Build seconds: $((SECONDS-start)); cache hit: ${{ steps.notebook-cache.outputs.cache-hit }}" | tee build-timing.txt
+      - name: Timing checkpoint — build_complete
+        run: python3 Design/preview_timing.py build_complete
       - name: Verify deployment entry points
         run: |
           test -s _build/html/index.html
@@ -65,6 +77,8 @@ jobs:
           python tools/check_book.py --html --report rendered-check.json
           python tools/check_reading_validation.py
           python tools/check_chapter03_publication.py _build/html
+      - name: Timing checkpoint — rendered_validation_complete
+        run: python3 Design/preview_timing.py rendered_validation_complete
       - name: Retain diagnostic reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -77,20 +91,40 @@ jobs:
             rendered-check.json
             _build/reading-parsed-audit.json
           if-no-files-found: warn
+      - name: Timing checkpoint — diagnostic_upload_complete
+        run: python3 Design/preview_timing.py diagnostic_upload_complete
       - name: Identify preview
         run: python tools/preview_site.py identify _build/html "$GITHUB_SHA" --review Design/ACTIVE_REVIEW.json
       - name: Verify clean preview when review inventory is empty
         run: |
           PYTHONPATH=tools python -c 'from pathlib import Path; from review_markers import inventory, require_clean; p=Path("Design/ACTIVE_REVIEW.json"); require_clean(Path("_build/html"), p) if not inventory(p)["regions"] else print("Active review inventory retained")'
+      - name: Timing checkpoint — preview_identification_complete
+        run: python3 Design/preview_timing.py preview_identification_complete
       - name: Install preview browser test dependencies
         run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium
+      - name: Timing checkpoint — browser_dependencies_ready
+        run: python3 Design/preview_timing.py browser_dependencies_ready
       - name: Test rendered preview presentation
         run: python tools/check_preview_presentation_browser.py
+      - name: Timing checkpoint — browser_complete
+        run: python3 Design/preview_timing.py browser_complete
       - uses: actions/upload-artifact@v4
         with:
           name: preview-html
           path: _build/html
           include-hidden-files: true
 
+      - name: Timing checkpoint — preview upload complete
+        run: python3 Design/preview_timing.py preview_upload_complete
+      - name: Retain structured timing reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-timing
+          path: |
+            preview-stage-timing.json
+            preview-case-timing.json
+            build-timing.txt
+          if-no-files-found: warn
