@@ -1,5 +1,10 @@
 # IntroPhysics revision history
 
+## v1.4.02.01 — Equation alignment correction
+
+v1.4.02 hosted technical acceptance: focused run 52873632487 and publisher 52873821860 passed; exact preview SHA verified, notebook cache hit, 31-second build, all 27 production fingerprints unchanged. Author approved six instructional criteria: instructional voice, external-memory explanation, symbolic compression analogy, problem-solving loop, inclined-plane demonstration, and student draw_fbd expectations. Rendered presentation remains pending after author identified four left-aligned equations. Convert only those four standalone blocks in cell 3 to native unnumbered align* environments, consistent with Chapters 1–4; preserve existing multi-line align* block and all equation bodies, prose, code, assignments and assets. No global CSS change. Corrective hosted validation and visual acceptance pending. Next v1.4.03.01 after acceptance.
+
+
 ## v1.4.02 — Chapter 5 editorial and scientific corrections
 
 Author-approved external-memory tip, symbolic-first demonstration, system-based loop and limited corrections. Revised roadmap and permanent principles recorded. Code, assignments, assets and public VERSION unchanged. Hosted acceptance pending.

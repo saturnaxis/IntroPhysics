@@ -25,3 +25,8 @@ CollegePhysics Chapter 3, source Chapter04/dynamics.ipynb: skater-forces.png, sk
 ## v1.4.02 scope and acceptance
 
 Changed Markdown cells 3, 5, 20, 22, 44, 47, 48, 52 only. All code cells, stored outputs, assignments, figure labels and assets preserved. Correct inertia description, mismatched simulation heading, coupled-block reference, relative friction wording, tightrope caption and unclear force-resultant wording. Introduce external memory, symbolic encoding and a symbolic-first incline demonstration; reinforce the loop in 5.7. Defer computational incline correction to figure pass, canonical function to v1.4.03, full example audit to v1.4.04, actual media and interactive integration to later releases. Hosted validation and author rendered acceptance pending. No production promotion.
+
+
+## v1.4.02.01 — Equation alignment correction
+
+v1.4.02 hosted technical acceptance: focused run 52873632487 and publisher 52873821860 passed; exact preview SHA verified, notebook cache hit, 31-second build, all 27 production fingerprints unchanged. Author approved six instructional criteria: instructional voice, external-memory explanation, symbolic compression analogy, problem-solving loop, inclined-plane demonstration, and student draw_fbd expectations. Rendered presentation remains pending after author identified four left-aligned equations. Convert only those four standalone blocks in cell 3 to native unnumbered align* environments, consistent with Chapters 1–4; preserve existing multi-line align* block and all equation bodies, prose, code, assignments and assets. No global CSS change. Corrective hosted validation and visual acceptance pending. Next v1.4.03.01 after acceptance.
