@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
-    <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
     <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
-    <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
     <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter03/motion-along-1D.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.04.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/3ad2d9e6ebb29d88b458c1a6840d8c60af1977f4">3ad2d9e6ebb2</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.04.02 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/d0c67053592177826d32f62eca37b89d77a5a121">d0c670535921</a></aside>
 
   
   
@@ -657,8 +657,8 @@ document.write(`
 <li><p>moving <span class="math notranslate nohighlight">\(4\ {\rm m}\)</span> to the <strong>left</strong> is indicated by a displacement of <span class="math notranslate nohighlight">\(-4\ {\rm m}\)</span>.</p></li>
 </ul>
 <p><strong>Displacement</strong> <span class="math notranslate nohighlight">\(\Delta x\)</span> is the change in position of an object:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-42428433-2f7d-4605-992d-e9cf693013e5">
-<span class="eqno">(3.1)<a class="headerlink" href="#equation-42428433-2f7d-4605-992d-e9cf693013e5" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8680b11e-5e4d-41c7-899f-cf05721ba118">
+<span class="eqno">(3.1)<a class="headerlink" href="#equation-8680b11e-5e4d-41c7-899f-cf05721ba118" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta x &amp;= x_f-x_o,
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(x_f\)</span> is the final position and <span class="math notranslate nohighlight">\(x_o\)</span> is the initial position.</p>
@@ -677,8 +677,8 @@ document.write(`
 </div>
 </details></div>
 <p>Objects in motion can have a series of displacements, where we define <strong>total displacement</strong> <span class="math notranslate nohighlight">\(\Delta x_{Tot}\)</span> as the <em>sum of the individual displacements</em> (recall <a class="reference internal" href="../Chapter02/vectors.html#algebra-of-vectors-in-1d"><span class="std std-ref">vector addition in Chapter 2</span></a>), and express this mathematically as,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-802c00df-bd23-47ec-9d1d-8907a9d2643c">
-<span class="eqno">(3.2)<a class="headerlink" href="#equation-802c00df-bd23-47ec-9d1d-8907a9d2643c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-bff9509d-7b13-4e63-b3c6-2f0d47fd9045">
+<span class="eqno">(3.2)<a class="headerlink" href="#equation-bff9509d-7b13-4e63-b3c6-2f0d47fd9045" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta x_{Tot} &amp;= \sum_{i=1}^{N} (x_{i}-x_{i-1}), \\
 &amp;= \sum_{i=1}^N \Delta x_i,
 \end{align}\]</div>
@@ -727,8 +727,8 @@ x_1-x_o &amp;= 2\ {\rm m}.
 </div>
 </details></div>
 <p>The <strong>distance traveled</strong> <span class="math notranslate nohighlight">\(d\)</span> should not be confused with the magnitude of the total displacement.  The distance traveled is the <em>total length of the path between the two positions</em>, where it is determined by summing the magnitudes of displacements over segments with no reversal of direction:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-cad44b2c-c6e9-4525-b656-e3a8039c153d">
-<span class="eqno">(3.3)<a class="headerlink" href="#equation-cad44b2c-c6e9-4525-b656-e3a8039c153d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a2f69169-c0a9-4034-a625-5f4fdb2120f9">
+<span class="eqno">(3.3)<a class="headerlink" href="#equation-a2f69169-c0a9-4034-a625-5f4fdb2120f9" title="Permalink to this equation">#</a></span>\[\begin{align}
 d &amp;= \sum_{i=1}^N |\Delta x_i|
 \end{align}\]</div>
 <p>and in this case,</p>
@@ -919,13 +919,13 @@ The total distance traveled during the trip is 3.75 km.
 <div class="math notranslate nohighlight">
 \[ \bar{v} = \frac{x(t_2)-x(t_1)}{t_2-t_1} = \frac{\Delta x}{\Delta t}. \]</div>
 <p>To find the instantaneous velocity at any time, we let <span class="math notranslate nohighlight">\(t_1 \rightarrow t\)</span> and <span class="math notranslate nohighlight">\(t_2 \rightarrow t + \Delta t\)</span>.  Then we substitute into our expression for the average velocity and define <span class="math notranslate nohighlight">\(v(t)\)</span> by,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-86fa9b14-13e1-41bf-acdb-abc6809c9358">
-<span class="eqno">(3.4)<a class="headerlink" href="#equation-86fa9b14-13e1-41bf-acdb-abc6809c9358" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-aafc6f5b-dc3b-4255-a077-f552cbfc39b2">
+<span class="eqno">(3.4)<a class="headerlink" href="#equation-aafc6f5b-dc3b-4255-a077-f552cbfc39b2" title="Permalink to this equation">#</a></span>\[\begin{align}
 v(t) &amp;= \lim_{\Delta t \rightarrow 0} \frac{x(t+\Delta t) - x(t)}{\Delta t} = \frac{dx(t)}{dt}.
 \end{align}\]</div>
 <p>We now define the instantaneous velocity of an object as the limit of the average velocity <span class="math notranslate nohighlight">\(\bar{v}\)</span> as the elapsed time <span class="math notranslate nohighlight">\(\Delta t\)</span> approaches zero, or the derivative of <span class="math notranslate nohighlight">\(x\)</span> with respect to <span class="math notranslate nohighlight">\(t\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b7140320-ae50-4218-a343-196925180d69">
-<span class="eqno">(3.5)<a class="headerlink" href="#equation-b7140320-ae50-4218-a343-196925180d69" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5acac038-f003-47dc-aa62-7c3f73a154d1">
+<span class="eqno">(3.5)<a class="headerlink" href="#equation-5acac038-f003-47dc-aa62-7c3f73a154d1" title="Permalink to this equation">#</a></span>\[\begin{align}
 v(t) = \frac{d}{dt}x(t).
 \end{align}\]</div>
 <p>Instantaneous velocity is a vector with dimension of <span class="math notranslate nohighlight">\(L/T\)</span>.  Since the definition of average velocity is written in terms of the change in position <span class="math notranslate nohighlight">\(\Delta x\)</span> over a specific time interval <span class="math notranslate nohighlight">\(\Delta t\)</span>, we also refer to the velocity as the <em>rate of change of the position function</em>.</p>
@@ -1092,8 +1092,8 @@ Between 1 s and 2 s, the velocity is -0.5 m/s.
 <h3><span class="section-number">3.2.2. </span>Speed<a class="headerlink" href="#speed" title="Link to this heading">#</a></h3>
 <p>Most people use the terms <code class="docutils literal notranslate"><span class="pre">speed</span></code> and <code class="docutils literal notranslate"><span class="pre">velocity</span></code> interchangeably.  In physics, they do <strong>not</strong> have the same meaning and are distinct concepts.  Speed is a <em>scalar</em>, while velocity is a <em>vector</em>.</p>
 <p>We calculate the <strong>average speed</strong> <span class="math notranslate nohighlight">\(\bar{s}\)</span> by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b60b0638-b6f0-4d0b-a95a-d77a70825b44">
-<span class="eqno">(3.6)<a class="headerlink" href="#equation-b60b0638-b6f0-4d0b-a95a-d77a70825b44" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8da5884c-7186-40e7-93e4-f1574cd53d31">
+<span class="eqno">(3.6)<a class="headerlink" href="#equation-8da5884c-7186-40e7-93e4-f1574cd53d31" title="Permalink to this equation">#</a></span>\[\begin{align}
 \bar{s} = \frac{\text{Total distance}}{\text{Elapsed time}}.
 \end{align}\]</div>
 <p>Average speed is different than average velocity because the numerator <code class="docutils literal notranslate"><span class="pre">Total</span> <span class="pre">distance</span></code> is always a nonnegative quantity, and hence, average speed cannot be negative.  For example, if an object travels a nonzero distance and returns to its starting location,</p>
@@ -1102,8 +1102,8 @@ Between 1 s and 2 s, the velocity is -0.5 m/s.
 <li><p>the total distance traveled is <strong>not</strong> zero and thus, the average speed is <strong>not</strong> zero.</p></li>
 </ul>
 <p>However, we can calculate the <strong>instantaneous speed</strong> from the magnitude of the instantaneous velocity, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a317af4c-6bbc-45f9-a353-84ea7c232864">
-<span class="eqno">(3.7)<a class="headerlink" href="#equation-a317af4c-6bbc-45f9-a353-84ea7c232864" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5422ce4f-eae2-4ac3-9af2-fc074b4cf3e6">
+<span class="eqno">(3.7)<a class="headerlink" href="#equation-5422ce4f-eae2-4ac3-9af2-fc074b4cf3e6" title="Permalink to this equation">#</a></span>\[\begin{align}
 \text{Instantaneous speed} = |v(t)|.
 \end{align}\]</div>
 <div class="tip etamu-checkpoint admonition">
@@ -1178,8 +1178,8 @@ Between 1 s and 2 s, the velocity is -0.5 m/s.
 <section id="calculating-instantaneous-velocity">
 <h3><span class="section-number">3.2.3. </span>Calculating Instantaneous Velocity<a class="headerlink" href="#calculating-instantaneous-velocity" title="Link to this heading">#</a></h3>
 <p>If the position function <span class="math notranslate nohighlight">\(x(t)\)</span> has the form of <span class="math notranslate nohighlight">\(At^n\)</span>, where <span class="math notranslate nohighlight">\(A\)</span> is a constant and <span class="math notranslate nohighlight">\(n\)</span> is an integer, then it can be differentiated using the power rule by,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-cfb5716e-4fdd-4dcf-b1f5-b49de8a2a3b7">
-<span class="eqno">(3.8)<a class="headerlink" href="#equation-cfb5716e-4fdd-4dcf-b1f5-b49de8a2a3b7" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8574e1a2-48d8-465c-aa36-a112af69b692">
+<span class="eqno">(3.8)<a class="headerlink" href="#equation-8574e1a2-48d8-465c-aa36-a112af69b692" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{d(At^n)}{dt} = Ant^{n-1}.
 \end{align}\]</div>
 <div class="admonition note">
@@ -1278,8 +1278,8 @@ The average velocity from t = 1.0 s to t = 3.0 s is 9.5 m/s.
 <section id="average-acceleration">
 <h3><span class="section-number">3.3.1. </span>Average Acceleration<a class="headerlink" href="#average-acceleration" title="Link to this heading">#</a></h3>
 <p>The <strong>average acceleration</strong> <span class="math notranslate nohighlight">\(\bar{a}\)</span> is the <em>rate of change</em> for the velocity <span class="math notranslate nohighlight">\(v\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ee16f0fe-7d9f-4a5f-940e-5afeadec50d2">
-<span class="eqno">(3.9)<a class="headerlink" href="#equation-ee16f0fe-7d9f-4a5f-940e-5afeadec50d2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b9b9c3e2-1252-4077-b347-ceb11b892a4c">
+<span class="eqno">(3.9)<a class="headerlink" href="#equation-b9b9c3e2-1252-4077-b347-ceb11b892a4c" title="Permalink to this equation">#</a></span>\[\begin{align}
 \bar{a} &amp;= \frac{\Delta v}{\Delta t} = \frac{v_f -v_o}{t_f-t_o},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(t\)</span> is time.</p>
@@ -1440,8 +1440,8 @@ Animation</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content"
 <section id="instantaneous-acceleration">
 <h3><span class="section-number">3.3.2. </span>Instantaneous Acceleration<a class="headerlink" href="#instantaneous-acceleration" title="Link to this heading">#</a></h3>
 <p><strong>Instantaneous acceleration</strong> <span class="math notranslate nohighlight">\(a\)</span>, or <em>acceleration at a time <span class="math notranslate nohighlight">\(t\)</span></em>, is found using the same process discussed for instantaneous velocity.  We calculate the average acceleration between two points in time <span class="math notranslate nohighlight">\(\Delta t\)</span> and let <span class="math notranslate nohighlight">\(\Delta t \rightarrow 0\)</span>.  The result is the derivative of the velocity function <span class="math notranslate nohighlight">\(v(t)\)</span> and is expressed as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1caca02b-520c-4441-9524-637bf628accc">
-<span class="eqno">(3.10)<a class="headerlink" href="#equation-1caca02b-520c-4441-9524-637bf628accc" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0a15f756-9712-4cb0-8466-de76d94d2e52">
+<span class="eqno">(3.10)<a class="headerlink" href="#equation-0a15f756-9712-4cb0-8466-de76d94d2e52" title="Permalink to this equation">#</a></span>\[\begin{align}
 a(t) &amp;= \lim_{\Delta t\rightarrow 0}\frac{v(t+\Delta t)-v(t)}{\Delta t}, \\
 &amp;= \frac{d}{dt} v(t).
 \end{align}\]</div>
@@ -1819,13 +1819,13 @@ Check whether the object is moving in the expected direction, speeding up or slo
 <div class="math notranslate nohighlight">
 \[\bar{v} = \frac{x-x_o}{t}. \]</div>
 <p>Solving for <span class="math notranslate nohighlight">\(x\)</span> gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c98d754c-09ad-439d-ac6f-36afb11288a6">
-<span class="eqno">(3.11)<a class="headerlink" href="#equation-c98d754c-09ad-439d-ac6f-36afb11288a6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-cd784bca-c604-41d3-94cd-4566484f0565">
+<span class="eqno">(3.11)<a class="headerlink" href="#equation-cd784bca-c604-41d3-94cd-4566484f0565" title="Permalink to this equation">#</a></span>\[\begin{align}
 x = x_o + \bar{v}t,
 \end{align}\]</div>
 <p>where the arithmetic average velocity is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a6707111-28df-4738-9c93-2c222b0926b3">
-<span class="eqno">(3.12)<a class="headerlink" href="#equation-a6707111-28df-4738-9c93-2c222b0926b3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-447f1ff1-febb-484f-a5f7-6e4bcaa8273b">
+<span class="eqno">(3.12)<a class="headerlink" href="#equation-447f1ff1-febb-484f-a5f7-6e4bcaa8273b" title="Permalink to this equation">#</a></span>\[\begin{align}
 \bar{v} = \frac{v_o + v}{2}.
 \end{align}\]</div>
 <p>This version of <span class="math notranslate nohighlight">\(\bar{v}\)</span> reflects that when <strong>acceleration is constant</strong>, then <span class="math notranslate nohighlight">\(\bar{v}\)</span> is the simple average of the initial and final velocities.</p>
@@ -1847,8 +1847,8 @@ x = x_o + \bar{v}t,
 a &amp;= \frac{v-v_o}{t}\quad (\text{constant }a).
 \end{align*}\]</div>
 <p>Solving for <span class="math notranslate nohighlight">\(v\)</span> yields</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f7c5d35a-4971-4e6a-a9f3-a3c678621e04">
-<span class="eqno">(3.13)<a class="headerlink" href="#equation-f7c5d35a-4971-4e6a-a9f3-a3c678621e04" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-12a483dc-6492-4d58-ba79-e8edb6c7e356">
+<span class="eqno">(3.13)<a class="headerlink" href="#equation-12a483dc-6492-4d58-ba79-e8edb6c7e356" title="Permalink to this equation">#</a></span>\[\begin{align}
 v &amp; = v_o + at \quad (\text{constant }a).
 \end{align}\]</div>
 <p>The above equation gives us insight into relationships among velocity, acceleration, and time.  We can see that</p>
@@ -1986,8 +1986,8 @@ v &amp;= v_o + at,
 \bar{v} &amp;= v_o + \frac{1}{2}at.
 \end{align*}\]</div>
 <p>Now we substitute this expression for <span class="math notranslate nohighlight">\(\bar{v}\)</span> into the equation for displacement yielding</p>
-<div class="amsmath math notranslate nohighlight" id="equation-62e732fa-75b4-459b-8226-a531661a4818">
-<span class="eqno">(3.14)<a class="headerlink" href="#equation-62e732fa-75b4-459b-8226-a531661a4818" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e83f4db8-f4d5-444b-922e-cfea35985cf0">
+<span class="eqno">(3.14)<a class="headerlink" href="#equation-e83f4db8-f4d5-444b-922e-cfea35985cf0" title="Permalink to this equation">#</a></span>\[\begin{align}
 x &amp;= x_o + \bar{v}t,\\
 &amp;= x_o + v_o t + \frac{1}{2}at^2.
 \end{align}\]</div>
@@ -2149,8 +2149,8 @@ x &amp;= x_o + \frac{1}{2}(v+v_o)\left(\frac{v-v_o}{a}\right), \\
 &amp;= x_o + \frac{1}{2a}\left(v^2 - v_o^2\right).
 \end{align*}\]</div>
 <p>Solving for <span class="math notranslate nohighlight">\(v^2\)</span>, we get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3af27e7d-4663-4f17-af43-953e1840b2ad">
-<span class="eqno">(3.15)<a class="headerlink" href="#equation-3af27e7d-4663-4f17-af43-953e1840b2ad" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2d0ab1c9-570d-43e5-a877-c41ce6972f25">
+<span class="eqno">(3.15)<a class="headerlink" href="#equation-2d0ab1c9-570d-43e5-a877-c41ce6972f25" title="Permalink to this equation">#</a></span>\[\begin{align}
 v^2 = v_o^2 + 2a(x-x_o) \quad (\text{constant } a).
 \end{align}\]</div>
 <div class="tip dropdown admonition">
@@ -2292,8 +2292,8 @@ The difference between the two final-velocity calculations is 0.000e+00 m/s.
 <section id="putting-equations-together">
 <h3><span class="section-number">3.4.6. </span>Putting Equations Together<a class="headerlink" href="#putting-equations-together" title="Link to this heading">#</a></h3>
 <p>Here’s a summary of the equations that we’ve developed thus far (under the assumption of constant <span class="math notranslate nohighlight">\(a\)</span>):</p>
-<div class="amsmath math notranslate nohighlight" id="equation-45a664e4-28c4-4de4-8a79-086fdf32d3b9">
-<span class="eqno">(3.16)<a class="headerlink" href="#equation-45a664e4-28c4-4de4-8a79-086fdf32d3b9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2308e2ce-71c3-4ded-ad9a-f9a52187dc63">
+<span class="eqno">(3.16)<a class="headerlink" href="#equation-2308e2ce-71c3-4ded-ad9a-f9a52187dc63" title="Permalink to this equation">#</a></span>\[\begin{align}
 x &amp;= x_o + \bar{v}t, \quad &amp; v &amp;= v_o + at, \\
 x &amp;= x_o + v_ot + \frac{1}{2}at^2, \quad &amp; \bar{v} &amp;= \frac{v_o + v}{2},\\
 x &amp;= x_o + vt - \frac{1}{2}at^2, \quad &amp; v^2 &amp;= v_o^2 + 2a(x-x_o).
@@ -3025,8 +3025,8 @@ The displacement at the catch point is 50.0 m.
 </ul>
 <p>For this vertical free-fall model, the motion is 1D and has constant acceleration of magnitude <span class="math notranslate nohighlight">\(g\)</span>.  When the object hits the ground, it is no longer in free fall.</p>
 <p>We represent the vertical position with the symbol <span class="math notranslate nohighlight">\(y\)</span> and write the following <strong>kinematic equations for objects in free fall</strong>.  We assume that the positive direction is upward, which gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-30857feb-a490-422d-835e-b699beb8d356">
-<span class="eqno">(3.17)<a class="headerlink" href="#equation-30857feb-a490-422d-835e-b699beb8d356" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-16bcdf3b-8159-49bd-85a8-bb49fe141f14">
+<span class="eqno">(3.17)<a class="headerlink" href="#equation-16bcdf3b-8159-49bd-85a8-bb49fe141f14" title="Permalink to this equation">#</a></span>\[\begin{align}
 v &amp;= v_o - gt, \\
 y &amp;= y_o + v_o t - \frac{1}{2}gt^2, \\
 v^2 &amp;= v_o^2 -2g(y-y_o).
@@ -3364,16 +3364,16 @@ At y = 1000 m on the way down, the time is 34.9 s and the velocity is -143 m/s.
 <p>The integral is also called the <a class="reference external" href="https://openstax.org/books/calculus-volume-1/pages/4-10-antiderivatives"><strong>anti-derivative</strong></a> because it is like an inverse operation of the derivative.  This is similar to how <span class="math notranslate nohighlight">\(\sqrt{x^2} = |x|\)</span>, which equals <span class="math notranslate nohighlight">\(x\)</span> only for nonnegative <span class="math notranslate nohighlight">\(x\)</span>.</p>
 </div>
 <p>Using the antiderivative property from calculus, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5cb3291b-e9b1-4544-b14d-be3c325733e6">
-<span class="eqno">(3.18)<a class="headerlink" href="#equation-5cb3291b-e9b1-4544-b14d-be3c325733e6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-723900e3-760f-4c3f-b593-4bc82ac0519f">
+<span class="eqno">(3.18)<a class="headerlink" href="#equation-723900e3-760f-4c3f-b593-4bc82ac0519f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \int a(t)dt + C_1 = v(t).
 \end{align}\]</div>
 <p>We can employ the same procedure to write the velocity function in terms of the position function, as</p>
 <div class="math notranslate nohighlight">
 \[ v(t) = \frac{d}{dt}x(t), \]</div>
 <p>and with the integral, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d8d63f23-fbb7-4320-8f80-5211a3b2ef39">
-<span class="eqno">(3.19)<a class="headerlink" href="#equation-d8d63f23-fbb7-4320-8f80-5211a3b2ef39" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ef069953-9df0-4ff8-9cd5-2f979d3e5f6a">
+<span class="eqno">(3.19)<a class="headerlink" href="#equation-ef069953-9df0-4ff8-9cd5-2f979d3e5f6a" title="Permalink to this equation">#</a></span>\[\begin{align}
 \int v(t) dt + C_2 = x(t),
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(C_2\)</span> is a second constant of integration.</p>
@@ -3834,6 +3834,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.04.01 · 3ad2d9e6ebb2</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.04.02 · d0c670535921</aside>
 </body>
 </html>
