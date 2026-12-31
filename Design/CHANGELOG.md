@@ -1,5 +1,10 @@
 # IntroPhysics revision history
 
+## v1.4.03.02 — Canonical draw_fbd implementation
+
+Author approved all seven interface decisions. Added Chapter05/draw_fbd.py and tools/test_draw_fbd.py; nine headless regression methods cover geometry, zero vectors, offsets, shared limits, invalid inputs, mutation, rendered labels, incline and equilibrium/third-law examples. Added one invocation to existing focused scientific regressions; no new workflow or browser invocation. Limits and label offsets are explicit; automatic placement is not a general collision solver. Legacy definitions and outputs untouched. Hosted acceptance pending. Tutorial and starter notebook deferred to v1.4.03.03. VERSION remains 1.4.00.
+
+
 ## v1.4.03.01 — Canonical draw_fbd inventory and interface proposal
 
 v1.4.02.01 closed: author explicitly approved all seven criteria; focused run 52875106046 and publisher 52875348233 passed, exact SHA 52c2af6517addf8d26dcccbd8563254cc9e60d12, 37-second build with cache hit, all 27 production fingerprints unchanged. Generated HTML verified all five align* blocks. Public VERSION 1.4.00.

@@ -44,6 +44,7 @@ jobs:
         run: |
           set -e
           for test in tools/test_*.js; do node "$test"; done
+          python -m unittest discover -s tools -p test_draw_fbd.py
       - name: Configure preview
         run: |
           python tools/preview_site.py configure
