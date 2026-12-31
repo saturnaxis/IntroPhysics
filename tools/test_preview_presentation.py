@@ -20,7 +20,7 @@ class PresentationTests(unittest.TestCase):
         from sphinx.errors import SphinxError
         section = nodes.section()
         exercise = nodes.container()
-        dropdown = nodes.container(classes=["etamu-verification-dropdown"])
+        dropdown = nodes.container(design_component="dropdown", container_classes=["etamu-verification-dropdown"])
         marker = nodes.container(classes=[MARKER])
         dropdown += marker
         exercise += dropdown
@@ -34,6 +34,78 @@ class PresentationTests(unittest.TestCase):
         dropdown += nodes.container(classes=[MARKER])
         with self.assertRaises(SphinxError):
             group_verification_cells(None, section)
+
+    def test_native_myst_notebook_dropdown(self):
+        import base64
+        import io
+        import nbformat
+        from sphinx.application import Sphinx
+        from bs4 import BeautifulSoup
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / "src"
+            src.mkdir()
+            extension_path = str(Path("_ext").resolve())
+            (src / "conf.py").write_text(
+                "import sys\n"
+                f"sys.path.insert(0, {extension_path!r})\n"
+                "extensions = ['myst_nb', 'sphinx_design', 'sphinx_exercise', 'etamu_verification']\n"
+                "nb_execution_mode = 'off'\n"
+                "master_doc = 'index'\n"
+            )
+            markdown = """# Fixture
+
+## Example
+
+`````{exercise}
+:class: etamu-exercise
+
+**The Problem**
+
+Visible problem.
+
+````{dropdown} Show worked solution
+:class-container: etamu-dropdown
+
+Analytical answer.
+````
+
+````{dropdown} Show computational verification
+:class-container: etamu-dropdown etamu-verification-dropdown
+:class-body: etamu-dropdown-body
+
+**The Verification**
+
+Computed answer.
+
+```{etamu-verification-cell}
+```
+````
+`````
+"""
+            buffer = io.BytesIO()
+            Image.new("RGB", (4, 4), "white").save(buffer, format="PNG")
+            png = base64.b64encode(buffer.getvalue()).decode("ascii")
+            code = nbformat.v4.new_code_cell("print(42)", execution_count=1, outputs=[
+                nbformat.v4.new_output("stream", name="stdout", text="42\n"),
+                nbformat.v4.new_output("display_data", data={"image/png": png, "text/plain": "Figure"}, metadata={})
+            ])
+            notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(markdown), code], metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
+            nbformat.write(notebook, src / "index.ipynb")
+            app = Sphinx(str(src), str(src), str(root / "html"), str(root / "doctrees"), "html", status=io.StringIO(), warning=io.StringIO(), freshenv=True)
+            app.build(force_all=True)
+            self.assertEqual(app.statuscode, 0)
+            soup = BeautifulSoup((root / "html/index.html").read_text(), "html.parser")
+            dropdown = soup.select_one("details.etamu-verification-dropdown")
+            self.assertIsNotNone(dropdown)
+            self.assertFalse(dropdown.has_attr("open"))
+            self.assertIn("Computed answer.", dropdown.get_text())
+            self.assertIn("42", dropdown.select_one(".output.stream").get_text())
+            self.assertIsNotNone(dropdown.select_one(".cell_input"))
+            self.assertIsNotNone(dropdown.select_one(".cell_output img"))
+            self.assertEqual(len(soup.select(".cell")), 1)
+            self.assertIsNone(soup.select_one(".etamu-verification-cell-placeholder"))
 
     def test_boundaries(self):
         for value, expected in [("0","decimal"),("0.000999","scientific"),("0.001","decimal"),("0.001001","decimal"),("9999","decimal"),("10000","decimal"),("10001","scientific")]:
