@@ -214,3 +214,8 @@ Run 53016840843 passed 42/42, build 111 s (cache hit not confirmed); publisher 5
 ### v1.4.04.04.08.02 — Migration Batch A
 
 Author authorized six examples only (6/7, 10/11, 12/13, 14/15, 17/18, 19/20). Split native dropdowns with semantic metadata, remove obsolete hide-input only, preserve all prose via reversible markup comparison, code and outputs and non-target cells via parsed equality. Seven active section regions including prototype. Extend existing 18 responsive cases with six example checks each (108 additional example/case checks, not separate browser invocations); retain 42 baseline checks. Expected one generated image per first five examples and none for mass. Hosted and author acceptance required before batch B. No production promotion.
+
+
+### v1.4.04.04.08.02.01 — Batch A test-only correction
+
+Hosted run 53022464272 passed 8 preview, 5 presentation and 10 FBD tests, full build (119 s), seven associations and seven review regions. All 18 responsive configurations and 108 nested Batch A checks completed before line 92 failed: the JavaScript-disabled test incorrectly expected one page-wide dropdown after migration to seven. Publisher 53023618507 skipped; retained preview remains v1.4.04.04.08.01 at 9911c65d0e80a28d506e6e9c3dff6ac7e65fc184. Correct the test to require seven page-wide dropdowns and check each section independently, including native collapsed state, unique cell containment and concealment. Emit completion diagnostics per responsive configuration and per JS-disabled example. Retain 42 baseline invocations and 108 nested checks; JS-disabled case now covers seven examples. No notebook, asset or workflow changes. Hosted acceptance and author review remain required before Batch B.

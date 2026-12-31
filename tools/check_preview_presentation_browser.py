@@ -85,17 +85,27 @@ try:
                         worked.locator("summary").click()
                         assert worked.evaluate("(e)=>e.open") and not verify.evaluate("(e)=>e.open"), anchor
                         worked.locator("summary").click()
+                    print(f'Responsive configuration passed: {width}x{height}, zoom={zoom}, theme={theme}; prototype + 6 Batch A examples', flush=True)
                     page.close()
+        print("18 responsive configurations and 108 Batch A example/case checks passed", flush=True)
         page = browser.new_page(java_script_enabled=False)
         page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
-        verification = page.locator("details.etamu-verification-dropdown")
-        assert verification.count() == 1
-        assert verification.get_attribute("open") is None
-        assert not verification.locator(".cell").is_visible()
-        assert "Show computational verification" in verification.locator("summary").inner_text()
+        assert page.locator("details.etamu-verification-dropdown").count() == 7
+        for anchor in ["example-problem-applying-newton-s-1st-law-to-your-car","example-problem-pushing-a-lawnmower","example-problem-comparing-forces","example-problem-thrust-on-a-sled","example-problem-force-on-a-soccer-ball","example-problem-mass-of-a-car","example-problem-force-on-the-cart-part-2"]:
+            section = page.locator("#"+anchor)
+            verification = section.locator("details.etamu-verification-dropdown")
+            solution = section.locator("details.etamu-dropdown:not(.etamu-verification-dropdown)")
+            assert verification.count() == solution.count() == 1, anchor
+            assert verification.get_attribute("open") is None, anchor
+            assert solution.get_attribute("open") is None, anchor
+            cell = verification.locator(".cell")
+            assert cell.count() == section.locator(".cell").count() == 1, anchor
+            assert not cell.is_visible(), anchor
+            assert "Show computational verification" in verification.locator("summary").inner_text(), anchor
+            print(f"JavaScript-disabled concealment passed: {anchor}", flush=True)
         page.close()
-        print("1 additional JavaScript-disabled concealment case passed")
-        print("108 Batch A example/viewport/theme/zoom checks passed")
+        print("1 additional JavaScript-disabled concealment case passed (7 examples)", flush=True)
+        print("108 Batch A example/viewport/theme/zoom checks passed", flush=True)
         browser.close()
 finally:
     server.shutdown()
