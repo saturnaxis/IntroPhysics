@@ -79,6 +79,9 @@ jobs:
           if-no-files-found: warn
       - name: Identify preview
         run: python tools/preview_site.py identify _build/html "$GITHUB_SHA" --review Design/ACTIVE_REVIEW.json
+      - name: Verify clean preview when review inventory is empty
+        run: |
+          PYTHONPATH=tools python -c 'from pathlib import Path; from review_markers import inventory, require_clean; p=Path("Design/ACTIVE_REVIEW.json"); require_clean(Path("_build/html"), p) if not inventory(p)["regions"] else print("Active review inventory retained")'
       - name: Install preview browser test dependencies
         run: |
           python -m pip install playwright

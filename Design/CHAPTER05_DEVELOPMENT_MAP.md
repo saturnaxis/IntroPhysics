@@ -123,3 +123,8 @@ Author explicitly approved all nine v1.4.04.03.01 visual criteria. Preserve note
 ### v1.4.04.03.03 — Final presentation regression coverage
 
 Add numerical notation boundary policy tests, empty-review provenance and production exclusion fixture, and 18 Chromium rendered-preview cases covering viewport, CSS zoom, theme, deep links, scrolling and header link hit testing. Existing comprehensive invocations unchanged. Hosted acceptance pending. CSS zoom is a layout stress test, not native browser zoom; contrast and navigation overlap need further checks. Prior publisher logs unavailable through source-SHA lookup; retained site comparison verified 55 preview-only changes and unchanged graphical paths.
+
+
+### v1.4.04.03.04 — Clean-preview acceptance
+
+Author approved all nine presentation criteria for v1.4.04.03.01. Hosted v1.4.04.03.03 acceptance: exact source 1645f02c0e5ebc5d1b30f2b911e9e1c91c81df5e, run 52992372212, 8 preview tests, 10 FBD tests, 2 presentation tests, 18 Chromium cases passed; 12 rendered regions. Published commit e2f0b5a5427698220c153c0289be1c2f17914ee8 matched source provenance, 15 unchanged Chapter 5 image references, zero changed image paths, 55 preview-only changed paths. Publisher logs and 27 fingerprint evidence remain unavailable; no comprehensive milestone acceptance claimed. Clear accepted regions, retain persistent preview header, and require clean rendered output whenever inventory is empty before artifact upload. No instructional or graphical changes. Hosted clean-preview acceptance pending.
