@@ -8,7 +8,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from preview_evidence import ROOT, digest, snapshot, validate
+from preview_evidence import ROOT, digest, snapshot, validate, restore_pages
 
 sys.path.insert(0, str(ROOT/"tools"))
 from run_preview_browser import CASES, run_case
@@ -78,6 +78,7 @@ def restore(temp):
     manifest = json.loads((html/"preview-source.json").read_text())
     require(manifest == {"sha":sha, "development":source["development"]}, "Wrong preview manifest")
     require(origin(api(f"runs/{run['id']}"), repo, sha) == runner, "Run changed")
+    restore_pages(html, record.pop("raw"))
     audit = json.dumps(record["reading_audit"], allow_nan=False)
     record["reuse"] = {"producer":runner, "artifact":artifact, "evidence":identity, "consumer":candidate["runner"]}
     build = ROOT/"_build"

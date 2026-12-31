@@ -1,4 +1,5 @@
 """Full preview preflight evidence. A JSON file alone never authorizes publication."""
+import base64
 import hashlib
 import json
 import math
@@ -64,6 +65,22 @@ def validate(record, expected, cases):
                 raise ValueError(f"Invalid timing for case {i}")
 
 
+def raw_pages(root):
+    pages = {p.relative_to(root).as_posix():base64.b64encode(p.read_bytes()).decode("ascii") for p in root.rglob("*.html")}
+    return {"fingerprint":rendered(root), "pages":pages}
+
+
+def restore_pages(root, raw):
+    paths = {p.relative_to(root).as_posix():p for p in root.rglob("*.html")}
+    if paths.keys() != raw["pages"].keys():
+        raise ValueError("Raw page inventory mismatch")
+    for name, path in paths.items():
+        path.write_bytes(base64.b64decode(raw["pages"][name], validate=True))
+    (root/"preview-source.json").unlink()
+    if rendered(root) != raw["fingerprint"]:
+        raise ValueError("Raw render differs from validated input")
+
+
 def bind_artifact():
     sys.path.insert(0, str(ROOT/"tools"))
     from run_preview_browser import CASES
@@ -75,6 +92,8 @@ def bind_artifact():
             raise ValueError("Invalid smoke verification")
         current["runner"] = reuse["producer"]
     validate(record, current, CASES)
+    if "reuse" not in record:
+        record["raw"] = json.loads((ROOT/"preview-raw.json").read_text())
     record["reading_audit"] = json.loads((ROOT/"_build/reading-parsed-audit.json").read_text())
     if rendered(Path(os.environ["RUNNER_TEMP"])/"uploaded-preview") != record["candidate"]["rendered"]:
         raise ValueError("Uploaded files differ from the tested preview")
@@ -89,4 +108,7 @@ def bind_artifact():
 
 
 if __name__ == "__main__":
-    bind_artifact()
+    if sys.argv[1:] == ["capture"]:
+        (ROOT/"preview-raw.json").write_text(json.dumps(raw_pages(ROOT/"_build/html")))
+    else:
+        bind_artifact()

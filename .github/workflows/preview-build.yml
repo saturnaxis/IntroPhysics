@@ -107,8 +107,10 @@ jobs:
           if-no-files-found: warn
       - name: Timing checkpoint — diagnostic_upload_complete
         run: python3 Design/preview_timing.py diagnostic_upload_complete
-      - name: Identify preview
+      - name: Preserve validated HTML before adding preview markings
         if: steps.restore.outputs.hit != 'true'
+        run: python Design/preview_evidence.py capture
+      - name: Identify preview
         run: python tools/preview_site.py identify _build/html "$GITHUB_SHA" --review Design/ACTIVE_REVIEW.json
       - name: Verify clean preview when review inventory is empty
         run: |

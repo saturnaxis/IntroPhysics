@@ -10,7 +10,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import preview_reuse as reuse
-from preview_evidence import rendered
+from preview_evidence import rendered, raw_pages
 
 
 def bundle(files):
@@ -34,9 +34,13 @@ class RestoreTests(unittest.TestCase):
         self.files = {"Chapter05/newtons-laws.html":"test", "preview-source.json":json.dumps(manifest)}
         html = self.root/"html"
         reuse.unpack(io.BytesIO(bundle(self.files)), html)
+        raw = self.root/"raw"
+        (raw/"Chapter05").mkdir(parents=True)
+        (raw/"Chapter05/newtons-laws.html").write_text("original")
+        self.raw = raw_pages(raw)
         self.current = {"source":manifest, "runner":{"RUN_ID":"42"}, "rendered":rendered(html), "execution_key":"test"}
         cases = [{**case, "index":i, "seconds":2, "case_seconds":1, "status":"passed", "error":None} for i,case in enumerate(reuse.CASES)]
-        self.record = {"schema":1, "reading_audit":{}, "candidate":{**self.current, "runner":runner}, "report":{"schema":2, **manifest, "run_id":"7", "cases":cases}}
+        self.record = {"raw":self.raw, "schema":1, "reading_audit":{}, "candidate":{**self.current, "runner":runner}, "report":{"schema":2, **manifest, "run_id":"7", "cases":cases}}
         self.archives = {}
         self.artifacts = []
         for mock in (patch.object(reuse, "ROOT", self.root), patch.object(reuse, "api", self.api), patch.object(reuse, "snapshot", return_value=self.current), patch.dict(os.environ, GITHUB_REPOSITORY=self.repo, GITHUB_SHA=self.sha)):
@@ -66,7 +70,12 @@ class RestoreTests(unittest.TestCase):
     def test_restore(self):
         self.prepare()
         self.assertTrue(reuse.attempt())
-        self.assertEqual(rendered(self.root/"_build/html"), self.current["rendered"])
+        self.assertEqual(rendered(self.root/"_build/html"), self.raw["fingerprint"])
+
+    def test_changed_original(self):
+        self.raw["pages"]["Chapter05/newtons-laws.html"] = "YWJj"
+        self.prepare()
+        self.assertFalse(reuse.attempt())
 
     def test_wrong_run(self):
         self.prepare()
