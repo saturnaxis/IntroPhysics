@@ -3,9 +3,7 @@ import numpy as np
 from matplotlib.colors import is_color_like
 
 
-def draw_fbd(ax, forces, labels, note='', *,
-             colors=None, offsets=None, label_offsets=None,
-             limits=None, show_axes=False, scale=1.0):
+def draw_fbd(ax, forces, labels, note='', *, colors=None, offsets=None, label_offsets=None, limits=None, show_axes=False, scale=1.0):
     """Draw supplied external forces; never infer or sum them.
 
     Forces are Cartesian pairs in a common unit (normally N).
@@ -55,13 +53,10 @@ def draw_fbd(ax, forces, labels, note='', *,
             raise ValueError("limits must be two increasing finite pairs")
 
     ax.plot(0, 0, 'o', color='tab:blue', ms=8)
-    for i, (vector, label, color, tail, tip) in enumerate(
-            zip(vectors, labels, colors, tails, tips)):
+    for i, (vector, label, color, tail, tip) in enumerate( zip(vectors, labels, colors, tails, tips)):
         if not np.any(vector):
             continue
-        ax.annotate('', xy=tip, xytext=tail,
-                    arrowprops=dict(arrowstyle='->', color=color, lw=2,
-                                    shrinkA=0, shrinkB=0))
+        ax.annotate('', xy=tip, xytext=tail, arrowprops=dict(arrowstyle='->', color=color, lw=2, shrinkA=0, shrinkB=0))
         if label_offsets is None:
             direction = vector / np.max(np.abs(vector))
             shift = 10 * direction
@@ -69,8 +64,7 @@ def draw_fbd(ax, forces, labels, note='', *,
             shift = label_shifts[i]
         ha = 'left' if shift[0] > 2 else 'right' if shift[0] < -2 else 'center'
         va = 'bottom' if shift[1] > 2 else 'top' if shift[1] < -2 else 'center'
-        ax.annotate(label, xy=tip, xytext=shift, textcoords='offset points',
-                    color=color, ha=ha, va=va)
+        ax.annotate(label, xy=tip, xytext=shift, textcoords='offset points', color=color, ha=ha, va=va)
     ax.set_xlim(*bounds[0])
     ax.set_ylim(*bounds[1])
     ax.set_aspect('equal', adjustable='box')

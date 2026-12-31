@@ -44,3 +44,8 @@ Proposed student API draw_fbd(ax, forces, labels, note='', *, colors=None, offse
 ## v1.4.03.02 — Canonical draw_fbd implementation
 
 Author approved all seven interface decisions. Added Chapter05/draw_fbd.py and tools/test_draw_fbd.py; nine headless regression methods cover geometry, zero vectors, offsets, shared limits, invalid inputs, mutation, rendered labels, incline and equilibrium/third-law examples. Added one invocation to existing focused scientific regressions; no new workflow or browser invocation. Limits and label offsets are explicit; automatic placement is not a general collision solver. Legacy definitions and outputs untouched. Hosted acceptance pending. Tutorial and starter notebook deferred to v1.4.03.03. VERSION remains 1.4.00.
+
+
+## v1.4.03.02.01 — Source formatting correction
+
+Author reiterated existing Python style requirements: single physical lines for function declarations, calls and dictionaries regardless of length; responsive wrapping is presentation only. Apply existing Python, worked-example, chapter revision and permanent design guides before each Chapter 5 change. Flatten continuation lines in the new helper and tests only; no algorithm, notebook, asset or workflow changes. Hosted acceptance pending.
