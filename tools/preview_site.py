@@ -20,6 +20,8 @@ def identify(root, sha):
         raise ValueError("Expected full source SHA")
     for p in root.rglob("*.html"):
         s = p.read_text(encoding="utf-8")
+        if p.relative_to(root).as_posix() == "Chapter05/newtons-laws.html":
+            s = s.replace('href="https://colab.research.google.com/github/saturnaxis/IntroPhysics/blob/main/docs/draw_fbd_starter.ipynb"', 'href="https://colab.research.google.com/github/saturnaxis/IntroPhysics/blob/development/docs/draw_fbd_starter.ipynb"')
         meta = '<meta name="robots" content="noindex,nofollow">'
         # Redirects and embedded fragments may omit closing tags.
         # Do not wrap fragments or alter their relative URL semantics.
