@@ -21,17 +21,17 @@ class PresentationTests(unittest.TestCase):
         section = nodes.section()
         exercise = nodes.container()
         dropdown = nodes.container(design_component="dropdown", container_classes=["etamu-verification-dropdown"])
-        marker = nodes.container(classes=[MARKER])
+        marker = nodes.container(classes=[MARKER], verification_cell_index=1)
         dropdown += marker
         exercise += dropdown
         section += exercise
-        cell = nodes.container(classes=["cell"])
+        cell = nodes.container(classes=["cell"], nb_element="cell_code", cell_index=1)
         cell += nodes.paragraph(text="code and output")
         section += cell
         group_verification_cells(None, section)
         self.assertIs(dropdown[0], cell)
         self.assertEqual(len(section), 1)
-        dropdown += nodes.container(classes=[MARKER])
+        dropdown += nodes.container(classes=[MARKER], verification_cell_index=1)
         with self.assertRaises(SphinxError):
             group_verification_cells(None, section)
 
@@ -79,7 +79,7 @@ Analytical answer.
 
 Computed answer.
 
-```{etamu-verification-cell}
+```{etamu-verification-cell} 1
 ```
 ````
 `````

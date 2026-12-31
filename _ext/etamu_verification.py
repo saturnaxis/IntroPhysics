@@ -8,9 +8,16 @@ MARKER = "etamu-verification-cell-placeholder"
 
 class VerificationCell(SphinxDirective):
     has_content = False
+    required_arguments = 1
 
     def run(self):
-        marker = nodes.container(classes=[MARKER])
+        try:
+            index = int(self.arguments[0])
+            if index < 0:
+                raise ValueError
+        except ValueError:
+            raise self.error("Expected a nonnegative zero-based notebook cell index")
+        marker = nodes.container(classes=[MARKER], verification_cell_index=index)
         self.set_source_info(marker)
         return [marker]
 
@@ -29,22 +36,29 @@ def group_verification_cells(app, doctree):
                 chain.append(f"{type(parent).__name__}: component={parent.get('design_component')!r}, classes={parent.get('classes')!r}, container_classes={parent.get('container_classes')!r}")
                 parent = parent.parent
             raise SphinxError("Verification cell marker outside computational dropdown: " + " -> ".join(chain))
-        branch = ancestor
-        while branch.parent is not None and not isinstance(branch.parent, nodes.section):
-            branch = branch.parent
-        section = branch.parent
-        if section is None:
-            raise SphinxError("Verification dropdown outside worked-example section")
-        index = section.index(branch)
-        if index + 1 >= len(section):
-            raise SphinxError("Missing following verification notebook cell")
-        cell = section[index + 1]
-        if not isinstance(cell, nodes.container) or "cell" not in cell.get("classes", []):
-            raise SphinxError(f"Expected immediately following verification notebook cell; found {type(cell).__name__}, classes={cell.get('classes', [])!r}")
+        index = marker.get("verification_cell_index")
+        cells = [node for node in doctree.findall(nodes.container)
+                 if node.get("nb_element") == "cell_code"]
+        candidates = [node for node in cells if node.get("cell_index") == index]
+        if len(candidates) != 1:
+            raise SphinxError(
+                f"Verification cell {index!r}: expected one native code cell; "
+                f"found {len(candidates)}; available indices="
+                f"{[node.get('cell_index') for node in cells]!r}"
+            )
+        cell = candidates[0]
         if sum(1 for child in ancestor.findall(nodes.container) if MARKER in child.get("classes", [])) != 1:
             raise SphinxError("Ambiguous verification cell markers in dropdown")
-        section.remove(cell)
+        if sum(1 for other in markers if other.get("verification_cell_index") == index) != 1:
+            raise SphinxError(f"Duplicate verification association for cell {index}")
+        ordered = list(doctree.findall(nodes.container))
+        if ordered.index(cell) <= ordered.index(marker):
+            raise SphinxError(f"Verification cell {index} must follow its marker")
+        if cell.parent is None or cell.get("hide_mode"):
+            raise SphinxError(f"Verification cell {index} detached or hidden")
+        cell.parent.remove(cell)
         marker.parent.replace(marker, cell)
+
 
 
 def setup(app):
