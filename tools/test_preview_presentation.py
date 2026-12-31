@@ -129,7 +129,7 @@ Computed answer.
             with self.subTest(cells=cells), self.assertRaises(SphinxError):
                 validate_source(cells)
         notebook = json.loads(Path("Chapter05/newtons-laws.ipynb").read_text())
-        self.assertEqual(set(validate_source(notebook["cells"])), {"ch05-cart-part-2"})
+        self.assertEqual(set(validate_source(notebook["cells"])), {"ch05-cart-part-2", "ch05-car-first-law", "ch05-lawnmower", "ch05-comparing-forces", "ch05-sled", "ch05-soccer-ball", "ch05-mass-of-car"})
 
     def test_boundaries(self):
         for value, expected in [("0","decimal"),("0.000999","scientific"),("0.001","decimal"),("0.001001","decimal"),("9999","decimal"),("10000","decimal"),("10001","scientific")]:

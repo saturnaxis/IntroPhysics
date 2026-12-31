@@ -58,6 +58,33 @@ try:
                     assert not cell.is_visible()
                     solution.locator("summary").click()
                     assert solution.evaluate("(e)=>e.open") and not verification.evaluate("(e)=>e.open")
+                    for anchor, expected, images in [["example-problem-applying-newton-s-1st-law-to-your-car","Parked car net force:",1],["example-problem-pushing-a-lawnmower","2.1 m/s^2",1],["example-problem-comparing-forces","Constant velocity horizontal force sum:",1],["example-problem-thrust-on-a-sled","2.6e+04 N",1],["example-problem-force-on-a-soccer-ball","3.05 N",1],["example-problem-mass-of-a-car","3000 kg",0]]:
+                        example = page.locator("#"+anchor)
+                        verify = example.locator("details.etamu-verification-dropdown")
+                        worked = example.locator("details.etamu-dropdown:not(.etamu-verification-dropdown)")
+                        assert verify.count() == worked.count() == 1, anchor
+                        assert not verify.evaluate("(e)=>e.open") and not worked.evaluate("(e)=>e.open"), anchor
+                        assert example.get_by_text("The Problem", exact=True).is_visible(), anchor
+                        code = verify.locator(".cell")
+                        assert code.count() == example.locator(".cell").count() == 1, anchor
+                        assert not code.is_visible(), anchor
+                        assert code.locator(".cell_input").count() == 1, anchor
+                        assert code.locator(".output.stream").count() >= 1, anchor
+                        assert code.locator(".cell_output img").count() == images, anchor
+                        assert verify.get_by_text("The Verification", exact=True).count() == 1, anchor
+                        summary = verify.locator("summary")
+                        summary.focus()
+                        summary.press("Enter")
+                        assert verify.evaluate("(e)=>e.open") and not worked.evaluate("(e)=>e.open"), anchor
+                        assert code.locator(".cell_input").is_visible(), anchor
+                        assert expected in code.inner_text(), anchor
+                        for output in code.locator(".cell_output .output, .cell_output img").all():
+                            assert output.is_visible(), anchor
+                        summary.press("Enter")
+                        assert not code.is_visible(), anchor
+                        worked.locator("summary").click()
+                        assert worked.evaluate("(e)=>e.open") and not verify.evaluate("(e)=>e.open"), anchor
+                        worked.locator("summary").click()
                     page.close()
         page = browser.new_page(java_script_enabled=False)
         page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
@@ -68,6 +95,7 @@ try:
         assert "Show computational verification" in verification.locator("summary").inner_text()
         page.close()
         print("1 additional JavaScript-disabled concealment case passed")
+        print("108 Batch A example/viewport/theme/zoom checks passed")
         browser.close()
 finally:
     server.shutdown()

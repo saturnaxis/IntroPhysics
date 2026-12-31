@@ -205,3 +205,12 @@ Each implementation batch requires explicit approval, successful hosted publicat
 ### v1.4.04.04.08.01 — Stable cell association and acceptance coverage
 
 Author approved bounded plan. Cart Part 2 only: semantic marker and metadata, source pairing validator and native doctree matching, source/rendered index cross-check, reject cross-heading/intervening code, duplicate, orphan, wrong-type and hidden associations. Actual MyST fixture shifts index with ordinary neighboring cells and includes multiple streams and images. Add one source association test and one JS-disabled browser case; expected 42 total (8+5+10+18+1). Existing 40 retained. Manual Colab, screen reader, native zoom, frame-by-frame loading, full figure reference and nonprototype comparison remain outstanding; no claim of execution before hosted acceptance. No migration before author confirmation.
+
+
+### v1.4.04.04.08.01 — Hosted and author acceptance
+
+Run 53016840843 passed 42/42, build 111 s (cache hit not confirmed); publisher 53017567362 deployed and retained 9911c65d0e80a28d506e6e9c3dff6ac7e65fc184, exact source 0ceffa846f9e1cb53d6d9550d26c618e0455390d. Author approved all three confirmation checks. Exact dropdown HTML identical, 47 image elements and 14 stream blocks identical, 56 preview-only paths, no image or production paths changed. Manual Colab, screen reader, native zoom, frame-by-frame loading, comprehensive figure numbering and nonprototype rendered comparison remain outstanding; individual 27 fingerprints not enumerated.
+
+### v1.4.04.04.08.02 — Migration Batch A
+
+Author authorized six examples only (6/7, 10/11, 12/13, 14/15, 17/18, 19/20). Split native dropdowns with semantic metadata, remove obsolete hide-input only, preserve all prose via reversible markup comparison, code and outputs and non-target cells via parsed equality. Seven active section regions including prototype. Extend existing 18 responsive cases with six example checks each (108 additional example/case checks, not separate browser invocations); retain 42 baseline checks. Expected one generated image per first five examples and none for mass. Hosted and author acceptance required before batch B. No production promotion.
