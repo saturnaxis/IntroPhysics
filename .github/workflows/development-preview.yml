@@ -36,6 +36,8 @@ jobs:
         run: python -m unittest discover -s tools -p test_preview_site.py
       - name: Test numerical presentation and clean preview provenance
         run: python -m unittest discover -s tools -p test_preview_presentation.py
+      - name: Test preview scheduler safety
+        run: python -m unittest discover -s tools -p test_preview_browser_scheduler.py
       - name: Test cache invalidation
         run: PYTHONPATH=tools python -m unittest discover -s Design -p test_notebook_cache_key.py
       - name: Timing checkpoint — source_validation_complete
