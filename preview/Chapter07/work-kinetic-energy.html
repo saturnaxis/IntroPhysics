@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
-    <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
     <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
-    <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
     <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter07/work-kinetic-energy.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.03.02 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/df4326a2847f1a3607adb68ec96c276b32fc5722">df4326a2847f</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.03.03 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/1645f02c0e5ebc5d1b30f2b911e9e1c91c81df5e">1645f02c0e5e</a></aside>
 
   
   
@@ -597,8 +597,8 @@ document.write(`
 <h2><span class="section-number">7.1. </span>Work<a class="headerlink" href="#work" title="Link to this heading">#</a></h2>
 <p>In physics, <strong>work</strong> isn’t just about what makes you tired or fatigued.  It has a special definition, which is when energy is transferred to an object due to the work done on it.  Work is done when a <em>force</em> acts on something that undergoes a <em>displacement</em> from one position to another.</p>
 <p>Forces can vary as a function of position, and displacements can be along various paths between two points.  We define the increment of work <span class="math notranslate nohighlight">\(dW\)</span> done by a force <span class="math notranslate nohighlight">\(\vec{F}\)</span> acting through an infinitesimal displacement <span class="math notranslate nohighlight">\(d\vec{r}\)</span> as the dot product of these two vectors:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2bf5f920-ac71-4002-988d-9270e8e8dc01">
-<span class="eqno">(7.1)<a class="headerlink" href="#equation-2bf5f920-ac71-4002-988d-9270e8e8dc01" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-df63b824-bb57-46ea-a868-44b4e1f9e282">
+<span class="eqno">(7.1)<a class="headerlink" href="#equation-df63b824-bb57-46ea-a868-44b4e1f9e282" title="Permalink to this equation">#</a></span>\[\begin{align}
 dW &amp;= \vec{F}\cdot d\vec{r}, \\
 &amp;= |\vec{F}||d\vec{r}|\cos{\theta},\\
 &amp;= (F)(\Delta r)\cos{\theta}.
@@ -643,8 +643,8 @@ Fig. <a class="reference internal" href="#path-integral-fig"><span class="std st
 <div class="math notranslate nohighlight">
 \[ dW_N = \vec{N}\cdot d\vec{r} = N(dr)\cos{90^\circ} = 0. \]</div>
 <p>The normal force never does work under these circumstances.  The part of the contact force on the object that is parallel to the surface is friction <span class="math notranslate nohighlight">\(\vec{f}.\)</span>  For an object sliding along the surface, the kinetic friction <span class="math notranslate nohighlight">\(\vec{f}_k\)</span> is opposite to <span class="math notranslate nohighlight">\(d\vec{r}\)</span> so the work done by kinetic friction is <em>negative</em>.  We can write this as an integral by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6a613d2b-9473-4e94-bb55-6f5db33d6c2d">
-<span class="eqno">(7.3)<a class="headerlink" href="#equation-6a613d2b-9473-4e94-bb55-6f5db33d6c2d" title="Permalink to this equation">#</a></span>\[\begin{align} W_{\rm fr} = \int_A^B \vec{f}_k \cdot d\vec{r} = -f_k \int_A^B |dr| = -f_k|\ell_{AB}|,
+<div class="amsmath math notranslate nohighlight" id="equation-2d7a9a95-e484-44be-9872-f827f94ddb3d">
+<span class="eqno">(7.3)<a class="headerlink" href="#equation-2d7a9a95-e484-44be-9872-f827f94ddb3d" title="Permalink to this equation">#</a></span>\[\begin{align} W_{\rm fr} = \int_A^B \vec{f}_k \cdot d\vec{r} = -f_k \int_A^B |dr| = -f_k|\ell_{AB}|,
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(|\ell_{AB}|\)</span> is the path length on the surface.</p>
 <div class="tip margin checkpoint admonition">
@@ -659,8 +659,8 @@ Fig. <a class="reference internal" href="#path-integral-fig"><span class="std st
 </ul>
 <p><strong>You need to analyze each particular case to determine the work done by the forces, whether positive, negative, or zero.</strong></p>
 <p>The gravitational force (or weight) of the lawn mower has a constant magnitude <span class="math notranslate nohighlight">\(mg\)</span> and direction, vertically down.  The work done by gravity on the mower is the dot product of its weight and its displacement.  It is convenient to express the <span class="math notranslate nohighlight">\(x\)</span>-axis along the horizontal and the <span class="math notranslate nohighlight">\(y\)</span>-axis vertically up.  Then the gravitational force is <span class="math notranslate nohighlight">\(-mg\hat{j}\)</span>, so the work done by gravity <span class="math notranslate nohighlight">\(W_g\)</span> over any path <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span> is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c35b0c58-1d28-4448-9fed-196389b9e66d">
-<span class="eqno">(7.4)<a class="headerlink" href="#equation-c35b0c58-1d28-4448-9fed-196389b9e66d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-462a9364-dada-4c1b-97fa-70cdabfb5a45">
+<span class="eqno">(7.4)<a class="headerlink" href="#equation-462a9364-dada-4c1b-97fa-70cdabfb5a45" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{g,AB} = -mg\hat{j} \cdot \left(\vec{r}_B -\vec{r}_A\right) = -mg(y_B-y_A).
 \end{align}\]</div>
 <p>The work done on an object by gravity depends only on the object’s weight (<span class="math notranslate nohighlight">\(mg\)</span>) and the difference in height <span class="math notranslate nohighlight">\(h = y_B - y_A\)</span> the object is displaced.</p>
@@ -1264,8 +1264,8 @@ W &amp;= \frac{1}{2}(3\ {\rm N/cm})\left[(12\ {\rm cm})^2-(6\ {\rm cm})^2\right]
 <div class="note admonition">
 <p class="admonition-title">Kinetic Energy</p>
 <p>The kinetic energy <span class="math notranslate nohighlight">\(K\)</span> of a particle is one-half the product of the particle’s mass <span class="math notranslate nohighlight">\(m\)</span> and the square of its speed <span class="math notranslate nohighlight">\(v\)</span>.  We extend this definition to any system of particles by adding up the kinetic energies of all the constituent particles to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ab8f2138-70b7-4823-9ccd-9f7492c4f107">
-<span class="eqno">(7.6)<a class="headerlink" href="#equation-ab8f2138-70b7-4823-9ccd-9f7492c4f107" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-1ff0f85d-dd0a-42d8-be85-010792b52112">
+<span class="eqno">(7.6)<a class="headerlink" href="#equation-1ff0f85d-dd0a-42d8-be85-010792b52112" title="Permalink to this equation">#</a></span>\[\begin{align}
 K_i &amp;= \frac{1}{2}m_iv_i^2,\quad &amp;({\rm single\ particle}\ i) \\[6pt]
 K &amp;= \sum_{i=1}^N \frac{1}{2}m_iv_i^2.\quad &amp;({\rm system\ of\ particles})
 \end{align}\]</div>
@@ -1454,8 +1454,8 @@ dW_{\rm net} &amp;= m\left(\frac{d\vec{\rm v}}{dt}\right) \cdot \vec{\rm v}dt, \
 \end{align*}\]</div>
 <p>where we also used the commutative property of the dot product.</p>
 <p>We can represent the dot product in terms of Cartesian coordinates and then include the result in the integral between two points <span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span> on the particle’s trajectory.  This gives us the work done on the particle as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-fc2506bd-8678-4b4d-bd07-a5e61ffaf2b5">
-<span class="eqno">(7.7)<a class="headerlink" href="#equation-fc2506bd-8678-4b4d-bd07-a5e61ffaf2b5" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3dd0ed18-b000-46b1-ac04-f78b8cb29b84">
+<span class="eqno">(7.7)<a class="headerlink" href="#equation-3dd0ed18-b000-46b1-ac04-f78b8cb29b84" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{\text{net},AB} &amp;= \int_A^B m v_x\,dv_x + mv_y\,dv_y + mv_z\,dv_z, \\
 &amp;= \frac{1}{2}m \left(v_x^2 + v_y^2 + v_z^2\right)\biggr\vert_A^B, \\
 &amp;= \frac{1}{2}mv^2 \biggr\vert_A^B = K_B - K_A.
@@ -1700,16 +1700,16 @@ F_{\rm ave} &amp;= \frac{\frac{1}{2}(2.6\times10^{-3}\ {\rm kg})(335\ {\rm m/s})
 <section id="power">
 <h2><span class="section-number">7.4. </span>Power<a class="headerlink" href="#power" title="Link to this heading">#</a></h2>
 <p>Thus far, we have not included how work or energy can change over time.  We express the relation between work done and the time interval in doing it by introducing the concept of <strong>power</strong>.  Since work can vary as a function of time, we first define <strong>average power</strong> as the work done <span class="math notranslate nohighlight">\(\Delta W\)</span> during a time interval <span class="math notranslate nohighlight">\(\Delta t\)</span>, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e4f15908-ac63-43c2-89cd-67e1f6d99a81">
-<span class="eqno">(7.9)<a class="headerlink" href="#equation-e4f15908-ac63-43c2-89cd-67e1f6d99a81" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-32b179aa-92d1-4ae8-ad58-b041e5174e76">
+<span class="eqno">(7.9)<a class="headerlink" href="#equation-32b179aa-92d1-4ae8-ad58-b041e5174e76" title="Permalink to this equation">#</a></span>\[\begin{align}
 P_{\rm ave} = \frac{\Delta W}{\Delta t}.
 \end{align}\]</div>
 <p>We define the <strong>instantaneous power</strong> as the work done <span class="math notranslate nohighlight">\(dW\)</span> over an infinitesimal time <span class="math notranslate nohighlight">\(dt\)</span>.</p>
 <div class="admonition-power admonition">
 <p class="admonition-title">Power</p>
 <p>Power is defined as the rate of doing work, or the limit of the average power for time intervals approaching zero,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-787fe584-8db0-4c21-8226-afab35f1ff8d">
-<span class="eqno">(7.10)<a class="headerlink" href="#equation-787fe584-8db0-4c21-8226-afab35f1ff8d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-30ab8b1a-e27f-4d67-a1c8-02514305273c">
+<span class="eqno">(7.10)<a class="headerlink" href="#equation-30ab8b1a-e27f-4d67-a1c8-02514305273c" title="Permalink to this equation">#</a></span>\[\begin{align}
 P = \frac{dW}{dt}.
 \end{align}\]</div>
 </div>
@@ -1718,8 +1718,8 @@ P = \frac{dW}{dt}.
 \[ W = \int P dt. \]</div>
 <p>The work-energy theorem relates how work can be transformed into kinetic energy.  We can also define power as the rate of transfer of energy.  Work and energy are measured in units of joules (<span class="math notranslate nohighlight">\(\rm J\)</span>), so power is measured in units of joules per second (<span class="math notranslate nohighlight">\(\rm J/s\)</span>), which has been given the SI name watts (<span class="math notranslate nohighlight">\(1\ {\rm J/s} = 1\ {\rm W}\)</span>).  Another common unit for expressing power capability of everyday devices is horsepower: <span class="math notranslate nohighlight">\(1\ {\rm hp} = 746\ {\rm W}\)</span>.</p>
 <p>The power involved in moving a body can also be expressed in terms of the forces acting on it.  If a force <span class="math notranslate nohighlight">\(\vec{F}\)</span> acts on a body that is displaced by <span class="math notranslate nohighlight">\(d\vec{r}\)</span> in a time <span class="math notranslate nohighlight">\(dt\)</span>, the power expended by the force is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6690002d-5d4a-46a4-9035-28aaa334969e">
-<span class="eqno">(7.11)<a class="headerlink" href="#equation-6690002d-5d4a-46a4-9035-28aaa334969e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7a70d4c3-d5d1-4925-a3dc-da458600e2bb">
+<span class="eqno">(7.11)<a class="headerlink" href="#equation-7a70d4c3-d5d1-4925-a3dc-da458600e2bb" title="Permalink to this equation">#</a></span>\[\begin{align}
 P &amp;= \frac{dW}{dt} = \frac{\vec{F}\cdot d\vec{r}}{dt}, \\
 &amp;=\vec{F}\cdot \left( \frac{d\vec{r}}{dt}\right) = \vec{F} \cdot \vec{\rm v},
 \end{align}\]</div>
@@ -2118,6 +2118,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.03.02 · df4326a2847f</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.03.03 · 1645f02c0e5e</aside>
 </body>
 </html>
