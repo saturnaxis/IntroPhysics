@@ -531,8 +531,10 @@ document.write(`
                 <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forces">5.1. Forces</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-definition-of-force">5.1.1. Working Definition of Force</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contact-and-field-forces">5.1.2. Contact and Field Forces</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-notation-for-force">5.1.3. Vector Notation for Force</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-problem-solving-loop">5.1.2. A problem-solving loop</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-solve-symbolically">5.1.3. Why solve symbolically?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contact-and-field-forces">5.1.4. Contact and Field Forces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-notation-for-force">5.1.5. Vector Notation for Force</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#newton-s-1st-law">5.2. Newton’s 1st Law</a><ul class="nav section-nav flex-column">
@@ -617,7 +619,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="newton-s-laws-of-motion">
 <h1><span class="section-number">5. </span>Newton’s Laws of Motion<a class="headerlink" href="#newton-s-laws-of-motion" title="Link to this heading">#</a></h1>
-<section class="etamu-reading-metadata" aria-label="Chapter reading estimates"><div class="reading-metadata-grid"><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Before class</span></div><div class="reading-metadata-duration">~45 min</div><div class="reading-metadata-description">Required conceptual reading</div></div><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/></svg><span>Worked examples</span></div><div class="reading-metadata-duration">~45 min</div><div class="reading-metadata-description">16 examples to study</div></div></div></section><div class="tip admonition">
+<section class="etamu-reading-metadata" aria-label="Chapter reading estimates"><div class="reading-metadata-grid"><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Before class</span></div><div class="reading-metadata-duration">~50 min</div><div class="reading-metadata-description">Required conceptual reading</div></div><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/></svg><span>Worked examples</span></div><div class="reading-metadata-duration">~45 min</div><div class="reading-metadata-description">16 examples to study</div></div></div></section><div class="tip admonition">
 <p class="admonition-title">Chapter roadmap</p>
 <p>This chapter introduces Newton’s laws of motion as the foundation for connecting forces to changes in motion. Forces describe interactions between objects, and Newton’s laws explain how those interactions determine acceleration, equilibrium, and the motion that follows.</p>
 <p>As you read, focus on three questions:</p>
@@ -682,6 +684,55 @@ document.write(`
 is the friction. Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-1-forces">Forces</a></span><a class="headerlink" href="#fbd-example-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
+<div class="tip admonition">
+<p class="admonition-title">Work Smart, Not Hard</p>
+<p>Most people cannot solve the problems in this chapter entirely in their heads. Your working memory has a limited capacity. Trying to remember all the forces, directions, angles, equations, and numbers at the same time leaves less room for thinking about the physics.</p>
+<p>Use a piece of paper as external memory. Draw a simple picture, label the forces with vectors, and write down the information you need. The drawing does not need to be artistic. It is a way to externalize your analytical thinking so that you can concentrate on one part of the problem at a time.</p>
+<p>Symbols serve a similar purpose. For example, <span class="math notranslate nohighlight">\(g\)</span> represents the local gravitational acceleration, approximately <span class="math notranslate nohighlight">\(9.81\ {\rm m/s^2}\)</span> near Earth’s surface. A single character represents a longer piece of information. This is a form of symbolic encoding, analogous to dictionary-based compression on a computer: a short identifier stands for a longer sequence. It is easier to move symbols around in an equation than to carry numbers through every step.</p>
+<p><strong>Solve symbolically first.</strong> Substitute numerical values only after you have isolated the quantity you want to find. Work smart, not hard!</p>
+</div>
+</section>
+<section id="a-problem-solving-loop">
+<h3><span class="section-number">5.1.2. </span>A problem-solving loop<a class="headerlink" href="#a-problem-solving-loop" title="Link to this heading">#</a></h3>
+<p>Use the following procedure throughout this chapter:</p>
+<ol class="arabic simple">
+<li><p>Draw a simple picture of the physical situation.</p></li>
+<li><p>Identify the interactions and represent the forces with vectors.</p></li>
+<li><p>Choose the system, isolate it, and retain only the external forces acting on it.</p></li>
+<li><p>Choose coordinate axes that simplify the problem.</p></li>
+<li><p>For each system, sum the forces in the <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> directions. Repeat steps 3–5 for any additional systems.</p></li>
+<li><p>Use algebra to solve the equations symbolically for the unknown quantities.</p></li>
+<li><p>Substitute numerical values, report the result with units, and check whether it makes physical sense.</p></li>
+</ol>
+<p>For a constant-mass system, the force equations introduced in Newton’s 2nd law will be</p>
+<p><span class="math notranslate nohighlight">\(
+\sum F_x=ma_x,\qquad \sum F_y=ma_y.
+\)</span></p>
+<p>Include the equation even when the acceleration in that direction is zero. If the equations are inconsistent or insufficient, return to your picture and check the system, forces, and constraints.</p>
+<p>Later in this chapter, you will use the Python function <code class="docutils literal notranslate"><span class="pre">draw_fbd</span></code> to reproduce your free-body diagrams in your Jupyter notebooks. The sketch helps you think; the computational diagram helps you communicate and verify your model.</p>
+</section>
+<section id="why-solve-symbolically">
+<h3><span class="section-number">5.1.3. </span>Why solve symbolically?<a class="headerlink" href="#why-solve-symbolically" title="Link to this heading">#</a></h3>
+<p>Consider a block of mass <span class="math notranslate nohighlight">\(m=5.0\ {\rm kg}\)</span> on a frictionless incline at <span class="math notranslate nohighlight">\(\theta=30^\circ\)</span>. Draw a simple picture of the block and slope. The forces on the block are its weight and the normal force. Choose positive <span class="math notranslate nohighlight">\(x\)</span> down the slope and positive <span class="math notranslate nohighlight">\(y\)</span> perpendicular to the slope, away from the surface.</p>
+<p>If we substitute numbers immediately, the downslope equation becomes</p>
+<p><span class="math notranslate nohighlight">\(
+(5.0\ {\rm kg})(9.81\ {\rm m/s^2})\sin 30^\circ=(5.0\ {\rm kg})a_x.
+\)</span></p>
+<p>We could calculate an intermediate force of <span class="math notranslate nohighlight">\(24.525\ {\rm N}\)</span> and divide it by the mass. Instead, keep the symbols and write both force equations:</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+\sum F_x &amp;= mg\sin\theta=ma_x,\\
+\sum F_y &amp;= N-mg\cos\theta=0.
+\end{align*}\]</div>
+<p>Solving symbolically gives</p>
+<p><span class="math notranslate nohighlight">\(
+a_x=g\sin\theta,\qquad N=mg\cos\theta.
+\)</span></p>
+<p>Now substitute the numerical values for the desired acceleration:</p>
+<p><span class="math notranslate nohighlight">\(
+a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
+\)</span></p>
+<p>Notice that the mass cancels. The symbolic solution tells us that the acceleration on a frictionless incline does not depend on the mass. This is a physical insight that is easier to recognize when we work with symbols.</p>
 <p>The strategy is illustrated in Fig. <a class="reference internal" href="#fbd-example-fig"><span class="std std-numref">5.2</span></a> with 2 examples.  The video below gives a more in-depth general explanation.</p>
 <div class="tip admonition">
 <p class="admonition-title"><a class="reference external" href="https://www.youtube.com/&#64;Bozemanscience1"><strong>Bozeman Science</strong></a></p>
@@ -693,7 +744,7 @@ is the friction. Figure Credit: OpenStax: <a class="reference external" href="ht
 </div></div>
 </section>
 <section id="contact-and-field-forces">
-<h3><span class="section-number">5.1.2. </span>Contact and Field Forces<a class="headerlink" href="#contact-and-field-forces" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">5.1.4. </span>Contact and Field Forces<a class="headerlink" href="#contact-and-field-forces" title="Link to this heading">#</a></h3>
 <p>Let’s analyze force more deeply.  Suppose a physics student sits at a table (see Fig. <a class="reference internal" href="#student-force-fig"><span class="std std-numref">5.3</span></a>), working diligently on his homework :wink:.</p>
 <figure class="align-default" id="student-force-fig">
 <img alt="forces on student" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/3f9b177acfaad90a9d421131f9897b34c2c84454" />
@@ -730,7 +781,7 @@ is the friction. Figure Credit: OpenStax: <a class="reference external" href="ht
 <p>Contact forces are fundamentally electromagnetic.  Atomic charges interact electromagnetically with other atomic charges, which prevents objects from moving through one another (i.e., no clipping).</p>
 </section>
 <section id="vector-notation-for-force">
-<h3><span class="section-number">5.1.3. </span>Vector Notation for Force<a class="headerlink" href="#vector-notation-for-force" title="Link to this heading">#</a></h3>
+<h3><span class="section-number">5.1.5. </span>Vector Notation for Force<a class="headerlink" href="#vector-notation-for-force" title="Link to this heading">#</a></h3>
 <p>The SI unit of force is called the <strong>Newton</strong> (abbreviated <span class="math notranslate nohighlight">\(\rm N\)</span>), which is the force needed to accelerate an object with a mass of <span class="math notranslate nohighlight">\(1\ {\rm kg}\)</span> at a rate of <span class="math notranslate nohighlight">\(1\ {\rm m/s^2}\)</span> (i.e., <span class="math notranslate nohighlight">\(1\ {\rm N} = 1\ {\rm kg \cdot m/s^2}\)</span>).  <em>Note that a small apple has a weight of about <span class="math notranslate nohighlight">\(1\ \rm N\)</span>.</em></p>
 <p>We can describe a force in the form</p>
 <div class="amsmath math notranslate nohighlight">
@@ -740,8 +791,8 @@ is the friction. Figure Credit: OpenStax: <a class="reference external" href="ht
 \end{align*}\]</div>
 <p>In Fig. <a class="reference internal" href="#force-vectors-fig"><span class="std std-numref">5.1</span></a>, let’s suppose that ice skater 1 (on the left) pushes horizontally with a force of <span class="math notranslate nohighlight">\(30\ {\rm N}\)</span> to the right (or <span class="math notranslate nohighlight">\(\vec{F}_1 = 30 \hat{i}\ {\rm N}\)</span>).  Similarly, if ice skater 2 (on the bottom) pushes with a force of <span class="math notranslate nohighlight">\(40\ {\rm N}\)</span> in the positive vertical direction, we would write <span class="math notranslate nohighlight">\(\vec{F}_2 = 40\hat{j}\ {\rm N}\)</span>.</p>
 <p>The resultant force causes the third ice skater to accelerate.  The <strong>net external force</strong> <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span> is found by taking the vector sum of <strong>all external forces</strong> acting on an object or system.  We can then represent the net external force (in general) as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8cbeaf2c-87b5-431a-8c3f-9d43d8b1bc5a">
-<span class="eqno">(5.1)<a class="headerlink" href="#equation-8cbeaf2c-87b5-431a-8c3f-9d43d8b1bc5a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-044c474b-2afa-419f-ade4-afa1489a37ea">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-044c474b-2afa-419f-ade4-afa1489a37ea" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} &amp;= \sum \vec{F}_{\rm ext}, \\
 &amp;= \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_N, \\
 &amp; = F_{{\rm net},x}\hat{i} + F_{{\rm net},y}\hat{j} + F_{{\rm net},z}\hat{k}, \\
@@ -776,7 +827,7 @@ is the friction. Figure Credit: OpenStax: <a class="reference external" href="ht
 </section>
 <section id="newton-s-1st-law">
 <h2><span class="section-number">5.2. </span>Newton’s 1st Law<a class="headerlink" href="#newton-s-1st-law" title="Link to this heading">#</a></h2>
-<p>Newton’s 1st law is a restatement of Galileo’s principle of <a class="reference external" href="https://en.wikipedia.org/wiki/Inertia"><strong>inertia</strong></a>, which states that an object in motion tends to slow down unless some effort is made to keep it moving.  <strong>Newton’s 1st law</strong> gives a deeper explanation of this observation.</p>
+<p>Newton’s 1st law is a restatement of Galileo’s principle of <a class="reference external" href="https://en.wikipedia.org/wiki/Inertia"><strong>inertia</strong></a>, which states that an object maintains its state of rest or constant velocity unless acted on by a net external force.  <strong>Newton’s 1st law</strong> gives a deeper explanation of this observation.</p>
 <div class="note admonition">
 <p class="admonition-title">Newton’s 1st Law of Motion</p>
 <p>An object at rest remains at rest, and an object in motion remains in motion with constant velocity, unless acted on by a net external force.</p>
@@ -840,8 +891,8 @@ is the friction. Figure Credit: OpenStax: <a class="reference external" href="ht
 &amp;= -30\hat{i} - 40\hat{j}\, {\rm N}.
 \end{align*}\]</div>
 <p>Newton’s 1st law in vector form is given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d1918b84-2217-4c17-9203-35163f62eb87">
-<span class="eqno">(5.2)<a class="headerlink" href="#equation-d1918b84-2217-4c17-9203-35163f62eb87" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3223f311-bbb5-42ef-b81b-9314c58888bb">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-3223f311-bbb5-42ef-b81b-9314c58888bb" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v} = \text{constant, when } \vec{F}_{\rm net} = \vec{0}\ {\rm N}.
 \end{align}\]</div>
 <p>For the net force to equal zero, the velocity vector <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span> of the object is a constant.</p>
@@ -1060,14 +1111,14 @@ For the car moving at constant velocity, the net force is [0.0, 0.0] in arbitrar
 <li><p>inversely proportional to its mass.</p></li>
 </ul>
 <p>In equation form, Newton’s 2nd law is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-555cea3b-6d37-4afa-8ce1-a6398a69e583">
-<span class="eqno">(5.3)<a class="headerlink" href="#equation-555cea3b-6d37-4afa-8ce1-a6398a69e583" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6b43c628-fc64-4cf3-97ba-b6a49223afd1">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-6b43c628-fc64-4cf3-97ba-b6a49223afd1" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} &amp;= \frac{\vec{F}_{\rm net}}{m}, \\ \\
 \vec{F}_{\rm net} &amp;= \sum \vec{F} = m\vec{a}.
 \end{align}\]</div>
 <p>Since the mass <span class="math notranslate nohighlight">\(m\)</span> is a scalar, we can see that it scales the vector <span class="math notranslate nohighlight">\(\vec{a}\)</span> to give the net external force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>.  Also we can use the properties of vectors to write the scalar equivalent as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9f65633e-e9c5-4276-b906-f5cf43e49586">
-<span class="eqno">(5.4)<a class="headerlink" href="#equation-9f65633e-e9c5-4276-b906-f5cf43e49586" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f8a2709f-f768-4884-b6c3-b7f76536c020">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-f8a2709f-f768-4884-b6c3-b7f76536c020" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm net} = ma.
 \end{align}\]</div>
 </div>
@@ -1434,8 +1485,8 @@ The thrust required from each rocket is 2.6e+04 N.
 <div class="math notranslate nohighlight">
 \[ \sum \vec{F}_{\rm ext} = m\vec{a}. \]</div>
 <p>Writing this equation in component form gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c970d575-1e5b-4320-9765-03481c1e98fa">
-<span class="eqno">(5.5)<a class="headerlink" href="#equation-c970d575-1e5b-4320-9765-03481c1e98fa" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-fd7d44cd-8bd0-4d6d-bd4a-870bc5a75a58">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-fd7d44cd-8bd0-4d6d-bd4a-870bc5a75a58" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum F_x &amp;= m a_x, \\
 \sum F_y &amp;= m a_y, \\
 \sum F_z &amp;= m a_z .
@@ -1693,7 +1744,7 @@ a_y &amp;= \frac{(10.0\ {\rm N})\sin30^\circ+2.0\ {\rm N}-40.0\ {\rm N}}{4.0\ {\
 \]</div>
 <hr class="docutils" />
 <p class="sd-card-text"><strong>The Conclusion</strong></p>
-<p class="sd-card-text">The particle accelerates as <span class="math notranslate nohighlight">\(\vec{a}=(0.92\hat{i}-8.3\hat{j})\ {\rm m/s^2}\)</span>. The acceleration is mostly downward because the downward force <span class="math notranslate nohighlight">\(F_2\)</span> is much larger than the upward forces, while the horizontal forces only partially fail to cancel.</p>
+<p class="sd-card-text">The particle accelerates as <span class="math notranslate nohighlight">\(\vec{a}=(0.92\hat{i}-8.3\hat{j})\ {\rm m/s^2}\)</span>. The acceleration is mostly downward because the downward force <span class="math notranslate nohighlight">\(F_2\)</span> is much larger than the upward forces, while the horizontal forces have a nonzero resultant.</p>
 <hr class="docutils" />
 <p class="sd-card-text"><strong>The Verification</strong></p>
 <p class="sd-card-text">The Python check in the next cell resolves the angled force into components, sums all four force vectors, and divides by the mass. The free-body diagram confirms that the force directions used in the calculation match the diagram.</p>
@@ -1749,8 +1800,8 @@ The acceleration is (0.92 i-hat -8.2 j-hat) m/s^2.
 <div><p>“The instantaneous rate at which a body’s momentum changes is equal to the net force acting on the body.”</p>
 </div></blockquote>
 <p>This is written by the vector equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-16ffb975-d8d5-4ca9-8250-bb01b3e73ffb">
-<span class="eqno">(5.6)<a class="headerlink" href="#equation-16ffb975-d8d5-4ca9-8250-bb01b3e73ffb" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-94bdb3d6-56f8-4810-8b5b-ce255f25a2bd">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-94bdb3d6-56f8-4810-8b5b-ce255f25a2bd" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} = \frac{d\vec{p}}{dt}.
 \end{align}\]</div>
 <p>Momentum was described by Newton as “quantity of motion,” or a way of combining both the velocity and mass of an object.  For now, it’s sufficient to define <em>momentum</em> <span class="math notranslate nohighlight">\(\vec{p}\)</span> as the product of the mass of the object <span class="math notranslate nohighlight">\(m\)</span> and its velocity <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span>:</p>
@@ -1764,7 +1815,7 @@ The acceleration is (0.92 i-hat -8.2 j-hat) m/s^2.
 \end{align*}\]</div>
 <p>Thus, we see that the momentum form of Newton’s 2nd law reduces to the form given earlier.</p>
 <div class="tip admonition">
-<p class="admonition-title">Interactive Simulation: Projectile Motion Models</p>
+<p class="admonition-title">Interactive Simulation: Forces and Motion</p>
 <iframe
   src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html"
   width="100%"
@@ -2416,8 +2467,8 @@ The professor's force on the cart is 52 N.
 </figcaption>
 </figure>
 <p>Whatever supports a load must supply an upward force <em>equal</em> to the weight of the load.  If the force supporting the weight of an object is perpendicular to the surface of contact, this is defined as a <strong>normal force</strong> <span class="math notranslate nohighlight">\(\vec{N}\)</span>.  This means that the normal force experienced by an object resting on a horizontal forced can be expressed in vector form and scalar form as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-801edb00-8963-436d-929e-0f156d44649f">
-<span class="eqno">(5.7)<a class="headerlink" href="#equation-801edb00-8963-436d-929e-0f156d44649f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d41e37c8-5dbc-4332-9e4b-fec21809b461">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-d41e37c8-5dbc-4332-9e4b-fec21809b461" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{N} &amp;= m\vec{g}, \\
 N &amp;= mg.
 \end{align}\]</div>
@@ -2914,7 +2965,7 @@ T &amp;= \frac{w}{2\sin{\theta}}.
 <figure class="align-default" id="tension-tightrope-fbd-fig">
 <img alt="tension tightrope FBD example" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/f4d052ad93fc813ea956895cacb8f1f74e44e658" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.22 </span><span class="caption-text">When the vectors are projected onto vertical and horizontal axes, their components along these axes must add to zero, since the tightrope walker is stationary. The small angle results in <span class="math notranslate nohighlight">\(T\)</span> being much greater than <span class="math notranslate nohighlight">\(w\)</span>. Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces">Common Forces</a></span><a class="headerlink" href="#tension-tightrope-fbd-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5.22 </span><span class="caption-text">The forces on the stationary tightrope walker are shown with their horizontal and vertical components. Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces">Common Forces</a></span><a class="headerlink" href="#tension-tightrope-fbd-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
@@ -2983,14 +3034,14 @@ T &amp;= \frac{(70.0\ {\rm kg})(9.81\ {\rm m/s^2})}{2\sin5.0^\circ},\\
 <h3><span class="section-number">5.6.4. </span>Spring Force<a class="headerlink" href="#spring-force" title="Link to this heading">#</a></h3>
 <p>A spring is a special medium that has the ability to restore its shape.  To restore its shape, a spring exerts a restoring force that is proportional to and in the opposite direction in which it is stretched or compressed.</p>
 <p>The spring force is also known as <a class="reference external" href="https://en.wikipedia.org/wiki/Hooke%27s_law"><strong>Hooke’s law</strong></a>, which has a mathematical form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-139bde00-d085-42f0-bc5e-da68e4abf71f">
-<span class="eqno">(5.8)<a class="headerlink" href="#equation-139bde00-d085-42f0-bc5e-da68e4abf71f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a88e91be-e5d4-401e-bc7d-0be2f181cebc">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-a88e91be-e5d4-401e-bc7d-0be2f181cebc" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} = -k\vec{x},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{x}\)</span> measures the position relative to the rest (relaxed) position <span class="math notranslate nohighlight">\(x_o = 0\)</span> and the constant <span class="math notranslate nohighlight">\(k\)</span> measures the spring’s stiffness (an intrinsic property).</p>
 <p>The line of action is parallel to the spring axis, which means we can use the scalar form:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-bc599be4-0062-49e8-91b0-85a6a9909029">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-bc599be4-0062-49e8-91b0-85a6a9909029" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2704e812-7e0b-4f14-a58f-676b04947be5">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-2704e812-7e0b-4f14-a58f-676b04947be5" title="Permalink to this equation">#</a></span>\[\begin{align}
 F = -k(x-x_o),
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(x\)</span> is measured along the spring axis.  We can now see that the restoring force is:</p>
@@ -3023,6 +3074,7 @@ F = -k(x-x_o),
 <section id="drawing-free-body-diagrams">
 <h2><span class="section-number">5.7. </span>Drawing Free-body Diagrams<a class="headerlink" href="#drawing-free-body-diagrams" title="Link to this heading">#</a></h2>
 <p>The first step in describing and analyzing most phenomena in physics involves the careful drawing of a free-body diagram (FBD).  FBDs have been used throughout this chapter.  A FBD must only include the external forces acting on the body of interest.</p>
+<p>Recall the problem-solving loop in Section 5.1: draw the situation, identify the forces, isolate each system, choose axes, and sum the external forces in each direction. Solve the resulting equations symbolically before substituting numbers.</p>
 <p>Once we have drawn an accurate FBD, we can apply</p>
 <ul class="simple">
 <li><p>Newton’s 1st law if the body is in equilibrium (<span class="math notranslate nohighlight">\(F_{\rm net} = 0\)</span>), or</p></li>
@@ -3084,7 +3136,7 @@ F = -k(x-x_o),
 <figure class="align-default" id="blocks-fbd-fig">
 <img alt="2 blocks FBD example" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/144f787db4c7c97ebb616984e0c0a811d05819b9" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.25 </span><span class="caption-text">(a) The free-body diagram for isolated object A. (b) The free-body diagram for isolated object B. Comparing the two drawings, we see that friction acts in the opposite direction in the two figures. Friction always acts opposite the direction of motion or intended motion. Because object A is moving to the right, friction by B must act to the left. Object B is moving to the left relative to B, so the friction by A on B is to the right. The friction force by object A on object B is the third law pair of the friction force by B on A, and therefore these two forces must be in opposite directions. Because object B is sliding down the incline, the friction force by the ramp must oppose it and act up the ramp. Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-7-drawing-free-body-diagrams">Drawing Free-body Diagrams</a></span><a class="headerlink" href="#blocks-fbd-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5.25 </span><span class="caption-text">(a) The free-body diagram for isolated object A. (b) The free-body diagram for isolated object B. Comparing the two drawings, we see that friction acts in the opposite direction in the two figures. Friction opposes relative sliding or the tendency to slide at a contact. Because object A moves to the right relative to B, friction by B on A acts to the left. Object B moves to the left relative to A, so friction by A on B acts to the right. The friction force by object A on object B is the third law pair of the friction force by B on A, and therefore these two forces must be in opposite directions. Because object B is sliding down the incline, the friction force by the ramp must oppose it and act up the ramp. Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-7-drawing-free-body-diagrams">Drawing Free-body Diagrams</a></span><a class="headerlink" href="#blocks-fbd-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
@@ -3349,7 +3401,7 @@ F = -k(x-x_o),
 <section id="exercise-content">
 <p><strong>The Problem</strong></p>
 <blockquote>
-<div><p>A block rests on the table, as shown in Fig. <a class="reference internal" href="#blocks-contact-fbd-fig"><span class="std std-numref">5.26</span></a>. A light rope is attached to it and runs over a pulley. The other end of the rope is attached to a second block. The two blocks are said to be coupled. Block <span class="math notranslate nohighlight">\(m_2\)</span> exerts a force due to its weight, which causes the system (two blocks and a string) to accelerate.</p>
+<div><p>A block rests on the table, as shown in Fig. <a class="reference internal" href="#blocks-pulley-fbd-fig"><span class="std std-numref">5.27</span></a>. A light rope is attached to it and runs over a pulley. The other end of the rope is attached to a second block. The two blocks are said to be coupled. Block <span class="math notranslate nohighlight">\(m_2\)</span> exerts a force due to its weight, which causes the system (two blocks and a string) to accelerate.</p>
 <p>We assume that the string has no mass so that we do not have to consider it as a separate object. Draw a free-body diagram for each block.</p>
 </div></blockquote>
 <figure class="align-default" id="blocks-pulley-fbd-fig">
@@ -3701,8 +3753,10 @@ The computed rope tension is 11.8 N.
     <ul class="visible nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#forces">5.1. Forces</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#working-definition-of-force">5.1.1. Working Definition of Force</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contact-and-field-forces">5.1.2. Contact and Field Forces</a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-notation-for-force">5.1.3. Vector Notation for Force</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#a-problem-solving-loop">5.1.2. A problem-solving loop</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#why-solve-symbolically">5.1.3. Why solve symbolically?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#contact-and-field-forces">5.1.4. Contact and Field Forces</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-notation-for-force">5.1.5. Vector Notation for Force</a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#newton-s-1st-law">5.2. Newton’s 1st Law</a><ul class="nav section-nav flex-column">
@@ -3827,6 +3881,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.00.02 · f13d13bef57e</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.00.02 · 6e71ee061322</aside>
 </body>
 </html>
