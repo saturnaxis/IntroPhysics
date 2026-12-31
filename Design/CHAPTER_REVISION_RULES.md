@@ -598,3 +598,8 @@ Use `from matplotlib import rcParams` and `rcParams.update({'font.size': 20})` n
 - Computational reproducibility: teach a stable reusable draw_fbd interface for student notebooks; hand sketches support thinking and computational diagrams communicate and verify models.
 
 Prioritize direct reuse of scientifically appropriate author-created CollegePhysics artwork and animation with local assets and provenance; preserve accepted assets and interfaces. New media only where justified.
+
+
+## v1.4.04.02.01 — Mathematical narrative refinement
+
+Author approved all seven review-marker design criteria. Refined only Math stages in original Markdown cells 6, 10, 12: substantive concise physical reasoning, equations integrated grammatically, symbolic-first, native align environments. All code and outputs unchanged. Permanent clarification: avoid clauses that merely announce mathematical operations; equations form part of the physical argument. Pending review inventory (not yet executable): Chapter05/newtons-laws.html, three existing example section anchors, Math stage for each, plus native verification cells for all three from v1.4.04.02; lawnmower Verification prose and Comparing Forces Verification prose also changed in .02. Marker engine deferred to .02.02. No infrastructure changes. Hosted and author acceptance pending. VERSION 1.4.00.
