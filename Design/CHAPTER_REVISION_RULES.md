@@ -585,3 +585,16 @@ Analytical final answers follow significant-figure rules; Python verification ma
 
 ## Student-facing Matplotlib construction (v1.3.06.03.02)
 Use `from matplotlib import rcParams` and `rcParams.update({'font.size': 20})` near the beginning of new plotting scripts. Create objects explicitly with `fig = plt.figure(figsize=(10,5),dpi=120)` and `ax = fig.add_subplot(111)` (or the appropriate subplot index/projection). Do not use `plt.subplots()`, `rc_context()` or `with` statements in student-facing plotting scripts. Prefer flat commands; indent only where programming constructs require it, such as loops and function definitions. Avoid unnecessary line breaks and semicolon chains. If global settings would affect later cells, restore the previous font size explicitly or use local `fontsize = 20`, `fontsize_large = 1.2*fontsize`, `fontsize_xlarge = 1.44*fontsize` and explicit artist sizes. Preserve accepted appearance; existing plots inheriting notebook typography must not be resized merely to enforce this rule.
+
+
+
+## v1.4.02 — Cognitive efficiency and computational dynamics (author approved)
+
+- Externalized reasoning: use simple drawings, diagrams and written equations as external memory to reduce demands on working memory.
+- Symbolic-first mathematics: isolate unknowns symbolically before substituting numerical values; apply to all worked examples where applicable.
+- Cognitive efficiency: avoid unnecessary arithmetic, repeated substitutions and intermediate rounding; use symbolic encoding as an analogy to dictionary-based compression, not a claim about machine-learning embeddings.
+- Progressive abstraction: move from physical sketch to isolated diagram, mathematical model and computational representation.
+- System-based reasoning: identify interactions, isolate each system, choose axes, sum external forces by component, solve symbolically and verify; repeat for additional systems.
+- Computational reproducibility: teach a stable reusable draw_fbd interface for student notebooks; hand sketches support thinking and computational diagrams communicate and verify models.
+
+Prioritize direct reuse of scientifically appropriate author-created CollegePhysics artwork and animation with local assets and provenance; preserve accepted assets and interfaces. New media only where justified.

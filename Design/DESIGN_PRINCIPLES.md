@@ -451,3 +451,15 @@ Use native tab-sets for related comparison plots when stacked panels compromise 
 
 ### v1.3.10.12.01 — Hosted presentation refinement
 Chapter 4 hosted presentation: neutral white / #161d25 scientific canvas independent of Explore tint; matching I01 inset; hide duplicate instructions only when embedded; adaptive 24% / 22% sidebar with existing minimum widths and mobile breakpoints. Scoped height bridge observes hidden-state changes, fonts, load and resize; retains same-origin validation. Scientific JS, notebook, earlier chapters and shared bridge unchanged. Renewed author acceptance required. Actual Chromium set_content previews at 705px in both themes; file navigation blocked by administrator, so true iframe synchronization and hosted responsive checks remain pending. Strict source 14 chapters, 18 inherited, zero new; registry passed; 30 Python tests, 27 subtests, 17 JS suites passed.
+
+
+## v1.4.02 — Cognitive efficiency and computational dynamics (author approved)
+
+- Externalized reasoning: use simple drawings, diagrams and written equations as external memory to reduce demands on working memory.
+- Symbolic-first mathematics: isolate unknowns symbolically before substituting numerical values; apply to all worked examples where applicable.
+- Cognitive efficiency: avoid unnecessary arithmetic, repeated substitutions and intermediate rounding; use symbolic encoding as an analogy to dictionary-based compression, not a claim about machine-learning embeddings.
+- Progressive abstraction: move from physical sketch to isolated diagram, mathematical model and computational representation.
+- System-based reasoning: identify interactions, isolate each system, choose axes, sum external forces by component, solve symbolically and verify; repeat for additional systems.
+- Computational reproducibility: teach a stable reusable draw_fbd interface for student notebooks; hand sketches support thinking and computational diagrams communicate and verify models.
+
+Prioritize direct reuse of scientifically appropriate author-created CollegePhysics artwork and animation with local assets and provenance; preserve accepted assets and interfaces. New media only where justified.
