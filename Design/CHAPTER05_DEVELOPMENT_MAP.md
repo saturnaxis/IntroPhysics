@@ -287,3 +287,13 @@ Warm-cache closure at 05a3326530b835f67481df007a5304d6624edf42. Run 53052600811 
 The existing full hosted matrix now uses the standalone --preflight command. It fingerprints the checked-out commit and tree, version, workflow and validation inputs, Playwright and Chromium versions and all rendered file paths and bytes before and after testing. Isolated diagnostics include evidence.json only after all 19 cases pass. Hosted validation rechecks the candidate and downloaded preview, then records the immutable preview-html ID and archive digest in preview-evidence.json. Keep the preview-evidence artifact separate from the site.
 
 No evidence grants a skip here. Future reuse must independently authenticate the successful GitHub run, repository, branch, workflow revision, attempt, exact candidate and artifact identities and full matrix. Local JSON is diagnostic only. Missing, stale or invalid evidence requires full testing. Keep all publication gates, comprehensive invocations, Python style audit and mandatory direct Colab acceptance. No dependency selection.
+
+### v1.4.04.04.08.04.03.04 — Accelerated development preview and fallback (3 of 3)
+
+Evidence acceptance at 9838298388b5720ad43494312a5d608031fdeb4e. Run 53054445440 tested 19 cases and matched all 457 downloaded files. Evidence 18367555517 bound preview 18367112610. Publisher 53055228825 retained 69a1ca4. All 55 paths were preview-only with 47 images and 14 streams preserved.
+
+Push the candidate commit first to preview-preflight. Wait for Browser preflight (no deployment) to succeed. Fast-forward development to that exact SHA without rebasing or editing. A direct development push remains supported through the full validation path. Never force either branch. Both workflows use the same validation job. The publisher continues to require the development run.
+
+Development verifies the same-repository push, workflow, branch, first successful attempt, exact SHA and tree, execution key, scripts, browser versions, all cases, archive IDs and SHA-256 digests, every rendered file and preview manifest. Restore the exact tested artifact and reading audit only after verification. Repeat source, scientific, rendered, phone and JavaScript-disabled checks and compare the re-uploaded preview. Retain original and consuming run identities separately. Unavailable or invalid preflight evidence triggers the full build and browser matrix. Failed validation blocks publication. Compare time after the development push separately from total candidate time.
+
+No changes to comprehensive checks, production, style audit, mandatory direct Colab acceptance or official VERSION.

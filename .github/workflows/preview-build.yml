@@ -1,0 +1,172 @@
+name: Validate exact preview
+on:
+  workflow_call:
+jobs:
+  build:
+    if: github.ref == 'refs/heads/development' || github.ref == 'refs/heads/preview-preflight'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Timing checkpoint — checkout_complete
+        run: python3 Design/preview_timing.py checkout_complete
+      - name: Verify exact source
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-build.txt
+      - run: python -m pip install -r requirements-build.txt
+      - name: Timing checkpoint — dependencies_ready
+        run: python3 Design/preview_timing.py dependencies_ready
+      - name: Validate version
+        run: python tools/release_version.py
+      - name: Validate active sources
+        run: python tools/check_book.py --report source-check.json
+      - name: Test preview identification and assembly
+        run: python -m unittest discover -s tools -p test_preview_site.py
+      - name: Test numerical presentation and clean preview provenance
+        run: python -m unittest discover -s tools -p test_preview_presentation.py
+      - name: Test preview scheduler safety
+        run: python -m unittest discover -s tools -p test_preview_browser_scheduler.py
+      - name: Test evidence fallback
+        run: python -m unittest discover -s Design -p test_preview_reuse.py
+      - name: Test cache invalidation
+        run: PYTHONPATH=tools python -m unittest discover -s Design -p test_notebook_cache_key.py
+      - name: Timing checkpoint — source_validation_complete
+        run: python3 Design/preview_timing.py source_validation_complete
+      - name: Compute execution cache identity
+        id: cache-key
+        run: echo "key=$(python tools/notebook_cache_key.py)" >> "$GITHUB_OUTPUT"
+      - name: Bind execution inputs to evidence
+        run: echo "PREVIEW_EXECUTION_KEY=${{ steps.cache-key.outputs.key }}" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        id: notebook-cache
+        with:
+          path: _build/.jupyter_cache
+          key: notebook-v2-${{ runner.os }}-${{ steps.cache-key.outputs.key }}
+      - name: Timing checkpoint — cache_restore_complete
+        run: python3 Design/preview_timing.py cache_restore_complete
+      - name: Focused scientific regressions
+        run: |
+          set -e
+          for test in tools/test_*.js; do node "$test"; done
+          python -m unittest discover -s tools -p test_draw_fbd.py
+      - name: Configure preview
+        run: |
+          python tools/preview_site.py configure
+          python -c 'import yaml; p="_config.yml"; c=yaml.safe_load(open(p)); c["execute"]["execute_notebooks"]="cache"; c["execute"]["allow_errors"]=False; open(p,"w").write(yaml.safe_dump(c,sort_keys=False))'
+      - name: Timing checkpoint — scientific_and_configuration_complete
+        run: python3 Design/preview_timing.py scientific_and_configuration_complete
+      - name: Install preview browser test dependencies
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Try verified preflight or fall back to full validation
+        if: github.ref == 'refs/heads/development'
+        id: restore
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python Design/preview_reuse.py restore
+      - name: Record exact preflight reuse
+        if: steps.restore.outputs.hit == 'true'
+        run: |
+          echo 'Using verified preview artifact' | tee build.log build-timing.txt
+      - name: Build book
+        if: steps.restore.outputs.hit != 'true'
+        run: |
+          set -o pipefail
+          start=$SECONDS
+          jupyter-book build . --all 2>&1 | tee build.log
+          echo "Build seconds: $((SECONDS-start)); cache hit: ${{ steps.notebook-cache.outputs.cache-hit }}" | tee build-timing.txt
+      - name: Timing checkpoint — build_complete
+        run: python3 Design/preview_timing.py build_complete
+      - name: Verify deployment entry points
+        run: |
+          test -s _build/html/index.html
+          test -s _build/html/home.html
+          python tools/release_version.py --check-html
+          python tools/check_book.py --html --report rendered-check.json
+          python tools/check_reading_validation.py
+          python tools/check_chapter03_publication.py _build/html
+      - name: Timing checkpoint — rendered_validation_complete
+        run: python3 Design/preview_timing.py rendered_validation_complete
+      - name: Retain diagnostic reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: book-validation
+          path: |
+            build.log
+            build-timing.txt
+            source-check.json
+            rendered-check.json
+            _build/reading-parsed-audit.json
+          if-no-files-found: warn
+      - name: Timing checkpoint — diagnostic_upload_complete
+        run: python3 Design/preview_timing.py diagnostic_upload_complete
+      - name: Identify preview
+        if: steps.restore.outputs.hit != 'true'
+        run: python tools/preview_site.py identify _build/html "$GITHUB_SHA" --review Design/ACTIVE_REVIEW.json
+      - name: Verify clean preview when review inventory is empty
+        run: |
+          PYTHONPATH=tools python -c 'from pathlib import Path; from review_markers import inventory, require_clean; p=Path("Design/ACTIVE_REVIEW.json"); require_clean(Path("_build/html"), p) if not inventory(p)["regions"] else print("Active review inventory retained")'
+      - name: Timing checkpoint — preview_identification_complete
+        run: python3 Design/preview_timing.py preview_identification_complete
+      - name: Timing checkpoint — browser_dependencies_ready
+        run: python3 Design/preview_timing.py browser_dependencies_ready
+      - name: Smoke test verified preview on phone and without JavaScript
+        if: steps.restore.outputs.hit == 'true'
+        run: python Design/preview_reuse.py smoke
+      - name: Test rendered preview presentation
+        if: steps.restore.outputs.hit != 'true'
+        id: preflight
+        run: python tools/run_preview_browser.py --preflight
+      - name: Collect isolated preflight diagnostics
+        if: always() && steps.preflight.outputs.diagnostics != ''
+        env:
+          REPORTS: ${{ steps.preflight.outputs.diagnostics }}
+        run: |
+          cp -R "$REPORTS/preview-browser-diagnostics" .
+          cp "$REPORTS/preview-case-timing.json" .
+      - name: Timing checkpoint — browser_complete
+        run: python3 Design/preview_timing.py browser_complete
+      - uses: actions/upload-artifact@v4
+        id: preview
+        with:
+          name: preview-html
+          path: _build/html
+          include-hidden-files: true
+
+      - name: Timing checkpoint — preview upload complete
+        run: python3 Design/preview_timing.py preview_upload_complete
+      - name: Retrieve exact uploaded preview for comparison
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ steps.preview.outputs.artifact-id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/uploaded-preview
+      - name: Verify preflight against uploaded candidate
+        env:
+          PREVIEW_ARTIFACT_ID: ${{ steps.preview.outputs.artifact-id }}
+          PREVIEW_ARTIFACT_DIGEST: ${{ steps.preview.outputs.artifact-digest }}
+        run: python Design/preview_evidence.py
+      - name: Retain preflight evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-evidence
+          path: preview-evidence.json
+          if-no-files-found: error
+      - name: Retain structured timing reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-timing
+          path: |
+            preview-stage-timing.json
+            preview-case-timing.json
+            preview-browser-diagnostics/
+            build-timing.txt
+          if-no-files-found: warn

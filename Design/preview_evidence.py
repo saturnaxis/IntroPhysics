@@ -9,7 +9,7 @@ from importlib.metadata import version
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INPUTS = ("tools/run_preview_browser.py", "tools/check_preview_presentation_browser.py", "Design/preview_evidence.py", "Design/ACTIVE_REVIEW.json", ".github/workflows/development-preview.yml")
+INPUTS = ("tools/run_preview_browser.py", "tools/check_preview_presentation_browser.py", "Design/preview_evidence.py", "Design/ACTIVE_REVIEW.json", ".github/workflows/development-preview.yml", ".github/workflows/preview-preflight.yml", ".github/workflows/preview-build.yml", "Design/preview_reuse.py")
 
 
 def digest(path):
@@ -29,7 +29,7 @@ def rendered(root):
     return {"files":len(files), "sha256":hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()}
 
 
-def snapshot():
+def snapshot(html=None):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
@@ -42,7 +42,7 @@ def snapshot():
     tree = subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"], cwd=ROOT, text=True).strip()
     source = {"sha":head, "tree":tree, "development":(ROOT/"Design/DEVELOPMENT_VERSION").read_text().strip()}
     runner = {k:os.getenv("GITHUB_"+k) for k in ("REPOSITORY", "REF", "WORKFLOW_REF", "RUN_ID", "RUN_ATTEMPT", "EVENT_NAME")}
-    return {"source":source, "runner":runner, "chromium":chromium, "playwright":version("playwright"), "inputs":{p:digest(ROOT/p) for p in INPUTS}, "rendered":rendered(ROOT/"_build/html")}
+    return {"execution_key":os.getenv("PREVIEW_EXECUTION_KEY"), "source":source, "runner":runner, "chromium":chromium, "playwright":version("playwright"), "inputs":{p:digest(ROOT/p) for p in INPUTS}, "rendered":rendered(html or ROOT/"_build/html")}
 
 
 def validate(record, expected, cases):
@@ -68,7 +68,14 @@ def bind_artifact():
     sys.path.insert(0, str(ROOT/"tools"))
     from run_preview_browser import CASES
     record = json.loads((ROOT/"preview-browser-diagnostics/evidence.json").read_text())
-    validate(record, snapshot(), CASES)
+    current = snapshot()
+    if "reuse" in record:
+        reuse = record["reuse"]
+        if reuse["consumer"] != current["runner"] or [r["index"] for r in reuse["smoke"] if r["status"] == "passed"] != [12,18]:
+            raise ValueError("Invalid smoke verification")
+        current["runner"] = reuse["producer"]
+    validate(record, current, CASES)
+    record["reading_audit"] = json.loads((ROOT/"_build/reading-parsed-audit.json").read_text())
     if rendered(Path(os.environ["RUNNER_TEMP"])/"uploaded-preview") != record["candidate"]["rendered"]:
         raise ValueError("Uploaded files differ from the tested preview")
     artifact = os.environ["PREVIEW_ARTIFACT_ID"]

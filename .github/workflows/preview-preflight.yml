@@ -1,0 +1,12 @@
+name: Browser preflight (no deployment)
+on:
+  push:
+    branches: [preview-preflight]
+permissions:
+  contents: read
+concurrency:
+  group: introphysics-candidate-preflight
+  cancel-in-progress: true
+jobs:
+  candidate:
+    uses: ./.github/workflows/preview-build.yml
