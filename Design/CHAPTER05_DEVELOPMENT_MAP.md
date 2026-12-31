@@ -200,3 +200,8 @@ Author explicitly approved all eight visual checks. Hosted run 53012260805 passe
 - .09 Cumulative acceptance and clean preview: reconcile all fifteen criteria per example; compare notebook source excluding authorized presentation markup/metadata, all numerical outputs, image elements and asset hashes, figure anchors/references and nonmigrated cells; verify exact preview provenance, production isolation, 27 fingerprint gate evidence, empty review inventory and absence of review styling after author approval. Retain comprehensive validation gates and public VERSION 1.4.00; no production promotion. Then resume .04.05 Skier/Tightrope. Unit 1 audit remains scheduled at v1.4.13.
 
 Each implementation batch requires explicit approval, successful hosted publication and retention before advancing development (including documentation-only commits). This plan is not implementation authorization.
+
+
+### v1.4.04.04.08.01 — Stable cell association and acceptance coverage
+
+Author approved bounded plan. Cart Part 2 only: semantic marker and metadata, source pairing validator and native doctree matching, source/rendered index cross-check, reject cross-heading/intervening code, duplicate, orphan, wrong-type and hidden associations. Actual MyST fixture shifts index with ordinary neighboring cells and includes multiple streams and images. Add one source association test and one JS-disabled browser case; expected 42 total (8+5+10+18+1). Existing 40 retained. Manual Colab, screen reader, native zoom, frame-by-frame loading, full figure reference and nonprototype comparison remain outstanding; no claim of execution before hosted acceptance. No migration before author confirmation.

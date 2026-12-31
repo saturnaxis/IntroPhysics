@@ -59,6 +59,15 @@ try:
                     solution.locator("summary").click()
                     assert solution.evaluate("(e)=>e.open") and not verification.evaluate("(e)=>e.open")
                     page.close()
+        page = browser.new_page(java_script_enabled=False)
+        page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
+        verification = page.locator("details.etamu-verification-dropdown")
+        assert verification.count() == 1
+        assert verification.get_attribute("open") is None
+        assert not verification.locator(".cell").is_visible()
+        assert "Show computational verification" in verification.locator("summary").inner_text()
+        page.close()
+        print("1 additional JavaScript-disabled concealment case passed")
         browser.close()
 finally:
     server.shutdown()

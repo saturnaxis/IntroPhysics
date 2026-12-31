@@ -21,17 +21,17 @@ class PresentationTests(unittest.TestCase):
         section = nodes.section()
         exercise = nodes.container()
         dropdown = nodes.container(design_component="dropdown", container_classes=["etamu-verification-dropdown"])
-        marker = nodes.container(classes=[MARKER], verification_cell_index=1)
+        marker = nodes.container(classes=[MARKER], verification_id="fixture")
         dropdown += marker
         exercise += dropdown
         section += exercise
-        cell = nodes.container(classes=["cell"], nb_element="cell_code", cell_index=1)
+        cell = nodes.container(classes=["cell"], nb_element="cell_code", cell_index=1, cell_metadata={"etamu_verification_id": "fixture"})
         cell += nodes.paragraph(text="code and output")
         section += cell
         group_verification_cells(None, section)
         self.assertIs(dropdown[0], cell)
         self.assertEqual(len(section), 1)
-        dropdown += nodes.container(classes=[MARKER], verification_cell_index=1)
+        dropdown += nodes.container(classes=[MARKER], verification_id="fixture")
         with self.assertRaises(SphinxError):
             group_verification_cells(None, section)
 
@@ -79,7 +79,7 @@ Analytical answer.
 
 Computed answer.
 
-```{etamu-verification-cell} 1
+```{etamu-verification-cell} fixture
 ```
 ````
 `````
@@ -87,11 +87,13 @@ Computed answer.
             buffer = io.BytesIO()
             Image.new("RGB", (4, 4), "white").save(buffer, format="PNG")
             png = base64.b64encode(buffer.getvalue()).decode("ascii")
-            code = nbformat.v4.new_code_cell("print(42)", execution_count=1, outputs=[
+            code = nbformat.v4.new_code_cell("print(42)", execution_count=1, metadata={"etamu_verification_id": "fixture"}, outputs=[
                 nbformat.v4.new_output("stream", name="stdout", text="42\n"),
-                nbformat.v4.new_output("display_data", data={"image/png": png, "text/plain": "Figure"}, metadata={})
+                nbformat.v4.new_output("display_data", data={"image/png": png, "text/plain": "Figure"}, metadata={}),
+                nbformat.v4.new_output("stream", name="stderr", text="second stream\n"),
+                nbformat.v4.new_output("display_data", data={"image/png": png}, metadata={})
             ])
-            notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_markdown_cell(markdown), code], metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
+            notebook = nbformat.v4.new_notebook(cells=[nbformat.v4.new_code_cell("print(0)"), nbformat.v4.new_markdown_cell(markdown), code, nbformat.v4.new_code_cell("print(99)")], metadata={"kernelspec": {"name": "python3", "display_name": "Python 3", "language": "python"}})
             nbformat.write(notebook, src / "index.ipynb")
             app = Sphinx(str(src), str(src), str(root / "html"), str(root / "doctrees"), "html", status=io.StringIO(), warning=io.StringIO(), freshenv=True)
             app.build(force_all=True)
@@ -104,8 +106,30 @@ Computed answer.
             self.assertIn("42", dropdown.select_one(".output.stream").get_text())
             self.assertIsNotNone(dropdown.select_one(".cell_input"))
             self.assertIsNotNone(dropdown.select_one(".cell_output img"))
-            self.assertEqual(len(soup.select(".cell")), 1)
+            self.assertEqual(len(soup.select(".cell")), 3)
+            self.assertEqual(len(dropdown.select(".cell")), 1)
+            self.assertEqual(len(dropdown.select(".cell_output img")), 2)
+            self.assertIn("second stream", dropdown.get_text())
             self.assertIsNone(soup.select_one(".etamu-verification-cell-placeholder"))
+
+    def test_source_association(self):
+        import sys
+        sys.path.insert(0, str(Path("_ext").resolve()))
+        from etamu_verification import validate_source
+        from sphinx.errors import SphinxError
+        marker = {"cell_type": "markdown", "source": "```{etamu-verification-cell} fixture\n```"}
+        target = {"cell_type": "code", "metadata": {"etamu_verification_id": "fixture"}}
+        ordinary = {"cell_type": "code"}
+        self.assertEqual(validate_source([marker, target]), {"fixture": 1})
+        self.assertEqual(validate_source([ordinary, marker, target]), {"fixture": 2})
+        for cells in ([marker], [target], [marker, target, target], [marker, marker, target],
+                      [target, marker], [marker, ordinary, target],
+                      [marker, {"cell_type": "markdown", "source": "## Other"}, target],
+                      [marker, dict(target, cell_type="markdown")]):
+            with self.subTest(cells=cells), self.assertRaises(SphinxError):
+                validate_source(cells)
+        notebook = json.loads(Path("Chapter05/newtons-laws.ipynb").read_text())
+        self.assertEqual(set(validate_source(notebook["cells"])), {"ch05-cart-part-2"})
 
     def test_boundaries(self):
         for value, expected in [("0","decimal"),("0.000999","scientific"),("0.001","decimal"),("0.001001","decimal"),("9999","decimal"),("10000","decimal"),("10001","scientific")]:
