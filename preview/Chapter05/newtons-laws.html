@@ -705,9 +705,10 @@ is the friction. Figure Credit: OpenStax: <a class="reference external" href="ht
 <li><p>Substitute numerical values, report the result with units, and check whether it makes physical sense.</p></li>
 </ol>
 <p>For a constant-mass system, the force equations introduced in Newton’s 2nd law will be</p>
-<p><span class="math notranslate nohighlight">\(
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
 \sum F_x=ma_x,\qquad \sum F_y=ma_y.
-\)</span></p>
+\end{align*}\]</div>
 <p>Include the equation even when the acceleration in that direction is zero. If the equations are inconsistent or insufficient, return to your picture and check the system, forces, and constraints.</p>
 <p>Later in this chapter, you will use the Python function <code class="docutils literal notranslate"><span class="pre">draw_fbd</span></code> to reproduce your free-body diagrams in your Jupyter notebooks. The sketch helps you think; the computational diagram helps you communicate and verify your model.</p>
 </section>
@@ -715,9 +716,10 @@ is the friction. Figure Credit: OpenStax: <a class="reference external" href="ht
 <h3><span class="section-number">5.1.3. </span>Why solve symbolically?<a class="headerlink" href="#why-solve-symbolically" title="Link to this heading">#</a></h3>
 <p>Consider a block of mass <span class="math notranslate nohighlight">\(m=5.0\ {\rm kg}\)</span> on a frictionless incline at <span class="math notranslate nohighlight">\(\theta=30^\circ\)</span>. Draw a simple picture of the block and slope. The forces on the block are its weight and the normal force. Choose positive <span class="math notranslate nohighlight">\(x\)</span> down the slope and positive <span class="math notranslate nohighlight">\(y\)</span> perpendicular to the slope, away from the surface.</p>
 <p>If we substitute numbers immediately, the downslope equation becomes</p>
-<p><span class="math notranslate nohighlight">\(
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
 (5.0\ {\rm kg})(9.81\ {\rm m/s^2})\sin 30^\circ=(5.0\ {\rm kg})a_x.
-\)</span></p>
+\end{align*}\]</div>
 <p>We could calculate an intermediate force of <span class="math notranslate nohighlight">\(24.525\ {\rm N}\)</span> and divide it by the mass. Instead, keep the symbols and write both force equations:</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
@@ -725,13 +727,15 @@ is the friction. Figure Credit: OpenStax: <a class="reference external" href="ht
 \sum F_y &amp;= N-mg\cos\theta=0.
 \end{align*}\]</div>
 <p>Solving symbolically gives</p>
-<p><span class="math notranslate nohighlight">\(
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
 a_x=g\sin\theta,\qquad N=mg\cos\theta.
-\)</span></p>
+\end{align*}\]</div>
 <p>Now substitute the numerical values for the desired acceleration:</p>
-<p><span class="math notranslate nohighlight">\(
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
 a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
-\)</span></p>
+\end{align*}\]</div>
 <p>Notice that the mass cancels. The symbolic solution tells us that the acceleration on a frictionless incline does not depend on the mass. This is a physical insight that is easier to recognize when we work with symbols.</p>
 <p>The strategy is illustrated in Fig. <a class="reference internal" href="#fbd-example-fig"><span class="std std-numref">5.2</span></a> with 2 examples.  The video below gives a more in-depth general explanation.</p>
 <div class="tip admonition">
@@ -791,8 +795,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 \end{align*}\]</div>
 <p>In Fig. <a class="reference internal" href="#force-vectors-fig"><span class="std std-numref">5.1</span></a>, let’s suppose that ice skater 1 (on the left) pushes horizontally with a force of <span class="math notranslate nohighlight">\(30\ {\rm N}\)</span> to the right (or <span class="math notranslate nohighlight">\(\vec{F}_1 = 30 \hat{i}\ {\rm N}\)</span>).  Similarly, if ice skater 2 (on the bottom) pushes with a force of <span class="math notranslate nohighlight">\(40\ {\rm N}\)</span> in the positive vertical direction, we would write <span class="math notranslate nohighlight">\(\vec{F}_2 = 40\hat{j}\ {\rm N}\)</span>.</p>
 <p>The resultant force causes the third ice skater to accelerate.  The <strong>net external force</strong> <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span> is found by taking the vector sum of <strong>all external forces</strong> acting on an object or system.  We can then represent the net external force (in general) as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-044c474b-2afa-419f-ade4-afa1489a37ea">
-<span class="eqno">(5.1)<a class="headerlink" href="#equation-044c474b-2afa-419f-ade4-afa1489a37ea" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-95d4d356-37d0-42ba-a80d-1f38979f0a59">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-95d4d356-37d0-42ba-a80d-1f38979f0a59" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} &amp;= \sum \vec{F}_{\rm ext}, \\
 &amp;= \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_N, \\
 &amp; = F_{{\rm net},x}\hat{i} + F_{{\rm net},y}\hat{j} + F_{{\rm net},z}\hat{k}, \\
@@ -891,8 +895,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 &amp;= -30\hat{i} - 40\hat{j}\, {\rm N}.
 \end{align*}\]</div>
 <p>Newton’s 1st law in vector form is given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3223f311-bbb5-42ef-b81b-9314c58888bb">
-<span class="eqno">(5.2)<a class="headerlink" href="#equation-3223f311-bbb5-42ef-b81b-9314c58888bb" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-cf56c3d9-ec70-471f-94d8-af80353347ea">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-cf56c3d9-ec70-471f-94d8-af80353347ea" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v} = \text{constant, when } \vec{F}_{\rm net} = \vec{0}\ {\rm N}.
 \end{align}\]</div>
 <p>For the net force to equal zero, the velocity vector <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span> of the object is a constant.</p>
@@ -1111,14 +1115,14 @@ For the car moving at constant velocity, the net force is [0.0, 0.0] in arbitrar
 <li><p>inversely proportional to its mass.</p></li>
 </ul>
 <p>In equation form, Newton’s 2nd law is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6b43c628-fc64-4cf3-97ba-b6a49223afd1">
-<span class="eqno">(5.3)<a class="headerlink" href="#equation-6b43c628-fc64-4cf3-97ba-b6a49223afd1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-afd6a876-ba45-4ca7-b7e6-9ce563b65128">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-afd6a876-ba45-4ca7-b7e6-9ce563b65128" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} &amp;= \frac{\vec{F}_{\rm net}}{m}, \\ \\
 \vec{F}_{\rm net} &amp;= \sum \vec{F} = m\vec{a}.
 \end{align}\]</div>
 <p>Since the mass <span class="math notranslate nohighlight">\(m\)</span> is a scalar, we can see that it scales the vector <span class="math notranslate nohighlight">\(\vec{a}\)</span> to give the net external force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>.  Also we can use the properties of vectors to write the scalar equivalent as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f8a2709f-f768-4884-b6c3-b7f76536c020">
-<span class="eqno">(5.4)<a class="headerlink" href="#equation-f8a2709f-f768-4884-b6c3-b7f76536c020" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8fec0a66-7615-4cba-b613-e1e2f8dd022a">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-8fec0a66-7615-4cba-b613-e1e2f8dd022a" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm net} = ma.
 \end{align}\]</div>
 </div>
@@ -1485,8 +1489,8 @@ The thrust required from each rocket is 2.6e+04 N.
 <div class="math notranslate nohighlight">
 \[ \sum \vec{F}_{\rm ext} = m\vec{a}. \]</div>
 <p>Writing this equation in component form gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-fd7d44cd-8bd0-4d6d-bd4a-870bc5a75a58">
-<span class="eqno">(5.5)<a class="headerlink" href="#equation-fd7d44cd-8bd0-4d6d-bd4a-870bc5a75a58" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0fd26075-cbce-4a6e-9a26-0234b62da1f8">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-0fd26075-cbce-4a6e-9a26-0234b62da1f8" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum F_x &amp;= m a_x, \\
 \sum F_y &amp;= m a_y, \\
 \sum F_z &amp;= m a_z .
@@ -1800,8 +1804,8 @@ The acceleration is (0.92 i-hat -8.2 j-hat) m/s^2.
 <div><p>“The instantaneous rate at which a body’s momentum changes is equal to the net force acting on the body.”</p>
 </div></blockquote>
 <p>This is written by the vector equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-94bdb3d6-56f8-4810-8b5b-ce255f25a2bd">
-<span class="eqno">(5.6)<a class="headerlink" href="#equation-94bdb3d6-56f8-4810-8b5b-ce255f25a2bd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-dbcb0361-5158-4b1f-8612-3e33b0e5b34e">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-dbcb0361-5158-4b1f-8612-3e33b0e5b34e" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} = \frac{d\vec{p}}{dt}.
 \end{align}\]</div>
 <p>Momentum was described by Newton as “quantity of motion,” or a way of combining both the velocity and mass of an object.  For now, it’s sufficient to define <em>momentum</em> <span class="math notranslate nohighlight">\(\vec{p}\)</span> as the product of the mass of the object <span class="math notranslate nohighlight">\(m\)</span> and its velocity <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span>:</p>
@@ -2467,8 +2471,8 @@ The professor's force on the cart is 52 N.
 </figcaption>
 </figure>
 <p>Whatever supports a load must supply an upward force <em>equal</em> to the weight of the load.  If the force supporting the weight of an object is perpendicular to the surface of contact, this is defined as a <strong>normal force</strong> <span class="math notranslate nohighlight">\(\vec{N}\)</span>.  This means that the normal force experienced by an object resting on a horizontal forced can be expressed in vector form and scalar form as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d41e37c8-5dbc-4332-9e4b-fec21809b461">
-<span class="eqno">(5.7)<a class="headerlink" href="#equation-d41e37c8-5dbc-4332-9e4b-fec21809b461" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-01d34bdd-17c9-42f9-ae52-cdf642b749fc">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-01d34bdd-17c9-42f9-ae52-cdf642b749fc" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{N} &amp;= m\vec{g}, \\
 N &amp;= mg.
 \end{align}\]</div>
@@ -3034,14 +3038,14 @@ T &amp;= \frac{(70.0\ {\rm kg})(9.81\ {\rm m/s^2})}{2\sin5.0^\circ},\\
 <h3><span class="section-number">5.6.4. </span>Spring Force<a class="headerlink" href="#spring-force" title="Link to this heading">#</a></h3>
 <p>A spring is a special medium that has the ability to restore its shape.  To restore its shape, a spring exerts a restoring force that is proportional to and in the opposite direction in which it is stretched or compressed.</p>
 <p>The spring force is also known as <a class="reference external" href="https://en.wikipedia.org/wiki/Hooke%27s_law"><strong>Hooke’s law</strong></a>, which has a mathematical form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a88e91be-e5d4-401e-bc7d-0be2f181cebc">
-<span class="eqno">(5.8)<a class="headerlink" href="#equation-a88e91be-e5d4-401e-bc7d-0be2f181cebc" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f3f8ba85-3d76-4011-8268-ce87af460221">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-f3f8ba85-3d76-4011-8268-ce87af460221" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} = -k\vec{x},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{x}\)</span> measures the position relative to the rest (relaxed) position <span class="math notranslate nohighlight">\(x_o = 0\)</span> and the constant <span class="math notranslate nohighlight">\(k\)</span> measures the spring’s stiffness (an intrinsic property).</p>
 <p>The line of action is parallel to the spring axis, which means we can use the scalar form:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2704e812-7e0b-4f14-a58f-676b04947be5">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-2704e812-7e0b-4f14-a58f-676b04947be5" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-16f44eed-5897-4ca3-896d-0bcc8d01f51f">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-16f44eed-5897-4ca3-896d-0bcc8d01f51f" title="Permalink to this equation">#</a></span>\[\begin{align}
 F = -k(x-x_o),
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(x\)</span> is measured along the spring axis.  We can now see that the restoring force is:</p>
@@ -3881,6 +3885,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.00.02 · 6e71ee061322</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.00.02 · 52c2af6517ad</aside>
 </body>
 </html>
