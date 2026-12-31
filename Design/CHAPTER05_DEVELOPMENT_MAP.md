@@ -279,3 +279,11 @@ python tools/run_preview_browser.py --preflight
 The command checks the manifest SHA and development version and writes isolated diagnostics in a fresh temporary directory. All 18 viewport, zoom and theme combinations and the JavaScript-disabled case remain mandatory. This local check cannot authorize publication. Keep all hosted checks until the second stage binds trusted evidence to exact content and the third verifies reuse and fallback. No dependency selection. Preserve comprehensive validation, Python style audit and mandatory direct Colab acceptance.
 
 Require the cold v2 key, explicit Chapter 5 cache ID 5 reuse, all regressions, unchanged images and streams, exact provenance and preview-only retention before closure.
+
+### v1.4.04.04.08.04.03.03 — Pre-release browser evidence (2 of 3)
+
+Warm-cache closure at 05a3326530b835f67481df007a5304d6624edf42. Run 53052600811 restored the exact cold v2 identity with 26 cached loads, Chapter 5 ID 5 and zero executions. Build 34 s, browser 220 s. Publisher 53053258838 retained preview artifact 18365729367 at ef86a91 with 56 preview-only paths, 47 identical images and 14 identical streams.
+
+The existing full hosted matrix now uses the standalone --preflight command. It fingerprints the checked-out commit and tree, version, workflow and validation inputs, Playwright and Chromium versions and all rendered file paths and bytes before and after testing. Isolated diagnostics include evidence.json only after all 19 cases pass. Hosted validation rechecks the candidate and downloaded preview, then records the immutable preview-html ID and archive digest in preview-evidence.json. Keep the preview-evidence artifact separate from the site.
+
+No evidence grants a skip here. Future reuse must independently authenticate the successful GitHub run, repository, branch, workflow revision, attempt, exact candidate and artifact identities and full matrix. Local JSON is diagnostic only. Missing, stale or invalid evidence requires full testing. Keep all publication gates, comprehensive invocations, Python style audit and mandatory direct Colab acceptance. No dependency selection.

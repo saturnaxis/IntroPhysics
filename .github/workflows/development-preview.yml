@@ -109,10 +109,19 @@ jobs:
       - name: Timing checkpoint — browser_dependencies_ready
         run: python3 Design/preview_timing.py browser_dependencies_ready
       - name: Test rendered preview presentation
-        run: python tools/run_preview_browser.py
+        id: preflight
+        run: python tools/run_preview_browser.py --preflight
+      - name: Collect isolated preflight diagnostics
+        if: always() && steps.preflight.outputs.diagnostics != ''
+        env:
+          REPORTS: ${{ steps.preflight.outputs.diagnostics }}
+        run: |
+          cp -R "$REPORTS/preview-browser-diagnostics" .
+          cp "$REPORTS/preview-case-timing.json" .
       - name: Timing checkpoint — browser_complete
         run: python3 Design/preview_timing.py browser_complete
       - uses: actions/upload-artifact@v4
+        id: preview
         with:
           name: preview-html
           path: _build/html
@@ -120,6 +129,23 @@ jobs:
 
       - name: Timing checkpoint — preview upload complete
         run: python3 Design/preview_timing.py preview_upload_complete
+      - name: Retrieve exact uploaded preview for comparison
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ steps.preview.outputs.artifact-id }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/uploaded-preview
+      - name: Verify preflight against uploaded candidate
+        env:
+          PREVIEW_ARTIFACT_ID: ${{ steps.preview.outputs.artifact-id }}
+          PREVIEW_ARTIFACT_DIGEST: ${{ steps.preview.outputs.artifact-digest }}
+        run: python Design/preview_evidence.py
+      - name: Retain preflight evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: preview-evidence
+          path: preview-evidence.json
+          if-no-files-found: error
       - name: Retain structured timing reports
         if: always()
         uses: actions/upload-artifact@v4

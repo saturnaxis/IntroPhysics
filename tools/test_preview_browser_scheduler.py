@@ -132,5 +132,60 @@ class SchedulerSafety(unittest.TestCase):
                 scheduler.main()
 
 
+class EvidenceTests(unittest.TestCase):
+    def setUp(self):
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"Design"))
+        self.addCleanup(sys.path.pop, 0)
+        import preview_evidence
+        self.evidence = preview_evidence
+        self.candidate = {"source":{"sha":"a"*40, "development":"test"}, "runner":{"RUN_ID":"123"}, "rendered":"original"}
+        cases = [{**case, "index":i, "seconds":1, "case_seconds":0.9, "status":"passed", "error":None} for i,case in enumerate(scheduler.CASES)]
+        self.report = {"schema":2, **self.candidate["source"], "run_id":"123", "cases":cases}
+        self.record = {"schema":1, "candidate":self.candidate, "report":self.report}
+
+    def verify(self):
+        self.evidence.validate(self.record, self.candidate, scheduler.CASES)
+
+    def test_exact_candidate(self):
+        self.verify()
+        for key in ("rendered", "source", "runner", "inputs", "chromium", "playwright"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                self.evidence.validate(self.record, {**self.candidate, key:"changed"}, scheduler.CASES)
+
+    def test_case_integrity(self):
+        cases = self.report["cases"]
+        for bad in (cases[:-1], cases+[cases[0]], [cases[1]]+cases[1:], list(reversed(cases))):
+            self.report["cases"] = bad
+            with self.assertRaises(ValueError):
+                self.verify()
+        for key,value in (("status","failed"), ("theme","wrong"), ("case_seconds",float("nan")), ("seconds",0), ("error","failed")):
+            self.report["cases"] = [{**cases[0], key:value}]+cases[1:]
+            with self.assertRaises(ValueError):
+                self.verify()
+
+    def test_report_provenance(self):
+        for key in ("sha", "development", "run_id", "schema"):
+            self.record["report"] = {**self.report, key:"stale"}
+            with self.assertRaises(ValueError):
+                self.verify()
+
+    def test_rendered_fingerprint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            page = root/"Chapter05/newtons-laws.html"
+            page.parent.mkdir()
+            page.write_text("one")
+            baseline = self.evidence.rendered(root)
+            page.write_text("two")
+            self.assertNotEqual(baseline, self.evidence.rendered(root))
+            page.write_text("one")
+            (root/".hidden").write_text("extra")
+            self.assertNotEqual(baseline, self.evidence.rendered(root))
+            (root/"alias").symlink_to(page)
+            with self.assertRaises(ValueError):
+                self.evidence.rendered(root)
+
+
 if __name__ == "__main__":
     unittest.main()

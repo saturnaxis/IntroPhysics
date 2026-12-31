@@ -55,6 +55,15 @@ def main(preflight=False):
     manifest = json.loads((ROOT/"_build/html/preview-source.json").read_text())
     identity = {"sha":manifest["sha"], "development":manifest["development"], "run_id":os.environ.get("GITHUB_RUN_ID")}
     output = preflight_directory(manifest) if preflight else ROOT
+    if preflight:
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
+                print(f"diagnostics={output}", file=stream)
+        if not __debug__:
+            raise RuntimeError("Browser assertions must be enabled")
+        sys.path.insert(0, str(ROOT/"Design"))
+        import preview_evidence
+        candidate = preview_evidence.snapshot()
     directory = output/"preview-browser-diagnostics"
     directory.mkdir(exist_ok=False)
     # Accepted serial timing priority, never eligibility. Sequential fallback preserves order.
@@ -84,6 +93,11 @@ def main(preflight=False):
                 print(log.read_text()[-12000:],flush=True)
     if not all(r["status"] == "passed" for r in records):
         return 1
+    if preflight:
+        evidence = {"schema":1, "candidate":candidate, "report":report}
+        preview_evidence.validate(evidence, preview_evidence.snapshot(), CASES)
+        (directory/"evidence.json").write_text(json.dumps(evidence, indent=2, allow_nan=False)+"\n")
+        print("Verified preflight candidate", json.dumps(candidate, sort_keys=True))
     print("18 responsive configurations; 198 worked-example checks; 18 helper checks; 12 JavaScript-disabled concealment checks passed")
     return 0
 
