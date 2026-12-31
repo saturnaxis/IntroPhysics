@@ -650,13 +650,13 @@ document.write(`
 <p>The distance across the USA is about <span class="math notranslate nohighlight">\(4500\ {\rm km}\)</span> from east to west.  This seems like a long way, but the distance from the Earth to the Sun (or <strong>astronomical unit</strong>; AU) is about <span class="math notranslate nohighlight">\(149,000,000\ {\rm km}\)</span> or <span class="math notranslate nohighlight">\({\sim}33,000\times\)</span> more distant.  Light is incredibly fast and can travel 1 AU in only <span class="math notranslate nohighlight">\(8.3\ {\rm min}\)</span>.</p>
 <p><em>How far can light travel in a year?</em></p>
 <p>Instead of thinking in kilometers, it is simpler to instead describe this distance in AU, or how many Earth-Sun distances make up this proposed distance.  We have to give this distance a name, thus we call it a <a class="reference external" href="https://en.wikipedia.org/wiki/Light-year">light-year</a>, or the distance that light travels in a year.  Let’s start with what we know so far (i.e., light travels 1 AU in 8.3 min):</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7484077d-dcf9-48de-923f-f469ddd4ed4b">
-<span class="eqno">(1.1)<a class="headerlink" href="#equation-7484077d-dcf9-48de-923f-f469ddd4ed4b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-47c8b9c4-5f9d-4f5d-9168-720a3d145e0b">
+<span class="eqno">(1.1)<a class="headerlink" href="#equation-47c8b9c4-5f9d-4f5d-9168-720a3d145e0b" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{1\ {\rm AU}}{8.3\ {\rm min}} &amp;= 0.12\ {\rm AU/min}.
 \end{align}\]</div>
 <p>Therefore, light travels at a speed of about <span class="math notranslate nohighlight">\(0.12\ {\rm AU/min}\)</span>.  Now, we can work our way through if we can somehow translate this speed into a distance.  For this we can use some other knowledge, for example:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-edb20dbf-344c-4bf0-9533-154f4ade8e8b">
-<span class="eqno">(1.2)<a class="headerlink" href="#equation-edb20dbf-344c-4bf0-9533-154f4ade8e8b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-66e5dc5f-a611-4982-8bfe-fdbb8b306cd2">
+<span class="eqno">(1.2)<a class="headerlink" href="#equation-66e5dc5f-a611-4982-8bfe-fdbb8b306cd2" title="Permalink to this equation">#</a></span>\[\begin{align}
 1\ {\rm h} &amp;= 60\ {\rm min}, \\
 1\ {\rm day} &amp;= 24\ {\rm h}, \\
 1\ {\rm yr} &amp;= 365.25\ {\rm days}.
@@ -665,14 +665,14 @@ document.write(`
 <ul class="simple">
 <li><p>To understand the distance <span class="math notranslate nohighlight">\(d\)</span> in a light-year, we need to convert its speed <span class="math notranslate nohighlight">\(s\)</span> using different timescales <span class="math notranslate nohighlight">\(t\)</span> that make up a year.</p></li>
 </ul>
-<div class="amsmath math notranslate nohighlight" id="equation-3f24514e-a4ca-4ed1-ac1f-dfaecb4e0fb9">
-<span class="eqno">(1.3)<a class="headerlink" href="#equation-3f24514e-a4ca-4ed1-ac1f-dfaecb4e0fb9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4ca99f79-1a28-4c21-bd1e-e8e90f982e9e">
+<span class="eqno">(1.3)<a class="headerlink" href="#equation-4ca99f79-1a28-4c21-bd1e-e8e90f982e9e" title="Permalink to this equation">#</a></span>\[\begin{align}
 s &amp;= \frac{d}{t}, \\
 d &amp;= s \times t= st
 \end{align}\]</div>
 <p>Let’s begin with some analytical calculations, which we’ll follow up with a verification using <code class="docutils literal notranslate"><span class="pre">python</span></code>.  We just need to use our known speed of light and multiply by different time conversion factors to determine the number of <span class="math notranslate nohighlight">\(\rm AU/yr\)</span>, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7600d00a-4c1e-42a3-9ec1-be6114261687">
-<span class="eqno">(1.4)<a class="headerlink" href="#equation-7600d00a-4c1e-42a3-9ec1-be6114261687" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d3bd1b7e-2ac4-43ff-a2ae-af14435162f2">
+<span class="eqno">(1.4)<a class="headerlink" href="#equation-d3bd1b7e-2ac4-43ff-a2ae-af14435162f2" title="Permalink to this equation">#</a></span>\[\begin{align}
 s &amp;= \frac{0.12\ {\rm AU}}{\rm min} \times \frac{60\ {\rm min}}{1\ {\rm h}} \times \frac{24\ {\rm h}}{1\ {\rm day}} \times \frac{365.25\ {\rm days}}{1\ {\rm yr}}, \\
 &amp;= 63{,}000\ \frac{\rm AU}{\rm yr}.
 \end{align}\]</div>
@@ -1563,8 +1563,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-5-conten
 <section id="percent-uncertainty">
 <h4><span class="section-number">1.5.2.1. </span>Percent uncertainty<a class="headerlink" href="#percent-uncertainty" title="Link to this heading">#</a></h4>
 <p>Another method of expressing uncertainty is to express the absolute uncertainty as a percentage of the magnitude of the measured value (when nonzero).  For a measurement <span class="math notranslate nohighlight">\(A \pm \delta A\)</span>, the <strong>percent uncertainty</strong> is:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e93da96b-219a-4a22-8441-0e9abcfbac72">
-<span class="eqno">(1.5)<a class="headerlink" href="#equation-e93da96b-219a-4a22-8441-0e9abcfbac72" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-194f32e4-b176-497c-8c0b-6e7de9a88852">
+<span class="eqno">(1.5)<a class="headerlink" href="#equation-194f32e4-b176-497c-8c0b-6e7de9a88852" title="Permalink to this equation">#</a></span>\[\begin{align}
 \text{Percent uncertainty} = \frac{\delta A}{|A|} \times 100\%.
 \end{align}\]</div>
 <div class="tip etamu-checkpoint admonition">
@@ -2171,6 +2171,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.00.02 · 7889bed340cc</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.00.02 · 8d1f94e71c6c</aside>
 </body>
 </html>
