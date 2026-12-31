@@ -75,7 +75,7 @@ class TestDrawFbd(unittest.TestCase):
             self.assertTrue(self.fig.bbox.contains(bbox.x1, bbox.y1))
         for i, label in enumerate(labels):
             for other in labels[i+1:]:
-                self.assertFalse(label.get_window_extent(renderer).overlaps( other.get_window_extent(renderer)))
+                self.assertFalse(label.get_window_extent(renderer).overlaps(other.get_window_extent(renderer)))
 
     def test_scientific_vectors(self):
         theta = np.deg2rad(30)
@@ -94,6 +94,50 @@ class TestDrawFbd(unittest.TestCase):
         draw_fbd(other, [[-12, 0]], ['reaction'])
         reaction = next(t for t in other.texts if isinstance(t, Annotation) and t.arrow_patch is not None)
         np.testing.assert_allclose(np.array(reaction.xy) + forces[2], [0, 0])
+
+
+    def test_student_notebook(self):
+        import json
+        import nbformat
+        from unittest.mock import patch
+        from contextlib import redirect_stdout
+        from io import StringIO
+        root = Path(__file__).resolve().parents[1]
+        notebook = nbformat.read(root / 'docs/draw_fbd_starter.ipynb', as_version=4)
+        nbformat.validate(notebook)
+        helper = (root / 'Chapter05/draw_fbd.py').read_text()
+        self.assertEqual(next(c.source for c in notebook.cells if c.id == 'helper'), helper)
+        namespace = {}
+        original_font = rcParams['font.size']
+        output = StringIO()
+        try:
+            with patch.object(plt, 'show'), redirect_stdout(output):
+                for cell in notebook.cells:
+                    if cell.cell_type == 'code':
+                        exec(compile(cell.source, cell.id, 'exec'), namespace)
+            self.assertEqual(rcParams['font.size'], 20)
+            np.testing.assert_allclose(namespace['F_net'], [20, 0])
+            np.testing.assert_allclose(namespace['a'], [4, 0])
+            self.assertIn('Acceleration (m/s^2):', output.getvalue())
+            fig = namespace['fig']
+            ax = namespace['ax']
+            fig.canvas.draw()
+            renderer = fig.canvas.get_renderer()
+            labels = [t for t in ax.texts if t.get_text()]
+            self.assertEqual(len(labels), 4)
+            for i, label in enumerate(labels):
+                self.assertEqual(label.get_fontsize(), 20)
+                bbox = label.get_window_extent(renderer)
+                self.assertTrue(fig.bbox.contains(bbox.x0, bbox.y0))
+                self.assertTrue(fig.bbox.contains(bbox.x1, bbox.y1))
+                for other in labels[i+1:]:
+                    self.assertFalse(bbox.overlaps(other.get_window_extent(renderer)))
+            arrows = [t for t in ax.texts if isinstance(t, Annotation) and t.arrow_patch is not None]
+            np.testing.assert_allclose([t.xy for t in arrows], namespace['forces'])
+        finally:
+            rcParams.update({'font.size': original_font})
+            if 'fig' in namespace:
+                plt.close(namespace['fig'])
 
 
 if __name__ == '__main__':

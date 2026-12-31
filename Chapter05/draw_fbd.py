@@ -53,7 +53,7 @@ def draw_fbd(ax, forces, labels, note='', *, colors=None, offsets=None, label_of
             raise ValueError("limits must be two increasing finite pairs")
 
     ax.plot(0, 0, 'o', color='tab:blue', ms=8)
-    for i, (vector, label, color, tail, tip) in enumerate( zip(vectors, labels, colors, tails, tips)):
+    for i, (vector, label, color, tail, tip) in enumerate(zip(vectors, labels, colors, tails, tips)):
         if not np.any(vector):
             continue
         ax.annotate('', xy=tip, xytext=tail, arrowprops=dict(arrowstyle='->', color=color, lw=2, shrinkA=0, shrinkB=0))

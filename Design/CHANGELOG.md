@@ -1,5 +1,10 @@
 # IntroPhysics revision history
 
+## v1.4.03.03 — Student draw_fbd tutorial and starter notebook
+
+v1.4.03.02.01 hosted acceptance: preview 52880360617, publisher 52880764999, nine tests passed, 125-second build with new cache saved, exact SHA 45def52e9df6438e3779606aee147242b413a359, all 27 production fingerprints unchanged. Added downloadable self-contained docs/draw_fbd_starter.ipynb (excluded from book navigation/build by existing docs exclusion), linked from existing FBD section Markdown cell 47 only. Copyable helper matches canonical source; symbolic-first sliding-block example, explicit 20-point plotting, numerical verification and reuse guidance. Cleaned two incidental spaces; added tenth regression method executing all starter code cells, checking source parity, numerical output, font, label bounds and vector endpoints. No legacy code/output, assignment, artwork, registry, workflow or VERSION change. Hosted execution and download/render acceptance pending; no local Python execution via connector. Next v1.4.03.04.
+
+
 ## v1.4.03.02.01 — Source formatting correction
 
 Author reiterated existing Python style requirements: single physical lines for function declarations, calls and dictionaries regardless of length; responsive wrapping is presentation only. Apply existing Python, worked-example, chapter revision and permanent design guides before each Chapter 5 change. Flatten continuation lines in the new helper and tests only; no algorithm, notebook, asset or workflow changes. Hosted acceptance pending.
