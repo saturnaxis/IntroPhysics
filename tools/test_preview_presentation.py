@@ -12,6 +12,29 @@ def notation(value):
     return "decimal" if magnitude == 0 or Decimal("0.001") <= magnitude <= Decimal("10000") else "scientific"
 
 class PresentationTests(unittest.TestCase):
+    def test_verification_grouping(self):
+        from docutils import nodes
+        import sys
+        sys.path.insert(0, str(Path('_ext').resolve()))
+        from etamu_verification import group_verification_cells, MARKER
+        from sphinx.errors import SphinxError
+        section = nodes.section()
+        exercise = nodes.container()
+        dropdown = nodes.container(classes=["etamu-verification-dropdown"])
+        marker = nodes.container(classes=[MARKER])
+        dropdown += marker
+        exercise += dropdown
+        section += exercise
+        cell = nodes.container(classes=["cell"])
+        cell += nodes.paragraph(text="code and output")
+        section += cell
+        group_verification_cells(None, section)
+        self.assertIs(dropdown[0], cell)
+        self.assertEqual(len(section), 1)
+        dropdown += nodes.container(classes=[MARKER])
+        with self.assertRaises(SphinxError):
+            group_verification_cells(None, section)
+
     def test_boundaries(self):
         for value, expected in [("0","decimal"),("0.000999","scientific"),("0.001","decimal"),("0.001001","decimal"),("9999","decimal"),("10000","decimal"),("10001","scientific")]:
             for sign in ("", "-"):

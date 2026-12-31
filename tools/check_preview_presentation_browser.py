@@ -32,6 +32,32 @@ try:
                         assert box and box["y"]>=-1 and box["y"]+box["height"]<=height+1, (width,zoom,theme,target,box)
                         assert box["x"]>=-1 and box["x"]+box["width"]<=width+1
                         assert header.locator("a").evaluate("(e)=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}"), "Header link obscured"
+                    section = page.locator("#example-problem-force-on-the-cart-part-2")
+                    verification = section.locator("details.etamu-verification-dropdown")
+                    # Use native details state, not a CSS-only concealment.
+                    assert verification.count() == 1
+                    solution = section.locator("details.etamu-dropdown:not(.etamu-verification-dropdown)")
+                    assert solution.count() == 1
+                    assert not verification.evaluate("(e)=>e.open") and not solution.evaluate("(e)=>e.open")
+                    assert section.locator("blockquote").first.is_visible()
+                    cell = verification.locator(".cell")
+                    assert cell.count() == 1 and section.locator(".cell").count() == 1
+                    assert cell.locator(".cell_input").count() == 1
+                    assert cell.locator(".output.stream").count() == 1
+                    assert cell.locator(".cell_output img").count() >= 1
+                    assert not cell.is_visible()
+                    summary = verification.locator("summary")
+                    summary.focus()
+                    summary.press("Enter")
+                    assert verification.evaluate("(e)=>e.open") and not solution.evaluate("(e)=>e.open")
+                    assert cell.locator(".cell_input").is_visible()
+                    assert cell.locator(".output.stream").is_visible()
+                    assert cell.locator(".cell_output img").first.is_visible()
+                    assert "52.5 N" in cell.inner_text()
+                    summary.press("Enter")
+                    assert not cell.is_visible()
+                    solution.locator("summary").click()
+                    assert solution.evaluate("(e)=>e.open") and not verification.evaluate("(e)=>e.open")
                     page.close()
         browser.close()
 finally:
