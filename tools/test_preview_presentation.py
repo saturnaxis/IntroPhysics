@@ -131,6 +131,14 @@ Computed answer.
         notebook = json.loads(Path("Chapter05/newtons-laws.ipynb").read_text())
         self.assertEqual(set(validate_source(notebook["cells"])), {"ch05-cart-part-2", "ch05-car-first-law", "ch05-lawnmower", "ch05-comparing-forces", "ch05-sled", "ch05-soccer-ball", "ch05-mass-of-car", "ch05-draw-fbd-helper"})
 
+        # The reusable helper belongs to Vector Notation for Force, not Newton's first law.
+        cells = notebook["cells"]
+        helper_index = next(i for i, cell in enumerate(cells) if cell.get("metadata", {}).get("etamu_verification_id") == "ch05-draw-fbd-helper")
+        self.assertIn("ch05-draw-fbd-helper", "".join(cells[helper_index-1]["source"]))
+        headings = [line.strip() for cell in cells[:helper_index] if cell["cell_type"] == "markdown" for line in cell["source"] if line.startswith("#")]
+        self.assertEqual(headings[-1], "### Vector Notation for Force")
+        self.assertTrue("".join(cells[helper_index+1]["source"]).startswith("## Newton's 1st Law"))
+
     def test_boundaries(self):
         for value, expected in [("0","decimal"),("0.000999","scientific"),("0.001","decimal"),("0.001001","decimal"),("9999","decimal"),("10000","decimal"),("10001","scientific")]:
             for sign in ("", "-"):

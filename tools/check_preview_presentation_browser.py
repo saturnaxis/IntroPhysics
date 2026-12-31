@@ -87,6 +87,7 @@ try:
                         worked.locator("summary").click()
                     helper = page.locator("details.etamu-fbd-helper-dropdown")
                     assert helper.count() == 1
+                    assert helper.locator("xpath=ancestor::section[1]").get_attribute("id") == "vector-notation-for-force"
                     assert helper.locator("xpath=ancestor::div[contains(concat(' ',normalize-space(@class),' '),' tip ')]").count() >= 1
                     assert not helper.evaluate("(e)=>e.open")
                     helper_cell = helper.locator(".cell")
@@ -107,6 +108,7 @@ try:
         assert page.locator("details.etamu-verification-dropdown").count() == 8
         helper = page.locator("details.etamu-fbd-helper-dropdown")
         assert helper.count() == 1 and helper.get_attribute("open") is None
+        assert helper.locator("xpath=ancestor::section[1]").get_attribute("id") == "vector-notation-for-force"
         assert helper.locator(".cell").count() == 1 and not helper.locator(".cell").is_visible()
         print("JavaScript-disabled reusable helper concealment passed", flush=True)
         for anchor in ["example-problem-applying-newton-s-1st-law-to-your-car","example-problem-pushing-a-lawnmower","example-problem-comparing-forces","example-problem-thrust-on-a-sled","example-problem-force-on-a-soccer-ball","example-problem-mass-of-a-car","example-problem-force-on-the-cart-part-2"]:
