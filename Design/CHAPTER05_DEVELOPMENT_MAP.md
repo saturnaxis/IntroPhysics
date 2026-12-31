@@ -118,3 +118,8 @@ Apply compact equation grouping and decimal notation to the current four-example
 ### v1.4.04.03.02 — Targeted preview regression coverage
 
 Author explicitly approved all nine v1.4.04.03.01 visual criteria. Preserve notebook and review inventory unchanged. Introduce independent Design/DEVELOPMENT_VERSION provenance and executable header markup, version validation and production isolation assertions in the existing preview suite. Browser scrolling, zoom, theme and numerical boundary coverage remain outstanding; do not claim comprehensive acceptance. Prior published provenance verified at 31474b9398c422e935cdc25a57b6ac9d76e343e2; 62 changed paths all under preview/; publisher logs and fingerprint count not independently retrieved.
+
+
+### v1.4.04.03.03 — Final presentation regression coverage
+
+Add numerical notation boundary policy tests, empty-review provenance and production exclusion fixture, and 18 Chromium rendered-preview cases covering viewport, CSS zoom, theme, deep links, scrolling and header link hit testing. Existing comprehensive invocations unchanged. Hosted acceptance pending. CSS zoom is a layout stress test, not native browser zoom; contrast and navigation overlap need further checks. Prior publisher logs unavailable through source-SHA lookup; retained site comparison verified 55 preview-only changes and unchanged graphical paths.
