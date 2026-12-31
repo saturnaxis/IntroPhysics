@@ -113,3 +113,8 @@ Corrected hosted source bec083f33b9b1359d0ac0865111b432a025a3b21 passed focused 
 ### v1.4.04.03.01 — Mathematical presentation and persistent preview identification
 
 Apply compact equation grouping and decimal notation to the current four-example batch. Preview-only sticky provenance header and existing footer use the active review revision and exact tested SHA; production assembly unchanged. Retain twelve review regions. Hosted and author acceptance pending.
+
+
+### v1.4.04.03.02 — Targeted preview regression coverage
+
+Author explicitly approved all nine v1.4.04.03.01 visual criteria. Preserve notebook and review inventory unchanged. Introduce independent Design/DEVELOPMENT_VERSION provenance and executable header markup, version validation and production isolation assertions in the existing preview suite. Browser scrolling, zoom, theme and numerical boundary coverage remain outstanding; do not claim comprehensive acceptance. Prior published provenance verified at 31474b9398c422e935cdc25a57b6ac9d76e343e2; 62 changed paths all under preview/; publisher logs and fingerprint count not independently retrieved.

@@ -37,6 +37,9 @@ class PreviewTests(unittest.TestCase):
             output = root / "assembled"
             assemble(production, preview, output)
             self.assertEqual(before, fingerprint(output))
+            for page in output.rglob("*.html"):
+                if page.relative_to(output).parts[0] != "preview":
+                    self.assertNotIn("development-preview-header", page.read_text())
             self.assertFalse((output / "preview" / "obsolete.html").exists())
             self.assertEqual((output / "preview" / "home.html").read_bytes(), (preview / "home.html").read_bytes())
 
@@ -56,6 +59,28 @@ class PreviewTests(unittest.TestCase):
             self.assertNotIn(url, target.read_text())
             self.assertIn("../_downloads/starter.ipynb", target.read_text())
             self.assertIn(url, other.read_text())
+
+    def test_persistent_header_provenance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            page = root / "home.html"
+            page.write_text("<html><head></head><body>Book</body></html>")
+            sha = "b" * 40
+            version = "1.4.04.03.02"
+            identify(root, sha, version)
+            html = page.read_text()
+            self.assertEqual(html.count('id="development-preview-header"'), 1)
+            self.assertEqual(html.count("Development preview · v" + version), 2)
+            self.assertIn("position:sticky;top:0", html)
+            self.assertIn("overflow-wrap:anywhere", html)
+            self.assertIn("var(--pst-color-background", html)
+            self.assertIn("https://github.com/saturnaxis/IntroPhysics/commit/" + sha, html)
+            self.assertEqual(json.loads((root / "preview-source.json").read_text()), {"sha": sha, "development": version})
+
+    def test_invalid_development_version(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            with self.assertRaises(ValueError):
+                identify(Path(tmp), "a" * 40, "<invalid>")
 
     def test_invalid_sha(self):
         with tempfile.TemporaryDirectory() as tmp:

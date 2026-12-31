@@ -80,7 +80,7 @@ if __name__ == "__main__":
         if args.review is not None:
             from review_markers import apply
             apply(args.root, args.review)
-        development = json.loads(args.review.read_text())["revision"] if args.review is not None else "1.4.00.02"
+        development = Path("Design/DEVELOPMENT_VERSION").read_text().strip()
         identify(args.root, args.sha, development)
     else:
         assemble(args.production, args.preview, args.output)
