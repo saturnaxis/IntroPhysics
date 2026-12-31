@@ -34,3 +34,63 @@ class CacheKeyTests(unittest.TestCase):
                 self.assertNotEqual(original,key())
             finally:
                 os.chdir(old)
+
+    def test_payload_contract(self):
+        from copy import deepcopy
+        from notebook_cache_key import execution_payload
+        nb = {"nbformat":4,"nbformat_minor":5,"metadata":{"kernelspec":{"name":"python3"}},
+              "cells":[{"cell_type":"markdown","source":["prose"]},
+                       {"cell_type":"code","id":"a","source":["x=1"],"metadata":{},"outputs":[],"execution_count":1},
+                       {"cell_type":"code","id":"b","source":["print(x)"],"metadata":{}}]}
+        baseline = execution_payload(nb)
+        for field, value in [("etamu_verification_id","example"),("collapsed",True),("scrolled",True),("tags",["hide-input","hide-output","hide-cell"])]:
+            with self.subTest(field=field):
+                changed = deepcopy(nb)
+                changed["cells"][1]["metadata"][field] = value
+                self.assertEqual(baseline, execution_payload(changed))
+        for field, value in [("unknown",True),("tags",["skip-execution"]),("tags",["remove-cell"]),("tags",["hide-input","custom"]),("execution",{"timeout":1})]:
+            with self.subTest(field=field,value=value):
+                changed = deepcopy(nb)
+                changed["cells"][1]["metadata"][field] = value
+                self.assertNotEqual(baseline, execution_payload(changed))
+        changed = deepcopy(nb)
+        changed["cells"][1:] = reversed(changed["cells"][1:])
+        self.assertNotEqual(baseline, execution_payload(changed))
+        changed = deepcopy(nb)
+        changed["metadata"]["kernelspec"]["name"] = "other"
+        self.assertNotEqual(baseline, execution_payload(changed))
+        changed = deepcopy(nb)
+        changed["nbformat_minor"] = 4
+        self.assertNotEqual(baseline, execution_payload(changed))
+
+    def test_file_scope_and_environment(self):
+        from unittest.mock import patch
+        from notebook_cache_key import PRESENTATION_ONLY
+        old = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                subprocess.run(["git","init","-q"],check=True)
+                names = sorted(PRESENTATION_ONLY) + ["tools/scientific.py","data.csv","requirements-build.txt","_config.yml","_ext/custom.py","unknown.css"]
+                for name in names:
+                    p = Path(name)
+                    p.parent.mkdir(parents=True,exist_ok=True)
+                    p.write_text("original")
+                subprocess.run(["git","add","."],check=True)
+                real = subprocess.check_output
+                def output(args, *a, **kw):
+                    return b"dependency==1" if "freeze" in args else real(args,*a,**kw)
+                with patch("notebook_cache_key.subprocess.check_output",side_effect=output):
+                    baseline = key()
+                    for name in names:
+                        with self.subTest(name=name):
+                            p = Path(name)
+                            p.write_text("changed")
+                            self.assertEqual(key()==baseline,name in PRESENTATION_ONLY)
+                            p.write_text("original")
+                def changed_env(args,*a,**kw):
+                    return b"dependency==2" if "freeze" in args else real(args,*a,**kw)
+                with patch("notebook_cache_key.subprocess.check_output",side_effect=changed_env):
+                    self.assertNotEqual(baseline,key())
+            finally:
+                os.chdir(old)

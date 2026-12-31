@@ -49,7 +49,7 @@ jobs:
         id: notebook-cache
         with:
           path: _build/.jupyter_cache
-          key: notebook-v1-${{ runner.os }}-${{ steps.cache-key.outputs.key }}
+          key: notebook-v2-${{ runner.os }}-${{ steps.cache-key.outputs.key }}
       - name: Timing checkpoint — cache_restore_complete
         run: python3 Design/preview_timing.py cache_restore_complete
       - name: Focused scientific regressions
