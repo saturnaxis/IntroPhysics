@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
     <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
+    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
     <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter14/fluids.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.04.02.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/e949e80f8b8ad6d5192571279d80e840d87d5f31">e949e80f8b8a</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.04.03 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/b4f796cf265e24d508b432b16ddbe6329cc99f00">b4f796cf265e</a></aside>
 
   
   
@@ -652,8 +652,8 @@ document.write(`
 <div class="note admonition">
 <p class="admonition-title">Density</p>
 <p>The average density of a substance or object is defined as its mass per unit volume,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6ce4798e-4c7b-49cb-a0bf-df6131daf040">
-<span class="eqno">(14.1)<a class="headerlink" href="#equation-6ce4798e-4c7b-49cb-a0bf-df6131daf040" title="Permalink to this equation">#</a></span>\[\begin{align} 
+<div class="amsmath math notranslate nohighlight" id="equation-fb2d2bc1-327f-4ada-be22-f891f4aa10b0">
+<span class="eqno">(14.1)<a class="headerlink" href="#equation-fb2d2bc1-327f-4ada-be22-f891f4aa10b0" title="Permalink to this equation">#</a></span>\[\begin{align} 
 \rho = \frac{m}{V},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\rho\)</span> (<code class="docutils literal notranslate"><span class="pre">\rho</span></code>) is the symbol for density, <span class="math notranslate nohighlight">\(m\)</span> is the mass, and <span class="math notranslate nohighlight">\(V\)</span> is the volume.</p>
@@ -874,8 +874,8 @@ document.write(`
 </figcaption>
 </figure>
 <p>Local density can be obtained by taking the limit where the size of the volume approaches zero,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0d6a31ea-c1c4-44ae-a920-c9e139626645">
-<span class="eqno">(14.2)<a class="headerlink" href="#equation-0d6a31ea-c1c4-44ae-a920-c9e139626645" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0743fda5-1b0d-4a40-b584-8fa6aea2241e">
+<span class="eqno">(14.2)<a class="headerlink" href="#equation-0743fda5-1b0d-4a40-b584-8fa6aea2241e" title="Permalink to this equation">#</a></span>\[\begin{align}
 \rho = \lim_{\Delta V \rightarrow 0} \frac{\Delta m}{\Delta V},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\rho\)</span> is the density, <span class="math notranslate nohighlight">\(m\)</span> is the mass, and <span class="math notranslate nohighlight">\(V\)</span> is the volume.</p>
@@ -891,8 +891,8 @@ document.write(`
 <div class="note admonition">
 <p class="admonition-title">Pressure</p>
 <p><strong>Pressure</strong> (<span class="math notranslate nohighlight">\(P\)</span>) is defined as the <em>normal</em> force <span class="math notranslate nohighlight">\(F_\perp\)</span> per unit area <span class="math notranslate nohighlight">\(A\)</span> over which the force is applied, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b2867253-d99b-42f5-b351-9772a2a2bd4f">
-<span class="eqno">(14.3)<a class="headerlink" href="#equation-b2867253-d99b-42f5-b351-9772a2a2bd4f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-68738949-2031-4a8e-a393-538ad812cbc2">
+<span class="eqno">(14.3)<a class="headerlink" href="#equation-68738949-2031-4a8e-a393-538ad812cbc2" title="Permalink to this equation">#</a></span>\[\begin{align}
 P = \frac{F_\perp}{A}.
 \end{align}\]</div>
 <p>To define the pressure at a specific point, the pressure is defined as the force <span class="math notranslate nohighlight">\(dF\)</span> exerted by a fluid over an infinitesimal element of area <span class="math notranslate nohighlight">\(dA\)</span> containing the point, resulting in <span class="math notranslate nohighlight">\(p = \frac{dF}{dA}.\)</span></p>
@@ -1017,8 +1017,8 @@ F &amp;= P A \\
 <li><p>weight of the fluid element downward: <span class="math notranslate nohighlight">\(-(\Delta m)g\)</span>.</p></li>
 </ol>
 <p>We used a Cartesian coordinate system with the <span class="math notranslate nohighlight">\(y\)</span>-axis pointed in the <span class="math notranslate nohighlight">\(+\hat{j}\)</span> direction to assign the direction for each force.  We find the following equation via Newton’s 2nd law:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-78fb9de5-a312-4833-a7e5-cdf66a2014b9">
-<span class="eqno">(14.5)<a class="headerlink" href="#equation-78fb9de5-a312-4833-a7e5-cdf66a2014b9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-59aa5733-35d5-493d-a6e7-6977d9bdddaa">
+<span class="eqno">(14.5)<a class="headerlink" href="#equation-59aa5733-35d5-493d-a6e7-6977d9bdddaa" title="Permalink to this equation">#</a></span>\[\begin{align}
 P(y+\Delta y)A - P(y)A - g\Delta m = 0,
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\Delta y &lt; 0\)</span>.</p>
@@ -1030,8 +1030,8 @@ P(y+\Delta y)A - P(y)A - g\Delta m = 0,
 <div class="math notranslate nohighlight">
 \[ \Delta m = -\rho A\Delta y. \]</div>
 <p>Since <span class="math notranslate nohighlight">\(\Delta y &lt; 0\)</span>, this means that <span class="math notranslate nohighlight">\(\Delta m &gt;0\)</span>.  Substituting this expression into our previous equation, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-63e25b94-095e-4a9f-9a61-3203e9da0d1d">
-<span class="eqno">(14.6)<a class="headerlink" href="#equation-63e25b94-095e-4a9f-9a61-3203e9da0d1d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-872b5ef6-afbd-4f0b-807c-14348d1335ae">
+<span class="eqno">(14.6)<a class="headerlink" href="#equation-872b5ef6-afbd-4f0b-807c-14348d1335ae" title="Permalink to this equation">#</a></span>\[\begin{align}
 P(y+\Delta y)A - P(y)A + g\rho A\Delta y &amp;= 0, \\
 \frac{P(y+\Delta y) - P(y)}{\Delta y} &amp;=  -\rho g.
 \end{align}\]</div>
@@ -1051,8 +1051,8 @@ P(y+\Delta y)A - P(y)A + g\rho A\Delta y &amp;= 0, \\
 </figcaption>
 </figure>
 <p>At <span class="math notranslate nohighlight">\(y=0\)</span>, the pressure is simply the atmospheric pressure <span class="math notranslate nohighlight">\(P_o\)</span> and there is a pressure at a depth <span class="math notranslate nohighlight">\(h\)</span> equal to <span class="math notranslate nohighlight">\(-y\)</span>.  Setting this up as an integral, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9ed7f173-e8ad-4dbb-a34f-015e867d059b">
-<span class="eqno">(14.8)<a class="headerlink" href="#equation-9ed7f173-e8ad-4dbb-a34f-015e867d059b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ea8e03d3-f71c-4500-aa93-20ad8e1a5059">
+<span class="eqno">(14.8)<a class="headerlink" href="#equation-ea8e03d3-f71c-4500-aa93-20ad8e1a5059" title="Permalink to this equation">#</a></span>\[\begin{align}
 \int_{P_o}^P dP &amp;= - \int_o^{-h}\rho gdy, \\
 P-P_o &amp;= -\rho g\left(-h - 0\right) = \rho gh, \\
 P &amp;= P_o + \rho gh.
@@ -1083,8 +1083,8 @@ P &amp;= P_o + \rho gh.
 <li><p>The temperature is measured using the Kelvin scale (<span class="math notranslate nohighlight">\(K\)</span>).</p></li>
 </ul>
 <p>The mass <span class="math notranslate nohighlight">\(m\)</span> of a molecule of air is related to the temperature and pressure through the ideal gas law, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1c4ffe33-e402-489f-8d4c-680bfa171915">
-<span class="eqno">(14.9)<a class="headerlink" href="#equation-1c4ffe33-e402-489f-8d4c-680bfa171915" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-79c9e3b2-2084-4788-9796-07e8836da555">
+<span class="eqno">(14.9)<a class="headerlink" href="#equation-79c9e3b2-2084-4788-9796-07e8836da555" title="Permalink to this equation">#</a></span>\[\begin{align}
 PV &amp;= Nk_{\rm B}T, \quad &amp;(\text{divide both sides by }V)\\
 P &amp;= \left(\frac{N}{V}\right) k_{\rm B}T, \quad &amp;\left(\text{multiply right-side by }\frac{m}{m}\right)\\
 &amp;= \rho \frac{k_{\rm B}T}{m}.
@@ -1414,8 +1414,8 @@ h_2 - h_1 &amp;= h_2 - \frac{\rho_2}{\rho_1} h_2 \\
 <div class="math notranslate nohighlight">
 \[ P_1 = \frac{F_1}{A_1}. \]</div>
 <p>According to Pascal’s principle, the pressure is transmitted undiminished throughout the fluid and to all walls of the container.  Thus, a pressure <span class="math notranslate nohighlight">\(P_2\)</span> is felt at the other piston that is equal to <span class="math notranslate nohighlight">\(P_1\)</span> (i.e., <span class="math notranslate nohighlight">\(P_1=P_2\)</span>).  However, <span class="math notranslate nohighlight">\(P_2 = F_2/A_2\)</span>, for this to be so, we find that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3b79ce05-b8f3-4092-8260-d923e7e336e9">
-<span class="eqno">(14.10)<a class="headerlink" href="#equation-3b79ce05-b8f3-4092-8260-d923e7e336e9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b1561663-0b62-49c5-b55f-6b4e2f6680d0">
+<span class="eqno">(14.10)<a class="headerlink" href="#equation-b1561663-0b62-49c5-b55f-6b4e2f6680d0" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{F_1}{A_1} &amp;= \frac{F_2}{A_2}.
 \end{align}\]</div>
 <p>This equation relates the ratios of force to area in any hydraulic system, provided that the pistons are at the same vertical height and that friction in the system is negligible.</p>
@@ -1680,8 +1680,8 @@ F_2 &amp;= \left(\frac{r_2^2}{r_1^2}\right) F_1 \\
 <section id="flow-rate-and-its-relation-to-velocity">
 <h3><span class="section-number">14.5.2. </span>Flow Rate and its Relation to Velocity<a class="headerlink" href="#flow-rate-and-its-relation-to-velocity" title="Link to this heading">#</a></h3>
 <p>The volume of fluid passing by a given location through an area during a period of time is called the <strong>flow rate</strong> <span class="math notranslate nohighlight">\(Q\)</span>, or volume flow rate. This is written as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b07c2979-37c9-4c1e-adb7-20810278660d">
-<span class="eqno">(14.11)<a class="headerlink" href="#equation-b07c2979-37c9-4c1e-adb7-20810278660d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e9f4ec97-246b-49f9-9f43-9f451166e9cd">
+<span class="eqno">(14.11)<a class="headerlink" href="#equation-e9f4ec97-246b-49f9-9f43-9f451166e9cd" title="Permalink to this equation">#</a></span>\[\begin{align}
 Q = \frac{dV}{dt},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(V\)</span> is the volume and <span class="math notranslate nohighlight">\(t\)</span> is the elapsed time.</p>
@@ -1708,8 +1708,8 @@ Q = \frac{dV}{dt},
 </figure>
 <p>Figure <a class="reference internal" href="#narrow-tube-flow-fig"><span class="std std-numref">14.24</span></a> shows an incompressible fluid flowing along a pipe of decreasing radius.  Because the fluid is incompressible, the same amount of fluid must flow past any point in the tube in a given time to ensure continuity of flow.  The flow is continuous because there are no sources (or sinks) to add (or remove) mass.  The mass flowing into the pipe must equal the mass flowing out of the pipe.</p>
 <p>In this case, the cross-sectional area of the pipe decreases and the velocity must necessarily increase.  This logic can be extended to say that the flow rate must be the same at all points along the pipe.  In particular for two arbitrary points <span class="math notranslate nohighlight">\(1\)</span> and <span class="math notranslate nohighlight">\(2\)</span>, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9beeb4ad-f793-4195-b4fe-cacb5b9434af">
-<span class="eqno">(14.12)<a class="headerlink" href="#equation-9beeb4ad-f793-4195-b4fe-cacb5b9434af" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e9233df4-6377-4644-9ac8-be4bd79dd7e0">
+<span class="eqno">(14.12)<a class="headerlink" href="#equation-e9233df4-6377-4644-9ac8-be4bd79dd7e0" title="Permalink to this equation">#</a></span>\[\begin{align}
 Q_1 &amp;= Q_2, \\
 A_1v_1 &amp;= A_2v_2.
 \end{align}\]</div>
@@ -1726,8 +1726,8 @@ A_1v_1 &amp;= A_2v_2.
 \[ \frac{dm}{dt} = \frac{d}{dt}\left(\rho Ax\right) = \rho A\frac{dx}{dt} = \rho Av, \]</div>
 <p>where <span class="math notranslate nohighlight">\(\rho\)</span> is the density, <span class="math notranslate nohighlight">\(A\)</span> is the cross-sectional area, and <span class="math notranslate nohighlight">\(v\)</span> is the speed (i.e., magnitude of velocity).  The mass flow rate can be used to solve problems using equation of continuity.  Consider the pipe (in Fig. <a class="reference internal" href="#narrow-tube-flow-fig"><span class="std std-numref">14.24</span></a>), where the inlet has a cross-sectional area <span class="math notranslate nohighlight">\(A_1\)</span> and the outlet constricts with an cross sectional area <span class="math notranslate nohighlight">\(A_2\)</span>.  From continuity, the total mass entering the pipe must be equal to the mass of fluid exiting the pipe.</p>
 <p>We can find a relationship between the velocity and the cross-sectional area by setting the inlet mass flow rate equal to the outlet mass flow rate:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-70cb400b-0535-4d99-86a9-497b570b5408">
-<span class="eqno">(14.13)<a class="headerlink" href="#equation-70cb400b-0535-4d99-86a9-497b570b5408" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-80e21ca7-2355-410d-8cb3-05aefb1b9b30">
+<span class="eqno">(14.13)<a class="headerlink" href="#equation-80e21ca7-2355-410d-8cb3-05aefb1b9b30" title="Permalink to this equation">#</a></span>\[\begin{align}
 \rho_1 A_1 v_1 &amp;= \rho_2 A_2 v_2.
 \end{align}\]</div>
 <p>This is also known as the general form of the <a class="reference external" href="https://en.wikipedia.org/wiki/Continuity_equation">continuity equation</a>.  If the density of the fluid remains constant through the constriction (i.e., the fluid is incompressible), then the density cancels from the continuity equation,</p>
@@ -1864,8 +1864,8 @@ P_1 - P_2 &amp;= \frac{1}{2}\rho\left(v_2^2 -v_1^2\right) + \rho g(h_2-h_1).
 <div class="note admonition">
 <p class="admonition-title">Bernoulli’s Equation</p>
 <p>For an ideal fluid moving steadily, the pressure and energy density is conserved along a flow line.  The conservation relation is given by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b03a84f2-82de-4c70-bd39-9290089336b3">
-<span class="eqno">(14.14)<a class="headerlink" href="#equation-b03a84f2-82de-4c70-bd39-9290089336b3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7aa75ac1-ae2f-4663-85b7-78cc05633655">
+<span class="eqno">(14.14)<a class="headerlink" href="#equation-7aa75ac1-ae2f-4663-85b7-78cc05633655" title="Permalink to this equation">#</a></span>\[\begin{align}
 P + \frac{1}{2}\rho v^2 + \rho gh = \text{constant},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(P\)</span> is the pressure, <span class="math notranslate nohighlight">\(\rho\)</span> is the mass density, <span class="math notranslate nohighlight">\(v\)</span> is the speed of the fluid, and <span class="math notranslate nohighlight">\(h\)</span> is the height.</p>
@@ -2135,8 +2135,8 @@ P_2 &amp;= P_1 + \frac{1}{2}\rho\left(v_1^2 - v_2^2\right) - \rho g h_2,\\
 <div class="math notranslate nohighlight">
 \[ F = \eta \frac{vA}{L}. \]</div>
 <p>The is equation gives us a working definition of fluid viscosity <span class="math notranslate nohighlight">\(\eta\)</span>.  Solving for <span class="math notranslate nohighlight">\(\eta\)</span> gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-384e2257-475b-4b91-9503-e732b0558786">
-<span class="eqno">(14.15)<a class="headerlink" href="#equation-384e2257-475b-4b91-9503-e732b0558786" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-90846de2-abee-473b-8ade-39110c417a05">
+<span class="eqno">(14.15)<a class="headerlink" href="#equation-90846de2-abee-473b-8ade-39110c417a05" title="Permalink to this equation">#</a></span>\[\begin{align}
 \eta = \frac{FL}{vA}.
 \end{align}\]</div>
 <p>The SI unit of viscosity is <span class="math notranslate nohighlight">\(\rm N\cdot/\left[(m/s) m^2\right] = \left( N/m^2\right)\ s\)</span> or <span class="math notranslate nohighlight">\(\rm Pa\cdot s\)</span>. Table <a class="reference internal" href="#viscosity-coefficients"><span class="std std-numref">14.4</span></a> lists the coefficients of viscosity for various fluids.  Viscosity varies from one fluid to another by several orders of magnitude.</p>
@@ -2293,8 +2293,8 @@ P_2 &amp;= P_1 + \frac{1}{2}\rho\left(v_1^2 - v_2^2\right) - \rho g h_2,\\
 </figcaption>
 </figure>
 <p>The resistance <span class="math notranslate nohighlight">\(R\)</span> to laminar flow of an incompressible fluid with viscosity <span class="math notranslate nohighlight">\(\eta\)</span> through a horizontal tube of uniform radius <span class="math notranslate nohighlight">\(r\)</span> and length <span class="math notranslate nohighlight">\(l\)</span> is given by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-baaf3851-10e6-4a93-9ebf-a496e4cc538f">
-<span class="eqno">(14.17)<a class="headerlink" href="#equation-baaf3851-10e6-4a93-9ebf-a496e4cc538f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-033a513b-7a4c-4788-bee7-32d55971c7fe">
+<span class="eqno">(14.17)<a class="headerlink" href="#equation-033a513b-7a4c-4788-bee7-32d55971c7fe" title="Permalink to this equation">#</a></span>\[\begin{align}
 R = \frac{8\eta l}{\pi r^4}.
 \end{align}\]</div>
 <p>This equation is called <a class="reference external" href="https://en.wikipedia.org/wiki/Hagen%E2%80%93Poiseuille_equation"><strong>Poiseuille’s law for resistance</strong></a>, named after J. L Poiseuille who derived it in an attempt to understand the flow of blood through the body.</p>
@@ -2304,8 +2304,8 @@ R = \frac{8\eta l}{\pi r^4}.
 <p>In Poiseuille’s law, <span class="math notranslate nohighlight">\(r\)</span> is raised to the <strong>fourth</strong> power.  This exponent means that any change in the radius of a tube has a very large effect on resistance.  For example, doubling the radius of a tube decreases resistance by a factor of <span class="math notranslate nohighlight">\(2^4 = 16\)</span>.</p>
 </div>
 <p>Taking the flow rate <span class="math notranslate nohighlight">\(Q\)</span> and the resistance <span class="math notranslate nohighlight">\(R\)</span> together, we find the following expression for the flow rate:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1d475d8d-87e3-4d62-8e2d-523310d93759">
-<span class="eqno">(14.18)<a class="headerlink" href="#equation-1d475d8d-87e3-4d62-8e2d-523310d93759" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-cc124469-8863-41a1-b807-1a3bffe1eea7">
+<span class="eqno">(14.18)<a class="headerlink" href="#equation-cc124469-8863-41a1-b807-1a3bffe1eea7" title="Permalink to this equation">#</a></span>\[\begin{align}
 Q = \frac{(P_2 - P_1)\pi r^4}{8\eta l}.
 \end{align}\]</div>
 <p>Figure <a class="reference internal" href="#poiseuille-law-fig"><span class="std std-numref">14.33</span></a> illustrates Poiseuille’s law for a tube of length <span class="math notranslate nohighlight">\(l\)</span>.  Notice that the flow rate is highest at the center of the tube.</p>
@@ -2338,8 +2338,8 @@ P_2 - P_1 &amp;= RQ.
 <section id="measuring-turbulence">
 <h3><span class="section-number">14.7.4. </span>Measuring Turbulence<a class="headerlink" href="#measuring-turbulence" title="Link to this heading">#</a></h3>
 <p>An indicator called the <a class="reference external" href="https://en.wikipedia.org/wiki/Reynolds_number"><strong>Reynolds number</strong></a> <span class="math notranslate nohighlight">\(N_R\)</span> can reveal whether flow is laminar or turbulent.  For flow in a tube of uniform diameter, the Reynolds number is defined as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-967655b5-5610-49bf-b854-2a018d513f00">
-<span class="eqno">(14.19)<a class="headerlink" href="#equation-967655b5-5610-49bf-b854-2a018d513f00" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9ce6aadb-1555-4638-aef8-409ac7935e41">
+<span class="eqno">(14.19)<a class="headerlink" href="#equation-9ce6aadb-1555-4638-aef8-409ac7935e41" title="Permalink to this equation">#</a></span>\[\begin{align}
 N_R = \frac{2}{\eta} \rho v r, \quad \text{(flow in tube)}
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\rho\)</span> is the fluid density, <span class="math notranslate nohighlight">\(v\)</span> its speed, <span class="math notranslate nohighlight">\(\eta\)</span> its viscosity, and <span class="math notranslate nohighlight">\(r\)</span> the tube radius.  The Reynolds number is a <em>dimensionless</em> quantity. Experiments have revealed that <span class="math notranslate nohighlight">\(N_R\)</span> is related to the onset of turbulence.</p>
@@ -2839,6 +2839,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.04.02.01 · e949e80f8b8a</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.04.03 · b4f796cf265e</aside>
 </body>
 </html>
