@@ -94,3 +94,34 @@ class CacheKeyTests(unittest.TestCase):
                     self.assertNotEqual(baseline,key())
             finally:
                 os.chdir(old)
+
+    def test_jupyter_cache_identity(self):
+        import copy
+        import nbformat
+        from jupyter_cache.cache.main import JupyterCacheBase
+        from notebook_cache_key import execution_payload
+
+        path = Path(__file__).resolve().parents[1] / "Chapter05/newtons-laws.ipynb"
+        notebook = nbformat.read(path, as_version=4)
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = JupyterCacheBase(tmp)
+            def identity(nb):
+                return cache.create_hashed_notebook(nb)[1]
+
+            baseline = copy.deepcopy(notebook)
+            markdown = next(cell for cell in baseline.cells if cell.cell_type == "markdown")
+            markdown.metadata.pop("jupyter", None)
+            helper = next(cell for cell in baseline.cells if cell.metadata.get("etamu_verification_id") == "ch05-draw-fbd-helper")
+            helper.metadata.pop("collapsed", None)
+            expected = identity(baseline)
+            markdown.metadata["jupyter"] = {"source_hidden": False}
+            self.assertEqual(identity(baseline), expected)
+            self.assertEqual(identity(notebook), expected)
+            before = execution_payload(baseline)
+            helper.metadata["collapsed"] = False
+            self.assertEqual(execution_payload(baseline), before)
+            self.assertNotEqual(identity(baseline), expected)
+            helper.metadata.pop("collapsed")
+            helper.source += "\nprint(1)"
+            self.assertNotEqual(identity(baseline), expected)
+            self.assertNotEqual(execution_payload(baseline), before)

@@ -116,6 +116,16 @@ class SchedulerSafety(unittest.TestCase):
     def test_aggregate_failure(self):
         self.exercise_scheduler(2, fail=True)
 
+    def test_preflight_identity(self):
+        (self.root/"Design").mkdir()
+        (self.root/"Design/DEVELOPMENT_VERSION").write_text("test\n")
+        with patch.object(scheduler, "ROOT", self.root), patch.object(subprocess, "check_output", return_value="a"*40+"\n"):
+            for field in ("sha", "development"):
+                with self.assertRaises(ValueError):
+                    scheduler.preflight_directory({**self.identity, field:"wrong"})
+            with patch.object(tempfile, "mkdtemp", return_value=str(self.root/"isolated")):
+                self.assertEqual(scheduler.preflight_directory(self.identity), self.root/"isolated")
+
     def test_invalid_worker_count(self):
         with patch.dict(os.environ, {"PREVIEW_BROWSER_WORKERS":"3"}):
             with self.assertRaises(ValueError):

@@ -1,4 +1,5 @@
 """Run every preview case in isolated subprocesses; aggregate in manifest order."""
+import argparse
 import concurrent.futures
 import itertools
 import json
@@ -7,6 +8,7 @@ from pathlib import Path
 import subprocess
 import sys
 import time
+import tempfile
 
 CASES = [{"kind": "responsive", "width": w, "height": h, "zoom": z, "theme": t}
          for (w,h),z,t in itertools.product(((1440,900),(768,1024),(390,844)), (1,1.2,2), ("light","dark"))] + [{"kind":"javascript_disabled"}]
@@ -37,13 +39,23 @@ def run_case(index, directory, identity):
     return {**CASES[index], "index": index, "seconds": round(time.monotonic()-started,6),
             "case_seconds": record.get("seconds"), "status": "failed" if error else "passed", "error": error}
 
-def main():
+def preflight_directory(manifest):
+    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    version = (ROOT/"Design/DEVELOPMENT_VERSION").read_text().strip()
+    if manifest.get("sha") != sha or manifest.get("development") != version:
+        raise ValueError("Rebuild and identify the preview for the current candidate")
+    output = Path(tempfile.mkdtemp(prefix="preview-preflight-"))
+    print(f"Preflight diagnostics: {output}", flush=True)
+    return output
+
+def main(preflight=False):
     workers = int(os.environ.get("PREVIEW_BROWSER_WORKERS", "2"))
     if workers not in (1,2):
         raise ValueError("workers must be 1 or 2")
     manifest = json.loads((ROOT/"_build/html/preview-source.json").read_text())
     identity = {"sha":manifest["sha"], "development":manifest["development"], "run_id":os.environ.get("GITHUB_RUN_ID")}
-    directory = ROOT/"preview-browser-diagnostics"
+    output = preflight_directory(manifest) if preflight else ROOT
+    directory = output/"preview-browser-diagnostics"
     directory.mkdir(exist_ok=False)
     # Accepted serial timing priority, never eligibility. Sequential fallback preserves order.
     priority = [21.402446,21.836976,22.214736,22.642014,24.061232,24.18316,22.010363,22.041325,22.244696,22.399251,22.663298,22.68204,21.915519,21.884306,22.154559,22.067367,25.188855,25.329,0.960748]
@@ -63,7 +75,7 @@ def main():
     cumulative = sum(r["seconds"] for r in records)
     report = {"schema":2,**identity,"workers":workers,"wall_seconds":wall,"cumulative_seconds":cumulative,
               "worker_utilization":cumulative/(workers*wall),"cases":records}
-    (ROOT/"preview-case-timing.json").write_text(json.dumps(report,indent=2)+"\n")
+    (output/"preview-case-timing.json").write_text(json.dumps(report,indent=2)+"\n")
     for record in records:
         print(json.dumps(record),flush=True)
         if record["status"] != "passed":
@@ -76,4 +88,6 @@ def main():
     return 0
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--preflight", action="store_true", help="Check the local candidate identity and run the full matrix with separate diagnostics")
+    sys.exit(main(parser.parse_args().preflight))

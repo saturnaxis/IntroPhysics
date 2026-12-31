@@ -259,3 +259,23 @@ Final scheduler acceptance: run 53047066276, publisher 53047965111, retained d0e
 ### v1.4.04.04.08.04.03.01 — Warm-cache verification trial
 
 Cold v2 acceptance: run 53048316180, publisher 53049251197, retained 788d246e412c14d24f88b08aca444be25b564d7c, timing artifact 18363864870 (SHA-256 3ece9569f62ed751f33752742270ca57ea10f74905b089b4aacdb2dab0229eea). Three cache tests, 13 scheduler tests and 42 baseline regressions passed; 47 images and 14 streams unchanged, 55 preview-only paths. Cold build 131 s; v2 cache saved. Trial adds only collapsed:false to helper code cell metadata (index 5), reversible by deleting that field; no source/output change. Require exact key notebook-v2-Linux-aeded50b4389d34093e7e7d69d82292e5a69356d7f900b32543bcbb120d04fb4, restored cache and explicit Jupyter Cache reuse including changed notebook, full browser and scientific validation, identical outputs and successful publisher retention. No acceptance based solely on outer cache hit. If key or internal reuse differs, diagnose before advancing. Style audit and mandatory direct Colab acceptance unchanged.
+
+### v1.4.04.04.08.04.03.02 — Cache diagnosis and pre-release browser validation (1 of 3)
+
+Trial .03.01 at c3ddd50dca5b7d2d2053119cf250411c91e8fdb4 remains a partial result. Run 53050848018 restored the exact cold v2 key. Build time fell from 131 to 43 s with 25 cached loads. Chapter 5 executed in 3.18 s as ID 18. The browser matrix took 259 s. Publisher 53051613713 retained preview artifact 18364727980 at 6fec36f with 56 preview-only paths, identical 47 image elements and 14 output streams.
+
+Jupyter Cache 0.6.1 create_hashed_notebook includes all code metadata by default and removes non-code cells. The outer v2 key ignores collapsed. Restore the exact cold helper metadata and set only jupyter.source_hidden=false on the opening Markdown cell. Remove that field and its empty jupyter object to restore the cold notebook. Test both identities and code invalidation without changing cache policy.
+
+In a disposable candidate checkout with build requirements and Playwright Chromium installed, run the normal preview configuration, build and identification before issuing the subrelease.
+
+```bash
+set -e
+python tools/preview_site.py configure
+jupyter-book build . --all
+python tools/preview_site.py identify _build/html "$(git rev-parse HEAD)" --review Design/ACTIVE_REVIEW.json
+python tools/run_preview_browser.py --preflight
+```
+
+The command checks the manifest SHA and development version and writes isolated diagnostics in a fresh temporary directory. All 18 viewport, zoom and theme combinations and the JavaScript-disabled case remain mandatory. This local check cannot authorize publication. Keep all hosted checks until the second stage binds trusted evidence to exact content and the third verifies reuse and fallback. No dependency selection. Preserve comprehensive validation, Python style audit and mandatory direct Colab acceptance.
+
+Require the cold v2 key, explicit Chapter 5 cache ID 5 reuse, all regressions, unchanged images and streams, exact provenance and preview-only retention before closure.
