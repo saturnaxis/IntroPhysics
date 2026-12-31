@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
     <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
+    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
     <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter08/potential-energy-conservation.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/0d78fec2d108af95e2f2459814c4b852a7a2244c">0d78fec2d108</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/1f4bc6f5bd008b973a12c91a0c9f05a4585005f9">1f4bc6f5bd00</a></aside>
 
   
   
@@ -633,13 +633,13 @@ document.write(`
 </ul>
 <p>Therefore, energy is converted from gravitational potential energy back into kinetic energy.</p>
 <p>Based on this scenario, we define the difference in potential energy from point <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span> as the negative of the work done, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3320b455-82e8-497a-bb62-3e619d615e48">
-<span class="eqno">(8.1)<a class="headerlink" href="#equation-3320b455-82e8-497a-bb62-3e619d615e48" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-cc3fa8a2-295c-40b8-aab9-f4766ed10cab">
+<span class="eqno">(8.1)<a class="headerlink" href="#equation-cc3fa8a2-295c-40b8-aab9-f4766ed10cab" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta U_{AB} &amp;= U_B - U_A = -W_{AB}.
 \end{align}\]</div>
 <p>We call this a <strong>potential energy difference</strong>, not just an absolute potential energy.  Thus, we define the potential energy relative to a given position <span class="math notranslate nohighlight">\(\vec{r}\)</span> and initial position <span class="math notranslate nohighlight">\(\vec{r}_o\)</span>.  We do this by rewriting the potential energy function as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-30adac62-4916-40fc-a485-7d8dcacfdcc8">
-<span class="eqno">(8.2)<a class="headerlink" href="#equation-30adac62-4916-40fc-a485-7d8dcacfdcc8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-02e9aa19-5b39-4af9-a441-9e903d943b64">
+<span class="eqno">(8.2)<a class="headerlink" href="#equation-02e9aa19-5b39-4af9-a441-9e903d943b64" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta U &amp;= U\left(\vec{r}\right) - U\left(\vec{r}_o \right).
 \end{align}\]</div>
 <div class="admonition note">
@@ -655,8 +655,8 @@ document.write(`
 \[\Delta U = U\left(\vec{r}\right).\]</div>
 </div>
 <p>As long as there is no friction (or air resistance), the change in kinetic energy of the football equals the negative of the change in gravitational potential energy of the football.  This can be generalized to</p>
-<div class="amsmath math notranslate nohighlight" id="equation-38e3d878-0b00-4ece-a486-eb69fdfebea0">
-<span class="eqno">(8.3)<a class="headerlink" href="#equation-38e3d878-0b00-4ece-a486-eb69fdfebea0" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-958a5a2f-7405-484f-8319-cbedcd0bf6f7">
+<span class="eqno">(8.3)<a class="headerlink" href="#equation-958a5a2f-7405-484f-8319-cbedcd0bf6f7" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta K_{AB} &amp;= -\Delta U_{AB}.
 \end{align}\]</div>
 <div class="tip margin checkpoint admonition">
@@ -796,13 +796,13 @@ position-dependent nature of the force.</p>
 </ul>
 <p>Since the ratio of the mass of any ordinary object to Earth’s mass is vanishingly small, the motion of Earth can be completely neglected.  Therefore, we consider the particle (or a system of particles) subject to the uniform gravitational force of Earth.</p>
 <p>The work done on a body by Earth’s uniform gravitational force (near the surface) depends on the mass of the body <span class="math notranslate nohighlight">\(m\)</span>, the acceleration due to gravity <span class="math notranslate nohighlight">\(g\)</span>, and the difference in height <span class="math notranslate nohighlight">\(h\)</span> the body traveled.  By definition, this work is the negative of the difference in the gravitational potential energy or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7f442ed0-25f3-4fc1-adaf-ef8a115b964b">
-<span class="eqno">(8.4)<a class="headerlink" href="#equation-7f442ed0-25f3-4fc1-adaf-ef8a115b964b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-1055361a-38ce-4c70-b7d1-9e96cd7f2982">
+<span class="eqno">(8.4)<a class="headerlink" href="#equation-1055361a-38ce-4c70-b7d1-9e96cd7f2982" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta U_{\rm grav} &amp;= -W_{{\rm grav},AB} = mg\left(y_B-y_A\right).
 \end{align}\]</div>
 <p>We define the gravitational potential energy function (near Earth’s surface) as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c580ff9a-0f70-427f-9f0a-d3f7834701c3">
-<span class="eqno">(8.5)<a class="headerlink" href="#equation-c580ff9a-0f70-427f-9f0a-d3f7834701c3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-200cd74b-3f1e-4bcf-b4ce-3750ade8e10a">
+<span class="eqno">(8.5)<a class="headerlink" href="#equation-200cd74b-3f1e-4bcf-b4ce-3750ade8e10a" title="Permalink to this equation">#</a></span>\[\begin{align}
 U(y) = mgy + \text{const}.
 \end{align}\]</div>
 <p>You can choose the value of the constant, where the most convenient constant to choose is zero for when <span class="math notranslate nohighlight">\(y=0\)</span>.  This corresponds to the lowest position in the problem.</p>
@@ -881,13 +881,13 @@ confirming that the differences in potential energy correspond to the associated
 <h4><span class="section-number">8.1.3.2. </span>Elastic potential energy<a class="headerlink" href="#elastic-potential-energy" title="Link to this heading">#</a></h4>
 <p>The work done by a perfectly elastic spring (in 1D) depends only on the spring constant <span class="math notranslate nohighlight">\(k\)</span> and the squares of the displacements from the unstretched position (<span class="math notranslate nohighlight">\(x^2-x_o^2\)</span>).  This work involves only the properties of a Hooke’s law interaction and not the properties of real springs and whatever is attached to them.</p>
 <p>We define the difference of elastic potential energy for a spring force as the negative of the work done by the spring force.  Thus,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e2b2d5de-9e5f-4506-ad0b-65f0ad453f09">
-<span class="eqno">(8.6)<a class="headerlink" href="#equation-e2b2d5de-9e5f-4506-ad0b-65f0ad453f09" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-526b37b5-f84b-46d2-8b21-95b32444a560">
+<span class="eqno">(8.6)<a class="headerlink" href="#equation-526b37b5-f84b-46d2-8b21-95b32444a560" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta U &amp;= -W_{\rm AB} = \frac{1}{2}k\left(x_B^2-x_A^2\right),
 \end{align}\]</div>
 <p>where the object attached to the spring travels from point <span class="math notranslate nohighlight">\(A\)</span> to point <span class="math notranslate nohighlight">\(B\)</span>.  The potential energy function corresponding to this difference is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-89735abd-252c-4fe7-b955-7b50afae3ba5">
-<span class="eqno">(8.7)<a class="headerlink" href="#equation-89735abd-252c-4fe7-b955-7b50afae3ba5" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b9b77a84-545a-40e1-8b8c-1ec3b8c59489">
+<span class="eqno">(8.7)<a class="headerlink" href="#equation-b9b77a84-545a-40e1-8b8c-1ec3b8c59489" title="Permalink to this equation">#</a></span>\[\begin{align}
 U(x) &amp;= \frac{1}{2}kx^2 + \text{const}.
 \end{align}\]</div>
 <p>If the spring force is the only force, it is simplest to take the zero of potential energy at <span class="math notranslate nohighlight">\(x=0\)</span>.  This corresponds to when the spring is at its unstretched length.</p>
@@ -1160,15 +1160,15 @@ v &amp;= \sqrt{\frac{2K_B}{m}} \\
 <div class="note admonition">
 <p class="admonition-title">Conservative Force</p>
 <p>The work done by a conservative force is independent of the path, which means the work done by a conservative force is the same for any path connecting two points:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c7c79a74-6b0e-4265-a951-5cfdc7cc89b1">
-<span class="eqno">(8.8)<a class="headerlink" href="#equation-c7c79a74-6b0e-4265-a951-5cfdc7cc89b1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b9d52f5f-708b-460d-b040-51bfdfc4bce2">
+<span class="eqno">(8.8)<a class="headerlink" href="#equation-b9d52f5f-708b-460d-b040-51bfdfc4bce2" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{{AB,\text{path 1}}} &amp;= \int_{A,\text{path 1}}^B \vec{F}_{\text{cons}}\cdot d\vec{r}, \\
 &amp;= \int_{A,\text{path 2}}^B \vec{F}_{\text{cons}}\cdot d\vec{r}. 
 \end{align}\]</div>
 <p>The work done by a non-conservative force <em>depends</em> on the path taken.</p>
 <p>A force is conservative if the work it does around any closed path is zero:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-291669dc-c675-4790-94a4-ed1379cf6016">
-<span class="eqno">(8.9)<a class="headerlink" href="#equation-291669dc-c675-4790-94a4-ed1379cf6016" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c86a6a97-c342-4361-8921-a6c1ab998f35">
+<span class="eqno">(8.9)<a class="headerlink" href="#equation-c86a6a97-c342-4361-8921-a6c1ab998f35" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{\rm closed\ path} = \oint \vec{F}_{\rm cons}\cdot d\vec{r} = 0.
 \end{align}\]</div>
 <p>The notation of a circle in the middle of the integral sign denotes a line integral over a closed path. Any closed path is the sum of two paths: the first going from <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span>, and the second going from <span class="math notranslate nohighlight">\(B\)</span> to <span class="math notranslate nohighlight">\(A\)</span>.</p>
@@ -1183,8 +1183,8 @@ W_{\rm closed\ path} = \oint \vec{F}_{\rm cons}\cdot d\vec{r} = 0.
 <div class="math notranslate nohighlight">
 \[ \vec{F}\cdot d\vec{r} = F_x dx + F_ydy \]</div>
 <p>to be an exact differential is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7718cd98-03aa-4e85-9b60-ba29d3c3335d">
-<span class="eqno">(8.10)<a class="headerlink" href="#equation-7718cd98-03aa-4e85-9b60-ba29d3c3335d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-cb141ed6-4e39-482b-b423-a4e5199f8375">
+<span class="eqno">(8.10)<a class="headerlink" href="#equation-cb141ed6-4e39-482b-b423-a4e5199f8375" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{dF_x}{dy} &amp;= \frac{dF_y}{dx}.
 \end{align}\]</div>
 <p>In <a class="reference external" href="https://en.wikipedia.org/wiki/Exact_differential">Example Problem: Work Done by a Variable Force</a>, the work done by the force depended on the path.  For that force,</p>
@@ -1203,8 +1203,8 @@ W_{\rm closed\ path} = \oint \vec{F}_{\rm cons}\cdot d\vec{r} = 0.
 <div class="math notranslate nohighlight">
 \[ dU = -\vec{F}\cdot d\vec{l} = -F_l\, dl. \]</div>
 <p>We chose to represent the displacement in an arbitrary direction by <span class="math notranslate nohighlight">\(d\vec{l}\)</span>, so as not to imply any particular coordinate direction.  Since <span class="math notranslate nohighlight">\(dU\)</span>, <span class="math notranslate nohighlight">\(F_l\)</span>, and <span class="math notranslate nohighlight">\(dl\)</span> are scalars, you can divide to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-85ce2798-3bec-43f3-9353-951a62f59629">
-<span class="eqno">(8.11)<a class="headerlink" href="#equation-85ce2798-3bec-43f3-9353-951a62f59629" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-971e8c93-8fce-4f14-aaaf-38ce467c506a">
+<span class="eqno">(8.11)<a class="headerlink" href="#equation-971e8c93-8fce-4f14-aaaf-38ce467c506a" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_l = -\frac{dU}{dl}.
 \end{align}\]</div>
 <p>This equation gives the relation between force and the potential energy associated with it.  For 1D motion along the <span class="math notranslate nohighlight">\(x\)</span>-axis, it can give the entire vector force <span class="math notranslate nohighlight">\(\vec{F} = F_x\hat{i} = -\frac{d U}{dx} \hat{i}.\)</span></p>
@@ -1380,14 +1380,14 @@ F_x &amp;= -\frac{dU}{dx} = -c x^3.
 <div class="note admonition">
 <p class="admonition-title">Conservation of Energy</p>
 <p>The mechanical energy <span class="math notranslate nohighlight">\(E\)</span> of a particle stays constant unless external or non-conservative forces do work on it.  The change in mechanical energy is equal to the work done (from <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span>) by the non-conservative forces <span class="math notranslate nohighlight">\(W_{{\rm nc},AB}\)</span>: or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-891ae05e-31aa-4eb6-9b37-da4f719a1bba">
-<span class="eqno">(8.12)<a class="headerlink" href="#equation-891ae05e-31aa-4eb6-9b37-da4f719a1bba" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9438af0e-1008-4fb0-9978-d7a5ba822d80">
+<span class="eqno">(8.12)<a class="headerlink" href="#equation-9438af0e-1008-4fb0-9978-d7a5ba822d80" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{{\rm nc},AB} = \Delta(K+U)_{AB} = \Delta E_{AB}.
 \end{align}\]</div>
 </div>
 <p>This expression describes the concept of <strong>energy conservation</strong> for a classical particle, which is a point mass, moves at nonrelativistic speed, and obey’s Newton’s laws of motion.  We can recover the prior expression when there are no non-conservative forces or the non-conservative forces do no work.  In this case we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d7043ce3-5fdc-4a97-8a52-d26eabdf87e1">
-<span class="eqno">(8.13)<a class="headerlink" href="#equation-d7043ce3-5fdc-4a97-8a52-d26eabdf87e1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4055b1cc-7289-47a7-9254-00ce4dbb65de">
+<span class="eqno">(8.13)<a class="headerlink" href="#equation-4055b1cc-7289-47a7-9254-00ce4dbb65de" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{{\rm nc},AB} &amp;= \Delta E_{AB} = 0, \\
 0 &amp;= \Delta(K+U)_{AB} = (K_B-K_A) + (U_B-U_A),\\
 K_A + U_A &amp;= K_B + U_B. \checkmark
@@ -209037,8 +209037,8 @@ F = -\frac{dU}{dx} = -\frac{E}{x_o},
 <section id="systems-with-several-particles">
 <h3><span class="section-number">8.3.2. </span>Systems with Several Particles<a class="headerlink" href="#systems-with-several-particles" title="Link to this heading">#</a></h3>
 <p>Systems generally consist of multiple particles.  To apply conservation of energy to such a system, you just have to include the kinetic energy <span class="math notranslate nohighlight">\(K_i\)</span> and potential energy <span class="math notranslate nohighlight">\(U_i\)</span> of all the particles; and the work done by the non-conservative forces acting on them. In this case we have,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-bacb7800-7a9e-46ba-9a7b-bd12433d7894">
-<span class="eqno">(8.15)<a class="headerlink" href="#equation-bacb7800-7a9e-46ba-9a7b-bd12433d7894" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c57a4a65-15d3-44d2-bba9-66fd24c3b7fc">
+<span class="eqno">(8.15)<a class="headerlink" href="#equation-c57a4a65-15d3-44d2-bba9-66fd24c3b7fc" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum W_{{\rm nc},AB} &amp;= \sum_{i=1}^N \Delta(K_i+U_i)_{AB}.
 \end{align}\]</div>
 </section>
@@ -209831,6 +209831,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04 · 0d78fec2d108</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.01 · 1f4bc6f5bd00</aside>
 </body>
 </html>

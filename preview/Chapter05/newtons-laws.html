@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
     <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
+    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
     <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter05/newtons-laws.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -116,7 +116,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/0d78fec2d108af95e2f2459814c4b852a7a2244c">0d78fec2d108</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/1f4bc6f5bd008b973a12c91a0c9f05a4585005f9">1f4bc6f5bd00</a></aside>
 
   
   
@@ -626,7 +626,7 @@ document.write(`
                   
   <section class="tex2jax_ignore mathjax_ignore" id="newton-s-laws-of-motion">
 <h1><span class="section-number">5. </span>Newton’s Laws of Motion<a class="headerlink" href="#newton-s-laws-of-motion" title="Link to this heading">#</a></h1>
-<section class="etamu-reading-metadata" aria-label="Chapter reading estimates"><div class="reading-metadata-grid"><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Before class</span></div><div class="reading-metadata-duration">~50 min</div><div class="reading-metadata-description">Required conceptual reading</div></div><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/></svg><span>Worked examples</span></div><div class="reading-metadata-duration">~40 min</div><div class="reading-metadata-description">16 examples to study</div></div></div></section><div class="tip admonition">
+<section class="etamu-reading-metadata" aria-label="Chapter reading estimates"><div class="reading-metadata-grid"><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 6v15M3 4c4-1 7 0 9 2 2-2 5-3 9-2v15c-4-1-7 0-9 2-2-2-5-3-9-2z"/></svg><span>Before class</span></div><div class="reading-metadata-duration">~50 min</div><div class="reading-metadata-description">Required conceptual reading</div></div><div class="reading-metadata-item"><div class="reading-metadata-label"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM14 6l4 4"/></svg><span>Worked examples</span></div><div class="reading-metadata-duration">~45 min</div><div class="reading-metadata-description">16 examples to study</div></div></div></section><div class="tip admonition">
 <p class="admonition-title">Chapter roadmap</p>
 <p>This chapter introduces Newton’s laws of motion as the foundation for connecting forces to changes in motion. Forces describe interactions between objects, and Newton’s laws explain how those interactions determine acceleration, equilibrium, and the motion that follows.</p>
 <p>As you read, focus on three questions:</p>
@@ -802,8 +802,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 \end{align*}\]</div>
 <p>In Fig. <a class="reference internal" href="#force-vectors-fig"><span class="std std-numref">5.1</span></a>, let’s suppose that ice skater 1 (on the left) pushes horizontally with a force of <span class="math notranslate nohighlight">\(30\ {\rm N}\)</span> to the right (or <span class="math notranslate nohighlight">\(\vec{F}_1 = 30 \hat{i}\ {\rm N}\)</span>).  Similarly, if ice skater 2 (on the bottom) pushes with a force of <span class="math notranslate nohighlight">\(40\ {\rm N}\)</span> in the positive vertical direction, we would write <span class="math notranslate nohighlight">\(\vec{F}_2 = 40\hat{j}\ {\rm N}\)</span>.</p>
 <p>The resultant force causes the third ice skater to accelerate.  The <strong>net external force</strong> <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span> is found by taking the vector sum of <strong>all external forces</strong> acting on an object or system.  We can then represent the net external force (in general) as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-fba749a7-a1a0-49fc-9c6c-d53597691e74">
-<span class="eqno">(5.1)<a class="headerlink" href="#equation-fba749a7-a1a0-49fc-9c6c-d53597691e74" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-02312b78-66ea-4bbb-831e-05305930a866">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-02312b78-66ea-4bbb-831e-05305930a866" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} &amp;= \sum \vec{F}_{\rm ext}, \\
 &amp;= \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_N, \\
 &amp; = F_{{\rm net},x}\hat{i} + F_{{\rm net},y}\hat{j} + F_{{\rm net},z}\hat{k}, \\
@@ -902,8 +902,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 &amp;= -30\hat{i} - 40\hat{j}\, {\rm N}.
 \end{align*}\]</div>
 <p>Newton’s 1st law in vector form is given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-49608077-ee86-4f79-ace8-f1b983c8f795">
-<span class="eqno">(5.2)<a class="headerlink" href="#equation-49608077-ee86-4f79-ace8-f1b983c8f795" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9af1ac55-cb84-4b83-8319-fda83c5163c0">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-9af1ac55-cb84-4b83-8319-fda83c5163c0" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v} = \text{constant, when } \vec{F}_{\rm net} = \vec{0}\ {\rm N}.
 \end{align}\]</div>
 <p>For the net force to equal zero, the velocity vector <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span> of the object is a constant.</p>
@@ -1173,14 +1173,14 @@ Moving car net force: [0. 0.]
 <li><p>inversely proportional to its mass.</p></li>
 </ul>
 <p>In equation form, Newton’s 2nd law is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-193a6dba-8511-4df2-9dbf-6f306366ee19">
-<span class="eqno">(5.3)<a class="headerlink" href="#equation-193a6dba-8511-4df2-9dbf-6f306366ee19" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d9723089-7582-4d01-a7fe-d953f02834ce">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-d9723089-7582-4d01-a7fe-d953f02834ce" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} &amp;= \frac{\vec{F}_{\rm net}}{m}, \\ \\
 \vec{F}_{\rm net} &amp;= \sum \vec{F} = m\vec{a}.
 \end{align}\]</div>
 <p>Since the mass <span class="math notranslate nohighlight">\(m\)</span> is a scalar, we can see that it scales the vector <span class="math notranslate nohighlight">\(\vec{a}\)</span> to give the net external force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>.  Also we can use the properties of vectors to write the scalar equivalent as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-155b8160-5911-43f2-a6a1-f20bbe5c8f1a">
-<span class="eqno">(5.4)<a class="headerlink" href="#equation-155b8160-5911-43f2-a6a1-f20bbe5c8f1a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0da70053-a5f4-409b-929a-11cae2975a2f">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-0da70053-a5f4-409b-929a-11cae2975a2f" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm net} = ma.
 \end{align}\]</div>
 </div>
@@ -1476,8 +1476,8 @@ The thrust required from each rocket is 2.6e+04 N.
 <div class="math notranslate nohighlight">
 \[ \sum \vec{F}_{\rm ext} = m\vec{a}. \]</div>
 <p>Writing this equation in component form gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-571f0223-f777-424e-889c-936f71e7d2ab">
-<span class="eqno">(5.5)<a class="headerlink" href="#equation-571f0223-f777-424e-889c-936f71e7d2ab" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e083e3d2-9c3f-4e0f-9813-a6a641fde45b">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-e083e3d2-9c3f-4e0f-9813-a6a641fde45b" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum F_x &amp;= m a_x, \\
 \sum F_y &amp;= m a_y, \\
 \sum F_z &amp;= m a_z .
@@ -1739,8 +1739,8 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 <div><p>“The instantaneous rate at which a body’s momentum changes is equal to the net force acting on the body.”</p>
 </div></blockquote>
 <p>This is written by the vector equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7801d4ce-137c-4cc7-a381-c200e2756e84">
-<span class="eqno">(5.6)<a class="headerlink" href="#equation-7801d4ce-137c-4cc7-a381-c200e2756e84" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-03c5e8a4-5715-4c6e-983d-563edef00483">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-03c5e8a4-5715-4c6e-983d-563edef00483" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} = \frac{d\vec{p}}{dt}.
 \end{align}\]</div>
 <p>Momentum was described by Newton as “quantity of motion,” or a way of combining both the velocity and mass of an object.  For now, it’s sufficient to define <em>momentum</em> <span class="math notranslate nohighlight">\(\vec{p}\)</span> as the product of the mass of the object <span class="math notranslate nohighlight">\(m\)</span> and its velocity <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span>:</p>
@@ -1865,17 +1865,22 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 <div><p>A farmer is lifting some moderately heavy rocks from a field to plant crops.  He lifts a stone that weighs <span class="math notranslate nohighlight">\(40.0\ \text{lb}\)</span> (about <span class="math notranslate nohighlight">\(180\ \text{N}\)</span>). What force does he apply if the stone accelerates upward at a rate of <span class="math notranslate nohighlight">\(1.5\ \text{m/s}^2\)</span>?</p>
 </div></blockquote>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
-<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.04 </span>
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.04.01 </span>
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Model</strong></p>
 <p class="sd-card-text">The stone is modeled as a particle moving vertically. The positive <span class="math notranslate nohighlight">\(y\)</span> direction is chosen upward, in the direction of the stone’s acceleration. The farmer exerts an upward applied force on the stone, while the stone’s weight acts downward. Air resistance is neglected. The stated weight is the gravitational force on the stone, not its mass.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
-<p class="sd-card-text">The applied force must overcome the weight and accelerate the stone upward. Since <span class="math notranslate nohighlight">\(m=w/g\)</span>, Newton’s second law gives</p>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
+<p class="sd-card-text">The stone has no horizontal forces, and the applied force and weight act in opposite vertical directions. With upward positive, the force equations are</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-F-w &amp;= ma,\\
-F &amp;= w\left(1+\frac{a}{g}\right)\\
+\sum F_x &amp;= 0=ma_x,\\
+\sum F_y &amp;= F-w=ma_y.
+\end{align*}\]</div>
+<p class="sd-card-text">The positive vertical acceleration requires the applied force to exceed the weight. Since <span class="math notranslate nohighlight">\(w=mg\)</span>, the mass is <span class="math notranslate nohighlight">\(m=w/g\)</span>. Solving the vertical equation for the applied force gives</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+F &amp;= w+ma_y=w\left(1+\frac{a_y}{g}\right)\\
 &amp;=(180\ {\rm N})\left(1+\frac{1.5\ {\rm m/s^2}}{9.81\ {\rm m/s^2}}\right)\\
 &amp;=210\ {\rm N}.
 \end{align*}\]</div>
@@ -1883,12 +1888,12 @@ F &amp;= w\left(1+\frac{a}{g}\right)\\
 <p class="sd-card-text"><strong>The Conclusion</strong></p>
 <p class="sd-card-text">The farmer applies an upward force of <span class="math notranslate nohighlight">\(210\ {\rm N}\)</span> to the stone. This force is larger than the stone’s weight because the stone is accelerating upward; if the applied force equaled the weight, the net force would be zero and the stone would not accelerate.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
 <p class="sd-card-text">The Python check retains the full precision of the mass and applied force. The schematic free-body diagram shows why the upward force exceeds the weight.</p></div>
 </div>
 </details></section>
 </div>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Code</div><div class="cell tag_hide-input docutils container">
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Code</div><div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
@@ -2023,29 +2028,30 @@ The required upward force applied by the farmer is 207.523 N (210 N to two signi
 </figcaption>
 </figure>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
-<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.04 </span>
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.04.01 </span>
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Model</strong></p>
 <p class="sd-card-text">The system is the package alone. The positive <span class="math notranslate nohighlight">\(y\)</span> direction is chosen upward, so the scale force on the package points in the <span class="math notranslate nohighlight">\(+\hat{j}\)</span> direction and the weight points in the <span class="math notranslate nohighlight">\(-\hat{j}\)</span> direction. The package is at rest in an inertial frame, so its acceleration is zero. Only vertical forces act on the package; the reaction forces shown in the figure act on other objects and are not included in the free-body diagram of the package.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
-<p class="sd-card-text">Only the scale force and weight act on the package. Its zero acceleration requires</p>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
+<p class="sd-card-text">The package is at rest, so both acceleration components vanish. The scale force and weight are the only external forces on the package, giving</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-\sum F_y &amp;= ma_y=0,\\
-s-w &amp;=0 \quad\Rightarrow\quad s=w.
+\sum F_x &amp;= 0=ma_x,\\
+\sum F_y &amp;= s-w=ma_y=0.
 \end{align*}\]</div>
-<p class="sd-card-text">The reaction to the scale force acts on the scale, while the reaction to the weight acts on Earth.</p>
+<p class="sd-card-text">The horizontal equation imposes no additional constraint. Solving the vertical equation gives <span class="math notranslate nohighlight">\(s=w\)</span>, so the scale force has the same magnitude as the weight.</p>
+<p class="sd-card-text">These two forces balance on the package; they are not a third-law pair. The reaction to the scale force acts on the scale, while the reaction to the weight acts on Earth.</p>
 </div><hr class="docutils" />
 <p class="sd-card-text"><strong>The Conclusion</strong></p>
 <p class="sd-card-text">The scale reading equals the package’s weight when the package is at rest. More precisely, the scale measures the upward contact force it exerts on the package, and in this zero-acceleration case that contact force has the same magnitude as the gravitational force on the package.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
 <p class="sd-card-text">The next cell verifies the package’s equilibrium using equal representative force magnitudes in schematic units. The scale’s own force balance is not needed.</p></div>
 </div>
 </details></section>
 </div>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Code</div><div class="cell docutils container">
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Code</div><div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -2083,30 +2089,35 @@ s-w &amp;=0 \quad\Rightarrow\quad s=w.
 </figcaption>
 </figure>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
-<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.04 </span>
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.04.01 </span>
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Model</strong></p>
 <p class="sd-card-text">The system is the professor, cart, and equipment together, corresponding to System 1 in the figure. The positive <span class="math notranslate nohighlight">\(x\)</span> direction is chosen forward, in the direction of the motion, and the positive <span class="math notranslate nohighlight">\(y\)</span> direction is upward. The floor exerts a forward force on the system because the professor pushes backward on the floor. The total resistive force from wheel friction and air resistance acts backward. The vertical forces balance, and forces between the professor, cart, and equipment are internal to this chosen system.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
-<p class="sd-card-text">The floor’s forward force and the backward resistance are the external horizontal forces on the combined system. The total mass is <span class="math notranslate nohighlight">\(m_1=m_{\rm prof}+m_{\rm cart}+m_{\rm eq}\)</span>, so</p>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
+<p class="sd-card-text">The floor’s forward force and the backward resistance are the external horizontal forces on the combined system. The upward normal force balances the weight because there is no vertical acceleration. Forces between members of the system are internal and do not enter its net external force. Thus</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-F_{\rm floor}-f &amp;= m_1a,\\
-a &amp;= \frac{F_{\rm floor}-f}{m_1}
-=\frac{150\ {\rm N}-24.0\ {\rm N}}{(65+12+7)\ {\rm kg}}\\
+\sum F_x &amp;= F_{\rm floor}-f=m_1a_x,\\
+\sum F_y &amp;= N-w=m_1a_y=0.
+\end{align*}\]</div>
+<p class="sd-card-text">The vertical equation establishes equilibrium in that direction. The horizontal equation determines the acceleration of the combined mass <span class="math notranslate nohighlight">\(m_1=m_{\rm prof}+m_{\rm cart}+m_{\rm eq}\)</span>:</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+a_x &amp;= \frac{F_{\rm floor}-f}{m_1}\\
+&amp;=\frac{150\ {\rm N}-24.0\ {\rm N}}{(65+12+7)\ {\rm kg}}\\
 &amp;=1.5\ {\rm m/s^2}.
 \end{align*}\]</div>
 </div><hr class="docutils" />
 <p class="sd-card-text"><strong>The Conclusion</strong></p>
 <p class="sd-card-text">The professor, cart, and equipment accelerate forward at <span class="math notranslate nohighlight">\(1.5\ {\rm m/s^2}\)</span>. This acceleration is determined by the net external horizontal force on System 1, not by the internal forces between the professor and the cart.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
 <p class="sd-card-text">The Python check calculates the total mass, net horizontal force and acceleration. The schematic free-body diagram shows the external forces on System 1; arrow lengths are illustrative.</p></div>
 </div>
 </details></section>
 </div>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Code</div><div class="cell tag_hide-input docutils container">
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Code</div><div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
@@ -2186,17 +2197,22 @@ The acceleration of System 1 is 1.5 m/s^2.
 <div><p>Calculate the force the professor exerts on the cart in Figure <a class="reference internal" href="#cart-reaction-fig"><span class="std std-numref">5.15</span></a>, using data from the previous example if needed.</p>
 </div></blockquote>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
-<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.04 </span>
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.04.01 </span>
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Model</strong></p>
 <p class="sd-card-text">The system is now the cart plus the equipment, corresponding to System 2 in the previous figure. The positive <span class="math notranslate nohighlight">\(x\)</span> direction is forward, in the direction of the acceleration found in the previous example, and the positive <span class="math notranslate nohighlight">\(y\)</span> direction is upward. The professor’s push on the cart is external to this smaller system. The same total resistive force opposes the motion, and the vertical forces balance.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
-<p class="sd-card-text">The professor’s push is external to the smaller system, whose mass is <span class="math notranslate nohighlight">\(m_2=m_{\rm cart}+m_{\rm eq}\)</span>. Using the acceleration from System 1,</p>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
+<p class="sd-card-text">The professor’s push is now external because the professor is outside the chosen system. The resistive force acts backward, while the normal force and weight of the smaller system balance vertically. Using primes for the vertical forces on System 2,</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-F_{\rm prof}-f &amp;= m_2a,\\
-F_{\rm prof} &amp;= m_2a+f\\
+\sum F_x &amp;= F_{\rm prof}-f=m_2a_x,\\
+\sum F_y &amp;= N'-w'=m_2a_y=0.
+\end{align*}\]</div>
+<p class="sd-card-text">The vertical balance does not determine the professor’s horizontal push. The cart and equipment share the acceleration found for System 1, but their combined mass is only <span class="math notranslate nohighlight">\(m_2=m_{\rm cart}+m_{\rm eq}\)</span>. Solving the horizontal equation gives</p>
+<div class="amsmath math notranslate nohighlight">
+\[\begin{align*}
+F_{\rm prof} &amp;= m_2a_x+f\\
 &amp;=(19\ {\rm kg})(1.5\ {\rm m/s^2})+24.0\ {\rm N}\\
 &amp;=53\ {\rm N}.
 \end{align*}\]</div>
@@ -2204,12 +2220,12 @@ F_{\rm prof} &amp;= m_2a+f\\
 <p class="sd-card-text"><strong>The Conclusion</strong></p>
 <p class="sd-card-text">The professor exerts a forward force of <span class="math notranslate nohighlight">\(53\ {\rm N}\)</span> on the cart. This is smaller than the <span class="math notranslate nohighlight">\(150\ {\rm N}\)</span> interaction with the floor because the floor force accelerates the professor, cart, and equipment together, while <span class="math notranslate nohighlight">\(F_{\rm prof}\)</span> only has to accelerate the cart and equipment while overcoming the resistive force on that smaller system.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
 <p class="sd-card-text">The Python check recomputes the acceleration from the original data and retains guard digits in the force (52.5 N), consistent with the analytical result of 53 N to two significant figures. The schematic free-body diagram shows the external forces on System 2; arrow lengths are illustrative.</p></div>
 </div>
 </details></section>
 </div>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04 · Code</div><div class="cell tag_hide-input docutils container">
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.04.01 · Code</div><div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
@@ -2288,8 +2304,8 @@ The professor's force on the cart is 52.5 N (53 N to two significant figures).
 </figcaption>
 </figure>
 <p>Whatever supports a load must supply an upward force <em>equal</em> to the weight of the load.  If the force supporting the weight of an object is perpendicular to the surface of contact, this is defined as a <strong>normal force</strong> <span class="math notranslate nohighlight">\(\vec{N}\)</span>.  This means that the normal force experienced by an object resting on a horizontal forced can be expressed in vector form and scalar form as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6ffdf3e1-0739-49bd-a7bb-2bd9d9560fbd">
-<span class="eqno">(5.7)<a class="headerlink" href="#equation-6ffdf3e1-0739-49bd-a7bb-2bd9d9560fbd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-47d7b5c1-e1b2-47db-a6f6-edc50782f49f">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-47d7b5c1-e1b2-47db-a6f6-edc50782f49f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{N} &amp;= m\vec{g}, \\
 N &amp;= mg.
 \end{align}\]</div>
@@ -2855,14 +2871,14 @@ T &amp;= \frac{(70.0\ {\rm kg})(9.81\ {\rm m/s^2})}{2\sin5.0^\circ},\\
 <h3><span class="section-number">5.6.4. </span>Spring Force<a class="headerlink" href="#spring-force" title="Link to this heading">#</a></h3>
 <p>A spring is a special medium that has the ability to restore its shape.  To restore its shape, a spring exerts a restoring force that is proportional to and in the opposite direction in which it is stretched or compressed.</p>
 <p>The spring force is also known as <a class="reference external" href="https://en.wikipedia.org/wiki/Hooke%27s_law"><strong>Hooke’s law</strong></a>, which has a mathematical form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8ef65473-28a1-404c-b6bb-347f46fc7f18">
-<span class="eqno">(5.8)<a class="headerlink" href="#equation-8ef65473-28a1-404c-b6bb-347f46fc7f18" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d55cb749-08e0-4555-9ac9-9f9e5d24a3bb">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-d55cb749-08e0-4555-9ac9-9f9e5d24a3bb" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} = -k\vec{x},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{x}\)</span> measures the position relative to the rest (relaxed) position <span class="math notranslate nohighlight">\(x_o = 0\)</span> and the constant <span class="math notranslate nohighlight">\(k\)</span> measures the spring’s stiffness (an intrinsic property).</p>
 <p>The line of action is parallel to the spring axis, which means we can use the scalar form:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-eb5ef535-00f3-4d7e-8b08-a912fda02aca">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-eb5ef535-00f3-4d7e-8b08-a912fda02aca" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-18d7ed6d-3684-4807-bf86-dea3b82499b9">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-18d7ed6d-3684-4807-bf86-dea3b82499b9" title="Permalink to this equation">#</a></span>\[\begin{align}
 F = -k(x-x_o),
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(x\)</span> is measured along the spring axis.  We can now see that the restoring force is:</p>
@@ -3710,6 +3726,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04 · 0d78fec2d108</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.01 · 1f4bc6f5bd00</aside>
 </body>
 </html>
