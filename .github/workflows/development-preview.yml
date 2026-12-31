@@ -107,7 +107,7 @@ jobs:
       - name: Timing checkpoint — browser_dependencies_ready
         run: python3 Design/preview_timing.py browser_dependencies_ready
       - name: Test rendered preview presentation
-        run: python tools/check_preview_presentation_browser.py
+        run: python tools/run_preview_browser.py
       - name: Timing checkpoint — browser_complete
         run: python3 Design/preview_timing.py browser_complete
       - uses: actions/upload-artifact@v4
@@ -126,5 +126,6 @@ jobs:
           path: |
             preview-stage-timing.json
             preview-case-timing.json
+            preview-browser-diagnostics/
             build-timing.txt
           if-no-files-found: warn

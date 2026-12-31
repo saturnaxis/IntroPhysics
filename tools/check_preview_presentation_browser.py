@@ -6,6 +6,7 @@ from pathlib import Path
 import threading
 import os
 import time
+import sys
 from playwright.sync_api import sync_playwright
 
 root = Path("_build/html").resolve()
@@ -13,7 +14,10 @@ manifest = json.loads((root/"preview-source.json").read_text())
 server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root)))
 threading.Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/Chapter05/newtons-laws.html"
-timing_path = Path("preview-case-timing.json")
+timing_path = Path(os.environ.get("PREVIEW_CASE_TIMING", "preview-case-timing.json"))
+selected = int(sys.argv[1]) if len(sys.argv) == 2 else None
+assert selected is None or 0 <= selected < 19
+case_index = -1
 timings = []
 active_case = None
 
@@ -32,6 +36,9 @@ try:
         for width, height in ((1440,900),(768,1024),(390,844)):
             for zoom in (1,1.2,2):
                 for theme in ("light","dark"):
+                    case_index += 1
+                    if selected is not None and selected != case_index:
+                        continue
                     active_case = ({"kind": "responsive", "width": width, "height": height, "zoom": zoom, "theme": theme}, time.monotonic())
                     page = browser.new_page(viewport={"width":width,"height":height}, color_scheme=theme)
                     page.goto(url+"#example-problem-mass-of-a-car", wait_until="domcontentloaded")
@@ -119,36 +126,36 @@ try:
                     print(f'Responsive configuration passed: {width}x{height}, zoom={zoom}, theme={theme}; prototype + 10 Batch A/B examples', flush=True)
                     page.close()
                     record_case("passed")
-        print("18 responsive configurations and 180 Batch A/B example/case checks passed", flush=True)
-        active_case = ({"kind": "javascript_disabled"}, time.monotonic())
-        page = browser.new_page(java_script_enabled=False)
-        page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
-        assert page.locator("details.etamu-verification-dropdown").count() == 12
-        helper = page.locator("details.etamu-fbd-helper-dropdown")
-        assert helper.count() == 1 and helper.get_attribute("open") is None
-        assert helper.locator("xpath=ancestor::section[1]").get_attribute("id") == "vector-notation-for-force"
-        assert helper.locator(".cell").count() == 1 and not helper.locator(".cell").is_visible()
-        print("JavaScript-disabled reusable helper concealment passed", flush=True)
-        for anchor in ["example-problem-applying-newton-s-1st-law-to-your-car","example-problem-pushing-a-lawnmower","example-problem-comparing-forces","example-problem-thrust-on-a-sled","example-problem-force-on-a-soccer-ball","example-problem-mass-of-a-car","example-problem-force-on-the-cart-part-2","example-problem-several-forces","example-problem-lifting-a-stone","example-problem-forces-on-a-stationary-object","example-problem-force-on-the-cart-part-1"]:
-            section = page.locator("#"+anchor)
-            verification = section.locator("details.etamu-verification-dropdown")
-            solution = section.locator("details.etamu-dropdown:not(.etamu-verification-dropdown)")
-            assert verification.count() == solution.count() == 1, anchor
-            assert verification.get_attribute("open") is None, anchor
-            assert solution.get_attribute("open") is None, anchor
-            cell = verification.locator(".cell")
-            assert cell.count() == section.locator(".cell").count() == 1, anchor
-            assert not cell.is_visible(), anchor
-            assert "Show computational verification" in verification.locator("summary").inner_text(), anchor
-            print(f"JavaScript-disabled concealment passed: {anchor}", flush=True)
-        page.close()
-        record_case("passed")
-        print("1 additional JavaScript-disabled concealment case passed (11 examples)", flush=True)
-        print("180 Batch A/B example/viewport/theme/zoom checks passed", flush=True)
+        if selected is None or selected == 18:
+            active_case = ({"kind": "javascript_disabled"}, time.monotonic())
+            page = browser.new_page(java_script_enabled=False)
+            page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
+            assert page.locator("details.etamu-verification-dropdown").count() == 12
+            helper = page.locator("details.etamu-fbd-helper-dropdown")
+            assert helper.count() == 1 and helper.get_attribute("open") is None
+            assert helper.locator("xpath=ancestor::section[1]").get_attribute("id") == "vector-notation-for-force"
+            assert helper.locator(".cell").count() == 1 and not helper.locator(".cell").is_visible()
+            print("JavaScript-disabled reusable helper concealment passed", flush=True)
+            for anchor in ["example-problem-applying-newton-s-1st-law-to-your-car","example-problem-pushing-a-lawnmower","example-problem-comparing-forces","example-problem-thrust-on-a-sled","example-problem-force-on-a-soccer-ball","example-problem-mass-of-a-car","example-problem-force-on-the-cart-part-2","example-problem-several-forces","example-problem-lifting-a-stone","example-problem-forces-on-a-stationary-object","example-problem-force-on-the-cart-part-1"]:
+                section = page.locator("#"+anchor)
+                verification = section.locator("details.etamu-verification-dropdown")
+                solution = section.locator("details.etamu-dropdown:not(.etamu-verification-dropdown)")
+                assert verification.count() == solution.count() == 1, anchor
+                assert verification.get_attribute("open") is None, anchor
+                assert solution.get_attribute("open") is None, anchor
+                cell = verification.locator(".cell")
+                assert cell.count() == section.locator(".cell").count() == 1, anchor
+                assert not cell.is_visible(), anchor
+                assert "Show computational verification" in verification.locator("summary").inner_text(), anchor
+                print(f"JavaScript-disabled concealment passed: {anchor}", flush=True)
+            page.close()
+            record_case("passed")
+            print("1 additional JavaScript-disabled concealment case passed (11 examples)", flush=True)
         browser.close()
 finally:
     try:
         record_case("failed")
     finally:
         server.shutdown()
-print("18 preview browser cases passed")
+if selected is None:
+    print("18 preview browser cases passed")

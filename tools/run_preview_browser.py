@@ -1,0 +1,79 @@
+"""Run every preview case in isolated subprocesses; aggregate in manifest order."""
+import concurrent.futures
+import itertools
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+CASES = [{"kind": "responsive", "width": w, "height": h, "zoom": z, "theme": t}
+         for (w,h),z,t in itertools.product(((1440,900),(768,1024),(390,844)), (1,1.2,2), ("light","dark"))] + [{"kind":"javascript_disabled"}]
+ROOT = Path(__file__).resolve().parent.parent
+
+def run_case(index, directory, identity):
+    started = time.monotonic()
+    target = directory / f"case-{index:02d}"
+    target.mkdir(parents=True, exist_ok=False)
+    report = target / "timing.json"
+    env = dict(os.environ, PREVIEW_CASE_TIMING=str(report))
+    error = None
+    record = {}
+    with (target / "browser.log").open("w") as log:
+        try:
+            result = subprocess.run([sys.executable, str(ROOT/"tools/check_preview_presentation_browser.py"), str(index)],
+                                    cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=180)
+            if result.returncode:
+                raise RuntimeError(f"exit {result.returncode}")
+            data = json.loads(report.read_text())
+            if any(data.get(k) != v for k,v in identity.items()) or len(data["cases"]) != 1:
+                raise ValueError("invalid timing provenance or count")
+            record = data["cases"][0]
+            if any(record.get(k) != v for k,v in CASES[index].items()) or record.get("status") != "passed":
+                raise ValueError("wrong case or unsuccessful result")
+        except Exception as exc:
+            error = str(exc)
+    return {**CASES[index], "index": index, "seconds": round(time.monotonic()-started,6),
+            "case_seconds": record.get("seconds"), "status": "failed" if error else "passed", "error": error}
+
+def main():
+    workers = int(os.environ.get("PREVIEW_BROWSER_WORKERS", "2"))
+    if workers not in (1,2):
+        raise ValueError("workers must be 1 or 2")
+    manifest = json.loads((ROOT/"_build/html/preview-source.json").read_text())
+    identity = {"sha":manifest["sha"], "development":manifest["development"], "run_id":os.environ.get("GITHUB_RUN_ID")}
+    directory = ROOT/"preview-browser-diagnostics"
+    directory.mkdir(exist_ok=False)
+    # Accepted serial timing priority, never eligibility. Sequential fallback preserves order.
+    priority = [21.402446,21.836976,22.214736,22.642014,24.061232,24.18316,22.010363,22.041325,22.244696,22.399251,22.663298,22.68204,21.915519,21.884306,22.154559,22.067367,25.188855,25.329,0.960748]
+    order = sorted(range(len(CASES)), key=lambda i:(-priority[i],i)) if workers == 2 else list(range(len(CASES)))
+    started = time.monotonic()
+    results = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(run_case,i,directory,identity):i for i in order}
+        for future in concurrent.futures.as_completed(futures):
+            i = futures[future]
+            try:
+                results[i] = future.result()
+            except Exception as exc:
+                results[i] = {**CASES[i],"index":i,"seconds":0,"status":"failed","error":str(exc)}
+    wall = time.monotonic()-started
+    records = [results[i] for i in range(len(CASES))]
+    cumulative = sum(r["seconds"] for r in records)
+    report = {"schema":2,**identity,"workers":workers,"wall_seconds":wall,"cumulative_seconds":cumulative,
+              "worker_utilization":cumulative/(workers*wall),"cases":records}
+    (ROOT/"preview-case-timing.json").write_text(json.dumps(report,indent=2)+"\n")
+    for record in records:
+        print(json.dumps(record),flush=True)
+        if record["status"] != "passed":
+            log = directory/f"case-{record['index']:02d}"/"browser.log"
+            if log.exists():
+                print(log.read_text()[-12000:],flush=True)
+    if not all(r["status"] == "passed" for r in records):
+        return 1
+    print("18 responsive configurations; 198 worked-example checks; 18 helper checks; 12 JavaScript-disabled concealment checks passed")
+    return 0
+
+if __name__ == "__main__":
+    sys.exit(main())
