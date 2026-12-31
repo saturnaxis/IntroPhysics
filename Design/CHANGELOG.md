@@ -1,5 +1,10 @@
 # IntroPhysics revision history
 
+## v1.4.04.02 — Equilibrium and introductory force comparisons
+
+Author approved seven migration criteria. Scope: examples 1–3, original cells 7, 10, 11, 12, 13 only. First verification cell contains exact canonical helper source before use; subsequent migrated comparison reuses it. Later legacy definitions remain temporarily and will be removed in their authorized batches. Mower symbolic-first derivation and separate resultant diagram; car equilibrium and horizontal comparison use shared limits and representative arbitrary units, visible vector sums, 20-point typography with explicit restoration, single-line calls. Revised code outputs cleared to avoid stale graphics; hosted execution/render and author acceptance pending. Unrelated cells, outputs, assignments, assets, registry, workflow and VERSION unchanged. No local execution via connector.
+
+
 ## v1.4.03.04.02 — Final canonical FBD and Colab acceptance
 
 Author explicitly approved all six final visual and instructional criteria, including original tutorial and canonical helper requirements. Accepted source 1fa851c7e99fd3fc07d919f6dde77265ebaafe53; focused run 52883710803 (22 steps, three preview tests and ten FBD tests passed, 164-second build, new cache saved); publisher 52884208238; retained gh-pages fad61cfedb22a381b9741a46940bd345d075b824. Exact preview SHA, official badge markup, development href, production-default source href, Drive-copy instructions, byte-identical download and all 27 production root fingerprints verified. Known stale development label unchanged. No production promotion.
