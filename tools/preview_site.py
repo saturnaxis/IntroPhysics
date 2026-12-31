@@ -15,7 +15,9 @@ def configure():
     cfg["html"].pop("analytics", None)
     p.write_text(yaml.safe_dump(cfg, sort_keys=False))
 
-def identify(root, sha):
+def identify(root, sha, development="1.4.00.02"):
+    if not re.fullmatch(r"\d+(?:\.\d+)+", development):
+        raise ValueError("Invalid development version")
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise ValueError("Expected full source SHA")
     for p in root.rglob("*.html"):
@@ -34,10 +36,12 @@ def identify(root, sha):
             pos = start.end() if start else 0
             s = s[:pos] + meta + "\n" + s[pos:]
         if re.search(r"</body\s*>", s, re.I) and not re.search(r'<meta\b[^>]*http-equiv\s*=\s*["\']?refresh', s, re.I):
-            banner = f'<aside style="padding:0.5rem;text-align:center">Development preview · v1.4.00.02 · {sha[:12]}</aside>'
+            banner = f'<aside style="padding:0.5rem;text-align:center">Development preview · v{development} · {sha[:12]}</aside>'
+            header = f'<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v{development} · <a href="https://github.com/saturnaxis/IntroPhysics/commit/{sha}">{sha[:12]}</a></aside>'
+            s = re.sub(r"(<body(?:\s[^>]*)?>)", lambda m: m.group() + "\n" + header, s, count=1, flags=re.I)
             s = re.sub(r"</body\s*>", lambda m: banner + "\n" + m.group(), s, count=1, flags=re.I)
         p.write_text(s, encoding="utf-8")
-    (root / "preview-source.json").write_text(json.dumps({"sha": sha, "development": "1.4.00.02"}) + "\n")
+    (root / "preview-source.json").write_text(json.dumps({"sha": sha, "development": development}) + "\n")
 
 def fingerprint(root):
     return {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -76,6 +80,7 @@ if __name__ == "__main__":
         if args.review is not None:
             from review_markers import apply
             apply(args.root, args.review)
-        identify(args.root, args.sha)
+        development = json.loads(args.review.read_text())["revision"] if args.review is not None else "1.4.00.02"
+        identify(args.root, args.sha, development)
     else:
         assemble(args.production, args.preview, args.output)
