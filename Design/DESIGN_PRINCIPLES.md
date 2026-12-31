@@ -499,3 +499,5 @@ Verification is a deliberate second calculation to interrupt acceptance of first
 ### Independent worked-example verification dropdowns (permanent)
 
 Keep problem statements and essential problem figures visible. Analytical Model, Math and Conclusion and computational Verification use independent initially collapsed native dropdowns. The computational dropdown contains the unchanged Verification narrative, executable Python presentation and all numerical and graphical outputs; no answer-revealing output outside it or flash during loading. Preserve executable notebook order, Colab compatibility, accepted graphics, numbering, responsive wrapping and accessibility. Do not substitute cell-tag hiding. Explicit source boundaries and fail-closed grouping are required. Migrate only author-approved examples; audit earlier chapters in Unit 1.
+
+Direct Google Colab execution acceptance is mandatory before the Chapter 5 milestone: open the actual notebook in Colab, run all cells in a fresh runtime, modify force vectors and regenerate a free-body diagram, and confirm correct numerical and graphical outputs. Rendered HTML checks do not substitute for this execution check.

@@ -129,7 +129,7 @@ Computed answer.
             with self.subTest(cells=cells), self.assertRaises(SphinxError):
                 validate_source(cells)
         notebook = json.loads(Path("Chapter05/newtons-laws.ipynb").read_text())
-        self.assertEqual(set(validate_source(notebook["cells"])), {"ch05-cart-part-2", "ch05-car-first-law", "ch05-lawnmower", "ch05-comparing-forces", "ch05-sled", "ch05-soccer-ball", "ch05-mass-of-car", "ch05-draw-fbd-helper"})
+        self.assertEqual(set(validate_source(notebook["cells"])), {"ch05-cart-part-2", "ch05-car-first-law", "ch05-lawnmower", "ch05-comparing-forces", "ch05-sled", "ch05-soccer-ball", "ch05-mass-of-car", "ch05-draw-fbd-helper", "ch05-several-forces", "ch05-lifting-stone", "ch05-stationary-object", "ch05-cart-part-1"})
 
         # The reusable helper belongs to Vector Notation for Force, not Newton's first law.
         cells = notebook["cells"]

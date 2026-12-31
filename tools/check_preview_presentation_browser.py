@@ -58,7 +58,7 @@ try:
                     assert not cell.is_visible()
                     solution.locator("summary").click()
                     assert solution.evaluate("(e)=>e.open") and not verification.evaluate("(e)=>e.open")
-                    for anchor, expected, images in [["example-problem-applying-newton-s-1st-law-to-your-car","Parked car net force:",1],["example-problem-pushing-a-lawnmower","2.1 m/s^2",1],["example-problem-comparing-forces","Constant velocity horizontal force sum:",1],["example-problem-thrust-on-a-sled","2.6e+04 N",1],["example-problem-force-on-a-soccer-ball","3.05 N",1],["example-problem-mass-of-a-car","3000 kg",0]]:
+                    for anchor, expected, images in [["example-problem-applying-newton-s-1st-law-to-your-car","Parked car net force:",1],["example-problem-pushing-a-lawnmower","2.1 m/s^2",1],["example-problem-comparing-forces","Constant velocity horizontal force sum:",1],["example-problem-thrust-on-a-sled","2.6e+04 N",1],["example-problem-force-on-a-soccer-ball","3.05 N",1],["example-problem-mass-of-a-car","3000 kg",0],["example-problem-several-forces","0.9151",0],["example-problem-lifting-a-stone","207.523 N",1],["example-problem-forces-on-a-stationary-object","[0, 0]",0],["example-problem-force-on-the-cart-part-1","1.5 m/s^2",1]]:
                         example = page.locator("#"+anchor)
                         verify = example.locator("details.etamu-verification-dropdown")
                         worked = example.locator("details.etamu-dropdown:not(.etamu-verification-dropdown)")
@@ -100,18 +100,18 @@ try:
                     helper.locator("summary").press("Enter")
                     assert not helper_cell.is_visible()
                     assert "def draw_fbd" not in page.locator("#example-problem-applying-newton-s-1st-law-to-your-car .cell_input").text_content()
-                    print(f'Responsive configuration passed: {width}x{height}, zoom={zoom}, theme={theme}; prototype + 6 Batch A examples', flush=True)
+                    print(f'Responsive configuration passed: {width}x{height}, zoom={zoom}, theme={theme}; prototype + 10 Batch A/B examples', flush=True)
                     page.close()
-        print("18 responsive configurations and 108 Batch A example/case checks passed", flush=True)
+        print("18 responsive configurations and 180 Batch A/B example/case checks passed", flush=True)
         page = browser.new_page(java_script_enabled=False)
         page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
-        assert page.locator("details.etamu-verification-dropdown").count() == 8
+        assert page.locator("details.etamu-verification-dropdown").count() == 12
         helper = page.locator("details.etamu-fbd-helper-dropdown")
         assert helper.count() == 1 and helper.get_attribute("open") is None
         assert helper.locator("xpath=ancestor::section[1]").get_attribute("id") == "vector-notation-for-force"
         assert helper.locator(".cell").count() == 1 and not helper.locator(".cell").is_visible()
         print("JavaScript-disabled reusable helper concealment passed", flush=True)
-        for anchor in ["example-problem-applying-newton-s-1st-law-to-your-car","example-problem-pushing-a-lawnmower","example-problem-comparing-forces","example-problem-thrust-on-a-sled","example-problem-force-on-a-soccer-ball","example-problem-mass-of-a-car","example-problem-force-on-the-cart-part-2"]:
+        for anchor in ["example-problem-applying-newton-s-1st-law-to-your-car","example-problem-pushing-a-lawnmower","example-problem-comparing-forces","example-problem-thrust-on-a-sled","example-problem-force-on-a-soccer-ball","example-problem-mass-of-a-car","example-problem-force-on-the-cart-part-2","example-problem-several-forces","example-problem-lifting-a-stone","example-problem-forces-on-a-stationary-object","example-problem-force-on-the-cart-part-1"]:
             section = page.locator("#"+anchor)
             verification = section.locator("details.etamu-verification-dropdown")
             solution = section.locator("details.etamu-dropdown:not(.etamu-verification-dropdown)")
@@ -124,8 +124,8 @@ try:
             assert "Show computational verification" in verification.locator("summary").inner_text(), anchor
             print(f"JavaScript-disabled concealment passed: {anchor}", flush=True)
         page.close()
-        print("1 additional JavaScript-disabled concealment case passed (7 examples)", flush=True)
-        print("108 Batch A example/viewport/theme/zoom checks passed", flush=True)
+        print("1 additional JavaScript-disabled concealment case passed (11 examples)", flush=True)
+        print("180 Batch A/B example/viewport/theme/zoom checks passed", flush=True)
         browser.close()
 finally:
     server.shutdown()
