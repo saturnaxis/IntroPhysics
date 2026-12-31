@@ -85,12 +85,30 @@ try:
                         worked.locator("summary").click()
                         assert worked.evaluate("(e)=>e.open") and not verify.evaluate("(e)=>e.open"), anchor
                         worked.locator("summary").click()
+                    helper = page.locator("details.etamu-fbd-helper-dropdown")
+                    assert helper.count() == 1
+                    assert helper.locator("xpath=ancestor::div[contains(concat(' ',normalize-space(@class),' '),' tip ')]").count() >= 1
+                    assert not helper.evaluate("(e)=>e.open")
+                    helper_cell = helper.locator(".cell")
+                    assert helper_cell.count() == 1 and not helper_cell.is_visible()
+                    helper.locator("summary").focus()
+                    helper.locator("summary").press("Enter")
+                    assert helper_cell.locator(".cell_input").is_visible()
+                    assert "def draw_fbd" in helper_cell.inner_text()
+                    assert helper_cell.locator(".cell_output").count() == 0
+                    helper.locator("summary").press("Enter")
+                    assert not helper_cell.is_visible()
+                    assert "def draw_fbd" not in page.locator("#example-problem-applying-newton-s-1st-law-to-your-car .cell_input").text_content()
                     print(f'Responsive configuration passed: {width}x{height}, zoom={zoom}, theme={theme}; prototype + 6 Batch A examples', flush=True)
                     page.close()
         print("18 responsive configurations and 108 Batch A example/case checks passed", flush=True)
         page = browser.new_page(java_script_enabled=False)
         page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
-        assert page.locator("details.etamu-verification-dropdown").count() == 7
+        assert page.locator("details.etamu-verification-dropdown").count() == 8
+        helper = page.locator("details.etamu-fbd-helper-dropdown")
+        assert helper.count() == 1 and helper.get_attribute("open") is None
+        assert helper.locator(".cell").count() == 1 and not helper.locator(".cell").is_visible()
+        print("JavaScript-disabled reusable helper concealment passed", flush=True)
         for anchor in ["example-problem-applying-newton-s-1st-law-to-your-car","example-problem-pushing-a-lawnmower","example-problem-comparing-forces","example-problem-thrust-on-a-sled","example-problem-force-on-a-soccer-ball","example-problem-mass-of-a-car","example-problem-force-on-the-cart-part-2"]:
             section = page.locator("#"+anchor)
             verification = section.locator("details.etamu-verification-dropdown")
