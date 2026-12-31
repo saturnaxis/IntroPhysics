@@ -106,17 +106,12 @@
     <link rel="prev" title="4. Motion in 2D and 3D" href="../Chapter04/motion-in-2D-3D.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <style id="etamu-review-marker-style">
-.etamu-review-marker { outline: 1px solid #b45309; outline-offset: -1px; border-radius: 4px; }
-.etamu-review-marker-label { color: #92400e; font-size: .8rem; font-weight: 600; overflow-wrap: anywhere; }
-[data-theme="dark"] .etamu-review-marker { outline-color: #fbbf24; }
-[data-theme="dark"] .etamu-review-marker-label { color: #fbbf24; }
-</style><meta name="robots" content="noindex,nofollow">
+  <meta name="robots" content="noindex,nofollow">
 </head>
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.03.03 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/1645f02c0e5ebc5d1b30f2b911e9e1c91c81df5e">1645f02c0e5e</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.03.04 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/26935b78f47728e72614375bb47949f37d3169c2">26935b78f477</a></aside>
 
   
   
@@ -802,8 +797,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 \end{align*}\]</div>
 <p>In Fig. <a class="reference internal" href="#force-vectors-fig"><span class="std std-numref">5.1</span></a>, let’s suppose that ice skater 1 (on the left) pushes horizontally with a force of <span class="math notranslate nohighlight">\(30\ {\rm N}\)</span> to the right (or <span class="math notranslate nohighlight">\(\vec{F}_1 = 30 \hat{i}\ {\rm N}\)</span>).  Similarly, if ice skater 2 (on the bottom) pushes with a force of <span class="math notranslate nohighlight">\(40\ {\rm N}\)</span> in the positive vertical direction, we would write <span class="math notranslate nohighlight">\(\vec{F}_2 = 40\hat{j}\ {\rm N}\)</span>.</p>
 <p>The resultant force causes the third ice skater to accelerate.  The <strong>net external force</strong> <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span> is found by taking the vector sum of <strong>all external forces</strong> acting on an object or system.  We can then represent the net external force (in general) as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d6ecdf85-0b5d-4a09-a34a-3485d8625c95">
-<span class="eqno">(5.1)<a class="headerlink" href="#equation-d6ecdf85-0b5d-4a09-a34a-3485d8625c95" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-13d65cd3-afeb-4561-9aa3-d714c76da101">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-13d65cd3-afeb-4561-9aa3-d714c76da101" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} &amp;= \sum \vec{F}_{\rm ext}, \\
 &amp;= \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_N, \\
 &amp; = F_{{\rm net},x}\hat{i} + F_{{\rm net},y}\hat{j} + F_{{\rm net},z}\hat{k}, \\
@@ -902,8 +897,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 &amp;= -30\hat{i} - 40\hat{j}\, {\rm N}.
 \end{align*}\]</div>
 <p>Newton’s 1st law in vector form is given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-bbfd06c2-e295-4b50-930f-d458cede3152">
-<span class="eqno">(5.2)<a class="headerlink" href="#equation-bbfd06c2-e295-4b50-930f-d458cede3152" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a5717278-0058-4b51-96fc-8407093a93cf">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-a5717278-0058-4b51-96fc-8407093a93cf" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v} = \text{constant, when } \vec{F}_{\rm net} = \vec{0}\ {\rm N}.
 \end{align}\]</div>
 <p>For the net force to equal zero, the velocity vector <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span> of the object is a constant.</p>
@@ -1173,14 +1168,14 @@ Moving car net force: [0. 0.]
 <li><p>inversely proportional to its mass.</p></li>
 </ul>
 <p>In equation form, Newton’s 2nd law is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-52fca98d-1874-45b7-9e2c-763f7008905b">
-<span class="eqno">(5.3)<a class="headerlink" href="#equation-52fca98d-1874-45b7-9e2c-763f7008905b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-dff7b9c0-bd64-4c76-a9c6-dbd89a62e7eb">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-dff7b9c0-bd64-4c76-a9c6-dbd89a62e7eb" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} &amp;= \frac{\vec{F}_{\rm net}}{m}, \\ \\
 \vec{F}_{\rm net} &amp;= \sum \vec{F} = m\vec{a}.
 \end{align}\]</div>
 <p>Since the mass <span class="math notranslate nohighlight">\(m\)</span> is a scalar, we can see that it scales the vector <span class="math notranslate nohighlight">\(\vec{a}\)</span> to give the net external force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>.  Also we can use the properties of vectors to write the scalar equivalent as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6abc09ba-9d21-49ac-883f-f9515d550646">
-<span class="eqno">(5.4)<a class="headerlink" href="#equation-6abc09ba-9d21-49ac-883f-f9515d550646" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7beb8727-6539-4448-bb30-bc1063f530ed">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-7beb8727-6539-4448-bb30-bc1063f530ed" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm net} = ma.
 \end{align}\]</div>
 </div>
@@ -1388,12 +1383,12 @@ Accelerating horizontal force sum: [0.5 0. ]
 </figcaption>
 </figure>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
-<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.03.01 </span>
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Model</strong></p>
 <p class="sd-card-text">The system is the rocket sled, rockets, and rider treated as one object moving horizontally. The positive <span class="math notranslate nohighlight">\(x\)</span> direction is chosen in the direction of the sled’s acceleration, and the positive <span class="math notranslate nohighlight">\(y\)</span> direction is upward. Four identical rockets exert equal thrusts in the positive <span class="math notranslate nohighlight">\(x\)</span> direction, while friction acts in the negative <span class="math notranslate nohighlight">\(x\)</span> direction. The normal force and weight balance vertically, so the acceleration is entirely horizontal.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
+<p class="sd-card-text"><strong>The Math</strong></p>
 <p class="sd-card-text">The four rockets exert a combined thrust of <span class="math notranslate nohighlight">\(4T\)</span> in the positive <span class="math notranslate nohighlight">\(x\)</span> direction. Friction reduces the net force available to accelerate the sled, so Newton’s second law gives</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
@@ -1405,16 +1400,16 @@ T &amp;= \frac{ma+f}{4}.
 \[\begin{align*}
 T &amp;= \frac{(2100\ {\rm kg})(49\ {\rm m/s^2})+650\ {\rm N}}{4}\approx 2.6\times10^4\ {\rm N}.
 \end{align*}\]</div>
-</div><hr class="docutils" />
+<hr class="docutils" />
 <p class="sd-card-text"><strong>The Conclusion</strong></p>
 <p class="sd-card-text">Each rocket must exert a thrust of <span class="math notranslate nohighlight">\(2.6\times10^4\ {\rm N}\)</span>. The total thrust must both overcome friction and provide the net force needed to accelerate the massive sled. The vertical forces are not part of this calculation because they balance and produce no vertical acceleration.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
-<p class="sd-card-text">The Python check computes the total thrust and divides it by four, agreeing with the analytical thrust per rocket. The schematic retains the four identical thrust vectors drawn tip-to-tail, the opposing friction arrow, and balanced normal force and weight; the arrow lengths are illustrative rather than to scale, so friction remains visible.</p></div>
+<p class="sd-card-text"><strong>The Verification</strong></p>
+<p class="sd-card-text">The Python check computes the total thrust and divides it by four, agreeing with the analytical thrust per rocket. The schematic retains the four identical thrust vectors drawn tip-to-tail, the opposing friction arrow, and balanced normal force and weight; the arrow lengths are illustrative rather than to scale, so friction remains visible.</p>
 </div>
 </details></section>
 </div>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Code</div><div class="cell tag_hide-input docutils container">
+<div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
@@ -1467,7 +1462,7 @@ The thrust required from each rocket is 2.6e+04 N.
 </div>
 <img alt="../_images/2c9c6939c0012566d785b26ded956c6af3b8085b8499b1d3be85a0749b92bb66.png" src="../_images/2c9c6939c0012566d785b26ded956c6af3b8085b8499b1d3be85a0749b92bb66.png" />
 </div>
-</div></div>
+</div>
 </section>
 </section>
 <section id="component-form-of-newton-s-2nd-law">
@@ -1476,8 +1471,8 @@ The thrust required from each rocket is 2.6e+04 N.
 <div class="math notranslate nohighlight">
 \[ \sum \vec{F}_{\rm ext} = m\vec{a}. \]</div>
 <p>Writing this equation in component form gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4fc97fa7-a4d6-48dd-9fe7-fcf194598583">
-<span class="eqno">(5.5)<a class="headerlink" href="#equation-4fc97fa7-a4d6-48dd-9fe7-fcf194598583" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4cb45770-b607-438c-9acc-3d357fc09785">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-4cb45770-b607-438c-9acc-3d357fc09785" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum F_x &amp;= m a_x, \\
 \sum F_y &amp;= m a_y, \\
 \sum F_z &amp;= m a_z .
@@ -1505,12 +1500,12 @@ The thrust required from each rocket is 2.6e+04 N.
 <p><strong>The Problem</strong></p>
 <p>A <span class="math notranslate nohighlight">\(0.400\ \text{kg}\)</span> soccer ball is kicked across the field by a player; it undergoes acceleration given by <span class="math notranslate nohighlight">\(\vec{a} = 3.00\hat{i} + 7.00\hat{j}\ \text{m/s}^2.\)</span> Find (a) the resultant force acting on the ball and (b) the magnitude and direction of the resultant force.</p>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
-<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.03.01 </span>
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Model</strong></p>
 <p class="sd-card-text">The soccer ball is modeled as a particle moving in the <span class="math notranslate nohighlight">\(x\)</span>-<span class="math notranslate nohighlight">\(y\)</span> plane. The positive <span class="math notranslate nohighlight">\(x\)</span> direction is along <span class="math notranslate nohighlight">\(\hat{i}\)</span>, and the positive <span class="math notranslate nohighlight">\(y\)</span> direction is along <span class="math notranslate nohighlight">\(\hat{j}\)</span>. The given acceleration already provides the acceleration components in this coordinate system. The net external force represents the combined effect of all interactions acting on the ball during the kick.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
+<p class="sd-card-text"><strong>The Math</strong></p>
 <p class="sd-card-text"><strong>(a)</strong> Mass is a positive scalar, so the resultant force points in the direction of the acceleration. Newton’s second law gives</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
@@ -1529,16 +1524,16 @@ F_{\rm net} &amp;= \sqrt{F_x^2+F_y^2}= \sqrt{(1.20\ {\rm N})^2+(2.80\ {\rm N})^2
 \theta &amp;= \tan^{-1}\left(\frac{F_y}{F_x}\right)= \tan^{-1}\left(\frac{2.80}{1.20}\right),\\
 &amp;\approx 66.8^\circ.
 \end{align*}\]</div>
-</div><hr class="docutils" />
+<hr class="docutils" />
 <p class="sd-card-text"><strong>The Conclusion</strong></p>
 <p class="sd-card-text">The resultant force on the soccer ball is <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}=(1.20\hat{i}+2.80\hat{j})\ {\rm N}\)</span>. Its magnitude is <span class="math notranslate nohighlight">\(3.05\ {\rm N}\)</span>, directed <span class="math notranslate nohighlight">\(66.8^\circ\)</span> counterclockwise from the <span class="math notranslate nohighlight">\(+\hat{i}\)</span> axis. The force points in the same direction as the acceleration because the mass is a positive scalar.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
-<p class="sd-card-text">The Python check computes the force components, magnitude and direction using the same relationships as the analytical solution, with <code class="docutils literal notranslate"><span class="pre">np.arctan2</span></code> identifying the correct quadrant. The results agree with the analytical calculation. The original diagram shows the resultant vector and its two Cartesian component vectors, which represent the same force rather than three independent forces.</p></div>
+<p class="sd-card-text"><strong>The Verification</strong></p>
+<p class="sd-card-text">The Python check computes the force components, magnitude and direction using the same relationships as the analytical solution, with <code class="docutils literal notranslate"><span class="pre">np.arctan2</span></code> identifying the correct quadrant. The results agree with the analytical calculation. The original diagram shows the resultant vector and its two Cartesian component vectors, which represent the same force rather than three independent forces.</p>
 </div>
 </details></section>
 </div>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Code</div><div class="cell tag_hide-input docutils container">
+<div class="cell tag_hide-input docutils container">
 <details class="hide above-input">
 <summary aria-label="Toggle hidden content">
 <span class="collapsed">Show code cell source</span>
@@ -1593,7 +1588,7 @@ The direction of the net force is 66.8 degrees above the positive x-axis.
 </div>
 <img alt="../_images/da097771fffebdad8991cf5a325e93709708a23a4197b6d3b46465890360b983.png" src="../_images/da097771fffebdad8991cf5a325e93709708a23a4197b6d3b46465890360b983.png" />
 </div>
-</div></div>
+</div>
 </section>
 <section id="example-problem-mass-of-a-car">
 <h4><span class="section-number">5.3.2.2. </span><strong>Example Problem</strong>: Mass of a Car<a class="headerlink" href="#example-problem-mass-of-a-car" title="Link to this heading">#</a></h4>
@@ -1606,12 +1601,12 @@ The direction of the net force is 66.8 degrees above the positive x-axis.
 <div><p>Find the mass of a car if a net force of <span class="math notranslate nohighlight">\(-600.0\,\hat{j}\ \text{N}\)</span> produces an acceleration of <span class="math notranslate nohighlight">\(-0.2\,\hat{j}\ \text{m/s}^2\)</span>.</p>
 </div></blockquote>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
-<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.03.01 </span>
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Model</strong></p>
 <p class="sd-card-text">The car is modeled as a particle subject to a net external force. The positive <span class="math notranslate nohighlight">\(y\)</span> direction is chosen along <span class="math notranslate nohighlight">\(+\hat{j}\)</span>, so both the given net force and acceleration point in the negative <span class="math notranslate nohighlight">\(y\)</span> direction. The force and acceleration are parallel, so a scalar component equation can represent the motion. No other forces need to be modeled separately because the net force is already given.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
+<p class="sd-card-text"><strong>The Math</strong></p>
 <p class="sd-card-text">Mass is a scalar, so we use the <span class="math notranslate nohighlight">\(y\)</span> component of Newton’s second law rather than dividing two vectors. Both the force and acceleration are negative in this coordinate system, giving</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
@@ -1619,16 +1614,16 @@ F_y &amp;= ma_y,\\
 m &amp;= \frac{F_y}{a_y}=\frac{-600.0\ {\rm N}}{-0.2\ {\rm m/s^2}}=3000\ {\rm kg}.
 \end{align*}\]</div>
 <p class="sd-card-text">The signs cancel because the net force and acceleration point in the same direction. The acceleration limits the result to one significant figure.</p>
-</div><hr class="docutils" />
+<hr class="docutils" />
 <p class="sd-card-text"><strong>The Conclusion</strong></p>
 <p class="sd-card-text">The mass of the car is <span class="math notranslate nohighlight">\(3000\ {\rm kg}\)</span>. The result is a scalar, so it has no direction. The negative signs in the original vectors tell us that the force and acceleration point in the same direction, not that the mass is negative.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
-<p class="sd-card-text">The Python check divides the signed force component by the signed acceleration component to calculate the positive scalar mass. The output agrees with the analytical mass to one significant figure.</p></div>
+<p class="sd-card-text"><strong>The Verification</strong></p>
+<p class="sd-card-text">The Python check divides the signed force component by the signed acceleration component to calculate the positive scalar mass. The output agrees with the analytical mass to one significant figure.</p>
 </div>
 </details></section>
 </div>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Code</div><div class="cell docutils container">
+<div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">Fy</span> <span class="o">=</span> <span class="o">-</span><span class="mf">600.0</span> <span class="c1"># y-component of net force (N)</span>
 <span class="n">ay</span> <span class="o">=</span> <span class="o">-</span><span class="mf">0.2</span> <span class="c1"># y-component of acceleration (m/s^2)</span>
@@ -1642,7 +1637,7 @@ m &amp;= \frac{F_y}{a_y}=\frac{-600.0\ {\rm N}}{-0.2\ {\rm m/s^2}}=3000\ {\rm kg
 </pre></div>
 </div>
 </div>
-</div></div>
+</div>
 </section>
 <section id="example-problem-several-forces">
 <h4><span class="section-number">5.3.2.3. </span><strong>Example Problem</strong>: Several Forces<a class="headerlink" href="#example-problem-several-forces" title="Link to this heading">#</a></h4>
@@ -1661,12 +1656,12 @@ m &amp;= \frac{F_y}{a_y}=\frac{-600.0\ {\rm N}}{-0.2\ {\rm m/s^2}}=3000\ {\rm kg
 </figcaption>
 </figure>
 <details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3 etamu-dropdown">
-<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary"><span class="etamu-review-marker-label">Revised solution · 1.4.04.03.01 </span>
+<summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Model</strong></p>
 <p class="sd-card-text">The particle is modeled as a point mass moving in the <span class="math notranslate nohighlight">\(x\)</span>-<span class="math notranslate nohighlight">\(y\)</span> plane. The positive <span class="math notranslate nohighlight">\(x\)</span> direction is to the right and the positive <span class="math notranslate nohighlight">\(y\)</span> direction is upward, matching the axes shown in the free-body diagram. Each force is treated as an external force acting on the particle. The force <span class="math notranslate nohighlight">\(F_1\)</span> has both <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> components, while <span class="math notranslate nohighlight">\(F_2\)</span>, <span class="math notranslate nohighlight">\(F_3\)</span>, and <span class="math notranslate nohighlight">\(F_4\)</span> act along coordinate axes.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Math</div><p class="sd-card-text"><strong>The Math</strong></p>
+<p class="sd-card-text"><strong>The Math</strong></p>
 <p class="sd-card-text">The four external forces determine the acceleration through their vector sum. Resolving the angled force into perpendicular components allows us to apply Newton’s second law independently along each axis,</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
@@ -1686,16 +1681,16 @@ a_x &amp;= \frac{(10.0\ {\rm N})\cos30^\circ-5.0\ {\rm N}}{4.0\ {\rm kg}}\approx
 a_y &amp;= \frac{(10.0\ {\rm N})\sin30^\circ+2.0\ {\rm N}-40.0\ {\rm N}}{4.0\ {\rm kg}}\approx-8.3\ {\rm m/s^2}.
 \end{align*}\]</div>
 <p class="sd-card-text">The particle therefore accelerates down and to the right with <span class="math notranslate nohighlight">\(\vec{a}=(0.92\hat{i}-8.3\hat{j})\ {\rm m/s^2}\)</span>.</p>
-</div><hr class="docutils" />
+<hr class="docutils" />
 <p class="sd-card-text"><strong>The Conclusion</strong></p>
 <p class="sd-card-text">The particle accelerates as <span class="math notranslate nohighlight">\(\vec{a}=(0.92\hat{i}-8.3\hat{j})\ {\rm m/s^2}\)</span>. The acceleration is mostly downward because the downward force <span class="math notranslate nohighlight">\(F_2\)</span> is much larger than the upward forces, while the horizontal forces have a nonzero resultant.</p>
 <hr class="docutils" />
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Verification</div><p class="sd-card-text"><strong>The Verification</strong></p>
-<p class="sd-card-text">The Python check resolves the angled force into components, sums the four external force vectors and divides by the mass. The calculated acceleration agrees with the analytical result; the output retains guard digits to make the comparison clear.</p></div>
+<p class="sd-card-text"><strong>The Verification</strong></p>
+<p class="sd-card-text">The Python check resolves the angled force into components, sums the four external force vectors and divides by the mass. The calculated acceleration agrees with the analytical result; the output retains guard digits to make the comparison clear.</p>
 </div>
 </details></section>
 </div>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.03.01 · Code</div><div class="cell docutils container">
+<div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -1729,7 +1724,7 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 </pre></div>
 </div>
 </div>
-</div></div>
+</div>
 </section>
 </section>
 <section id="newton-s-2nd-law-and-momentum">
@@ -1739,8 +1734,8 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 <div><p>“The instantaneous rate at which a body’s momentum changes is equal to the net force acting on the body.”</p>
 </div></blockquote>
 <p>This is written by the vector equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5283e662-b313-46b8-a01f-522f7dec639d">
-<span class="eqno">(5.6)<a class="headerlink" href="#equation-5283e662-b313-46b8-a01f-522f7dec639d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e89607aa-7923-4445-b700-28c95e63eb42">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-e89607aa-7923-4445-b700-28c95e63eb42" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} = \frac{d\vec{p}}{dt}.
 \end{align}\]</div>
 <p>Momentum was described by Newton as “quantity of motion,” or a way of combining both the velocity and mass of an object.  For now, it’s sufficient to define <em>momentum</em> <span class="math notranslate nohighlight">\(\vec{p}\)</span> as the product of the mass of the object <span class="math notranslate nohighlight">\(m\)</span> and its velocity <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span>:</p>
@@ -2406,8 +2401,8 @@ The professor's force on the cart is 52 N.
 </figcaption>
 </figure>
 <p>Whatever supports a load must supply an upward force <em>equal</em> to the weight of the load.  If the force supporting the weight of an object is perpendicular to the surface of contact, this is defined as a <strong>normal force</strong> <span class="math notranslate nohighlight">\(\vec{N}\)</span>.  This means that the normal force experienced by an object resting on a horizontal forced can be expressed in vector form and scalar form as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-de1e7d90-a606-47b3-b950-7d0ad10ccf33">
-<span class="eqno">(5.7)<a class="headerlink" href="#equation-de1e7d90-a606-47b3-b950-7d0ad10ccf33" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-db3badd8-8ebb-4c5b-a080-152d2c5165a3">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-db3badd8-8ebb-4c5b-a080-152d2c5165a3" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{N} &amp;= m\vec{g}, \\
 N &amp;= mg.
 \end{align}\]</div>
@@ -2973,14 +2968,14 @@ T &amp;= \frac{(70.0\ {\rm kg})(9.81\ {\rm m/s^2})}{2\sin5.0^\circ},\\
 <h3><span class="section-number">5.6.4. </span>Spring Force<a class="headerlink" href="#spring-force" title="Link to this heading">#</a></h3>
 <p>A spring is a special medium that has the ability to restore its shape.  To restore its shape, a spring exerts a restoring force that is proportional to and in the opposite direction in which it is stretched or compressed.</p>
 <p>The spring force is also known as <a class="reference external" href="https://en.wikipedia.org/wiki/Hooke%27s_law"><strong>Hooke’s law</strong></a>, which has a mathematical form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-73166849-6159-4895-8872-06e188a582db">
-<span class="eqno">(5.8)<a class="headerlink" href="#equation-73166849-6159-4895-8872-06e188a582db" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-baadfe23-5202-4e05-8d9d-1ce153194e1f">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-baadfe23-5202-4e05-8d9d-1ce153194e1f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} = -k\vec{x},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{x}\)</span> measures the position relative to the rest (relaxed) position <span class="math notranslate nohighlight">\(x_o = 0\)</span> and the constant <span class="math notranslate nohighlight">\(k\)</span> measures the spring’s stiffness (an intrinsic property).</p>
 <p>The line of action is parallel to the spring axis, which means we can use the scalar form:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-874353cf-de6d-4ef5-a0be-6bef332986ab">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-874353cf-de6d-4ef5-a0be-6bef332986ab" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2c0bfd8d-34a1-4a03-8274-0ca174c25833">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-2c0bfd8d-34a1-4a03-8274-0ca174c25833" title="Permalink to this equation">#</a></span>\[\begin{align}
 F = -k(x-x_o),
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(x\)</span> is measured along the spring axis.  We can now see that the restoring force is:</p>
@@ -3828,6 +3823,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.03.03 · 1645f02c0e5e</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.03.04 · 26935b78f477</aside>
 </body>
 </html>
