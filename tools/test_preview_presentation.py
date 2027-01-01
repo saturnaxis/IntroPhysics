@@ -139,6 +139,22 @@ Computed answer.
         self.assertEqual(headings[-1], "### Vector Notation for Force")
         self.assertTrue("".join(cells[helper_index+1]["source"]).startswith("## Newton's 1st Law"))
 
+    def test_skier_signed_coordinate_convention(self):
+        import math
+        cells = json.loads(Path("Chapter05/newtons-laws.ipynb").read_text())["cells"]
+        index = next(i for i, cell in enumerate(cells) if cell.get("metadata", {}).get("etamu_verification_id") == "ch05-skier")
+        markdown = "".join(cells[index-1]["source"])
+        source = "".join(cells[index]["source"])
+        self.assertIn("positive up the slope", markdown)
+        self.assertIn(r"$a_x=-a$", markdown)
+        self.assertIn(r"\sum F_x &= -mg\sin\theta=m(-a)", markdown)
+        self.assertIn(r"\sum F_x &= f-mg\sin\theta=m(-a)", markdown)
+        self.assertIn("xy=(0.5*x_hat[0]+x_offset, 0.5*x_hat[1]+y_offset)", source)
+        self.assertIn('ax.text(0.6*x_hat[0]+0.4, 0.6*x_hat[1]+y_offset/2, r"$x$"', source)
+        self.assertIn("f_plot = 3*f", source)
+        self.assertEqual(round(9.81*math.sin(math.radians(25)), 1), 4.1)
+        self.assertEqual(round(9.81*math.sin(math.radians(25))-45.0/60.0, 1), 3.4)
+
     def test_boundaries(self):
         for value, expected in [("0","decimal"),("0.000999","scientific"),("0.001","decimal"),("0.001001","decimal"),("9999","decimal"),("10000","decimal"),("10001","scientific")]:
             for sign in ("", "-"):
