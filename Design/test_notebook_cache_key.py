@@ -178,3 +178,21 @@ class PreviewCacheTests(unittest.TestCase):
         from preview_notebook_cache import inspect_notebook
         nb = {"cells":[{"cell_type":"code", "source":["plt.imread('earth.jpg')\n", "fig.savefig('result.png')"]}]}
         self.assertEqual(inspect_notebook(nb)["calls"], ["fig.savefig", "plt.imread"])
+
+    def test_plotly_staging(self):
+        from preview_notebook_cache import stage_plotly
+        from contextlib import chdir
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
+            root = Path("_build/html")
+            page = root / "Chapter10/fixed-axis-rotation.html"
+            page.parent.mkdir(parents=True)
+            page.write_text('<iframe src="iframe_figures/figure_2.html"></iframe><iframe src="../_static/plotly/omega_3d.html"></iframe>')
+            files = [Path("Chapter10/iframe_figures/figure_2.html"), Path("_static/plotly/omega_3d.html")]
+            with self.assertRaises(RuntimeError):
+                stage_plotly()
+            for source in files:
+                source.parent.mkdir(parents=True)
+                source.write_text(str(source))
+            stage_plotly()
+            for source in files:
+                self.assertEqual((root / source).read_bytes(), source.read_bytes())

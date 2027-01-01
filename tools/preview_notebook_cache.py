@@ -3,6 +3,7 @@ import ast
 import copy
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -160,6 +161,26 @@ def prune(folder, data):
         shutil.rmtree(folder)
 
 
+def stage_plotly():
+    """Sphinx copies _static but omits Plotly's notebook-relative iframe."""
+    root = Path("_build/html")
+    page = root / "Chapter10/fixed-axis-rotation.html"
+    html = page.read_text()
+    frames = set(re.findall(r'<iframe\b[^>]*\bsrc=["\'](iframe_figures/figure_[0-9]+\.html)["\']', html))
+    omega = Path("_static/plotly/omega_3d.html")
+    if not frames or "../" + str(omega) not in html:
+        raise RuntimeError("Chapter 10 Plotly references changed")
+    for source in [omega, *(Path("Chapter10") / frame for frame in sorted(frames))]:
+        target = root / source
+        if not source.is_file() or source.is_symlink() or not source.stat().st_size:
+            raise RuntimeError("Missing Plotly source " + str(source))
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+        if target.read_bytes() != source.read_bytes():
+            raise RuntimeError("Plotly copy mismatch")
+        print("Staged Plotly output", target, target.stat().st_size)
+
+
 def seal(data):
     log = Path("build.log").read_text()
     for name, patterns in GENERATORS.items():
@@ -168,6 +189,7 @@ def seal(data):
         for pattern in patterns:
             if not any(p.is_file() and p.stat().st_size for p in Path(".").glob(pattern)):
                 raise RuntimeError("Missing generated output " + pattern)
+    stage_plotly()
     records = {}
     for record in get_cache(str(CACHE)).list_cache_records():
         records[str(record.pk)] = Path(record.uri).resolve().relative_to(Path.cwd()).as_posix()
