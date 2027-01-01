@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
     <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
+    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
     <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter05/newtons-laws.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -116,7 +116,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.04.03.04 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/871c2829b4a25864fec21409942456adc202f9e9">871c2829b4a2</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.05.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/d6ed714724308e9786814fa9a1a8e6fd12c29abd">d6ed71472430</a></aside>
 
   
   
@@ -802,8 +802,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 \end{align*}\]</div>
 <p>In Fig. <a class="reference internal" href="#force-vectors-fig"><span class="std std-numref">5.1</span></a>, let’s suppose that ice skater 1 (on the left) pushes horizontally with a force of <span class="math notranslate nohighlight">\(30\ {\rm N}\)</span> to the right (or <span class="math notranslate nohighlight">\(\vec{F}_1 = 30 \hat{i}\ {\rm N}\)</span>).  Similarly, if ice skater 2 (on the bottom) pushes with a force of <span class="math notranslate nohighlight">\(40\ {\rm N}\)</span> in the positive vertical direction, we would write <span class="math notranslate nohighlight">\(\vec{F}_2 = 40\hat{j}\ {\rm N}\)</span>.</p>
 <p>The resultant force causes the third ice skater to accelerate.  The <strong>net external force</strong> <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span> is found by taking the vector sum of <strong>all external forces</strong> acting on an object or system.  We can then represent the net external force (in general) as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-85f79a89-5dca-4498-bc67-536552718e6b">
-<span class="eqno">(5.1)<a class="headerlink" href="#equation-85f79a89-5dca-4498-bc67-536552718e6b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-837edc43-2651-479e-bb1a-b1b975fe647d">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-837edc43-2651-479e-bb1a-b1b975fe647d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} &amp;= \sum \vec{F}_{\rm ext}, \\
 &amp;= \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_N, \\
 &amp; = F_{{\rm net},x}\hat{i} + F_{{\rm net},y}\hat{j} + F_{{\rm net},z}\hat{k}, \\
@@ -994,8 +994,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 &amp;= -30\hat{i} - 40\hat{j}\, {\rm N}.
 \end{align*}\]</div>
 <p>Newton’s 1st law in vector form is given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-875e2f05-4f9f-4c40-85a1-24524da18298">
-<span class="eqno">(5.2)<a class="headerlink" href="#equation-875e2f05-4f9f-4c40-85a1-24524da18298" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c366dffb-5ad0-40a4-8571-a9be08583cf7">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-c366dffb-5ad0-40a4-8571-a9be08583cf7" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v} = \text{constant, when } \vec{F}_{\rm net} = \vec{0}\ {\rm N}.
 \end{align}\]</div>
 <p>For the net force to equal zero, the velocity vector <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span> of the object is a constant.</p>
@@ -1178,14 +1178,14 @@ Moving car net force: [0. 0.]
 <li><p>inversely proportional to its mass.</p></li>
 </ul>
 <p>In equation form, Newton’s 2nd law is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e0d89a18-326c-46b2-9638-5b64db4610d4">
-<span class="eqno">(5.3)<a class="headerlink" href="#equation-e0d89a18-326c-46b2-9638-5b64db4610d4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d28c7f33-2fb3-4828-a479-f877080132ce">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-d28c7f33-2fb3-4828-a479-f877080132ce" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} &amp;= \frac{\vec{F}_{\rm net}}{m}, \\ \\
 \vec{F}_{\rm net} &amp;= \sum \vec{F} = m\vec{a}.
 \end{align}\]</div>
 <p>Since the mass <span class="math notranslate nohighlight">\(m\)</span> is a scalar, we can see that it scales the vector <span class="math notranslate nohighlight">\(\vec{a}\)</span> to give the net external force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>.  Also we can use the properties of vectors to write the scalar equivalent as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d1095a01-97b0-4c0d-982d-29a0bf1d96fe">
-<span class="eqno">(5.4)<a class="headerlink" href="#equation-d1095a01-97b0-4c0d-982d-29a0bf1d96fe" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a00d3d79-3087-433c-817c-d61c4eeb929d">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-a00d3d79-3087-433c-817c-d61c4eeb929d" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm net} = ma.
 \end{align}\]</div>
 </div>
@@ -1473,8 +1473,8 @@ The thrust required from each rocket is 2.6e+04 N.
 <div class="math notranslate nohighlight">
 \[ \sum \vec{F}_{\rm ext} = m\vec{a}. \]</div>
 <p>Writing this equation in component form gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-117ac3f9-d6a2-45d0-ac2f-db525054ab30">
-<span class="eqno">(5.5)<a class="headerlink" href="#equation-117ac3f9-d6a2-45d0-ac2f-db525054ab30" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-55b8f9bb-dcdd-42d0-95a2-0c1b650c2377">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-55b8f9bb-dcdd-42d0-95a2-0c1b650c2377" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum F_x &amp;= m a_x, \\
 \sum F_y &amp;= m a_y, \\
 \sum F_z &amp;= m a_z .
@@ -1752,8 +1752,8 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 <div><p>“The instantaneous rate at which a body’s momentum changes is equal to the net force acting on the body.”</p>
 </div></blockquote>
 <p>This is written by the vector equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-808e0315-1b8d-4e72-8d0a-a3630976d666">
-<span class="eqno">(5.6)<a class="headerlink" href="#equation-808e0315-1b8d-4e72-8d0a-a3630976d666" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c7affba5-ab14-4055-b8ad-6660e8ae520e">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-c7affba5-ab14-4055-b8ad-6660e8ae520e" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} = \frac{d\vec{p}}{dt}.
 \end{align}\]</div>
 <p>Momentum was described by Newton as “quantity of motion,” or a way of combining both the velocity and mass of an object.  For now, it’s sufficient to define <em>momentum</em> <span class="math notranslate nohighlight">\(\vec{p}\)</span> as the product of the mass of the object <span class="math notranslate nohighlight">\(m\)</span> and its velocity <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span>:</p>
@@ -2311,8 +2311,8 @@ The professor's force on the cart is 52.5 N (53 N to two significant figures).
 </figcaption>
 </figure>
 <p>Whatever supports a load must supply an upward force <em>equal</em> to the weight of the load.  If the force supporting the weight of an object is perpendicular to the surface of contact, this is defined as a <strong>normal force</strong> <span class="math notranslate nohighlight">\(\vec{N}\)</span>.  This means that the normal force experienced by an object resting on a horizontal forced can be expressed in vector form and scalar form as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2f36d4c9-ecbf-4fa1-ace2-34569a678d73">
-<span class="eqno">(5.7)<a class="headerlink" href="#equation-2f36d4c9-ecbf-4fa1-ace2-34569a678d73" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2d4d75fe-8d16-4f41-9ccb-82c557e87de6">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-2d4d75fe-8d16-4f41-9ccb-82c557e87de6" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{N} &amp;= m\vec{g}, \\
 N &amp;= mg.
 \end{align}\]</div>
@@ -2878,14 +2878,14 @@ T &amp;= \frac{(70.0\ {\rm kg})(9.81\ {\rm m/s^2})}{2\sin5.0^\circ},\\
 <h3><span class="section-number">5.6.4. </span>Spring Force<a class="headerlink" href="#spring-force" title="Link to this heading">#</a></h3>
 <p>A spring is a special medium that has the ability to restore its shape.  To restore its shape, a spring exerts a restoring force that is proportional to and in the opposite direction in which it is stretched or compressed.</p>
 <p>The spring force is also known as <a class="reference external" href="https://en.wikipedia.org/wiki/Hooke%27s_law"><strong>Hooke’s law</strong></a>, which has a mathematical form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-578b0a43-2784-4be8-8200-976811e5b242">
-<span class="eqno">(5.8)<a class="headerlink" href="#equation-578b0a43-2784-4be8-8200-976811e5b242" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c9d34832-8ac5-473c-9e39-2d271a875148">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-c9d34832-8ac5-473c-9e39-2d271a875148" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} = -k\vec{x},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{x}\)</span> measures the position relative to the rest (relaxed) position <span class="math notranslate nohighlight">\(x_o = 0\)</span> and the constant <span class="math notranslate nohighlight">\(k\)</span> measures the spring’s stiffness (an intrinsic property).</p>
 <p>The line of action is parallel to the spring axis, which means we can use the scalar form:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-cc0c553f-83e0-4297-a24f-578f515b3cc3">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-cc0c553f-83e0-4297-a24f-578f515b3cc3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-49e022ed-9ea1-45b4-8c22-1618e6f35df1">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-49e022ed-9ea1-45b4-8c22-1618e6f35df1" title="Permalink to this equation">#</a></span>\[\begin{align}
 F = -k(x-x_o),
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(x\)</span> is measured along the spring axis.  We can now see that the restoring force is:</p>
@@ -3733,6 +3733,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.04.03.04 · 871c2829b4a2</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.05.01 · d6ed71472430</aside>
 </body>
 </html>

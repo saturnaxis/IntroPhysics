@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
     <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
+    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
     <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter02/vectors.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.04.03.04 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/871c2829b4a25864fec21409942456adc202f9e9">871c2829b4a2</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.05.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/d6ed714724308e9786814fa9a1a8e6fd12c29abd">d6ed71472430</a></aside>
 
   
   
@@ -672,8 +672,8 @@ document.write(`
 <h3><span class="section-number">2.1.2. </span>Scalar arithmetic<a class="headerlink" href="#scalar-arithmetic" title="Link to this heading">#</a></h3>
 <p>Scalar quantities can be added or subtracted when they have compatible physical dimensions and are expressed in a common unit.  For example, a <span class="math notranslate nohighlight">\(50\)</span>-<span class="math notranslate nohighlight">\({\rm min}\)</span> class that ends <span class="math notranslate nohighlight">\(10\ {\rm min}\)</span> early lasts for <span class="math notranslate nohighlight">\(50\ {\rm min} - 10\ {\rm min} = 40\ {\rm min}\)</span>.</p>
 <p>If you were told that the class ended <span class="math notranslate nohighlight">\(600\ {\rm sec}\)</span> early, <strong>you cannot combine (or separate) the quantities directly</strong>.  Instead, you must <em>first</em> convert to a common unit, then you can proceed as before.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-70056077-44aa-4d89-b002-ca4aec86aad8">
-<span class="eqno">(2.1)<a class="headerlink" href="#equation-70056077-44aa-4d89-b002-ca4aec86aad8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-533b74ae-f57a-4ac1-a611-4fe2c87a6425">
+<span class="eqno">(2.1)<a class="headerlink" href="#equation-533b74ae-f57a-4ac1-a611-4fe2c87a6425" title="Permalink to this equation">#</a></span>\[\begin{align}
 50\ {\rm min} - 600\ {\rm s} &amp;= 50\ {\rm min} - \left[600\ {\rm s}\times \frac{1\ {\rm min}}{60\ {\rm s}}\right], \\
 &amp;= 50\ {\rm min} - 10\ {\rm min}, \\
 &amp;= 40\ {\rm min}.
@@ -1027,8 +1027,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-3-conten
 </div>
 <p>Your friend rests at point C, which is <span class="math notranslate nohighlight">\(3/4\)</span> of the way to the pond.  We also know that the full distance from the campsite to the pond is <span class="math notranslate nohighlight">\(6\ {\rm km}\)</span>.  <strong>What is his displacement vector <span class="math notranslate nohighlight">\(\vec{D}_{AC}\)</span> when he stops to rest?</strong></p>
 <p>Notice that the vector in panel (a) is not along the x-axis, but in a northeasterly direction.  In this question, we apply a unit vector <span class="math notranslate nohighlight">\(\hat{u}\)</span> so that we can define:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d29a7eb6-5fe9-4304-8e12-c9908d0470bd">
-<span class="eqno">(2.2)<a class="headerlink" href="#equation-d29a7eb6-5fe9-4304-8e12-c9908d0470bd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-608a234a-c859-4085-b2a7-2e0b43dab325">
+<span class="eqno">(2.2)<a class="headerlink" href="#equation-608a234a-c859-4085-b2a7-2e0b43dab325" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{D}_{AB} = 6\hat{u}\ {\rm km}.
 \end{align}\]</div>
 <p>There could be some transformation to decompose <span class="math notranslate nohighlight">\(\hat{u}=u_x\hat{i} + u_y\hat{j}\)</span>, but we do not need to know (in this case) as long as we express all other vectors either <em>parallel</em> or <em>antiparallel</em> to <span class="math notranslate nohighlight">\(\hat{u}\)</span>.</p>
@@ -1045,8 +1045,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-3-conten
 <p>In all three cases, the direction of a nonzero vector is preserved.  If <span class="math notranslate nohighlight">\(\alpha&lt;0\)</span>, the direction is reversed and the magnitude is scaled by <span class="math notranslate nohighlight">\(|\alpha|\)</span>.  If <span class="math notranslate nohighlight">\(\alpha=0\)</span>, the result is the zero vector.</p>
 <hr class="docutils" />
 <p>We can represent the vector <span class="math notranslate nohighlight">\(\vec{D}_{AC}\)</span> as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-cfe8f5eb-8718-4af6-a5b4-5353dfb34ed3">
-<span class="eqno">(2.3)<a class="headerlink" href="#equation-cfe8f5eb-8718-4af6-a5b4-5353dfb34ed3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9b03ffc8-ebcd-4cd1-bce0-7bef0b9f06ab">
+<span class="eqno">(2.3)<a class="headerlink" href="#equation-9b03ffc8-ebcd-4cd1-bce0-7bef0b9f06ab" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{D}_{AC} &amp;= 0.75 \vec{D}_{AB},\\
 &amp;= 4.5\hat{u}\ {\rm km}.
 \end{align}\]</div>
@@ -1115,8 +1115,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-3-conten
 <p><strong>Do you think <span class="math notranslate nohighlight">\(\vec{D}_{CD}\)</span> is parallel or antiparallel to <span class="math notranslate nohighlight">\(\vec{D}_{AB}\)</span>?</strong></p>
 <p>Since he had to retrace his steps, the vector <span class="math notranslate nohighlight">\(\vec{D}_{CD}\)</span> will have a direction that is opposite to <span class="math notranslate nohighlight">\(\vec{D}_{AC}\)</span> (and <span class="math notranslate nohighlight">\(\vec{D}_{AB}\)</span>).</p>
 <p>We can represent the vector <span class="math notranslate nohighlight">\(\vec{D}_{CD}\)</span> as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e11bb324-9fcb-48f4-a8a8-f6b3908b5142">
-<span class="eqno">(2.4)<a class="headerlink" href="#equation-e11bb324-9fcb-48f4-a8a8-f6b3908b5142" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-de2f190d-0ef6-4455-85c7-2d91efdef35c">
+<span class="eqno">(2.4)<a class="headerlink" href="#equation-de2f190d-0ef6-4455-85c7-2d91efdef35c" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{D}_{CD} &amp;= -1.2\hat{u}\ {\rm km},\\
 &amp;=-0.2 \vec{D}_{AB}.
 \end{align}\]</div>
@@ -1187,20 +1187,20 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-3-conten
 </ul>
 <p>Since your friend had to turn back, he wants to know which location (campsite or fishing hole) is closer.  He’s not much of a hiker, and just wants to go to the closer location.</p>
 <p>We can find either vector <span class="math notranslate nohighlight">\(\vec{D}_{AD}\)</span> or <span class="math notranslate nohighlight">\(\vec{D}_{DB}\)</span> using a combination of the vectors we already know.  We can deduce <span class="math notranslate nohighlight">\(\vec{D}_{AD}\)</span> by adding <span class="math notranslate nohighlight">\(\vec{D}_{AC}\)</span> and <span class="math notranslate nohighlight">\(\vec{D}_{CD}\)</span>.  Let’s start by defining:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e686381d-acfe-4cc4-a893-07ef1d95e5fd">
-<span class="eqno">(2.5)<a class="headerlink" href="#equation-e686381d-acfe-4cc4-a893-07ef1d95e5fd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3ef4bffb-e8cf-42db-bad8-4374177ecfde">
+<span class="eqno">(2.5)<a class="headerlink" href="#equation-3ef4bffb-e8cf-42db-bad8-4374177ecfde" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{D}_{AD} = \vec{D}_{AC} + \vec{D}_{CD}.
 \end{align}\]</div>
 <p>The vector <span class="math notranslate nohighlight">\(\vec{D}_{AD}\)</span> simply represents your friend’s net displacement from the campsite, not the total distance traveled (4.5 km + 1.2 km = 5.7 km). Through substitution, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-94ded893-aaa1-4f68-ba4a-bbce0162c4a5">
-<span class="eqno">(2.6)<a class="headerlink" href="#equation-94ded893-aaa1-4f68-ba4a-bbce0162c4a5" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3a95a32a-fdac-428e-9921-82f347345b21">
+<span class="eqno">(2.6)<a class="headerlink" href="#equation-3a95a32a-fdac-428e-9921-82f347345b21" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{D}_{AD} &amp;= 0.75 \vec{D}_{AB} - 0.2\vec{D}_{AB},\\
 &amp;= 0.55\vec{D}_{AB}, \\
 &amp;= 3.3 \hat{u}\ {\rm km}.
 \end{align}\]</div>
 <p>We can find <span class="math notranslate nohighlight">\(\vec{D}_{DB}\)</span> through another deduction by,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-831d7a63-5df5-4a33-8344-26dac2ec6802">
-<span class="eqno">(2.7)<a class="headerlink" href="#equation-831d7a63-5df5-4a33-8344-26dac2ec6802" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c0be687a-6d92-4867-9a4e-e52be278a21e">
+<span class="eqno">(2.7)<a class="headerlink" href="#equation-c0be687a-6d92-4867-9a4e-e52be278a21e" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{D}_{DB} &amp;= \vec{D}_{AB} - \vec{D}_{AD},\\
 &amp;= 0.45\vec{D}_{AB}, \\
 &amp;= 2.7 \hat{u}\ {\rm km}.
@@ -1301,8 +1301,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-3-conten
 <section id="properties-of-vectors">
 <h3><span class="section-number">2.1.5. </span><em>Properties of vectors</em><a class="headerlink" href="#properties-of-vectors" title="Link to this heading">#</a></h3>
 <p>The <strong>resultant</strong> vector <span class="math notranslate nohighlight">\(\vec{R}\)</span> of two vectors <span class="math notranslate nohighlight">\(\vec{A}\)</span> and <span class="math notranslate nohighlight">\(\vec{B}\)</span> can be determined by the addition of the two vectors as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-dbbb8d51-970b-4c5e-8877-44a56c24569c">
-<span class="eqno">(2.8)<a class="headerlink" href="#equation-dbbb8d51-970b-4c5e-8877-44a56c24569c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-27e9450c-5302-4e02-9b15-ca288f8ce69e">
+<span class="eqno">(2.8)<a class="headerlink" href="#equation-27e9450c-5302-4e02-9b15-ca288f8ce69e" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{R} = \vec{A} + \vec{B}.
 \end{align}\]</div>
 <p>When we draw the resultant vector, we place the tail of the second vector at the head of the first and draw the resultant from the tail of the first to the head of the second (i.e., <a class="reference external" href="https://www.youtube.com/watch?v=PkpJE0HZ7u8">head-to-tail</a> method).  In our above example, <span class="math notranslate nohighlight">\(\vec{D}_{AD}\)</span> was the resultant vector of the <span class="math notranslate nohighlight">\(\vec{D}_{AC} + \vec{D}_{CD}\)</span>.</p>
@@ -1317,8 +1317,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-3-conten
 \[ (\vec{A} + \vec{B}) + \vec{C} = \vec{A} + (\vec{B} + \vec{C}) \]</div>
 </li>
 <li><p>distribute scalar(s) across vector(s), where vector multiplication is <strong>distributive</strong>.</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5d1f6b39-6a33-4a74-99f2-9d8cbdc6b2ce">
-<span class="eqno">(2.9)<a class="headerlink" href="#equation-5d1f6b39-6a33-4a74-99f2-9d8cbdc6b2ce" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-afb3f0b6-4896-4884-9396-fbf6a4f837b8">
+<span class="eqno">(2.9)<a class="headerlink" href="#equation-afb3f0b6-4896-4884-9396-fbf6a4f837b8" title="Permalink to this equation">#</a></span>\[\begin{align}
 (\alpha + \beta)\vec{A} &amp;= \alpha \vec{A} + \beta\vec{A}, \\
 \alpha(\vec{A}+\vec{B}) &amp;= \alpha \vec{A} + \alpha \vec{B}.
 \end{align}\]</div>
@@ -1732,15 +1732,15 @@ S: magnitude = 37.0 cm, direction = 52.9 degrees
 <section id="vector-components">
 <h3><span class="section-number">2.2.1. </span>Vector components<a class="headerlink" href="#vector-components" title="Link to this heading">#</a></h3>
 <p>A vector <span class="math notranslate nohighlight">\(\vec{A}\)</span> can be decomposed into its <strong>vector components</strong>, where each component is itself a vector.  These vector components are constructed using the <strong>unit vectors</strong> <span class="math notranslate nohighlight">\(\hat{i}\)</span> and <span class="math notranslate nohighlight">\(\hat{j}\)</span> that point along the positive <span class="math notranslate nohighlight">\(x\)</span>- and <span class="math notranslate nohighlight">\(y\)</span>-axes, respectively.  Therefore, the vector <span class="math notranslate nohighlight">\(\vec{A}\)</span> can be represented as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0d91ae33-fcba-4209-9780-5455e84b12ee">
-<span class="eqno">(2.10)<a class="headerlink" href="#equation-0d91ae33-fcba-4209-9780-5455e84b12ee" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5de07814-e700-4198-90e2-92f9ac0806e2">
+<span class="eqno">(2.10)<a class="headerlink" href="#equation-5de07814-e700-4198-90e2-92f9ac0806e2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A} &amp;= \vec{A}_x + \vec{A}_y,\\
 &amp;= A_x\hat{i} + A_y\hat{j},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(A_x\)</span> and <span class="math notranslate nohighlight">\(A_y\)</span> are the signed scalar components along the respective Cartesian axes.  Recall the chessboard where the start of the vector can be anywhere on the board.  The components measure the change in each coordinate relative to where you start; they can be positive, negative, or zero.</p>
 <p>Let’s define the starting location of vector <span class="math notranslate nohighlight">\(\vec{A}\)</span> as a point <span class="math notranslate nohighlight">\((x_o,\ y_o)\)</span>, and the vector terminates at a point <span class="math notranslate nohighlight">\((x,\ y)\)</span>.  Then, we can describe the vector as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-bebeb119-db04-4508-82cf-1572c702e37e">
-<span class="eqno">(2.11)<a class="headerlink" href="#equation-bebeb119-db04-4508-82cf-1572c702e37e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e476bdbc-5744-4bdb-ae46-b392c06c3dde">
+<span class="eqno">(2.11)<a class="headerlink" href="#equation-e476bdbc-5744-4bdb-ae46-b392c06c3dde" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A} &amp;= \vec{A}_x + \vec{A}_y, \\
 &amp;= (x-x_o)\hat{i} + (y-y_o)\hat{j}.
 \end{align}\]</div>
@@ -1910,8 +1910,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-14-conte
 </figcaption>
 </figure>
 <p>From the Euclidean distance formula (or Pythagorean theorem), we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-418292d0-583c-4735-8254-123b7cb8b127">
-<span class="eqno">(2.12)<a class="headerlink" href="#equation-418292d0-583c-4735-8254-123b7cb8b127" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-00641430-cb79-4b8a-b7af-2b750397b587">
+<span class="eqno">(2.12)<a class="headerlink" href="#equation-00641430-cb79-4b8a-b7af-2b750397b587" title="Permalink to this equation">#</a></span>\[\begin{align}
 |A| &amp;= \sqrt{(x-x_o)^2 + (y-y_o)^2},\\
 &amp;= \sqrt{A_x^2 + A_y^2}.
 \end{align}\]</div>
@@ -2041,8 +2041,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-14-conte
 </div>
 </div>
 <p>Using the signed components <span class="math notranslate nohighlight">\(A_x\)</span> and <span class="math notranslate nohighlight">\(A_y\)</span>, we can use the tangent function when <span class="math notranslate nohighlight">\(A_x\ne 0\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6f68a35a-83fc-4f8c-bd45-ab17b321629f">
-<span class="eqno">(2.13)<a class="headerlink" href="#equation-6f68a35a-83fc-4f8c-bd45-ab17b321629f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-bb0e20b7-870c-429f-a151-16b8f6b022c3">
+<span class="eqno">(2.13)<a class="headerlink" href="#equation-bb0e20b7-870c-429f-a151-16b8f6b022c3" title="Permalink to this equation">#</a></span>\[\begin{align}
 \tan{\theta} = \frac{A_y}{A_x}.
 \end{align}\]</div>
 <p>The inverse tangent <span class="math notranslate nohighlight">\(\theta=\tan^{-1}(A_y/A_x)\)</span> returns an angle between <span class="math notranslate nohighlight">\(-90^\circ\)</span> and <span class="math notranslate nohighlight">\(90^\circ\)</span>. If <span class="math notranslate nohighlight">\(\vec{A}\)</span> lies in quadrants I or IV, the angle <span class="math notranslate nohighlight">\(\theta = \theta_A\)</span>,
@@ -2239,8 +2239,8 @@ Failing to account for this would give the wrong direction angle.</p>
 <p>The location of a point is instead defined by the <strong>radial coordinate</strong> <span class="math notranslate nohighlight">\(r\)</span> (i.e., distance from the origin) and <strong>angular coordinate</strong> <span class="math notranslate nohighlight">\(\varphi\)</span> (sometimes called the azimuthal coordinate) which measures the angle counterclockwise from a chosen reference direction, usually the positive <span class="math notranslate nohighlight">\(x\)</span>-direction. At <span class="math notranslate nohighlight">\(r=0\)</span>, the angle is not uniquely defined.  <em>The angular coordinate is often measured in radians.</em></p>
 <p>The unit vectors for polar coordinates are given as <span class="math notranslate nohighlight">\(\hat{r}\)</span> (radial) and <span class="math notranslate nohighlight">\(\hat{t}\)</span> (transverse).  The unit vector <span class="math notranslate nohighlight">\(\hat{r}\)</span> points radially outward from the origin.  The unit vector <span class="math notranslate nohighlight">\(\hat{t}\)</span> is perpendicular to <span class="math notranslate nohighlight">\(\hat{r}\)</span> and points in the direction of increasing <span class="math notranslate nohighlight">\(\varphi\)</span> (<em>counterclockwise</em>). Unlike Cartesian unit vectors, these directions depend on the angular coordinate.</p>
 <p>We can connect a Cartesian point to a polar equivalent via a transformation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-18dcdbf8-f952-46b7-a2f4-5ef479801d20">
-<span class="eqno">(2.14)<a class="headerlink" href="#equation-18dcdbf8-f952-46b7-a2f4-5ef479801d20" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-489e3639-eedf-4499-aa57-a1b250edf6aa">
+<span class="eqno">(2.14)<a class="headerlink" href="#equation-489e3639-eedf-4499-aa57-a1b250edf6aa" title="Permalink to this equation">#</a></span>\[\begin{align}
 x &amp;= r\cos{\varphi}, \\
 y &amp;= r\sin{\varphi}.
 \end{align}\]</div>
@@ -2446,14 +2446,14 @@ Gold coin: polar (10.0 m, 160°); rectangular (-9.4, 3.4) m.
 </figcaption>
 </figure>
 <p>The 3D version of the vector <span class="math notranslate nohighlight">\(\vec{A}\)</span> has three components, which can be represented by the sum of the components by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b87582d3-0e72-47ac-b8f7-afca0e048824">
-<span class="eqno">(2.15)<a class="headerlink" href="#equation-b87582d3-0e72-47ac-b8f7-afca0e048824" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-392bad19-d0af-43e0-a116-5e9ae6567731">
+<span class="eqno">(2.15)<a class="headerlink" href="#equation-392bad19-d0af-43e0-a116-5e9ae6567731" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A} &amp;= A_x\hat{i} + A_y\hat{j} + A_z\hat{k},\\
 &amp;= (x-x_o)\hat{i} + (y-y_o)\hat{j} + (z-z_o)\hat{k}.
 \end{align}\]</div>
 <p>The magnitude <span class="math notranslate nohighlight">\(A\)</span> is now defined by generalizing the distance equation to</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5f9f5063-2330-4e1f-8df8-bf7211c6321e">
-<span class="eqno">(2.16)<a class="headerlink" href="#equation-5f9f5063-2330-4e1f-8df8-bf7211c6321e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c04204eb-94fd-474b-a402-57fe7d568ea5">
+<span class="eqno">(2.16)<a class="headerlink" href="#equation-c04204eb-94fd-474b-a402-57fe7d568ea5" title="Permalink to this equation">#</a></span>\[\begin{align}
 A = \sqrt{A_x^2 + A_y^2 + A_z^2}.
 \end{align}\]</div>
 <p>The figure below illustrates the vector components and how they map to the edges of a cube in 3D space.</p>
@@ -2624,16 +2624,16 @@ Magnitude: 2.11 km.
 <li><p>made equal.</p></li>
 </ul>
 <p>Multiplying a vector by a scalar multiplies each of its components by that scalar.  To reverse the direction of a nonzero vector, we multiply it by <span class="math notranslate nohighlight">\(-1\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c0ca3a5b-f769-4e75-883f-7da776b6d40b">
-<span class="eqno">(2.17)<a class="headerlink" href="#equation-c0ca3a5b-f769-4e75-883f-7da776b6d40b" title="Permalink to this equation">#</a></span>\[\begin{align} 
+<div class="amsmath math notranslate nohighlight" id="equation-88c881ae-0e9a-4902-be9e-c1c16ebb89d4">
+<span class="eqno">(2.17)<a class="headerlink" href="#equation-88c881ae-0e9a-4902-be9e-c1c16ebb89d4" title="Permalink to this equation">#</a></span>\[\begin{align} 
 -\vec{A} = -A_x\hat{i} - A_y\hat{j} - A_z\hat{k}.
 \end{align}\]</div>
 <p>The number zero can be generalized to vector algebra through the object called the <strong>null vector</strong>, denoted by <span class="math notranslate nohighlight">\(\vec{0}\)</span>.  It represents a vector that has zero magnitude and no defined direction,</p>
 <div class="math notranslate nohighlight">
 \[ \vec{0} =0 \hat{i} + 0\hat{j} + 0\hat{k}. \]</div>
 <p>If the difference of two vectors (<span class="math notranslate nohighlight">\(\vec{A}\)</span> and <span class="math notranslate nohighlight">\(\vec{B}\)</span>) is set to the null vector, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8064744d-562d-4bcf-bfce-08b97ee6fe52">
-<span class="eqno">(2.18)<a class="headerlink" href="#equation-8064744d-562d-4bcf-bfce-08b97ee6fe52" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9c69c8a5-9600-4ea8-9ceb-378bc2edf33b">
+<span class="eqno">(2.18)<a class="headerlink" href="#equation-9c69c8a5-9600-4ea8-9ceb-378bc2edf33b" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A} - \vec{B} &amp;= 0 \hat{i} + 0\hat{j} + 0\hat{k} = \vec{0},\\
 &amp;= (A_x-B_x)\hat{i} + (A_y-B_y)\hat{j} + (A_z-B_z)\hat{k}.
 \end{align}\]</div>
@@ -2808,26 +2808,26 @@ Vertical velocity: -100 m/h (descending).
 </div></blockquote>
 </div>
 </details><p>Vector addition by components is accomplished as follows:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9dea0e62-d823-40ec-836d-e4e20c009524">
-<span class="eqno">(2.19)<a class="headerlink" href="#equation-9dea0e62-d823-40ec-836d-e4e20c009524" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9419d5e5-1e29-475a-a065-ddfdeeb0a98e">
+<span class="eqno">(2.19)<a class="headerlink" href="#equation-9419d5e5-1e29-475a-a065-ddfdeeb0a98e" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{R} &amp;= \vec{A} + \vec{B}, \\
 &amp;= (A_x+B_x)\hat{i} + (A_y+B_y)\hat{j} + (A_z+B_z)\hat{k}, \\
 &amp;= R_x\hat{i} + R_y\hat{j} + R_z\hat{k}.
 \end{align}\]</div>
 <p>Analytical methods can be used to find the result of many vectors by combining them by components.  For example, if we sum up <span class="math notranslate nohighlight">\(N\)</span> vectors (<span class="math notranslate nohighlight">\(\vec{F}_1,\ldots,\vec{F}_N\)</span>), where each vector <span class="math notranslate nohighlight">\(\vec{F}_n = F_{nx}\hat{i} + F_{ny}\hat{j} + F_{nz}\hat{k}\)</span>, the resultant vector is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-73727ee4-b918-4c56-8f39-530b86638ce1">
-<span class="eqno">(2.20)<a class="headerlink" href="#equation-73727ee4-b918-4c56-8f39-530b86638ce1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a55cf1ba-ffd2-4849-99be-4d1021f9a529">
+<span class="eqno">(2.20)<a class="headerlink" href="#equation-a55cf1ba-ffd2-4849-99be-4d1021f9a529" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_R &amp;= \vec{F}_1 + \vec{F}_2 + \ldots + \vec{F}_N = \sum_{n=1}^N \vec{F}_n,\\
 &amp;= \sum_{n=1}^N \left( F_{nx}\hat{i} + F_{ny}\hat{j} + F_{nz}\hat{k}\right) = \sum_{n=1}^N \left( F_{nx}\right) \hat{i} + \sum_{n=1}^N \left( F_{ny}\right) \hat{j} + \sum_{n=1}^N \left( F_{nz}\right) \hat{k}.
 \end{align}\]</div>
 <p>The resultant vector is defined as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-85592a54-2af6-41f9-8add-4652dea533bd">
-<span class="eqno">(2.21)<a class="headerlink" href="#equation-85592a54-2af6-41f9-8add-4652dea533bd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6e85ff2a-210d-4b9e-8068-758ec69be74c">
+<span class="eqno">(2.21)<a class="headerlink" href="#equation-6e85ff2a-210d-4b9e-8068-758ec69be74c" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_R = F_{Rx}\hat{i} + F_{Ry}\hat{j} + F_{Rz}\hat{k},
 \end{align}\]</div>
 <p>where</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0884793e-b9dc-4651-b063-2721c0b7de6d">
-<span class="eqno">(2.22)<a class="headerlink" href="#equation-0884793e-b9dc-4651-b063-2721c0b7de6d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c1c914af-9f59-4d4d-90c5-567eecbf81ce">
+<span class="eqno">(2.22)<a class="headerlink" href="#equation-c1c914af-9f59-4d4d-90c5-567eecbf81ce" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{Rx} &amp;= \sum_{n=1}^N F_{nx} = F_{1x} + F_{2x} + \ldots + F_{Nx}, \\
 F_{Ry} &amp;= \sum_{n=1}^N F_{ny} = F_{1y} + F_{2y} + \ldots + F_{Ny}, \\
 F_{Rz} &amp;= \sum_{n=1}^N F_{nz} = F_{1z} + F_{2z} + \ldots + F_{Nz}.
@@ -3251,8 +3251,8 @@ Original equation satisfied: True
 </ul>
 <p>The unit vector gives a vector its direction and it is dimensionless (i.e., has no physical units).  When the vector lies along one of the axes in the coordinate system, finding the direction is simple.  Its direction is either parallel or antiparallel to that coordinate axis.  For example, the direction of the vector <span class="math notranslate nohighlight">\(\vec{d} = -5\hat{i}\ {\rm m}\)</span> is the unit vector <span class="math notranslate nohighlight">\(\hat{d} = -\hat{i}\)</span> (i.e., <span class="math notranslate nohighlight">\(\vec{d} = 5\hat{d}\ {\rm m}\)</span>).</p>
 <p>The general rule of finding the unit vector <span class="math notranslate nohighlight">\(\widehat{V}\)</span> of a vector <span class="math notranslate nohighlight">\(\overrightarrow{V}\)</span> is to divide it by its magnitude <span class="math notranslate nohighlight">\(V\)</span>, provided that <span class="math notranslate nohighlight">\(V&gt;0\)</span>.  The zero vector cannot be normalized because its direction is undefined:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b9e1bc8a-ed6b-4fa9-9e39-907ba7644ab9">
-<span class="eqno">(2.23)<a class="headerlink" href="#equation-b9e1bc8a-ed6b-4fa9-9e39-907ba7644ab9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-982f7180-39b9-4ab5-b991-6c4046a12edc">
+<span class="eqno">(2.23)<a class="headerlink" href="#equation-982f7180-39b9-4ab5-b991-6c4046a12edc" title="Permalink to this equation">#</a></span>\[\begin{align}
 \widehat{V} &amp;= \frac{\overrightarrow{V}}{V}.
 \end{align}\]</div>
 </section>
@@ -3402,8 +3402,8 @@ Velocity reconstructed: True
 <section id="the-dot-product">
 <h3><span class="section-number">2.4.1. </span>The Dot Product<a class="headerlink" href="#the-dot-product" title="Link to this heading">#</a></h3>
 <p>The <strong>scalar product</strong> of two vectors is denoted using <span class="math notranslate nohighlight">\(\cdot\)</span> (<code class="docutils literal notranslate"><span class="pre">\cdot</span></code>) symbol instead of the normal <span class="math notranslate nohighlight">\(\times\)</span> (<code class="docutils literal notranslate"><span class="pre">\times</span></code>) symbol.  The scalar product of vectors <span class="math notranslate nohighlight">\(\vec{A}\)</span> and <span class="math notranslate nohighlight">\(\vec{B}\)</span> is defined by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-74027e02-1df9-45bf-aad1-baf8471889e2">
-<span class="eqno">(2.24)<a class="headerlink" href="#equation-74027e02-1df9-45bf-aad1-baf8471889e2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-71927804-72db-4745-8f84-49731c7029d3">
+<span class="eqno">(2.24)<a class="headerlink" href="#equation-71927804-72db-4745-8f84-49731c7029d3" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A} \cdot \vec{B} = AB\cos{\varphi},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\varphi\)</span> is the included angle between two nonzero vectors, from <span class="math notranslate nohighlight">\(0\)</span> to <span class="math notranslate nohighlight">\(\pi\)</span>.  If either vector is zero, the dot product is zero and the angle is undefined.</p>
@@ -3419,8 +3419,8 @@ Velocity reconstructed: True
 <li><p>For perpendicular (or orthogonal) vectors, <span class="math notranslate nohighlight">\(\vec{A} \cdot \vec{B} = 0\)</span>.</p></li>
 </ul>
 <p>The scalar product of a vector with itself is the square of its magnitude:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d22cc698-aa0e-45cf-bcc5-a643791b038a">
-<span class="eqno">(2.25)<a class="headerlink" href="#equation-d22cc698-aa0e-45cf-bcc5-a643791b038a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9abac1b6-16bf-475e-a995-8ad520125945">
+<span class="eqno">(2.25)<a class="headerlink" href="#equation-9abac1b6-16bf-475e-a995-8ad520125945" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A}^2 &amp;\equiv \vec{A} \cdot \vec{A} = AA\cos{0} = A^2.
 \end{align}\]</div>
 <div class="tip etamu-checkpoint admonition">
@@ -3437,29 +3437,29 @@ Velocity reconstructed: True
 <section id="rules-using-unit-vectors">
 <h3><span class="section-number">2.4.2. </span>Rules using unit vectors<a class="headerlink" href="#rules-using-unit-vectors" title="Link to this heading">#</a></h3>
 <p>In the Cartesian coordinate system, scalar products of a unit vector with another (different) unit vector vanish because these unit vectors are <strong>orthogonal</strong>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-150cb80d-8fe4-4978-9ff5-4c65f55ff065">
-<span class="eqno">(2.26)<a class="headerlink" href="#equation-150cb80d-8fe4-4978-9ff5-4c65f55ff065" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d150ca9f-a906-44f1-98d9-0ffc27d36f22">
+<span class="eqno">(2.26)<a class="headerlink" href="#equation-d150ca9f-a906-44f1-98d9-0ffc27d36f22" title="Permalink to this equation">#</a></span>\[\begin{align}
 \hat{i} \cdot \hat{j} &amp;= \cos{\left(\frac{\pi}{2}\right)} = 0, \\
 \hat{i} \cdot \hat{k} &amp;= \cos{\left(\frac{\pi}{2}\right)} = 0, \\
 \hat{k} \cdot \hat{j} &amp;= \cos{\left(\frac{\pi}{2}\right)} = 0.
 \end{align}\]</div>
 <p>We often take advantage of the fact that the magnitudes of all unit vectors are one:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ce1cfd9b-f0c1-4157-ada6-1c8b66036a60">
-<span class="eqno">(2.27)<a class="headerlink" href="#equation-ce1cfd9b-f0c1-4157-ada6-1c8b66036a60" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6c8b1dfb-a7e6-4fcb-aa7f-620060192bfe">
+<span class="eqno">(2.27)<a class="headerlink" href="#equation-6c8b1dfb-a7e6-4fcb-aa7f-620060192bfe" title="Permalink to this equation">#</a></span>\[\begin{align}
 \hat{i} \cdot \hat{i} &amp;= |\hat{i}|^2 = 1, \\
 \hat{j} \cdot \hat{j} &amp;= |\hat{j}|^2 = 1, \\
 \hat{k} \cdot \hat{k} &amp;= |\hat{k}|^2 = 1. 
 \end{align}\]</div>
 <p>The scalar product is also related to the signed scalar <em>projection</em> of one vector onto the <em>direction</em> of the other vector.  For nonzero vectors, <span class="math notranslate nohighlight">\(A_{||}=A\cos{\varphi}\)</span> is the scalar projection of <span class="math notranslate nohighlight">\(\vec{A}\)</span> along <span class="math notranslate nohighlight">\(\vec{B}\)</span>, and <span class="math notranslate nohighlight">\(A_{||}\hat{B}\)</span> is the corresponding vector projection:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-12e49fbc-68ae-44ba-9fc5-d5ba7b6ec08b">
-<span class="eqno">(2.28)<a class="headerlink" href="#equation-12e49fbc-68ae-44ba-9fc5-d5ba7b6ec08b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-61167ce3-1b87-460d-a529-dabb77b50a9e">
+<span class="eqno">(2.28)<a class="headerlink" href="#equation-61167ce3-1b87-460d-a529-dabb77b50a9e" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A} \cdot \vec{B} &amp;= AB\cos{\varphi}, \\
 &amp;= B(A\cos{\varphi}) = BA_{||}, \\
 &amp;= A(B\cos{\varphi}) = AB_{||}.
 \end{align}\]</div>
 <p>Recall the definitions of the vector components <span class="math notranslate nohighlight">\(A_x\)</span> and <span class="math notranslate nohighlight">\(A_y\)</span>.  We can define these quantities through the dot product with the appropriate unit vector.  For example, using the vector <span class="math notranslate nohighlight">\(\vec{A} = A_x\hat{i} + A_y\hat{j}\)</span>:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a9e60f1a-fce8-493f-9c23-07056cfa7655">
-<span class="eqno">(2.29)<a class="headerlink" href="#equation-a9e60f1a-fce8-493f-9c23-07056cfa7655" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-13d10dde-9792-46f4-af1b-77ef64acba73">
+<span class="eqno">(2.29)<a class="headerlink" href="#equation-13d10dde-9792-46f4-af1b-77ef64acba73" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A}\cdot \hat{i} &amp;= A_x (\hat{i} \cdot \hat{i}) + A_y (\hat{i}\cdot \hat{j}) = A_x \cos(0) + A_y \cos(\pi/2) = A_x, \\
 \vec{A}\cdot \hat{j} &amp;= A_x (\hat{j} \cdot \hat{i}) + A_y (\hat{j}\cdot \hat{j}) = A_x \cos(\pi/2) + A_y \cos(0) = A_y.
 \end{align}\]</div>
@@ -3477,13 +3477,13 @@ Velocity reconstructed: True
 &amp;\quad + A_z B_x\, \hat{k}\cdot\hat{i} + A_z B_y\, \hat{k}\cdot\hat{j} + A_z B_z\, \hat{k}\cdot\hat{k}.
 \end{align*}\]</div>
 <p>Applying our rules for the dot products of unit vectors, the above expression simplifies quickly to</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c46ee9ba-16f7-4167-89f6-ff052dbe0dc9">
-<span class="eqno">(2.30)<a class="headerlink" href="#equation-c46ee9ba-16f7-4167-89f6-ff052dbe0dc9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-103ba227-b994-4b73-9f67-902348605a63">
+<span class="eqno">(2.30)<a class="headerlink" href="#equation-103ba227-b994-4b73-9f67-902348605a63" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A}\cdot\vec{B} &amp;= A_x B_x + A_yB_y + A_zB_z
 \end{align}\]</div>
 <p>If both magnitudes (<span class="math notranslate nohighlight">\(A\)</span> and <span class="math notranslate nohighlight">\(B\)</span>) are nonzero and we know the vector components of each vector, then we can solve for the angle <span class="math notranslate nohighlight">\(\varphi\)</span> between them:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f40ed060-438c-46cb-9858-37911dc71891">
-<span class="eqno">(2.31)<a class="headerlink" href="#equation-f40ed060-438c-46cb-9858-37911dc71891" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-db8ff769-81a7-4b2f-a65d-c166623e7907">
+<span class="eqno">(2.31)<a class="headerlink" href="#equation-db8ff769-81a7-4b2f-a65d-c166623e7907" title="Permalink to this equation">#</a></span>\[\begin{align}
 \cos{\varphi}  &amp;= \frac{\vec{A}\cdot \vec{B}}{AB} = \frac{A_x B_x + A_yB_y + A_zB_z}{AB}, \\
 \varphi &amp;= \cos^{-1}\left( \frac{A_x B_x + A_yB_y + A_zB_z}{AB}\right).
 \end{align}\]</div>
@@ -3641,8 +3641,8 @@ Included angle: 116.0 degrees
 <h3><span class="section-number">2.4.3. </span>The Cross Product<a class="headerlink" href="#the-cross-product" title="Link to this heading">#</a></h3>
 <p>The <strong>vector product</strong> yields (you guessed it) a vector.  The vector product of two vectors is denoted by <span class="math notranslate nohighlight">\(\vec{A} \times \vec{B}\)</span> and is often called the <strong>cross product</strong>, due to the <span class="math notranslate nohighlight">\(\times\)</span> (<code class="docutils literal notranslate"><span class="pre">\times</span></code>) operator.</p>
 <p>For two nonzero, nonparallel vectors, the vector product produces a vector that is perpendicular to the plane containing both vectors.  The magnitude of the vector product is defined as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-cc2b4a6f-cc53-4fe7-b7b3-44aef9e139ff">
-<span class="eqno">(2.32)<a class="headerlink" href="#equation-cc2b4a6f-cc53-4fe7-b7b3-44aef9e139ff" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f874fe2c-db7e-4939-b1bf-b44f2115d4e3">
+<span class="eqno">(2.32)<a class="headerlink" href="#equation-f874fe2c-db7e-4939-b1bf-b44f2115d4e3" title="Permalink to this equation">#</a></span>\[\begin{align}
 |\vec{A} \times \vec{B}| = AB\sin{\varphi},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\varphi\)</span> is the included angle between the two nonzero vectors (<span class="math notranslate nohighlight">\(0\leq\varphi\leq\pi\)</span>).  The magnitude is nonnegative; the direction is determined separately by the right-hand rule.</p>
@@ -3655,8 +3655,8 @@ Included angle: 116.0 degrees
 </figure>
 <p>The figure above shows that on the line perpendicular to the plane, there are two alternative directions.  For vectors in the <span class="math notranslate nohighlight">\(xy\)</span>-plane, viewed from the positive <span class="math notranslate nohighlight">\(z\)</span>-axis toward the origin, the cross product points along <span class="math notranslate nohighlight">\(+\hat{k}\)</span> when the smaller rotation from the first vector to the second is counterclockwise.  For clockwise rotation it points along <span class="math notranslate nohighlight">\(-\hat{k}\)</span>.</p>
 <p>This means the vector product is <strong>anticommutative</strong> because it reverses sign when the multiplication order is reversed:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-58f55888-5253-45d2-bfcd-924ae089fee4">
-<span class="eqno">(2.33)<a class="headerlink" href="#equation-58f55888-5253-45d2-bfcd-924ae089fee4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-acdf0bef-23a7-448a-8ffe-e4d8fefd1d00">
+<span class="eqno">(2.33)<a class="headerlink" href="#equation-acdf0bef-23a7-448a-8ffe-e4d8fefd1d00" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A} \times \vec{B} = -\vec{B} \times \vec{A}.
 \end{align}\]</div>
 <p>The <a class="reference external" href="https://en.wikipedia.org/wiki/Right-hand_rule"><strong>right-hand rule</strong></a> (shown below) helps determine the direction of the vector product, where you use the index finger for vector <span class="math notranslate nohighlight">\(\vec{A}\)</span>, middle finger for vector <span class="math notranslate nohighlight">\(\vec{B}\)</span>, and thumb for the vector product <span class="math notranslate nohighlight">\(\vec{A} \times \vec{B}\)</span> on the right hand.</p>
@@ -3667,21 +3667,21 @@ Included angle: 116.0 degrees
 </figcaption>
 </figure>
 <p>Similar to the dot product, the cross product is distributive:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2c4c666f-c859-4a8f-8787-13aec9668f16">
-<span class="eqno">(2.34)<a class="headerlink" href="#equation-2c4c666f-c859-4a8f-8787-13aec9668f16" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-28683736-3fbb-4f0b-9eb3-d35a2d77496d">
+<span class="eqno">(2.34)<a class="headerlink" href="#equation-28683736-3fbb-4f0b-9eb3-d35a2d77496d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{A} \times (\vec{B} + \vec{C}) = (\vec{A} \times \vec{B}) + (\vec{A} \times \vec{C}).
 \end{align}\]</div>
 <p>When we apply the definition of the cross product to the Cartesian unit vectors <span class="math notranslate nohighlight">\(\hat{i}\)</span>, <span class="math notranslate nohighlight">\(\hat{j}\)</span>, and <span class="math notranslate nohighlight">\(\hat{k}\)</span>, we find that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7aa45096-0f63-4fd8-8992-88385bfbb75d">
-<span class="eqno">(2.35)<a class="headerlink" href="#equation-7aa45096-0f63-4fd8-8992-88385bfbb75d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d0598561-f15e-4157-b913-9320b03d4987">
+<span class="eqno">(2.35)<a class="headerlink" href="#equation-d0598561-f15e-4157-b913-9320b03d4987" title="Permalink to this equation">#</a></span>\[\begin{align}
 \hat{i} \times \hat{i} &amp;= \hat{j} \times \hat{j} = \hat{k} \times \hat{k} = \vec{0}.
 \end{align}\]</div>
 <ul class="simple">
 <li><p><strong>What makes this so?</strong></p></li>
 </ul>
 <p>All other cross products must have a magnitude equal to unity because the unit vectors are orthogonal, e.g. <span class="math notranslate nohighlight">\(|\hat{i} \times \hat{j}| = ij\sin\left({\pi/2}\right) = 1\)</span>.  For <span class="math notranslate nohighlight">\(\hat{i}\times\hat{j}\)</span>, the vector product must be along the <span class="math notranslate nohighlight">\(z\)</span>-axis, following <span class="math notranslate nohighlight">\(-\hat{k}\)</span> or <span class="math notranslate nohighlight">\(+\hat{k}\)</span>.  Following the right-hand rule, we arrive at the following relations:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e64e6de1-63e4-438a-85a7-e9c4de5c5fce">
-<span class="eqno">(2.36)<a class="headerlink" href="#equation-e64e6de1-63e4-438a-85a7-e9c4de5c5fce" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-53c6d90d-a6af-420c-9aea-a257cf758d13">
+<span class="eqno">(2.36)<a class="headerlink" href="#equation-53c6d90d-a6af-420c-9aea-a257cf758d13" title="Permalink to this equation">#</a></span>\[\begin{align}
 \hat{i} \times \hat{j} &amp;= +\hat{k}, \\
 \hat{j} \times \hat{k} &amp;= +\hat{i}, \\
 \hat{k} \times \hat{i} &amp;= +\hat{j}.
@@ -3724,8 +3724,8 @@ B_x &amp; B_y &amp; B_z
 <p>When performing algebraic operations involving the cross product, <strong>the order of multiplication matters</strong> because it is anticommutative.</p>
 </div>
 <p>We can finally determine the vector <span class="math notranslate nohighlight">\(\vec{C} = \vec{A} \times \vec{B}\)</span>  in terms of its components:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-90e07fff-8681-43f1-a5d5-fd60f9e43e28">
-<span class="eqno">(2.37)<a class="headerlink" href="#equation-90e07fff-8681-43f1-a5d5-fd60f9e43e28" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d9a68438-edf2-4a40-b5ac-306e28514811">
+<span class="eqno">(2.37)<a class="headerlink" href="#equation-d9a68438-edf2-4a40-b5ac-306e28514811" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{C} &amp;= (A_y B_z - A_z B_y)\hat{i} + (A_z B_x - A_x B_z)\hat{j} + (A_x B_y - A_y B_x)\hat{k}, \\
 &amp;= C_x\hat{i} + C_y\hat{j} + C_z\hat{k}.
 \end{align}\]</div>
@@ -4422,6 +4422,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.04.03.04 · 871c2829b4a2</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.05.01 · d6ed71472430</aside>
 </body>
 </html>
