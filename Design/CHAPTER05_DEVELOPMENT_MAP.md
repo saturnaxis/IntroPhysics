@@ -454,3 +454,7 @@ Next v1.4.05: College Physics content reconciliation, initially read-only invent
 ## v1.4.04.06.02 — Pulley mathematical narrative and typesetting
 
 Author approved the v1.4.04.06.01 audit: retain M01, M03, M05, M06, M08, M13, M15; refine M02, M04, M07, M09, M10, M11, M12, M14 in the subsequent pass; correct M16 now. M16 Math only: coherent narrative, native align* acceleration block, labeled braced component groups, complete horizontal balance for m2, tab indentation. Preserve nested tip, conclusion, verification, code and figures. Hosted acceptance pending. Public VERSION remains 1.4.00.
+
+
+### v1.4.04.06.02.01 — Validation scheduling
+Bounded Math-only changes with unchanged suffix, metadata and verified rendered outputs may use five targeted browser cases on exact-parent pushes. Manual dispatch retains the full matrix for explicit acceptance. Unknown changes fall back to full. Chapter 5 cache signature uses the exact accepted source baseline; other notebooks retain their historical baseline and file producers regenerate. Infrastructure activation itself requires full validation. Measure subsequent editorial preview separately; 2–3 minute target not yet demonstrated. Production workflows unchanged.

@@ -77,3 +77,13 @@ class GitIntegrationTests(unittest.TestCase):
                 self.assertEqual(plan("HEAD", "HEAD")["changes"], [])
             finally:
                 os.chdir(previous)
+
+class EditorialTests(unittest.TestCase):
+    def test_bounded_math(self):
+        from preview_change_scope import editorial_math
+        a = {"source":["### **Example Problem**: Test\n**The Math**\nOld math\n**The Conclusion**\nSame"]}
+        b = {"source":[a["source"][0].replace("Old math", "New math")]}
+        self.assertTrue(editorial_math(a,b))
+        for value in ("# New heading", "{ref}`other`", "```{include} other"):
+            self.assertFalse(editorial_math(a, {"source":[a["source"][0].replace("Old math",value)]}))
+        self.assertFalse(editorial_math(a, {"source":[b["source"][0].replace("Same","Changed")]}))

@@ -10,8 +10,8 @@ from pathlib import Path
 import subprocess
 
 ANCHORS = dict(zip(
-    ("car-first-law", "lawnmower", "comparing-forces", "sled", "soccer-ball", "mass-of-car", "several-forces", "lifting-stone", "stationary-object", "cart-part-1", "cart-part-2"),
-    ("applying-newton-s-1st-law-to-your-car", "pushing-a-lawnmower", "comparing-forces", "thrust-on-a-sled", "force-on-a-soccer-ball", "mass-of-a-car", "several-forces", "lifting-a-stone", "forces-on-a-stationary-object", "force-on-the-cart-part-1", "force-on-the-cart-part-2")))
+    ("car-first-law", "lawnmower", "comparing-forces", "sled", "soccer-ball", "mass-of-car", "several-forces", "lifting-stone", "stationary-object", "cart-part-1", "cart-part-2", "skier", "tightrope", "two-block-incline", "two-block-contact", "pulley"),
+    ("applying-newton-s-1st-law-to-your-car", "pushing-a-lawnmower", "comparing-forces", "thrust-on-a-sled", "force-on-a-soccer-ball", "mass-of-a-car", "several-forces", "lifting-a-stone", "forces-on-a-stationary-object", "force-on-the-cart-part-1", "force-on-the-cart-part-2", "weight-on-an-incline", "tension-in-a-tightrope", "two-blocks-on-an-inclined-plane", "two-blocks-in-contact", "block-on-the-table")))
 ANCHORS = {"ch05-"+key: "example-problem-"+value for key,value in ANCHORS.items()}
 
 def formatting_targets(plan, read):
@@ -26,6 +26,9 @@ def formatting_targets(plan, read):
         for cell in item["cells"]:
             i = cell["index"]
             anchor = ANCHORS[cell["verification_id"]]
+            if cell.get("editorial"):
+                targets.append(anchor)
+                continue
             a, b = (ast.dump(ast.parse("".join(c[i]["source"])), include_attributes=False) for c in (old,new))
             if a != b:
                 return []
@@ -60,7 +63,7 @@ def neutral_targets(plan, read):
         return False
     item = plan["notebooks"][0]
     old, new = (json.loads(read(side, item["path"]))["cells"] for side in ("base", "head"))
-    return all(layout_neutral("".join(old[c["index"]]["source"]), "".join(new[c["index"]]["source"])) for c in item["cells"])
+    return all(not c.get("editorial") and layout_neutral("".join(old[c["index"]]["source"]), "".join(new[c["index"]]["source"])) for c in item["cells"])
 
 def outputs_preserved():
     path = "Chapter05/newtons-laws.html"
@@ -98,7 +101,8 @@ def main():
                     mode = "none" if neutral_targets(plan, lambda side,path: subprocess.check_output(["git","show",plan[side]+":"+path])) else "examples"
             except (OSError, subprocess.CalledProcessError, UnicodeError):
                 pass
-    report = {"mode": mode, "plan": plan, "retained": retained, "targets": targets if mode in ("examples", "none") else [], "reason": "bounded whitespace and preserved outputs" if mode == "none" and targets else mode}
+    editorial = mode == "examples" and all(c.get("editorial") for n in plan["notebooks"] for c in n["cells"])
+    report = {"editorial": editorial, "mode": mode, "plan": plan, "retained": retained, "targets": targets if mode in ("examples", "none") else [], "reason": "bounded whitespace and preserved outputs" if mode == "none" and targets else mode}
     Path("preview-browser-scope.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report))
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:

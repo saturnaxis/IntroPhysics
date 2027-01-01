@@ -26,3 +26,8 @@ class SelectionTests(unittest.TestCase):
         self.assertTrue(layout_neutral("m = Fy/ay\n", "m = Fy / ay\n"))
         for old,new in (("x=1\n","x=2\n"), ("x='a b'\n","x='ab'\n"), ("x=1\n"," x=1\n"), ("x=1\n","x=1\n\n"), ("x=1\n","x"+" "*81+"=1\n"), ("# a b\n","# ab\n")):
             self.assertFalse(layout_neutral(old,new), (old,new))
+
+    def test_complete_inventory(self):
+        from preview_browser_scope import ANCHORS
+        self.assertEqual(len(ANCHORS),16)
+        self.assertEqual(ANCHORS["ch05-pulley"],"example-problem-block-on-the-table")

@@ -69,6 +69,9 @@ def main(preflight=False):
     # Accepted serial timing priority, never eligibility. Sequential fallback preserves order.
     priority = [21.402446,21.836976,22.214736,22.642014,24.061232,24.18316,22.010363,22.041325,22.244696,22.399251,22.663298,22.68204,21.915519,21.884306,22.154559,22.067367,25.188855,25.329,0.960748]
     order = sorted(range(len(CASES)), key=lambda i:(-priority[i],i)) if workers == 2 else list(range(len(CASES)))
+    editorial = not preflight and os.environ.get("PREVIEW_TARGETED_EXAMPLES") == "1" and json.loads((ROOT/"preview-browser-scope.json").read_text()).get("editorial") is True
+    if editorial:
+        order = [i for i in order if i in (0, 9, 14, 17, 18)]
     started = time.monotonic()
     results = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
@@ -80,7 +83,7 @@ def main(preflight=False):
             except Exception as exc:
                 results[i] = {**CASES[i],"index":i,"seconds":0,"status":"failed","error":str(exc)}
     wall = time.monotonic()-started
-    records = [results[i] for i in range(len(CASES))]
+    records = [results[i] for i in sorted(order)]
     cumulative = sum(r["seconds"] for r in records)
     report = {"schema":2,**identity,"workers":workers,"wall_seconds":wall,"cumulative_seconds":cumulative,
               "worker_utilization":cumulative/(workers*wall),"cases":records}
@@ -98,7 +101,7 @@ def main(preflight=False):
         preview_evidence.validate(evidence, preview_evidence.snapshot(), CASES)
         (directory/"evidence.json").write_text(json.dumps(evidence, indent=2, allow_nan=False)+"\n")
         print("Verified preflight candidate", json.dumps(candidate, sort_keys=True))
-    print("18 responsive configurations; 288 worked-example checks; 18 helper checks; 17 JavaScript-disabled concealment checks; 19 pulley tip checks passed")
+    print(f"Editorial preview: {len(records)} selected cases passed; full acceptance deferred" if editorial else "18 responsive configurations; full scheduled browser matrix passed")
     return 0
 
 if __name__ == "__main__":

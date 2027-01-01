@@ -1,6 +1,7 @@
 """Advisory change inventory; never authorizes skipping mandatory validation."""
 import argparse
 import json
+import re
 import subprocess
 
 NOTEBOOKS = {
@@ -13,7 +14,26 @@ NOTEBOOKS = {
     "Chapter13/gravitation.ipynb", "Chapter14/fluids.ipynb",
 }
 DOCS = {"Design/DEVELOPMENT_VERSION", "Design/CHAPTER05_DEVELOPMENT_MAP.md",
-        "Design/CHAPTER05_PYTHON_STYLE_AUDIT.md", "Design/PREVIEW_CHANGE_PLAN.json"}
+        "Design/CHANGELOG.md", "Design/WORKED_EXAMPLE_STYLE_GUIDE.md", "Design/CHAPTER05_PYTHON_STYLE_AUDIT.md", "Design/PREVIEW_CHANGE_PLAN.json"}
+
+def editorial_math(old, new):
+    """Only existing worked-example Math prose; preserve headings, directives and suffix."""
+    a, b = ("".join(c["source"]) for c in (old, new))
+    marker = "**The Math**"
+    if not a.startswith(("### **Example Problem**:", "#### **Example Problem**:")):
+        return False
+    if a.count(marker) != 1 or b.count(marker) != 1:
+        return False
+    prefix, x = a.split(marker)
+    other, y = b.split(marker)
+    if prefix != other:
+        return False
+    boundary = re.compile(r"(?m)^(?:\*\*The (?:Conclusion|Verification)\*\*|\s*`{3,}|\s*:{3,})")
+    m, n = boundary.search(x), boundary.search(y)
+    if not m or not n or x[m.start():] != y[n.start():]:
+        return False
+    forbidden = re.compile(r"(?m)^\s*(?:#|\([^\n]+\)=|<|\[.*\]:)|\{(?:ref|numref|cite|doc|figure|include|download)\}")
+    return not forbidden.search(x[:m.start()]) and not forbidden.search(y[:n.start()])
 
 def classify(changes, read):
     result = {"mode": "none", "chapters": [], "notebooks": [], "fallback": []}
@@ -33,6 +53,11 @@ def classify(changes, read):
             for i, (x, y) in enumerate(zip(a, b)):
                 if x == y:
                     continue
+                if x.get("cell_type") == y.get("cell_type") == "markdown" and path.startswith("Chapter05/") and editorial_math(x, y):
+                    if {k:v for k,v in x.items() if k != "source"} != {k:v for k,v in y.items() if k != "source"}:
+                        raise ValueError("markdown metadata changed")
+                    cells.append({"index": i, "editorial": True, "verification_id": b[i+1]["metadata"]["etamu_verification_id"]})
+                    continue
                 if x.get("cell_type") != "code" or y.get("cell_type") != "code":
                     raise ValueError("non-code change may affect cross references")
                 if {k:v for k,v in x.items() if k != "source"} != {k:v for k,v in y.items() if k != "source"}:
@@ -41,7 +66,7 @@ def classify(changes, read):
             chapter = path.split("/")[0]
             chapters.add(chapter)
             result["notebooks"].append({"path": path, "cells": cells})
-        except (ValueError, KeyError, TypeError):
+        except (ValueError, KeyError, TypeError, IndexError):
             result["fallback"].append(path)
     result["chapters"] = sorted(chapters)
     result["mode"] = "full" if result["fallback"] else "chapter" if chapters else "none"
