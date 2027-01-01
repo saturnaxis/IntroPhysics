@@ -9,6 +9,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
       - name: Timing checkpoint — checkout_complete
         run: python3 Design/preview_timing.py checkout_complete
       - name: Verify exact source
@@ -33,6 +34,10 @@ jobs:
         run: python -m unittest discover -s tools -p test_preview_browser_scheduler.py
       - name: Test evidence fallback
         run: python -m unittest discover -s Design -p test_preview_reuse.py
+      - name: Test advisory change scope
+        run: python -m unittest discover -s Design -p test_preview_change_scope.py
+      - name: Independently identify candidate changes
+        run: python Design/preview_change_scope.py HEAD^ HEAD | tee preview-change-scope.json
       - name: Test cache invalidation
         run: PYTHONPATH=tools python -m unittest discover -s Design -p test_notebook_cache_key.py
       - name: Timing checkpoint — source_validation_complete
@@ -101,6 +106,7 @@ jobs:
           path: |
             build.log
             build-timing.txt
+            preview-change-scope.json
             source-check.json
             rendered-check.json
             _build/reading-parsed-audit.json

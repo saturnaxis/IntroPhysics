@@ -322,3 +322,8 @@ Only the following zero-based verification cell sources changed. Six Section mar
 | 40 | Align System 2 list spacing and calculate acceleration from the named System 1 inputs at full precision. |
 
 Preserve the shared helper, remaining examples, accepted schematic scales, fonts, geometry and output formatting. Compare hosted images and streams to 75a6e52. Keep .08.05.03 numerical and graphical equivalence and direct Colab acceptance separate.
+
+
+### v1.4.04.04.08.05.02.01 — Advisory incremental validation scope
+
+Author rejected preflight splitting as an end-to-end optimization. Identify candidate changes before pushing, independently recompute on GitHub, and preserve full milestone coverage. This first bounded release adds a conservative advisory planner: exact known documentation paths, chapter-local code-source edits with cell indices and verification IDs, full fallback for unknown paths, metadata, structure, prose, assets and shared inputs. No browser skip authorized yet; chapter-local classification requires rendered dependency and output preservation checks before activation. This infrastructure candidate itself requires full validation. Next .02.02 activates safe selection and removes redundant preflight requirement, with measured total turnaround. Preserve Python equivalence and direct Colab acceptance.
