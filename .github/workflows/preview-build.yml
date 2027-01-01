@@ -48,14 +48,19 @@ jobs:
         run: python3 Design/preview_timing.py source_validation_complete
       - name: Compute execution cache identity
         id: cache-key
-        run: echo "key=$(python tools/notebook_cache_key.py)" >> "$GITHUB_OUTPUT"
+        run: python tools/preview_notebook_cache.py prepare
       - name: Bind execution inputs to evidence
         run: echo "PREVIEW_EXECUTION_KEY=${{ steps.cache-key.outputs.key }}" >> "$GITHUB_ENV"
       - uses: actions/cache@v4
         id: notebook-cache
+        if: steps.cache-key.outputs.safe == 'true'
         with:
           path: _build/.jupyter_cache
-          key: notebook-v2-${{ runner.os }}-${{ steps.cache-key.outputs.key }}
+          key: notebook-v3-${{ runner.os }}-${{ steps.cache-key.outputs.key }}
+          restore-keys: |
+            notebook-v3-${{ runner.os }}-${{ steps.cache-key.outputs.namespace }}-
+      - name: Drop stale notebook records and regenerate file producers
+        run: python tools/preview_notebook_cache.py prune
       - name: Timing checkpoint — cache_restore_complete
         run: python3 Design/preview_timing.py cache_restore_complete
       - name: Focused scientific regressions
@@ -71,10 +76,15 @@ jobs:
         run: python3 Design/preview_timing.py scientific_and_configuration_complete
       - name: Build book
         run: |
-          set -o pipefail
+          set -eo pipefail
           start=$SECONDS
           jupyter-book build . --all 2>&1 | tee build.log
           echo "Build seconds: $((SECONDS-start)); cache hit: ${{ steps.notebook-cache.outputs.cache-hit }}" | tee build-timing.txt
+      - name: Verify generated files and bind cache records to source
+        run: python tools/preview_notebook_cache.py seal
+      - name: Prove native reuse with an isolated numeric edit
+        if: steps.cache-key.outputs.trial == 'true'
+        run: python tools/preview_notebook_cache.py trial
       - name: Timing checkpoint — build_complete
         run: python3 Design/preview_timing.py build_complete
       - name: Verify deployment entry points
@@ -94,6 +104,8 @@ jobs:
           name: book-validation
           path: |
             build.log
+            notebook-dependencies.json
+            notebook-reuse.log
             build-timing.txt
             preview-change-scope.json
             source-check.json

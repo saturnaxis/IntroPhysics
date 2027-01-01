@@ -154,3 +154,27 @@ class CacheKeyTests(unittest.TestCase):
                     self.assertNotEqual(changed["namespace"],isolation_identity()["namespace"])
             finally:
                 os.chdir(old)
+
+class PreviewCacheTests(unittest.TestCase):
+    def test_review_boundary(self):
+        from preview_notebook_cache import shape
+        def signature(source):
+            return shape({"cells": [{"source": source}]})
+        self.assertEqual(signature("x = 1"), signature("x=2 # trial"))
+        for source in ("x = open('file')", "x = 'int'", "x = 1.0", "%run other.ipynb"):
+            self.assertNotEqual(signature("x=1"), signature(source))
+        self.assertNotEqual(signature("read('a')"), signature("read('b')"))
+
+    def test_bad_manifest_discards_cache(self):
+        from preview_notebook_cache import prune, MANIFEST
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "cache"
+            folder.mkdir()
+            (folder / MANIFEST).write_text('{"namespace":"old"}')
+            prune(folder, {"namespace":"new", "unknown":[]})
+            self.assertFalse(folder.exists())
+
+    def test_file_dependencies(self):
+        from preview_notebook_cache import inspect_notebook
+        nb = {"cells":[{"cell_type":"code", "source":["plt.imread('earth.jpg')\n", "fig.savefig('result.png')"]}]}
+        self.assertEqual(inspect_notebook(nb)["calls"], ["fig.savefig", "plt.imread"])
