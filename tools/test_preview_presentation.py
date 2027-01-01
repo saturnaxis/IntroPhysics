@@ -129,7 +129,7 @@ Computed answer.
             with self.subTest(cells=cells), self.assertRaises(SphinxError):
                 validate_source(cells)
         notebook = json.loads(Path("Chapter05/newtons-laws.ipynb").read_text())
-        self.assertEqual(set(validate_source(notebook["cells"])), {"ch05-cart-part-2", "ch05-car-first-law", "ch05-lawnmower", "ch05-comparing-forces", "ch05-sled", "ch05-soccer-ball", "ch05-mass-of-car", "ch05-draw-fbd-helper", "ch05-several-forces", "ch05-lifting-stone", "ch05-stationary-object", "ch05-cart-part-1", "ch05-skier", "ch05-tightrope", "ch05-two-block-incline", "ch05-two-block-contact"})
+        self.assertEqual(set(validate_source(notebook["cells"])), {"ch05-cart-part-2", "ch05-car-first-law", "ch05-lawnmower", "ch05-comparing-forces", "ch05-sled", "ch05-soccer-ball", "ch05-mass-of-car", "ch05-draw-fbd-helper", "ch05-several-forces", "ch05-lifting-stone", "ch05-stationary-object", "ch05-cart-part-1", "ch05-skier", "ch05-tightrope", "ch05-two-block-incline", "ch05-two-block-contact", "ch05-pulley"})
 
         # The reusable helper belongs to Vector Notation for Force, not Newton's first law.
         cells = notebook["cells"]
@@ -175,6 +175,23 @@ Computed answer.
                 exec(source.split("# Plot\n", 1)[0], namespace)
                 for a, b in pair_names:
                     np.testing.assert_allclose(namespace[a], -namespace[b], atol=1e-15, rtol=0)
+
+    def test_pulley_components(self):
+        import numpy as np
+        cells = json.loads(Path("Chapter05/newtons-laws.ipynb").read_text())["cells"]
+        index = next(i for i, cell in enumerate(cells) if cell.get("metadata", {}).get("etamu_verification_id") == "ch05-pulley")
+        source = "".join(cells[index]["source"])
+        markdown = "".join(cells[index-1]["source"])
+        self.assertIn("etamu-pulley-tip", markdown)
+        self.assertIn("Reducing Coupled Motion to One Dimension", markdown)
+        self.assertIn("def draw_pulley_fbd(", source)
+        self.assertNotIn("def draw_fbd(", source)
+        compile(source, "pulley", "exec")
+        namespace = {}
+        exec(source.split("# Plot\n", 1)[0], namespace)
+        np.testing.assert_allclose(namespace["a1"], [3.924, 0], atol=1e-12, rtol=0)
+        np.testing.assert_allclose(namespace["a2"], [0, -3.924], atol=1e-12, rtol=0)
+        self.assertAlmostEqual(namespace["T"], 11.772)
 
     def test_boundaries(self):
         for value, expected in [("0","decimal"),("0.000999","scientific"),("0.001","decimal"),("0.001001","decimal"),("9999","decimal"),("10000","decimal"),("10001","scientific")]:
