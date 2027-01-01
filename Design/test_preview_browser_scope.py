@@ -20,3 +20,9 @@ class SelectionTests(unittest.TestCase):
         self.assertEqual(formatting_targets(plan,lambda side,path: json.dumps({"cells":[{"source":["x=1" if side=="base" else "x=2"]}]})),[])
         plan["notebooks"][0]["cells"][0]["verification_id"]="ch05-draw-fbd-helper"
         self.assertEqual(formatting_targets(plan,read),[])
+
+    def test_layout_neutral(self):
+        from preview_browser_scope import layout_neutral
+        self.assertTrue(layout_neutral("m = Fy/ay\n", "m = Fy / ay\n"))
+        for old,new in (("x=1\n","x=2\n"), ("x='a b'\n","x='ab'\n"), ("x=1\n"," x=1\n"), ("x=1\n","x=1\n\n"), ("x=1\n","x"+" "*81+"=1\n"), ("# a b\n","# ab\n")):
+            self.assertFalse(layout_neutral(old,new), (old,new))

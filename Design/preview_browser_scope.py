@@ -1,6 +1,8 @@
 """Conservative development-only selection; production workflows are unchanged."""
 import argparse
 import ast
+import io
+import tokenize
 import re
 import json
 import os
@@ -31,6 +33,34 @@ def formatting_targets(plan, read):
         return sorted(set(targets))
     except (KeyError, ValueError, TypeError, SyntaxError, IndexError):
         return []
+
+def layout_neutral(old, new):
+    """Only bounded horizontal whitespace edits; never infer safety from AST alone."""
+    a, b = old.splitlines(), new.splitlines()
+    if len(a) != len(b):
+        return False
+    for x, y in zip(a, b):
+        if x == y:
+            continue
+        if "\t" in x or "\t" in y or len(y) > 80:
+            return False
+        if len(x)-len(x.lstrip()) != len(y)-len(y.lstrip()):
+            return False
+        if re.sub(r" +", "", x) != re.sub(r" +", "", y):
+            return False
+    def tokens(source):
+        return [(t.type, t.string) for t in tokenize.generate_tokens(io.StringIO(source).readline)]
+    try:
+        return tokens(old) == tokens(new)
+    except (tokenize.TokenError, IndentationError):
+        return False
+
+def neutral_targets(plan, read):
+    if not formatting_targets(plan, read):
+        return False
+    item = plan["notebooks"][0]
+    old, new = (json.loads(read(side, item["path"]))["cells"] for side in ("base", "head"))
+    return all(layout_neutral("".join(old[c["index"]]["source"]), "".join(new[c["index"]]["source"])) for c in item["cells"])
 
 def outputs_preserved():
     path = "Chapter05/newtons-laws.html"
@@ -65,10 +95,10 @@ def main():
         if targets:
             try:
                 if outputs_preserved():
-                    mode = "examples"
+                    mode = "none" if neutral_targets(plan, lambda side,path: subprocess.check_output(["git","show",plan[side]+":"+path])) else "examples"
             except (OSError, subprocess.CalledProcessError, UnicodeError):
                 pass
-    report = {"mode": mode, "plan": plan, "retained": retained, "targets": targets if mode == "examples" else []}
+    report = {"mode": mode, "plan": plan, "retained": retained, "targets": targets if mode in ("examples", "none") else [], "reason": "bounded whitespace and preserved outputs" if mode == "none" and targets else mode}
     Path("preview-browser-scope.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report))
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:

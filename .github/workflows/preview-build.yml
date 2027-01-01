@@ -131,7 +131,7 @@ jobs:
         if: steps.scope.outputs.mode == 'examples'
         env:
           PREVIEW_TARGETED_EXAMPLES: '1'
-        run: python tools/check_preview_presentation_browser.py
+        run: python tools/run_preview_browser.py
       - name: Test affected chapter pages
         if: steps.scope.outputs.mode == 'chapter'
         run: python Design/preview_browser_scope.py --browser

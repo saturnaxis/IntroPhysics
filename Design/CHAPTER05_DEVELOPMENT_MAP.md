@@ -346,3 +346,8 @@ Documentation-only trial 53069374272 and publisher 53069639838 passed in 204 s v
 
 
 Bounded example-level timing trial following successful 53070325539 and publisher 53071127113: add spaces around division in Mass of a Car only. Require identical AST, rendered streams and image bytes, targeted example selection and exact retention. Compare elapsed time with 522 s full and 204 s documentation-only baselines. Mandatory Colab acceptance remains outstanding.
+
+
+### v1.4.04.04.08.05.02.04 — Bounded whitespace browser reuse
+
+Trial 53071369002 / publisher 53072067108 retained 70fd884, 437 s versus 522 s; 47 images and 14 streams identical, 56 preview-only paths. Permit browser reuse only for known example IDs, exact retained parent, equivalent AST and token stream, unchanged line count and indentation, changed lines at most 80 characters, and preserved rendered outputs and image bytes. Other formatting retains targeted checks, now using two-worker scheduler. This is a bounded risk-based presentation policy, not proof of pixel equivalence. Scientific execution cache remains conservative: AST equivalence alone cannot guarantee execution reuse (source introspection and tracebacks). Infrastructure candidate requires full fallback; benchmark subsequent trial. Preserve comprehensive milestone and Colab gates.
