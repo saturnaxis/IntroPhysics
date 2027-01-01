@@ -50,5 +50,33 @@ def key():
     h.update(sys.version.encode())
     return h.hexdigest()
 
+
+def isolation_identity():
+    """Separate shared inputs from notebook payloads; unknown dependencies stay global."""
+    shared = hashlib.sha256(b"execution-cache-v3\0")
+    notebooks = {}
+    for name in subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0"):
+        if not name or name.startswith(("Design/", ".github/")) or name in PRESENTATION_ONLY:
+            continue
+        path = Path(name)
+        if path.suffix == ".ipynb":
+            nb = json.loads(path.read_text(encoding="utf-8"))
+            payload = execution_payload(nb)
+            notebooks[name] = hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+            # Until an executable notebook's cross-notebook dependencies are audited,
+            # its entire execution payload remains a shared dependency.
+            if payload["cells"]:
+                shared.update(name.encode() + b"\0" + json.dumps(payload, sort_keys=True).encode() + b"\0")
+        else:
+            shared.update(name.encode() + b"\0" + path.read_bytes() + b"\0")
+    shared.update(subprocess.check_output([sys.executable, "-m", "pip", "freeze"]))
+    shared.update(sys.version.encode())
+    namespace = shared.hexdigest()
+    exact = hashlib.sha256(json.dumps(notebooks, sort_keys=True).encode()).hexdigest()
+    return {"namespace": namespace, "exact": exact, "notebooks": notebooks}
+
 if __name__ == "__main__":
-    print(key())
+    if sys.argv[1:] == ["--isolation"]:
+        print(json.dumps(isolation_identity(), sort_keys=True))
+    else:
+        print(key())

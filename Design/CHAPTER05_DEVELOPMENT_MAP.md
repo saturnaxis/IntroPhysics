@@ -354,3 +354,8 @@ Trial 53071369002 / publisher 53072067108 retained 70fd884, 437 s versus 522 s; 
 
 
 Whitespace-only trial after successful run 53072752709 and publisher 53073584286, retained 71e0dfd: add one space before the existing Mass of a Car inline comment. Require identical AST and tokens, unchanged outputs, zero browser cases, exact provenance and measured elapsed time. Preserve comprehensive milestone and Colab acceptance.
+
+
+### v1.4.04.04.08.05.02.05 — Notebook cache isolation groundwork
+
+Whitespace trial 53073845270 / publisher 53074351002 retained c4c0629: 330 s, zero browser checks, 47 image elements and 14 streams identical, 56 preview-only paths. Add per-notebook execution fingerprints and shared dependency namespace with executable isolation tests. Unknown executable notebook dependencies remain global; no unsafe restore-prefix activation. Existing v2 workflow remains authoritative until cross-notebook dependency audit and native cache record invalidation are verified. This is groundwork, not yet an executable-notebook cache speedup. Preserve milestone and mandatory Colab gates.

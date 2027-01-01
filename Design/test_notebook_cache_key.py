@@ -125,3 +125,32 @@ class CacheKeyTests(unittest.TestCase):
             helper.source += "\nprint(1)"
             self.assertNotEqual(identity(baseline), expected)
             self.assertNotEqual(execution_payload(baseline), before)
+
+    def test_isolation_conservative_namespace(self):
+        from unittest.mock import patch
+        from notebook_cache_key import isolation_identity
+        old = Path.cwd()
+        with tempfile.TemporaryDirectory() as tmp:
+            try:
+                os.chdir(tmp)
+                subprocess.run(["git","init","-q"],check=True)
+                a = Path("a.ipynb")
+                b = Path("b.ipynb")
+                a.write_text(json.dumps({"metadata":{},"cells":[{"cell_type":"code","source":["x=1"],"metadata":{}}]}))
+                b.write_text(json.dumps({"metadata":{},"cells":[{"cell_type":"markdown","source":["text"]}]}))
+                Path("data.csv").write_text("1")
+                subprocess.run(["git","add","."],check=True)
+                real = subprocess.check_output
+                with patch("notebook_cache_key.subprocess.check_output",side_effect=lambda args,*a,**kw: b"env==1" if "freeze" in args else real(args,*a,**kw)):
+                    original = isolation_identity()
+                    b.write_text(json.dumps({"metadata":{"unknown":1},"cells":[{"cell_type":"markdown","source":["text"]}]}))
+                    changed = isolation_identity()
+                    self.assertEqual(original["namespace"],changed["namespace"])
+                    self.assertNotEqual(original["exact"],changed["exact"])
+                    self.assertEqual(original["notebooks"]["a.ipynb"],changed["notebooks"]["a.ipynb"])
+                    a.write_text(json.dumps({"metadata":{},"cells":[{"cell_type":"code","source":["x=2"],"metadata":{}}]}))
+                    self.assertNotEqual(changed["namespace"],isolation_identity()["namespace"])
+                    Path("data.csv").write_text("2")
+                    self.assertNotEqual(changed["namespace"],isolation_identity()["namespace"])
+            finally:
+                os.chdir(old)
