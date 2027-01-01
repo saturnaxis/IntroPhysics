@@ -432,3 +432,8 @@ Author explicitly approved hosted technical and visual acceptance of .01, source
 ### v1.4.04.05.04.03 — Coupled pulley example
 
 Author accepted .02 (validation 53192098706, publisher 53193453435, retained f63fbb0357fe26f9415fa16f6baffe8b5e6aeb40). Implement C11–C16 only in cells 57–58: signed components, scalar equation addition, independent vector sums, isolated helper, native verification and nested analogy tip. Require 323 verification checks plus 19 tip checks, 115413 scientific states, ten FBD tests, 47 identical images, existing numerical values plus two signed component lines, exact provenance and 27 production fingerprints. Hosted execution pending. No production promotion.
+
+
+### v1.4.04.05.04.03.01 — Pulley dropdown correction
+
+Run 53198504526 failed source association: legacy hide-input tag on ch05-pulley. Remove only that tag; preserve source and stored outputs. Audit nested summary selectors, count 16 example dropdowns separately from helper, assert signed stream outputs and native tip toggling. Extend actual MyST fixture with nested tip. Retain 323 verification and 19 tip checks, all scientific and publication gates. Retained .02 unchanged. Hosted acceptance pending.

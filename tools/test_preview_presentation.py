@@ -69,6 +69,12 @@ Visible problem.
 :class-container: etamu-dropdown
 
 Analytical answer.
+
+```{dropdown} Reducing Coupled Motion to One Dimension
+:class-container: etamu-pulley-tip
+
+Scalar analogy.
+```
 ````
 
 ````{dropdown} Show computational verification
@@ -111,6 +117,10 @@ Computed answer.
             self.assertEqual(len(dropdown.select(".cell_output img")), 2)
             self.assertIn("second stream", dropdown.get_text())
             self.assertIsNone(soup.select_one(".etamu-verification-cell-placeholder"))
+            tip = soup.select_one("details.etamu-dropdown details.etamu-pulley-tip")
+            self.assertIsNotNone(tip)
+            self.assertFalse(tip.has_attr("open"))
+            self.assertIsNone(dropdown.select_one("details.etamu-pulley-tip"))
 
     def test_source_association(self):
         import sys
@@ -182,6 +192,7 @@ Computed answer.
         index = next(i for i, cell in enumerate(cells) if cell.get("metadata", {}).get("etamu_verification_id") == "ch05-pulley")
         source = "".join(cells[index]["source"])
         markdown = "".join(cells[index-1]["source"])
+        self.assertNotIn("hide-input", cells[index]["metadata"].get("tags", []))
         self.assertIn("etamu-pulley-tip", markdown)
         self.assertIn("Reducing Coupled Motion to One Dimension", markdown)
         self.assertIn("def draw_pulley_fbd(", source)
