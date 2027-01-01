@@ -305,3 +305,20 @@ The first reuse trial authenticated run 53055997278 but development run 53057086
 Accelerated preview verified at 871c2829b4a25864fec21409942456adc202f9e9. Preflight 53057374682 passed all 19 browser cases. Development 53058090560 authenticated the artifact, repeated rendered checks and passed both smoke cases. Publisher 53058323364 retained b282572 with 55 preview-only changes, 47 identical images and 14 identical streams. The development job took 121 s versus 401 s previously. Preflight added 365 s. The measured saving applies to the wait after issuing the subrelease.
 
 [Python style audit](CHAPTER05_PYTHON_STYLE_AUDIT.md) records six proposed cleanups and five examples to retain. No student-facing changes. Require author selection before .08.05.02, numerical and graphical equivalence in .08.05.03 and direct Colab acceptance before closure.
+
+### v1.4.04.04.08.05.02 — Approved Python cleanup in six worked examples
+
+Audit .01 accepted for the six changes at d6ed714724308e9786814fa9a1a8e6fd12c29abd. Preflight 53061703740, development 53062547256 and publisher 53062805475 retained 75a6e52 with 55 preview-only paths, 47 identical images and 14 identical output streams.
+
+Only the following zero-based verification cell sources changed. Six Section markers locate the examples because the computational cells are nested in native verification dropdowns.
+
+| Cell | Change |
+|---|---|
+| 13 | Remove the unused lawnmower NumPy import. |
+| 17 | Name the four schematic vectors and label offsets. Keep four thrust arrows and visible friction. |
+| 20 | Name the ordered soccer-ball vectors, labels and offsets. |
+| 31 | Name both stone vectors, compact the list and use raw formatted strings for the two force annotations. |
+| 38 | Compact both System 1 lists. |
+| 40 | Align System 2 list spacing and calculate acceleration from the named System 1 inputs at full precision. |
+
+Preserve the shared helper, remaining examples, accepted schematic scales, fonts, geometry and output formatting. Compare hosted images and streams to 75a6e52. Keep .08.05.03 numerical and graphical equivalence and direct Colab acceptance separate.
