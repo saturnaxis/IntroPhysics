@@ -116,7 +116,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.05.03 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/1b1e371f80d7a616b029dccf3277c4c945e2616e">1b1e371f80d7</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.05.04.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/d14196a4cbe79bb6c0ffe830d049417c244b6507">d14196a4cbe7</a></aside>
 
   
   
@@ -637,11 +637,11 @@ document.write(`
 </ol>
 <p>These ideas will be used to build free-body diagrams, connect forces to motion, and prepare for more realistic applications in the next chapter.</p>
 </div>
-<section id="forces">
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.04.01 · Section</div><section id="forces">
 <h2><span class="section-number">5.1. </span>Forces<a class="headerlink" href="#forces" title="Link to this heading">#</a></h2>
 <p>The study of motion is called <a class="reference external" href="https://en.wikipedia.org/wiki/Kinematics"><em>kinematics</em></a>, which describes the way objects move through their velocity and acceleration.</p>
 <p>The study of what <em>causes objects to move</em> is called <a class="reference external" href="https://en.wikipedia.org/wiki/Dynamics_(mechanics)"><strong>dynamics</strong></a>, which describes the motion of objects and systems through forces.  The foundation of dynamics are the laws of motion developed by Isaac Newton, although some of the fundamental principles were developed earlier by Galileo Galilei.</p>
-<p>The development of Newton’s laws marked a transition from Renaissance thinking (i.e., reliance on ancient texts) to Scientific Revolution thinking which developed many of the fundamental pillars of the modern era.  Newton’s description of mechanics is now described as <em>classical mechanics</em> where it applies to most situations until the 20th century. The development of modern physics was prompted by discoveries of subatomic particles which move at speeds comparable to the speed of light.  To describe the motions of these particles, we need <em>quantum mechanics</em>.</p>
+<p>The development of Newton’s laws marked a transition from Renaissance thinking (i.e., reliance on ancient texts) to Scientific Revolution thinking which developed many of the fundamental pillars of the modern era.  Newton’s description of mechanics is now described as <em>classical mechanics</em> where it applies to most situations until the 20th century. The development of modern physics extended classical mechanics to new regimes.  <em>Quantum mechanics</em> describes phenomena at atomic and subatomic scales, while relativistic corrections become important for motion at speeds comparable to the speed of light.</p>
 <section id="working-definition-of-force">
 <h3><span class="section-number">5.1.1. </span>Working Definition of Force<a class="headerlink" href="#working-definition-of-force" title="Link to this heading">#</a></h3>
 <p>We need a “working” definition of a force to help build some intuition until we get to the more formal definition given by Newton’s 2nd Law.  An intuitive definition of a force is</p>
@@ -793,7 +793,7 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 </section>
 <section id="vector-notation-for-force">
 <h3><span class="section-number">5.1.5. </span>Vector Notation for Force<a class="headerlink" href="#vector-notation-for-force" title="Link to this heading">#</a></h3>
-<p>The SI unit of force is called the <strong>Newton</strong> (abbreviated <span class="math notranslate nohighlight">\(\rm N\)</span>), which is the force needed to accelerate an object with a mass of <span class="math notranslate nohighlight">\(1\ {\rm kg}\)</span> at a rate of <span class="math notranslate nohighlight">\(1\ {\rm m/s^2}\)</span> (i.e., <span class="math notranslate nohighlight">\(1\ {\rm N} = 1\ {\rm kg \cdot m/s^2}\)</span>).  <em>Note that a small apple has a weight of about <span class="math notranslate nohighlight">\(1\ \rm N\)</span>.</em></p>
+<p>The SI unit of force is called the <strong>newton</strong> (abbreviated <span class="math notranslate nohighlight">\(\rm N\)</span>), which is the force needed to accelerate an object with a mass of <span class="math notranslate nohighlight">\(1\ {\rm kg}\)</span> at a rate of <span class="math notranslate nohighlight">\(1\ {\rm m/s^2}\)</span> (i.e., <span class="math notranslate nohighlight">\(1\ {\rm N} = 1\ {\rm kg \cdot m/s^2}\)</span>).  <em>Note that a small apple has a weight of about <span class="math notranslate nohighlight">\(1\ \rm N\)</span>.</em></p>
 <p>We can describe a force in the form</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*} 
@@ -802,8 +802,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 \end{align*}\]</div>
 <p>In Fig. <a class="reference internal" href="#force-vectors-fig"><span class="std std-numref">5.1</span></a>, let’s suppose that ice skater 1 (on the left) pushes horizontally with a force of <span class="math notranslate nohighlight">\(30\ {\rm N}\)</span> to the right (or <span class="math notranslate nohighlight">\(\vec{F}_1 = 30 \hat{i}\ {\rm N}\)</span>).  Similarly, if ice skater 2 (on the bottom) pushes with a force of <span class="math notranslate nohighlight">\(40\ {\rm N}\)</span> in the positive vertical direction, we would write <span class="math notranslate nohighlight">\(\vec{F}_2 = 40\hat{j}\ {\rm N}\)</span>.</p>
 <p>The resultant force causes the third ice skater to accelerate.  The <strong>net external force</strong> <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span> is found by taking the vector sum of <strong>all external forces</strong> acting on an object or system.  We can then represent the net external force (in general) as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6e918406-bdca-4e55-9ee8-680fbe97d024">
-<span class="eqno">(5.1)<a class="headerlink" href="#equation-6e918406-bdca-4e55-9ee8-680fbe97d024" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-bfa6f72c-2f34-4436-ab47-7db674d82616">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-bfa6f72c-2f34-4436-ab47-7db674d82616" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} &amp;= \sum \vec{F}_{\rm ext}, \\
 &amp;= \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_N, \\
 &amp; = F_{{\rm net},x}\hat{i} + F_{{\rm net},y}\hat{j} + F_{{\rm net},z}\hat{k}, \\
@@ -927,13 +927,13 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 </div>
 </details></div>
 </section>
-</section>
-<section id="newton-s-1st-law">
+</section></div>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.04.01 · Section</div><section id="newton-s-1st-law">
 <h2><span class="section-number">5.2. </span>Newton’s 1st Law<a class="headerlink" href="#newton-s-1st-law" title="Link to this heading">#</a></h2>
 <p>Newton’s 1st law is a restatement of Galileo’s principle of <a class="reference external" href="https://en.wikipedia.org/wiki/Inertia"><strong>inertia</strong></a>, which states that an object maintains its state of rest or constant velocity unless acted on by a net external force.  <strong>Newton’s 1st law</strong> gives a deeper explanation of this observation.</p>
 <div class="note admonition">
 <p class="admonition-title">Newton’s 1st Law of Motion</p>
-<p>An object at rest remains at rest, and an object in motion remains in motion with constant velocity, unless acted on by a net external force.</p>
+<p>In an inertial reference frame, an object at rest remains at rest, and an object in motion remains in motion with constant velocity, unless acted on by a net external force.</p>
 </div>
 <p>Note the expression “constant velocity”, which means that the object maintains a path along a straight line (since neither the magnitude nor direction changes).  Also the verb “remains” tells us that it keeps on moving (or not moving) as part of the status quo.</p>
 <p>Newton’s 1st law says that there must be a cause for any change in velocity (i.e., acceleration) to occur.  The cause is a net external force.  An object sliding across a table or floor slows down due to the net force of friction acting on the object.  <strong>If friction disappears, will the object slow down?</strong></p>
@@ -965,11 +965,11 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 <ul class="simple">
 <li><p>To Newton, “uniform motion in a straight line” meant constant velocity, which includes the special case of zero velocity (or rest).</p></li>
 </ul>
-<p>Therefore the 1st law says that the velocity of an object remains constant if the net force on it is zero, or</p>
+<p>Therefore the 1st law says that in an inertial reference frame, the velocity of an object remains constant if the net force on it is zero, or</p>
 <div class="math notranslate nohighlight">
 \[ \vec{F}_{\rm net} = \sum \vec{F}_{ext} = 0. \]</div>
 <p>Newton’s 1st law is also considered as a statement about reference frames.  It provides a method for identifying a special type of reference frame called the <strong>inertial reference frame</strong>.</p>
-<p>In principle, we can make the net force on a body zero, if its velocity relative to a given reference frame is constant and then that frame is defined as inertial (recall <a class="reference internal" href="../Chapter04/motion-in-2D-3D.html#relative-2d"><span class="std std-numref">Section 4.4.3</span></a>).  An inertial reference frame is one where Newton’s 1st law is valid.</p>
+<p>An inertial reference frame is one where Newton’s 1st law is valid.  A body with zero net force maintains a constant velocity in such a frame (recall <a class="reference internal" href="../Chapter04/motion-in-2D-3D.html#relative-2d"><span class="std std-numref">Section 4.4.3</span></a>).</p>
 <div class="note admonition">
 <p class="admonition-title">Inertial Reference Frame</p>
 <p>A reference frame moving at constant velocity relative to an inertial reference frame is also inertial.  A reference frame accelerating relative to an inertial frame is not inertial.</p>
@@ -994,8 +994,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 &amp;= -30\hat{i} - 40\hat{j}\, {\rm N}.
 \end{align*}\]</div>
 <p>Newton’s 1st law in vector form is given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-67bb0b4c-55cb-4fa7-a491-fb86f1ad893c">
-<span class="eqno">(5.2)<a class="headerlink" href="#equation-67bb0b4c-55cb-4fa7-a491-fb86f1ad893c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3c5c5d04-a527-4467-848e-9357a8932124">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-3c5c5d04-a527-4467-848e-9357a8932124" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v} = \text{constant, when } \vec{F}_{\rm net} = \vec{0}\ {\rm N}.
 \end{align}\]</div>
 <p>For the net force to equal zero, the velocity vector <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span> of the object is a constant.</p>
@@ -1120,11 +1120,11 @@ Moving car net force: [0. 0.]
 </div>
 </section>
 </section>
-</section>
+</section></div>
 <section id="newton-s-2nd-law">
 <h2><span class="section-number">5.3. </span>Newton’s 2nd Law<a class="headerlink" href="#newton-s-2nd-law" title="Link to this heading">#</a></h2>
 <p>Newton’s 2nd law gives the cause-and-effect relationship between force and changes in motion.  It is quantitative and used extensively to calculate what happens in situations involving a force.</p>
-<section id="force-and-acceleration">
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.04.01 · Section</div><section id="force-and-acceleration">
 <h3><span class="section-number">5.3.1. </span>Force and Acceleration<a class="headerlink" href="#force-and-acceleration" title="Link to this heading">#</a></h3>
 <p><em>What do we mean by a change in motion?</em></p>
 <p>A change in motion is equivalent to a change in velocity (i.e., an acceleration).  Newton’s 1st law says that a net external force <em>causes</em> a change in motion, and thus, we see that a <em>net external force causes nonzero acceleration</em>.</p>
@@ -1152,7 +1152,7 @@ Moving car net force: [0. 0.]
 \[ \vec{a} \propto \vec{F}_{\rm net}, \]</div>
 <p>where the symbol <span class="math notranslate nohighlight">\(\propto\)</span> (or <code class="docutils literal notranslate"><span class="pre">\propto</span></code>) means “proportional to.”</p>
 <p>Once the system of interest is chosen, identify the external force and ignore the internal ones.  It is a huge simplification to disregard the numerous internal forces acting between objects within the system.  This simplification helps us solve some complex problems.</p>
-<p>Recall that inertia is the “resistance to motion” and is related to an objects mass.  Therefore it seems reasonable that a more massive object requires more acceleration for it to move.</p>
+<p>Recall that inertia is the resistance to changes in motion and is related to an object’s mass. Therefore, it seems reasonable that a more massive object is harder to accelerate.</p>
 <p>In Fig. <a class="reference internal" href="#fbd-force-fig"><span class="std std-numref">5.7</span></a>, the same net external force applied to a basketball produces a much smaller acceleration when it is applied to an SUV.</p>
 <figure class="align-default" id="fbd-force-fig">
 <img alt="free-body diagrams for force" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/44230a76249c989838ed3776b13f50f15a74690c" />
@@ -1178,14 +1178,14 @@ Moving car net force: [0. 0.]
 <li><p>inversely proportional to its mass.</p></li>
 </ul>
 <p>In equation form, Newton’s 2nd law is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9b349a44-0005-499d-960d-b7e5bf8de095">
-<span class="eqno">(5.3)<a class="headerlink" href="#equation-9b349a44-0005-499d-960d-b7e5bf8de095" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-30e1d406-4a6f-41f3-a84e-c09e0168a15a">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-30e1d406-4a6f-41f3-a84e-c09e0168a15a" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} &amp;= \frac{\vec{F}_{\rm net}}{m}, \\ \\
 \vec{F}_{\rm net} &amp;= \sum \vec{F} = m\vec{a}.
 \end{align}\]</div>
 <p>Since the mass <span class="math notranslate nohighlight">\(m\)</span> is a scalar, we can see that it scales the vector <span class="math notranslate nohighlight">\(\vec{a}\)</span> to give the net external force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>.  Also we can use the properties of vectors to write the scalar equivalent as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3d82598c-4983-4ce5-b2ea-9cee417fddd6">
-<span class="eqno">(5.4)<a class="headerlink" href="#equation-3d82598c-4983-4ce5-b2ea-9cee417fddd6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-162abba6-a11e-465b-946e-fa0b40fd62b2">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-162abba6-a11e-465b-946e-fa0b40fd62b2" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm net} = ma.
 \end{align}\]</div>
 </div>
@@ -1470,15 +1470,15 @@ The thrust required from each rocket is 2.6e+04 N.
 </details></section>
 </div>
 </section>
-</section>
+</section></div>
 <section id="component-form-of-newton-s-2nd-law">
 <h3><span class="section-number">5.3.2. </span>Component Form of Newton’s 2nd Law<a class="headerlink" href="#component-form-of-newton-s-2nd-law" title="Link to this heading">#</a></h3>
 <p>Newton’s 2nd law can be written in vector form as</p>
 <div class="math notranslate nohighlight">
 \[ \sum \vec{F}_{\rm ext} = m\vec{a}. \]</div>
 <p>Writing this equation in component form gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-fd5df661-d1b6-4e6e-9c6e-b7dc2bc3db01">
-<span class="eqno">(5.5)<a class="headerlink" href="#equation-fd5df661-d1b6-4e6e-9c6e-b7dc2bc3db01" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-10b5e087-c7ba-4be4-af89-c7c751d95c6a">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-10b5e087-c7ba-4be4-af89-c7c751d95c6a" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum F_x &amp;= m a_x, \\
 \sum F_y &amp;= m a_y, \\
 \sum F_z &amp;= m a_z .
@@ -1759,8 +1759,8 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 <div><p>“The instantaneous rate at which a body’s momentum changes is equal to the net force acting on the body.”</p>
 </div></blockquote>
 <p>This is written by the vector equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5085a7a1-faa3-45e0-8dd0-5aa7906d9fd0">
-<span class="eqno">(5.6)<a class="headerlink" href="#equation-5085a7a1-faa3-45e0-8dd0-5aa7906d9fd0" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f4ea119a-aabb-4c03-9555-e93fdd3b43d7">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-f4ea119a-aabb-4c03-9555-e93fdd3b43d7" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} = \frac{d\vec{p}}{dt}.
 \end{align}\]</div>
 <p>Momentum was described by Newton as “quantity of motion,” or a way of combining both the velocity and mass of an object.  For now, it’s sufficient to define <em>momentum</em> <span class="math notranslate nohighlight">\(\vec{p}\)</span> as the product of the mass of the object <span class="math notranslate nohighlight">\(m\)</span> and its velocity <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span>:</p>
@@ -1804,7 +1804,7 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
   </div>
   <div class="video-caption" style="margin-top:0.5em; text-align:left; color:#666;">This video illustrates the difference between mass and weight through man-on-the-street type interviews.</div>
 </div></div>
-<section id="units-of-force">
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.04.01 · Section</div><section id="units-of-force">
 <h3><span class="section-number">5.4.1. </span>Units of Force<a class="headerlink" href="#units-of-force" title="Link to this heading">#</a></h3>
 <p>The scalar equation <span class="math notranslate nohighlight">\(F_{\rm net} = ma\)</span> is used to define the net force in terms of mass, length, and time.  The SI unit of force is the newton.  Using <span class="math notranslate nohighlight">\(F_{\rm net} = ma\)</span>, we can see that</p>
 <div class="math notranslate nohighlight">
@@ -1814,8 +1814,8 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span> 
-<span class="n">lb_to_N</span> <span class="o">=</span> <span class="mf">4.448</span> <span class="c1"># Newtons in a pound</span>
-<span class="n">st_to_N</span> <span class="o">=</span> <span class="mi">14</span><span class="o">*</span><span class="n">lb_to_N</span> <span class="c1">#Newtons in a stone</span>
+<span class="n">lb_to_N</span> <span class="o">=</span> <span class="mf">4.448</span> <span class="c1"># newtons in a pound</span>
+<span class="n">st_to_N</span> <span class="o">=</span> <span class="mi">14</span><span class="o">*</span><span class="n">lb_to_N</span> <span class="c1"># newtons in a stone</span>
 
 <span class="n">my_weight</span> <span class="o">=</span> <span class="mi">150</span> <span class="c1">#lbs</span>
 <span class="n">weight_N</span> <span class="o">=</span> <span class="n">my_weight</span><span class="o">*</span><span class="n">lb_to_N</span> 
@@ -1830,8 +1830,8 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 </div>
 </div>
 </div>
-</section>
-<section id="weight-and-gravitational-force">
+</section></div>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.04.01 · Section</div><section id="weight-and-gravitational-force">
 <h3><span class="section-number">5.4.2. </span>Weight and Gravitational Force<a class="headerlink" href="#weight-and-gravitational-force" title="Link to this heading">#</a></h3>
 <p>When an object is dropped on Earth, it accelerates toward Earth’s center.  Newton’s 2nd law says that a net force on an object is responsible for its acceleration.  If air resistance is negligible, the net force on a falling object is the gravitational force, which is called its <strong>weight <span class="math notranslate nohighlight">\(\vec{w}\)</span></strong>, or its force due to gravity acting on an object of mass <span class="math notranslate nohighlight">\(m\)</span>.</p>
 <p>Weight is denoted as a vector because it has a direction (<em>down</em>) and hence, weight is a downward force.  The magnitude of weight is denoted by <span class="math notranslate nohighlight">\(w\)</span>.  Using Newton’s 2nd law, we can derive an equation for weight.</p>
@@ -1854,7 +1854,7 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 <div class="math notranslate nohighlight">
 \[ w = mg = (1.0\ {\rm kg})(9.81\ {\rm m/s^2}) = 9.81\ {\rm N}. \]</div>
 <p>When the net external force on an object is its weight, we say that it is in <strong>free fall</strong>, which means that the only force acting on the object is gravity.</p>
-<p>Acceleration due to gravity <span class="math notranslate nohighlight">\(g\)</span> varies slightly over Earth’s surface, so the weight of an object depends on its location and is not an intrinsic property of the object.  Weight varies dramatically if we leave Earth’s surface, where on the Moon <span class="math notranslate nohighlight">\(g\approx 1.62\ {\rm m/s^2}\)</span> (about 1/6 of the value on Earth’s surface).  A <span class="math notranslate nohighlight">\(1\)</span>-kg weight has a weight of <span class="math notranslate nohighlight">\(9.8\ {\rm N}\)</span> on Earth, while it is only <span class="math notranslate nohighlight">\(1.6\ {\rm N}\)</span> on the Moon.</p>
+<p>Acceleration due to gravity <span class="math notranslate nohighlight">\(g\)</span> varies slightly over Earth’s surface, so the weight of an object depends on its location and is not an intrinsic property of the object.  Weight varies dramatically if we leave Earth’s surface, where on the Moon <span class="math notranslate nohighlight">\(g\approx 1.62\ {\rm m/s^2}\)</span> (about 1/6 of the value on Earth’s surface).  A <span class="math notranslate nohighlight">\(1\)</span>-kg object has a weight of <span class="math notranslate nohighlight">\(9.8\ {\rm N}\)</span> on Earth, while it is only <span class="math notranslate nohighlight">\(1.6\ {\rm N}\)</span> on the Moon.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Weight and mass are different physical quantities, although they are closely related.</p>
@@ -1976,7 +1976,7 @@ The required upward force applied by the farmer is 207.523 N (210 N to two signi
   <div class="video-caption" style="margin-top:0.5em; text-align:left; color:#666;">This video reviews Newton’s three laws of motion, emphasizing net force and free-body diagrams.  Use it as a conceptual refresher before beginning Newton’s third law examples.</div>
 </div></div>
 </section>
-</section>
+</section></div>
 </section>
 <section id="newton-s-3rd-law">
 <h2><span class="section-number">5.5. </span>Newton’s 3rd Law<a class="headerlink" href="#newton-s-3rd-law" title="Link to this heading">#</a></h2>
@@ -2297,10 +2297,10 @@ The professor's force on the cart is 52.5 N (53 N to two significant figures).
 </section>
 <section id="common-forces">
 <h2><span class="section-number">5.6. </span>Common Forces<a class="headerlink" href="#common-forces" title="Link to this heading">#</a></h2>
-<section id="normal-force">
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.04.01 · Section</div><section id="normal-force">
 <h3><span class="section-number">5.6.1. </span>Normal Force<a class="headerlink" href="#normal-force" title="Link to this heading">#</a></h3>
 <p>Weight is a pervasive force that acts at all times and must be counteracted to keep an object from falling (i.e., in static equilibrium).  You must support the weight of a heavy object by pushing up on it when you hold it stationary.</p>
-<p>When a bag of dog food is placed on the table (see Fig. <a class="reference internal" href="#normal-force-fig"><span class="std std-numref">5.16</span></a>), the table sags slightly under the load.  This is more noticeable on a card table, compared to a sturdy oak table.  Unless an object is deformed beyond its limit, <em>it will exert a restoring force</em> like a spring.  The greater the deformation, the greater the restoring force.  The next external force on the load is zero, when the load is stationary on the table.</p>
+<p>When a bag of dog food is placed on the table (see Fig. <a class="reference internal" href="#normal-force-fig"><span class="std std-numref">5.16</span></a>), the table sags slightly under the load.  This is more noticeable on a card table, compared to a sturdy oak table.  Unless an object is deformed beyond its limit, <em>it will exert a restoring force</em> like a spring.  The greater the deformation, the greater the restoring force.  The net external force on the load is zero, when the load is stationary on the table.</p>
 <figure class="align-default" id="normal-force-fig">
 <img alt="normal force example" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/f15839d690c6a72056876d484e4d7cf88bfbc674" />
 <figcaption>
@@ -2308,9 +2308,9 @@ The professor's force on the cart is 52.5 N (53 N to two significant figures).
 <span class="math notranslate nohighlight">\(\vec{w}\)</span> so that it doesn’t drop to the ground. (b) The card table sags when the dog food is placed on it, much like a stiff trampoline. Elastic restoring forces in the table grow as it sags until they supply a force $\vec{N} equal in magnitude and opposite in direction to the weight of the load. Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-6-common-forces">Common Forces</a></span><a class="headerlink" href="#normal-force-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
-<p>Whatever supports a load must supply an upward force <em>equal</em> to the weight of the load.  If the force supporting the weight of an object is perpendicular to the surface of contact, this is defined as a <strong>normal force</strong> <span class="math notranslate nohighlight">\(\vec{N}\)</span>.  This means that the normal force experienced by an object resting on a horizontal forced can be expressed in vector form and scalar form as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7089a522-2448-47f3-9eea-090b9cfecf51">
-<span class="eqno">(5.7)<a class="headerlink" href="#equation-7089a522-2448-47f3-9eea-090b9cfecf51" title="Permalink to this equation">#</a></span>\[\begin{align}
+<p>Whatever supports a load must supply an upward force <em>equal</em> to the weight of the load.  If the force supporting the weight of an object is perpendicular to the surface of contact, this is defined as a <strong>normal force</strong> <span class="math notranslate nohighlight">\(\vec{N}\)</span>.  This means that the normal force experienced by an object resting on a horizontal surface can be expressed in vector form and scalar form as:</p>
+<div class="amsmath math notranslate nohighlight" id="equation-9dbf73b3-6f6e-4b63-b6df-54bb40c92c14">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-9dbf73b3-6f6e-4b63-b6df-54bb40c92c14" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{N} &amp;= m\vec{g}, \\
 N &amp;= mg.
 \end{align}\]</div>
@@ -2513,7 +2513,7 @@ N &amp;= mg\cos{\theta}.
 </div>
 </details>
 </div>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.03 · Section</div><section id="example-problem-weight-on-an-incline">
+<section id="example-problem-weight-on-an-incline">
 <h4><span class="section-number">5.6.1.1. </span><strong>Example Problem</strong>: Weight on an incline<a class="headerlink" href="#example-problem-weight-on-an-incline" title="Link to this heading">#</a></h4>
 <div class="exercise etamu-exercise admonition" id="Chapter05/newtons-laws-exercise-11">
 
@@ -2536,33 +2536,33 @@ The incline makes an angle of <span class="math notranslate nohighlight">\(25^\c
 <summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-pencil" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.013 1.427a1.75 1.75 0 0 1 2.474 0l1.086 1.086a1.75 1.75 0 0 1 0 2.474l-8.61 8.61c-.21.21-.47.364-.756.445l-3.251.93a.75.75 0 0 1-.927-.928l.929-3.25c.081-.286.235-.547.445-.758l8.61-8.61Zm.176 4.823L9.75 4.81l-6.286 6.287a.253.253 0 0 0-.064.108l-.558 1.953 1.953-.558a.253.253 0 0 0 .108-.064Zm1.238-3.763a.25.25 0 0 0-.354 0L10.811 3.75l1.439 1.44 1.263-1.263a.25.25 0 0 0 0-.354Z"></path></svg></span><span class="sd-summary-text">Show worked solution</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Model</strong></p>
-<p class="sd-card-text">The skier and equipment are modeled as one particle moving along a rigid incline. The <span class="math notranslate nohighlight">\(x\)</span> axis is chosen parallel to the slope and positive down the slope, while the <span class="math notranslate nohighlight">\(y\)</span> axis is chosen perpendicular to the slope and positive away from the surface. With this coordinate choice, the acceleration is along the slope and there is no acceleration perpendicular to the surface. The forces are the weight <span class="math notranslate nohighlight">\(\vec{w}\)</span>, the normal force <span class="math notranslate nohighlight">\(\vec{N}\)</span>, and, when present, the friction force <span class="math notranslate nohighlight">\(\vec{f}\)</span> acting up the slope.</p>
+<p class="sd-card-text">The skier and equipment are modeled as one particle moving along a rigid incline. The <span class="math notranslate nohighlight">\(x\)</span> axis is chosen parallel to the slope and positive up the slope, while the <span class="math notranslate nohighlight">\(y\)</span> axis is chosen perpendicular to the slope and positive away from the surface. The skier accelerates down the slope in both cases, and there is no acceleration perpendicular to the surface. The forces are the weight <span class="math notranslate nohighlight">\(\vec{w}\)</span>, the normal force <span class="math notranslate nohighlight">\(\vec{N}\)</span>, and, when present, the friction force <span class="math notranslate nohighlight">\(\vec{f}\)</span> acting up the slope.</p>
 <hr class="docutils" />
 <p class="sd-card-text"><strong>The Math</strong></p>
-<p class="sd-card-text">With the axes aligned with the incline, the downslope component of weight is <span class="math notranslate nohighlight">\(mg\sin\theta\)</span> and the perpendicular component has magnitude <span class="math notranslate nohighlight">\(mg\cos\theta\)</span>. The normal force balances the perpendicular component in both cases.</p>
+<p class="sd-card-text">The skier accelerates downslope, so <span class="math notranslate nohighlight">\(a_x=-a\)</span>, where <span class="math notranslate nohighlight">\(a\)</span> is the positive acceleration magnitude. The signed weight components are <span class="math notranslate nohighlight">\(w_x=-mg\sin\theta\)</span> and <span class="math notranslate nohighlight">\(w_y=-mg\cos\theta\)</span>. The normal force balances the perpendicular component in both cases.</p>
 <p class="sd-card-text"><strong>(a)</strong> When friction is negligible, Newton’s second law gives</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-\sum F_x &amp;= mg\sin\theta=ma_x,\\
+\sum F_x &amp;= -mg\sin\theta=m(-a),\\
 \sum F_y &amp;= N-mg\cos\theta=ma_y=0.
 \end{align*}\]</div>
 <p class="sd-card-text">The mass cancels from the downslope equation, so</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-a_x &amp;= g\sin\theta\\
+a &amp;= g\sin\theta\\
 &amp;=(9.81\ {\rm m/s^2})\sin25^\circ\\
 &amp;=4.1\ {\rm m/s^2}.
 \end{align*}\]</div>
 <p class="sd-card-text"><strong>(b)</strong> Friction opposes the downslope motion without changing the perpendicular force balance:</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-\sum F_x &amp;= mg\sin\theta-f=ma_x,\\
+\sum F_x &amp;= f-mg\sin\theta=m(-a),\\
 \sum F_y &amp;= N-mg\cos\theta=ma_y=0.
 \end{align*}\]</div>
 <p class="sd-card-text">The downslope acceleration is reduced to</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-a_x &amp;= \frac{mg\sin\theta-f}{m}\\
+a &amp;= \frac{mg\sin\theta-f}{m}\\
 &amp;=\frac{(60.0\ {\rm kg})(9.81\ {\rm m/s^2})\sin25^\circ-45.0\ {\rm N}}{60.0\ {\rm kg}}\\
 &amp;=3.4\ {\rm m/s^2}.
 \end{align*}\]</div>
@@ -2574,7 +2574,7 @@ a_x &amp;= \frac{mg\sin\theta-f}{m}\\
 <summary class="sd-summary-title sd-card-header etamu-dropdown-title sd-bg-secondary sd-bg-text-secondary">
 <span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">Show computational verification</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body etamu-dropdown-body docutils">
 <p class="sd-card-text"><strong>The Verification</strong></p>
-<p class="sd-card-text">The Python calculation resolves the weight along the incline and evaluates the acceleration for each friction condition from the original data. The results, <span class="math notranslate nohighlight">\(4.1\ {\rm m/s^2}\)</span> and <span class="math notranslate nohighlight">\(3.4\ {\rm m/s^2}\)</span>, agree with the analytical answers and confirm that friction reduces the downslope acceleration. The schematic uses an enlarged friction arrow for visibility; the calculation uses the actual <span class="math notranslate nohighlight">\(45.0\ {\rm N}\)</span> force.</p>
+<p class="sd-card-text">The Python calculation resolves the weight into component magnitudes and evaluates the positive downslope acceleration magnitude for each friction condition from the original data. The magnitudes <span class="math notranslate nohighlight">\(4.1\ {\rm m/s^2}\)</span> and <span class="math notranslate nohighlight">\(3.4\ {\rm m/s^2}\)</span> agree with the analytical answers, and both signed <span class="math notranslate nohighlight">\(x\)</span> components are negative because positive <span class="math notranslate nohighlight">\(x\)</span> points upslope. The schematic uses an enlarged friction arrow for visibility; the calculation uses the actual <span class="math notranslate nohighlight">\(45.0\ {\rm N}\)</span> force.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -2587,11 +2587,11 @@ a_x &amp;= \frac{mg\sin\theta-f}{m}\\
 <span class="n">theta</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">deg2rad</span><span class="p">(</span><span class="mf">25.0</span><span class="p">)</span>
 <span class="n">f</span> <span class="o">=</span> <span class="mf">45.0</span>            <span class="c1"># N</span>
 
-<span class="c1"># Weight components</span>
+<span class="c1"># Weight component magnitudes (both signed components are negative)</span>
 <span class="n">w</span> <span class="o">=</span> <span class="n">m</span> <span class="o">*</span> <span class="n">g</span>
 <span class="n">w_x</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
 <span class="n">w_y</span> <span class="o">=</span> <span class="n">w</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">theta</span><span class="p">)</span>
-<span class="c1"># Accelerations</span>
+<span class="c1"># Positive downslope acceleration magnitudes (a_x = -a)</span>
 <span class="n">a_no_fric</span> <span class="o">=</span> <span class="n">w_x</span> <span class="o">/</span> <span class="n">m</span>
 <span class="n">a_with_fric</span> <span class="o">=</span> <span class="p">(</span><span class="n">w_x</span> <span class="o">-</span> <span class="n">f</span><span class="p">)</span> <span class="o">/</span> <span class="n">m</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The skier's acceleration without friction is </span><span class="si">{</span><span class="n">a_no_fric</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> m/s^2 down the slope."</span><span class="p">)</span>
@@ -2668,8 +2668,8 @@ a_x &amp;= \frac{mg\sin\theta-f}{m}\\
 
 <span class="c1"># Draw coordinate axes</span>
 <span class="n">x_offset</span><span class="p">,</span> <span class="n">y_offset</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.2</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="o">*</span><span class="n">wx_dir</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">x_offset</span><span class="p">,</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">wx_dir</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">y_offset</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="n">x_offset</span><span class="p">,</span> <span class="n">y_offset</span><span class="p">),</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
-<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x_offset</span><span class="o">+</span><span class="mf">0.3</span><span class="o">*</span><span class="n">wx_dir</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">-</span><span class="mf">0.15</span><span class="o">*</span><span class="n">y_hat</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y_offset</span><span class="o">+</span><span class="mf">0.3</span><span class="o">*</span><span class="n">wx_dir</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">-</span><span class="mf">0.15</span><span class="o">*</span><span class="n">y_hat</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="sa">r</span><span class="s2">"$x$"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="o">*</span><span class="n">x_hat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">x_offset</span><span class="p">,</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">x_hat</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">y_offset</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="n">x_offset</span><span class="p">,</span> <span class="n">y_offset</span><span class="p">),</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.6</span><span class="o">*</span><span class="n">x_hat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.6</span><span class="o">*</span><span class="n">x_hat</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">y_offset</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"$x$"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
 <span class="n">ax</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="n">xy</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="o">*</span><span class="n">y_hat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">x_offset</span><span class="p">,</span> <span class="mf">0.5</span><span class="o">*</span><span class="n">y_hat</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">y_offset</span><span class="p">),</span> <span class="n">xytext</span><span class="o">=</span><span class="p">(</span><span class="n">x_offset</span><span class="p">,</span> <span class="n">y_offset</span><span class="p">),</span> <span class="n">arrowprops</span><span class="o">=</span><span class="nb">dict</span><span class="p">(</span><span class="n">arrowstyle</span><span class="o">=</span><span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.6</span><span class="o">*</span><span class="n">y_hat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">+</span><span class="n">x_offset</span><span class="p">,</span> <span class="mf">0.6</span><span class="o">*</span><span class="n">y_hat</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">+</span><span class="n">y_offset</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"$y$"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
@@ -2694,17 +2694,17 @@ a_x &amp;= \frac{mg\sin\theta-f}{m}\\
 The skier's acceleration with friction is 3.4 m/s^2 down the slope.
 </pre></div>
 </div>
-<img alt="../_images/25024677ebcfdf5d93b51ebd95b865c0171fb6e963036ad2a6335684bada87e7.png" src="../_images/25024677ebcfdf5d93b51ebd95b865c0171fb6e963036ad2a6335684bada87e7.png" />
+<img alt="../_images/3c818025c7f2cef37788cf7a5d6ec07120148ca463d78044c00a7128ef6ec9ad.png" src="../_images/3c818025c7f2cef37788cf7a5d6ec07120148ca463d78044c00a7128ef6ec9ad.png" />
 </div>
 </div>
 </div>
 </details></section>
 </div>
-</section></div>
 </section>
-<section id="tension">
+</section></div>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.04.01 · Section</div><section id="tension">
 <h3><span class="section-number">5.6.2. </span>Tension<a class="headerlink" href="#tension" title="Link to this heading">#</a></h3>
-<p>A <strong>tension</strong> is a force along the length of a medium, such as a rope or cable.  The word “tension” comes from a Latin word meaning “to stretch”.  Any flexible connecter (e.g., string, rope, wire, or cable) can exert a pull parallel to its length.  Consider the phrase: “You can’t push a rope.”  Instead tension force pulls outward along the two ends of a rope.</p>
+<p>A <strong>tension</strong> is a force along the length of a medium, such as a rope or cable.  The word “tension” comes from a Latin word meaning “to stretch”.  Any flexible connecter (e.g., string, rope, wire, or cable) can exert a pull parallel to its length.  Consider the phrase: “You can’t push a rope.”  Instead tension force pulls outward along the two ends of a rope. In the ideal model, tension has the same magnitude along a massless rope, including across a frictionless pulley.</p>
 <figure class="align-default" id="tension-mass-fig">
 <img alt="tension example" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/e6223d38fe778c8c84c54c0146b07807d40d7e7b" />
 <figcaption>
@@ -2713,7 +2713,7 @@ The skier's acceleration with friction is 3.4 m/s^2 down the slope.
 </figure>
 <p>Consider a person holding a <span class="math notranslate nohighlight">\(5.0\)</span>-kg mass on a rope (see Fig. <a class="reference internal" href="#tension-mass-fig"><span class="std std-numref">5.20</span></a>).  If the mass is stationary, then its acceleration is zero and the net force is zero.  The only external forces acting on the mass are its weight <span class="math notranslate nohighlight">\(w\)</span> and the tension <span class="math notranslate nohighlight">\(T\)</span> supplied by the rope.  Thus,</p>
 <div class="math notranslate nohighlight">
-\[ \vec{F}_{\rm net} = T-w = 0, \]</div>
+\[ \sum F_y=T-w=ma_y=0, \]</div>
 <p>where the <span class="math notranslate nohighlight">\(+\hat{j}\)</span> direction defines up.  The tension equals the weight of the supported mass,</p>
 <div class="math notranslate nohighlight">
 \[ T = w = mg, \]</div>
@@ -2734,31 +2734,20 @@ The skier's acceleration with friction is 3.4 m/s^2 down the slope.
 </figure>
 <hr class="docutils" />
 <p><strong>Large Tension</strong></p>
-<p>If we wish to create a large tension, we need to exert a force perpendicular to a taut flexible connector (see Fig. <a class="reference internal" href="#tension-tightrope-fig"><span class="std std-numref">5.21</span></a>).  The weight of the tightrope walker acts as a force perpendicular to the rope.</p>
-<p>Suppose that the tightrope walker is standing still, so the net force in both directions zero.  We can decompose the tension into 2 components: right <span class="math notranslate nohighlight">\(\vec{T}_R\)</span> and left <span class="math notranslate nohighlight">\(\vec{T}_L\)</span>.</p>
+<p>If we wish to create a large tension, we need to exert a force perpendicular to a taut flexible connector (see Fig. <a class="reference internal" href="#tension-tightrope-fig"><span class="std std-numref">5.21</span></a>).  The weight of the tightrope walker acts vertically, perpendicular to the horizontal line between the supports.</p>
+<p>Suppose that the tightrope walker is standing still, so the net force in both directions is zero. Take positive <span class="math notranslate nohighlight">\(x\)</span> to the right and positive <span class="math notranslate nohighlight">\(y\)</span> upward. The two tension forces act along the left and right segments of the wire, which make equal angles <span class="math notranslate nohighlight">\(\theta\)</span> with the horizontal.</p>
 <ol class="arabic simple">
-<li><p>Each section of rope is supporting the weight <span class="math notranslate nohighlight">\(\vec{w}\)</span> through their <span class="math notranslate nohighlight">\(y\)</span> components: <span class="math notranslate nohighlight">\(T_{Ly}\)</span> and <span class="math notranslate nohighlight">\(T_{Ry}\)</span>.</p></li>
-<li><p>The <span class="math notranslate nohighlight">\(x\)</span> component of the weight is balanced through each section of the rope, where <span class="math notranslate nohighlight">\(T_{Lx} = T_{Rx}\)</span>.</p></li>
+<li><p>The vertical tension components support the weight <span class="math notranslate nohighlight">\(\vec{w}\)</span>.</p></li>
+<li><p>The horizontal tension components balance one another.</p></li>
 </ol>
-<p>The net force is given as</p>
+<p>Newton’s second law for the stationary walker gives</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
-F_{{\rm net},y} &amp;= T_{Ry} + T_{Ly} - w = 0, \\
-F_{{\rm net},x} &amp;= T_{Rx} - T_{Lx} = 0,
-\end{align*} \]</div>
-<p>where we treat the tightrope walker as a particle at the center of the vectors, the <span class="math notranslate nohighlight">\(+\hat{i}\)</span> direction goes to the right of the walker, and up is in the <span class="math notranslate nohighlight">\(+\hat{j}\)</span> direction above the walker.</p>
-<p>We can examine the <span class="math notranslate nohighlight">\(x\)</span>-components first, where the rope bends from the horizontal by an angle <span class="math notranslate nohighlight">\(\theta\)</span> so that</p>
-<div class="amsmath math notranslate nohighlight">
-\[\begin{align*}
-T_{Rx} &amp;= T_R\cos{\theta}, \\
-T_{Lx} &amp;= T_L\cos{\theta}, \\
-T_R\cos{\theta} &amp;= T_L\cos{\theta}.
+\sum F_x &amp;= T_R\cos\theta-T_L\cos\theta=0,\\
+\sum F_y &amp;= T_R\sin\theta+T_L\sin\theta-mg=0.
 \end{align*}\]</div>
-<p>Since <span class="math notranslate nohighlight">\(\cos{\theta} \neq 0\)</span>, this implies <span class="math notranslate nohighlight">\(T_R = T_L\)</span>.</p>
-<p>From the example with the hanging mass (Fig. <a class="reference internal" href="#tension-mass-fig"><span class="std std-numref">5.20</span></a>), we saw that the tension acts along the rope and is the same magnitude everywhere.  If we cut the rope then the same tension <span class="math notranslate nohighlight">\(T\)</span> acts along both strands, not the sum of the forces from both sides.  As a result we can treat the left and right sides of the rope as having the same tension <span class="math notranslate nohighlight">\(T\)</span>, or</p>
-<div class="math notranslate nohighlight">
-\[ \boxed{T_R = T_L = T.}\]</div>
-<p>Turning to the <span class="math notranslate nohighlight">\(y\)</span>-components, we have <span class="math notranslate nohighlight">\(T_{Ry}\)</span> and <span class="math notranslate nohighlight">\(T_{Ly}\)</span> both in the positive direction and <span class="math notranslate nohighlight">\(T_{Ry} = T_{Ly} = T\sin{\theta}\)</span> using the same logic from the <span class="math notranslate nohighlight">\(x\)</span>-component analysis.  Therefore, we can write the <span class="math notranslate nohighlight">\(y\)</span>-components as</p>
+<p>The horizontal balance and symmetry of the wire imply <span class="math notranslate nohighlight">\(T_R=T_L=T\)</span> because <span class="math notranslate nohighlight">\(\cos\theta\ne0\)</span>.</p>
+<p>Both vertical tension components have magnitude <span class="math notranslate nohighlight">\(T\sin\theta\)</span> and point upward, so the vertical force balance becomes</p>
 <div class="amsmath math notranslate nohighlight">
 \[\begin{align*}
 2T\sin{\theta} - w &amp;= 0, \\
@@ -2772,7 +2761,7 @@ T &amp;= \frac{w}{2\sin{\theta}}.
 <div class="math notranslate nohighlight">
 \[ T = \frac{F_\perp}{2\sin{\theta}}. \]</div>
 <p>In this case, <span class="math notranslate nohighlight">\(T\)</span> becomes large as <span class="math notranslate nohighlight">\(\theta \to 0\)</span>.  Even the relatively small weight of any flexible connector will cause it to sag, since an infinite tension would result if it were horizontal (i.e., <span class="math notranslate nohighlight">\(\sin{\theta}=0\)</span>).</p>
-<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.03 · Section</div><section id="example-problem-tension-in-a-tightrope">
+<section id="example-problem-tension-in-a-tightrope">
 <h4><span class="section-number">5.6.2.1. </span><strong>Example Problem</strong>: Tension in a Tightrope<a class="headerlink" href="#example-problem-tension-in-a-tightrope" title="Link to this heading">#</a></h4>
 <div class="exercise etamu-exercise admonition" id="Chapter05/newtons-laws-exercise-12">
 
@@ -2845,11 +2834,11 @@ The combined upward force is 686.7 N; the weight is 686.7 N.
 </div>
 </details></section>
 </div>
-</section></div>
 </section>
-<section id="friction">
+</section></div>
+<div class="etamu-review-marker"><div class="etamu-review-marker-label">Revised · 1.4.04.05.04.01 · Section</div><section id="friction">
 <h3><span class="section-number">5.6.3. </span>Friction<a class="headerlink" href="#friction" title="Link to this heading">#</a></h3>
-<p>Friction is a resistive force the opposes motion.  The normal force acts in the opposite direction as the weight to keep an object at rest on a horizontal surface.</p>
+<p>Friction opposes relative sliding or the tendency toward relative sliding between contacting surfaces.  The normal force acts in the opposite direction as the weight to keep an object at rest on a horizontal surface.</p>
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
 <p>A block remains at rest on a rough incline.</p>
@@ -2859,19 +2848,19 @@ The combined upward force is 686.7 N; the weight is 686.7 N.
 <li><p>If the surface is tilted, the normal force balances the component of the weight perpendicular to the surface (i.e., <span class="math notranslate nohighlight">\(N = w_y\)</span>).</p></li>
 <li><p>If the object does not slide downward, the friction balances the component of the weight parallel to the inclined plane (i.e., <span class="math notranslate nohighlight">\(f = w_x\)</span>).</p></li>
 </ul>
-</section>
+</section></div>
 <section id="spring-force">
 <h3><span class="section-number">5.6.4. </span>Spring Force<a class="headerlink" href="#spring-force" title="Link to this heading">#</a></h3>
 <p>A spring is a special medium that has the ability to restore its shape.  To restore its shape, a spring exerts a restoring force that is proportional to and in the opposite direction in which it is stretched or compressed.</p>
 <p>The spring force is also known as <a class="reference external" href="https://en.wikipedia.org/wiki/Hooke%27s_law"><strong>Hooke’s law</strong></a>, which has a mathematical form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-69d189e5-27e7-4159-a667-89d9f3b83c50">
-<span class="eqno">(5.8)<a class="headerlink" href="#equation-69d189e5-27e7-4159-a667-89d9f3b83c50" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2b95ef48-3926-4f7f-b8ed-dc3aea954c31">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-2b95ef48-3926-4f7f-b8ed-dc3aea954c31" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} = -k\vec{x},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{x}\)</span> measures the position relative to the rest (relaxed) position <span class="math notranslate nohighlight">\(x_o = 0\)</span> and the constant <span class="math notranslate nohighlight">\(k\)</span> measures the spring’s stiffness (an intrinsic property).</p>
 <p>The line of action is parallel to the spring axis, which means we can use the scalar form:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-94d4ad7f-443d-4a4a-9701-e06273e2eddd">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-94d4ad7f-443d-4a4a-9701-e06273e2eddd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-f17b1b50-46ff-4fea-bf33-9395af8ccf4c">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-f17b1b50-46ff-4fea-bf33-9395af8ccf4c" title="Permalink to this equation">#</a></span>\[\begin{align}
 F = -k(x-x_o),
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(x\)</span> is measured along the spring axis.  We can now see that the restoring force is:</p>
@@ -3719,6 +3708,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.05.03 · 1b1e371f80d7</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.05.04.01 · d14196a4cbe7</aside>
 </body>
 </html>
