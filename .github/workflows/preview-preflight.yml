@@ -1,12 +1,8 @@
-name: Browser preflight (no deployment)
+name: Retired browser preflight
 on:
-  push:
-    branches: [preview-preflight]
-permissions:
-  contents: read
-concurrency:
-  group: introphysics-candidate-preflight
-  cancel-in-progress: true
+  workflow_dispatch:
 jobs:
-  candidate:
-    uses: ./.github/workflows/preview-build.yml
+  retired:
+    runs-on: ubuntu-24.04
+    steps:
+      - run: echo 'Use the single development preview workflow instead.'

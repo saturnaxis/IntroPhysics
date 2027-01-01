@@ -330,3 +330,8 @@ Author rejected preflight splitting as an end-to-end optimization. Identify cand
 
 
 Corrective candidate for .08.05.02.01: parse actual NUL-delimited Git diff, reject malformed records, reconcile exact base, paths and classification against committed inventory; real temporary Git repository tests cover modification, deletion, spaces, empty diff and mismatches. Selection remains advisory; no browser coverage reduced. Hosted acceptance required before activation.
+
+
+### v1.4.04.04.08.05.02.02 — Single development workflow and incremental browser scope
+
+Corrective run 53066808196 and publisher 53067645028 passed, retained d20e696. Remove preflight push trigger and artifact reuse round trip from development; preserve source, scientific, rendered and publication checks. Reconcile inventory and require exact retained parent and push-before identity for reduced selection. Recognized documentation skips browser installation and execution; code-only changes outside Chapter 5 receive affected-page desktop/tablet/phone light/dark smoke checks; Chapter 5 and unknown/shared changes retain the existing full 19-case preview matrix. This is conservative chapter-level selection, not example-level selection or a substitute for comprehensive milestone validation. Infrastructure change requires full matrix. Measure a subsequent ordinary candidate before claiming speedup. Python equivalence and direct Colab remain pending.
