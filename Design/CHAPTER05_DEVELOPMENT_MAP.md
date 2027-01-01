@@ -343,3 +343,6 @@ Documentation-only timing trial: hosted infrastructure acceptance run 5306798101
 ### v1.4.04.04.08.05.02.03 — Bounded example-level browser selection
 
 Documentation-only trial 53069374272 and publisher 53069639838 passed in 204 s versus 522 s, zero browser cases and 26 cached notebook loads. For Chapter 5 code-only edits with known verification IDs, require AST equivalence and matching retained rendered image elements, stream blocks and referenced local image bytes before limiting existing browser assertions to affected examples. Shared helper, unknown IDs, changed AST or outputs and mismatched provenance retain full fallback. All 18 configurations and JS-disabled case remain for affected examples; comprehensive default unchanged. Infrastructure candidate requires full validation; actual targeted timing requires a subsequent trial. Direct Colab and Python equivalence remain pending.
+
+
+Bounded example-level timing trial following successful 53070325539 and publisher 53071127113: add spaces around division in Mass of a Car only. Require identical AST, rendered streams and image bytes, targeted example selection and exact retention. Compare elapsed time with 522 s full and 204 s documentation-only baselines. Mandatory Colab acceptance remains outstanding.
