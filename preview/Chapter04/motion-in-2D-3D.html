@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.05.02.07.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/91be9cdcd5e702df12de3e7e40ae62e26d4de34c">91be9cdcd5e7</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.05.03 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/9a91f0ef84271b4f3e0147ab39acfe640dba7e8f">9a91f0ef8427</a></aside>
 
   
   
@@ -631,8 +631,8 @@ document.write(`
 <h3><span class="section-number">4.1.1. </span>Displacement Vector<a class="headerlink" href="#displacement-vector" title="Link to this heading">#</a></h3>
 <p>To describe motion in 2D and 3D, we must first define a coordinate system, including a convention of axes. <em>Recall that the sign of the acceleration due to gravity was determined by the convention that we chose.</em>  We usually use the Cartesian coordinate system to locate a particle at point <span class="math notranslate nohighlight">\(P(x,y,z)\)</span> in 3 dimensions.  If the particle is moving, the variables <span class="math notranslate nohighlight">\(x,y,z\)</span> are functions of time <span class="math notranslate nohighlight">\(t\)</span>.</p>
 <p>The position vector <span class="math notranslate nohighlight">\(\vec{r}(t)\)</span> locates the point <span class="math notranslate nohighlight">\(P\)</span> at time <span class="math notranslate nohighlight">\(t\)</span> relative to the origin, by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8e8a3ce9-2df4-4009-bc57-c6bd92f7ff3c">
-<span class="eqno">(4.1)<a class="headerlink" href="#equation-8e8a3ce9-2df4-4009-bc57-c6bd92f7ff3c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-715e2e40-0c4c-49d3-a86b-97904cb49786">
+<span class="eqno">(4.1)<a class="headerlink" href="#equation-715e2e40-0c4c-49d3-a86b-97904cb49786" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r}(t) = x(t)\hat{i} + y(t)\hat{j} + z(t)\hat{k}.
 \end{align}\]</div>
 <figure class="align-default" id="d-position-fig">
@@ -652,8 +652,8 @@ document.write(`
 </div>
 </details></div>
 <p>We can now define the 3D displacement vector <span class="math notranslate nohighlight">\(\Delta \vec{r}\)</span> as the difference between the position vector <span class="math notranslate nohighlight">\(\vec{r}(t_2)\)</span> at time <span class="math notranslate nohighlight">\(t_2\)</span> and the initial position vector <span class="math notranslate nohighlight">\(\vec{r}(t_1)\)</span> at time <span class="math notranslate nohighlight">\(t_1\)</span>, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-46e3c2b4-7fd8-48d6-8a03-831b4c8e7819">
-<span class="eqno">(4.2)<a class="headerlink" href="#equation-46e3c2b4-7fd8-48d6-8a03-831b4c8e7819" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-99b23c16-a33f-416e-aed5-c9336a593280">
+<span class="eqno">(4.2)<a class="headerlink" href="#equation-99b23c16-a33f-416e-aed5-c9336a593280" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta \vec{r} = \vec{r}(t_2) - \vec{r}(t_1).
 \end{align}\]</div>
 <p>Three-dimensional vector addition is performed in the same way as in 2D, by adding the corresponding components or graphically by using the head-to-tail method.</p>
@@ -878,8 +878,8 @@ The displacement points 67.5 degrees south of east.
 <section id="velocity-vector">
 <h3><span class="section-number">4.1.2. </span>Velocity Vector<a class="headerlink" href="#velocity-vector" title="Link to this heading">#</a></h3>
 <p>Previously, we defined the velocity in 1D through the derivative of <span class="math notranslate nohighlight">\(x(t)\)</span>.  To expand it to 2D or 3D, we simply replace <span class="math notranslate nohighlight">\(x(t) \rightarrow \vec{r}(t)\)</span> to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a6cb0bd4-0d70-43dd-8097-6996f2b89844">
-<span class="eqno">(4.3)<a class="headerlink" href="#equation-a6cb0bd4-0d70-43dd-8097-6996f2b89844" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b57ce968-7aa7-4e8c-bf7e-f5696c53c2af">
+<span class="eqno">(4.3)<a class="headerlink" href="#equation-b57ce968-7aa7-4e8c-bf7e-f5696c53c2af" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}(t) &amp;= \lim_{\Delta t\rightarrow 0} \frac{\vec{r}(t+\Delta t)-
 \vec{r}(t)}{\Delta t} = \frac{d\vec{r}}{dt}.
 \end{align}\]</div>
@@ -926,19 +926,19 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-2-conten
 <p class="sd-card-text">The instantaneous velocity points tangent to the path in the direction of motion. It does not generally point from the origin to the particle.</p>
 </div>
 </details></div>
-<div class="amsmath math notranslate nohighlight" id="equation-e73033f7-7e24-4abe-9d21-c7b77a71f268">
-<span class="eqno">(4.4)<a class="headerlink" href="#equation-e73033f7-7e24-4abe-9d21-c7b77a71f268" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8215e5f3-ecd0-418b-80ea-51d99fcb05f1">
+<span class="eqno">(4.4)<a class="headerlink" href="#equation-8215e5f3-ecd0-418b-80ea-51d99fcb05f1" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r} &amp;= x(t)\hat{i} + y(t)\hat{j} + z(t)\hat{k}, \\
 \vec{\rm v} &amp;= v_x(t)\hat{i} + v_y(t)\hat{j} + v_z(t)\hat{k},
 \end{align}\]</div>
 <p>where</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1747bd25-4b8f-48aa-8c04-e7066426ef46">
-<span class="eqno">(4.5)<a class="headerlink" href="#equation-1747bd25-4b8f-48aa-8c04-e7066426ef46" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ddcc9141-40e6-474d-83fd-d2322fd1ebdf">
+<span class="eqno">(4.5)<a class="headerlink" href="#equation-ddcc9141-40e6-474d-83fd-d2322fd1ebdf" title="Permalink to this equation">#</a></span>\[\begin{align}
 v_x(t) = \frac{dx(t)}{dt}, \quad &amp; v_y(t) = \frac{dy(t)}{dt}, \quad &amp; v_z(t) = \frac{dz(t)}{dt}.
 \end{align}\]</div>
 <p>The average velocity <span class="math notranslate nohighlight">\(\bar{v}\)</span> was described as a vector in the previous chapter, and there is a 2D or 3D equivalent given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-710ec286-6752-40a5-9ae4-6e257b8f8043">
-<span class="eqno">(4.6)<a class="headerlink" href="#equation-710ec286-6752-40a5-9ae4-6e257b8f8043" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-49c59ad8-164b-4ede-a82a-29d1153daa18">
+<span class="eqno">(4.6)<a class="headerlink" href="#equation-49c59ad8-164b-4ede-a82a-29d1153daa18" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}_{\rm avg}(t_2,t_1) = \frac{\vec{r}(t_2)-\vec{r}(t_1)}{t_2-t_1}.
 \end{align}\]</div>
 <div class="note admonition">
@@ -1119,13 +1119,13 @@ Animation</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content"
 <section id="instantaneous-acceleration">
 <h3><span class="section-number">4.2.1. </span>Instantaneous Acceleration<a class="headerlink" href="#instantaneous-acceleration" title="Link to this heading">#</a></h3>
 <p>The <strong>acceleration vector</strong> <span class="math notranslate nohighlight">\(\vec{a}(t)\)</span> is the instantaneous acceleration at any point in time along an object’s trajectory.  It can be obtained in a similar way as was the velocity vector.  Taking the derivative of <span class="math notranslate nohighlight">\(\vec{\rm v}(t)\)</span> with respect to time, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ed78388b-dc71-4fcf-820d-b805a0779845">
-<span class="eqno">(4.7)<a class="headerlink" href="#equation-ed78388b-dc71-4fcf-820d-b805a0779845" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-dc457ede-0c87-415e-8ca9-a51cffdf434d">
+<span class="eqno">(4.7)<a class="headerlink" href="#equation-dc457ede-0c87-415e-8ca9-a51cffdf434d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a}(t) &amp;= \lim_{\Delta t\to 0}\frac{\vec{\rm v}(t+\Delta t)-\vec{\rm v}(t)}{\Delta t} = \frac{d\vec{\rm v}(t)}{dt}.
 \end{align}\]</div>
 <p>In terms of components we have the following form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-531f6aa3-bcb5-4270-86a4-ffbb50f6512e">
-<span class="eqno">(4.8)<a class="headerlink" href="#equation-531f6aa3-bcb5-4270-86a4-ffbb50f6512e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-efb7b208-fcb0-48c9-aa02-e167d0e56ba5">
+<span class="eqno">(4.8)<a class="headerlink" href="#equation-efb7b208-fcb0-48c9-aa02-e167d0e56ba5" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a}(t) &amp;= \frac{dv_x(t)}{dt}\ \hat{i} + \frac{dv_y(t)}{dt}\ \hat{j} + \frac{dv_z(t)}{dt}\ \hat{k},\\
 &amp;= \frac{d^2x(t)}{dt^2}\ \hat{i} + \frac{d^2y(t)}{dt^2}\ \hat{j} + \frac{d^2z(t)}{dt^2}\ \hat{k}.
 \end{align}\]</div>
@@ -1418,14 +1418,14 @@ observer.observe(container);
 <p class="sd-card-text">The elapsed time is the same for both motions. Each component can be solved separately, but both describe the object at the same time.</p>
 </div>
 </details></div>
-<div class="amsmath math notranslate nohighlight" id="equation-27302692-b539-4c3e-bec5-cd3fd2a33ebd">
-<span class="eqno">(4.9)<a class="headerlink" href="#equation-27302692-b539-4c3e-bec5-cd3fd2a33ebd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4f0f4e0e-00b0-4077-93f1-6d776daedace">
+<span class="eqno">(4.9)<a class="headerlink" href="#equation-4f0f4e0e-00b0-4077-93f1-6d776daedace" title="Permalink to this equation">#</a></span>\[\begin{align}
 x(t) &amp;= x_o + \left(v_x\right)_{\rm avg} t, \quad &amp; v_x(t) &amp;= v_{ox} + a_x t, \\
 x(t) &amp;= x_o + v_{ox}t + \frac{1}{2}a_x t^2, \quad &amp; v_x^2(t) &amp;= v_{ox}^2 + 2a_x(x-x_o).
 \end{align}\]</div>
 <p>and</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e24820e8-c622-42e8-ae8a-b2e81491ad78">
-<span class="eqno">(4.10)<a class="headerlink" href="#equation-e24820e8-c622-42e8-ae8a-b2e81491ad78" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5b24b958-6768-410d-8755-8c68c32bddb6">
+<span class="eqno">(4.10)<a class="headerlink" href="#equation-5b24b958-6768-410d-8755-8c68c32bddb6" title="Permalink to this equation">#</a></span>\[\begin{align}
 y(t) &amp;= y_o + \left(v_y\right)_{\rm avg} t, \quad &amp; v_y(t) &amp;= v_{oy} + a_y t, \\
 y(t) &amp;= y_o + v_{oy}t + \frac{1}{2}a_y t^2, \quad &amp; v_y^2(t) &amp;= v_{oy}^2 + 2a_y(y-y_o).
 \end{align}\]</div>
@@ -1665,8 +1665,8 @@ At t = 10.0 s, the skier's velocity is (24.4 i-hat -6.54 j-hat) m/s.
 <div class="math notranslate nohighlight">
 \[ a_y = -g = -9.81\ {\rm m/s^2} \quad (-32.2\ {\rm ft/s^2}). \]</div>
 <p>Because gravity is vertical, <span class="math notranslate nohighlight">\(a_x = 0\)</span> and <span class="math notranslate nohighlight">\(v_x = v_{ox}\)</span>.  We can then write the kinematic equations for motion in a uniform gravitational field as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e24e90d3-ffd8-412c-9034-850e0bdb6860">
-<span class="eqno">(4.11)<a class="headerlink" href="#equation-e24e90d3-ffd8-412c-9034-850e0bdb6860" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b3a8c8cf-5dd8-485f-8311-200a5e10eccc">
+<span class="eqno">(4.11)<a class="headerlink" href="#equation-b3a8c8cf-5dd8-485f-8311-200a5e10eccc" title="Permalink to this equation">#</a></span>\[\begin{align}
 x &amp;= x_o + v_{ox} t, \quad &amp; y &amp;= y_o + v_{oy} t - \frac{1}{2}gt^2, \\
 v_x &amp;= v_{ox}, \quad &amp; v_y &amp;= v_{oy} - gt,\\
 &amp;  &amp; v_y^2 &amp;= v_{oy}^2 - 2g(y-y_o).
@@ -1971,8 +1971,8 @@ y-y_o &amp;= v_{oy}t - \frac{1}{2}gt^2, \\
 &amp;= \left(v_o\sin{\theta_o}\right)t - \frac{1}{2}gt^2 = 0.
 \end{align*}\]</div>
 <p>We can solve for <span class="math notranslate nohighlight">\(t\)</span> and set it equal to the time of flight <span class="math notranslate nohighlight">\(t=T_{\rm tof}\)</span> to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-99429350-a5c9-46c9-9900-90e447045543">
-<span class="eqno">(4.12)<a class="headerlink" href="#equation-99429350-a5c9-46c9-9900-90e447045543" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-04da2e2d-24e6-44c5-ab33-fcca2574e831">
+<span class="eqno">(4.12)<a class="headerlink" href="#equation-04da2e2d-24e6-44c5-ab33-fcca2574e831" title="Permalink to this equation">#</a></span>\[\begin{align}
 t\left(v_o\sin{\theta_o} - \frac{gt}{2}\right) &amp;= 0, \\
 v_o\sin{\theta_o} &amp;= \frac{gt}{2}, \\
 T_{\rm tof} &amp;= \frac{2v_o\sin{\theta_o}}{g}.
@@ -2014,8 +2014,8 @@ y &amp;= \frac{v_{oy}}{v_{ox}}x - \frac{g}{2}\left(\frac{x}{v_{ox}}\right)^2, \\
 &amp;= \frac{x\sin{\theta_o}}{\cos{\theta_o}} - \frac{g}{2}\left(\frac{x}{v_o\cos{\theta_o}}\right)^2.
 \end{align*}\]</div>
 <p>Rearranging terms, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-48689f51-6e6a-46da-b9a3-578e3d75de0a">
-<span class="eqno">(4.13)<a class="headerlink" href="#equation-48689f51-6e6a-46da-b9a3-578e3d75de0a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9f4929d9-a2e0-4d59-bfdd-add74d55e0a0">
+<span class="eqno">(4.13)<a class="headerlink" href="#equation-9f4929d9-a2e0-4d59-bfdd-add74d55e0a0" title="Permalink to this equation">#</a></span>\[\begin{align}
 y &amp;= \left(\tan{\theta_o}\right)x - \left[\frac{g}{2\left(v_o\cos{\theta_o}\right)^2} \right]x^2.
 \end{align} \]</div>
 <p>This trajectory equation is an equation of a parabola (<span class="math notranslate nohighlight">\(y = c + bx + ax^2\)</span>) with coefficients</p>
@@ -2047,8 +2047,8 @@ x &amp;= \frac{\sin{\theta_o}}{\cos{\theta_o}} \frac{2\left(v_o \cos{\theta_o}\r
 </div>
 </details></div>
 <p>Using the <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_trigonometric_identities#Double-angle_formulae"><strong>trig identity</strong></a> <span class="math notranslate nohighlight">\(\sin{2\theta_o} (= 2\sin{\theta_o}\cos{\theta_o})\)</span> and setting <span class="math notranslate nohighlight">\(x=R\)</span> for range, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-eea1986a-05d8-496a-83a9-9f0d7d83bbf6">
-<span class="eqno">(4.14)<a class="headerlink" href="#equation-eea1986a-05d8-496a-83a9-9f0d7d83bbf6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-060b41d5-0c0f-4521-a2fb-3558f8e88c5d">
+<span class="eqno">(4.14)<a class="headerlink" href="#equation-060b41d5-0c0f-4521-a2fb-3558f8e88c5d" title="Permalink to this equation">#</a></span>\[\begin{align}
 R &amp;= \frac{v_o^2\sin{2\theta_o}}{g}.
 \end{align}\]</div>
 <p>The range is directly proportional to the square of the initial speed <span class="math notranslate nohighlight">\(v_o\)</span>, depends on the launch angle through <span class="math notranslate nohighlight">\(\sin{2\theta_o}\)</span>, and inversely proportional to the acceleration due to gravity <span class="math notranslate nohighlight">\(g\)</span>.</p>
@@ -2354,8 +2354,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-14-conte
 &amp;= \left(\frac{v}{r}\right) v = \frac{v^2}{r}.
 \end{align*}\]</div>
 <p>A particle moving in a circle at a constant speed has an acceleration with magnitude</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d79ce62c-0475-486d-8373-d627b0eff9a5">
-<span class="eqno">(4.15)<a class="headerlink" href="#equation-d79ce62c-0475-486d-8373-d627b0eff9a5" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5c57aaa1-5d1d-46f8-bf01-274b5a251973">
+<span class="eqno">(4.15)<a class="headerlink" href="#equation-5c57aaa1-5d1d-46f8-bf01-274b5a251973" title="Permalink to this equation">#</a></span>\[\begin{align}
 a_c = \frac{v^2}{r}.
 \end{align}\]</div>
 <div class="tip etamu-checkpoint admonition">
@@ -2474,8 +2474,8 @@ This turning radius is 1.83 km.
 <section id="equations-of-motion-for-uniform-circular-motion">
 <h3><span class="section-number">4.3.2. </span>Equations of Motion for Uniform Circular Motion<a class="headerlink" href="#equations-of-motion-for-uniform-circular-motion" title="Link to this heading">#</a></h3>
 <p>A particle undergoing circular motion can be described using its position vector <span class="math notranslate nohighlight">\(\vec{r}\)</span>.  As the particle moves on the circle, its position vector sweeps out the angle <span class="math notranslate nohighlight">\(\theta\)</span> (measured relative to the <span class="math notranslate nohighlight">\(+\hat{i}\)</span> direction).  The vector <span class="math notranslate nohighlight">\(\vec{r}(t)\)</span> can be represented in terms of its components by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-410fe10d-f89c-4557-b65e-cd66a0e89ac8">
-<span class="eqno">(4.16)<a class="headerlink" href="#equation-410fe10d-f89c-4557-b65e-cd66a0e89ac8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9411c629-5ba9-4c1d-ab94-3753d6ff26eb">
+<span class="eqno">(4.16)<a class="headerlink" href="#equation-9411c629-5ba9-4c1d-ab94-3753d6ff26eb" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r}(t) = A\cos{\omega t}\, \hat{i} + A \sin{\omega t}\, \hat{j},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\omega\)</span> represents the angular frequency in units of <span class="math notranslate nohighlight">\(\rm rad/s\)</span>.  Similar to linear motion with constant velocity, we can describe circular motion with constant angular velocity using an analogous kinematic equation:</p>
@@ -2488,8 +2488,8 @@ x &amp;= x_o+{\rm v}_x t &amp;&amp;\text{(linear motion)}\\
 <div class="math notranslate nohighlight">
 \[ \omega = \frac{2\pi}{T}. \]</div>
 <p>Velocity and acceleration can be found by differentiation of the position function, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9ec01227-aafc-4673-b29b-f9007dc149e9">
-<span class="eqno">(4.17)<a class="headerlink" href="#equation-9ec01227-aafc-4673-b29b-f9007dc149e9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-c333e723-ab78-4447-aa6d-d8731d2bcf76">
+<span class="eqno">(4.17)<a class="headerlink" href="#equation-c333e723-ab78-4447-aa6d-d8731d2bcf76" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}(t) &amp;= \frac{d\vec{r}}{dt}, \\
 &amp;= -A\omega\sin{\omega t}\, \hat{i} + A\omega \cos{\omega t}\, \hat{j},\\
 \vec{a}(t) &amp;= \frac{d\vec{\rm v}}{dt}, \\
@@ -2592,13 +2592,13 @@ At t = 2.0e-07 s, the proton is at (0.15 i-hat -0.094 j-hat) m.
 <h3><span class="section-number">4.3.3. </span>Nonuniform Circular Motion<a class="headerlink" href="#nonuniform-circular-motion" title="Link to this heading">#</a></h3>
 <p>Circular motion does not have to be at a constant speed, where a particle can accelerate in the normal fashion (e.g., speed up or slow down).</p>
 <p>If the particle is changing speed (as well as direction), then we introduce another acceleration in the direction tangential to the circle (i.e., transverse acceleration).  The centripetal acceleration is the time rate of change of the <em>direction</em> of the velocity vector, where the <strong>tangential acceleration</strong> <span class="math notranslate nohighlight">\(a_T\)</span> is the time rate of change of the <em>magnitude</em> of the velocity vector.  This is given by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-654061c0-b4df-4fac-9cbe-841572611b3d">
-<span class="eqno">(4.18)<a class="headerlink" href="#equation-654061c0-b4df-4fac-9cbe-841572611b3d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6cd96436-3558-4343-bfc4-42ea37ae6f40">
+<span class="eqno">(4.18)<a class="headerlink" href="#equation-6cd96436-3558-4343-bfc4-42ea37ae6f40" title="Permalink to this equation">#</a></span>\[\begin{align}
 a_T = \frac{d|\vec{\rm v}|}{dt}.
 \end{align}\]</div>
 <p>The direction of the tangential acceleration is tangent to the circle, where the centripetal acceleration is radially inward toward the center.  Thus the two vectors are components of the total acceleration vector <span class="math notranslate nohighlight">\(\vec{a}\)</span>, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a47f57df-98cf-47b4-9c45-53b7315c1f69">
-<span class="eqno">(4.19)<a class="headerlink" href="#equation-a47f57df-98cf-47b4-9c45-53b7315c1f69" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a879c189-4aa6-4f29-807a-0bce8b3dc359">
+<span class="eqno">(4.19)<a class="headerlink" href="#equation-a879c189-4aa6-4f29-807a-0bce8b3dc359" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} = \vec{a}_c + \vec{a}_T.
 \end{align}\]</div>
 <p>Note that the component vectors are perpendicular to each other like how the Cartesian unit vectors are also perpendicular to each other.</p>
@@ -2750,8 +2750,8 @@ The total acceleration is 3.5 m/s^2 at 64 degrees inward from the tangent.
 <div class="math notranslate nohighlight">
 \[ \vec{\rm v}_{PT} = -2\ {\rm m/s}\, \hat{i}. \]</div>
 <p>We can add these two vectors together to find the velocity of the person with respect to the Earth (i.e., <span class="math notranslate nohighlight">\(PE\)</span>).  This <strong>relative velocity</strong> is written as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d37735e1-c4ee-40c5-a75b-078a81957bea">
-<span class="eqno">(4.20)<a class="headerlink" href="#equation-d37735e1-c4ee-40c5-a75b-078a81957bea" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-1fcd8823-8ff3-4c53-b970-56bdfe0887e7">
+<span class="eqno">(4.20)<a class="headerlink" href="#equation-1fcd8823-8ff3-4c53-b970-56bdfe0887e7" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}_{PE} = \vec{\rm v}_{PT} + \vec{\rm v}_{\rm TE}.
 \end{align}\]</div>
 <div class="admonition note">
@@ -2780,24 +2780,24 @@ The total acceleration is 3.5 m/s^2 at 64 degrees inward from the tangent.
 </figcaption>
 </figure>
 <p>From Fig. <a class="reference internal" href="#fig-vector-2d"><span class="std std-numref">4.14</span></a> we see that the relative positions and velocities are given by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-76822da9-ff26-4585-a46e-18313fc19293">
-<span class="eqno">(4.21)<a class="headerlink" href="#equation-76822da9-ff26-4585-a46e-18313fc19293" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b5c55cdb-c462-4871-b293-bbb477b72f95">
+<span class="eqno">(4.21)<a class="headerlink" href="#equation-b5c55cdb-c462-4871-b293-bbb477b72f95" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r}_{PS} &amp;= \vec{r}_{PS^\prime} + \vec{r}_{S^\prime S}, \\
 \vec{\rm v}_{PS} &amp;= \vec{\rm v}_{PS^\prime} + \vec{\rm v}_{S^\prime S}.
 \end{align}\]</div>
 <p>We can extend this method of vector addition to any number of reference frames.  For particle <span class="math notranslate nohighlight">\(P\)</span>, its velocity can be computed relative to frames <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span>, and <span class="math notranslate nohighlight">\(C\)</span> as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d6db0464-a2d2-4aeb-ba02-19872b440bbe">
-<span class="eqno">(4.22)<a class="headerlink" href="#equation-d6db0464-a2d2-4aeb-ba02-19872b440bbe" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b1769b64-5a41-4c27-8c82-f88961f4e267">
+<span class="eqno">(4.22)<a class="headerlink" href="#equation-b1769b64-5a41-4c27-8c82-f88961f4e267" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}_{PC} = \vec{\rm v}_{PA} + \vec{\rm v}_{\rm AB} + \vec{\rm v}_{BC}.
 \end{align}\]</div>
 <p>We can also see how the accelerations are related in two reference frames by differentiating to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9baebc5c-507a-4bcc-b854-47f672d8437d">
-<span class="eqno">(4.23)<a class="headerlink" href="#equation-9baebc5c-507a-4bcc-b854-47f672d8437d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7c8f7544-49b2-4b65-9a4b-6a42392e5a78">
+<span class="eqno">(4.23)<a class="headerlink" href="#equation-7c8f7544-49b2-4b65-9a4b-6a42392e5a78" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a}_{PS} &amp;= \vec{a}_{PS^\prime} + \vec{a}_{S^\prime S}.
 \end{align}\]</div>
 <p>Suppose that the velocity of <span class="math notranslate nohighlight">\(S^\prime\)</span> relative to <span class="math notranslate nohighlight">\(S\)</span> is a constant, then <span class="math notranslate nohighlight">\(\vec{a}_{S^\prime S} = 0\)</span> and</p>
-<div class="amsmath math notranslate nohighlight" id="equation-93fa9dfd-3342-4296-b63c-855ffd252966">
-<span class="eqno">(4.24)<a class="headerlink" href="#equation-93fa9dfd-3342-4296-b63c-855ffd252966" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-60cfc883-5a0e-4265-b542-c2ea73f045ae">
+<span class="eqno">(4.24)<a class="headerlink" href="#equation-60cfc883-5a0e-4265-b542-c2ea73f045ae" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a}_{PS} = \vec{a}_{PS^\prime},
 \end{align}\]</div>
 <p>which means that the acceleration of a particle is the same as measured by two observers moving at a constant velocity relative to each other.</p>
@@ -3380,6 +3380,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.05.02.07.01 · 91be9cdcd5e7</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.05.03 · 9a91f0ef8427</aside>
 </body>
 </html>
