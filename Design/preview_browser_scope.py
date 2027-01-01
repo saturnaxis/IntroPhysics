@@ -1,9 +1,50 @@
 """Conservative development-only selection; production workflows are unchanged."""
 import argparse
+import ast
+import re
 import json
 import os
 from pathlib import Path
 import subprocess
+
+ANCHORS = dict(zip(
+    ("car-first-law", "lawnmower", "comparing-forces", "sled", "soccer-ball", "mass-of-car", "several-forces", "lifting-stone", "stationary-object", "cart-part-1", "cart-part-2"),
+    ("applying-newton-s-1st-law-to-your-car", "pushing-a-lawnmower", "comparing-forces", "thrust-on-a-sled", "force-on-a-soccer-ball", "mass-of-a-car", "several-forces", "lifting-a-stone", "forces-on-a-stationary-object", "force-on-the-cart-part-1", "force-on-the-cart-part-2")))
+ANCHORS = {"ch05-"+key: "example-problem-"+value for key,value in ANCHORS.items()}
+
+def formatting_targets(plan, read):
+    if plan.get("chapters") != ["Chapter05"] or len(plan.get("notebooks", [])) != 1:
+        return []
+    item = plan["notebooks"][0]
+    if item["path"] != "Chapter05/newtons-laws.ipynb":
+        return []
+    try:
+        old, new = (json.loads(read(side, item["path"]))["cells"] for side in ("base", "head"))
+        targets = []
+        for cell in item["cells"]:
+            i = cell["index"]
+            anchor = ANCHORS[cell["verification_id"]]
+            a, b = (ast.dump(ast.parse("".join(c[i]["source"])), include_attributes=False) for c in (old,new))
+            if a != b:
+                return []
+            targets.append(anchor)
+        return sorted(set(targets))
+    except (KeyError, ValueError, TypeError, SyntaxError, IndexError):
+        return []
+
+def outputs_preserved():
+    path = "Chapter05/newtons-laws.html"
+    old = subprocess.check_output(["git", "show", "origin/gh-pages:preview/"+path]).decode()
+    new = (Path("_build/html")/path).read_text()
+    for pattern in (r'<img\b[^>]*>', r'<div class="output stream[^"]*"[^>]*>[\s\S]*?</div>\s*</div>'):
+        a, b = sorted(re.findall(pattern, old)), sorted(re.findall(pattern, new))
+        if not a or a != b:
+            return False
+    for src in re.findall(r'<img\b[^>]*\bsrc="(\.\./_images/[^"]+)"', new):
+        name = src.removeprefix("../")
+        if (Path("_build/html")/name).read_bytes() != subprocess.check_output(["git", "show", "origin/gh-pages:preview/"+name]):
+            return False
+    return True
 
 def choose(plan, retained, before, event):
     if event != "push" or before != plan["base"] or retained != plan["base"]:
@@ -18,7 +59,16 @@ def main():
     plan = json.loads(Path("preview-change-scope.json").read_text())
     retained = json.loads(subprocess.check_output(["git", "show", "origin/gh-pages:preview/preview-source.json"]))["sha"]
     mode = choose(plan, retained, os.environ.get("PUSH_BEFORE"), os.environ.get("EVENT_NAME"))
-    report = {"mode": mode, "plan": plan, "retained": retained}
+    targets = []
+    if mode == "full" and plan["mode"] == "chapter" and retained == plan["base"] == os.environ.get("PUSH_BEFORE") and os.environ.get("EVENT_NAME") == "push":
+        targets = formatting_targets(plan, lambda side,path: subprocess.check_output(["git","show",plan[side]+":"+path]))
+        if targets:
+            try:
+                if outputs_preserved():
+                    mode = "examples"
+            except (OSError, subprocess.CalledProcessError, UnicodeError):
+                pass
+    report = {"mode": mode, "plan": plan, "retained": retained, "targets": targets if mode == "examples" else []}
     Path("preview-browser-scope.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report))
     with open(os.environ["GITHUB_OUTPUT"], "a") as out:

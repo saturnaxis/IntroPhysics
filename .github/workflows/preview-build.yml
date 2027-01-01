@@ -127,6 +127,11 @@ jobs:
       - name: Test full Chapter 5 preview matrix
         if: steps.scope.outputs.mode == 'full'
         run: python tools/run_preview_browser.py
+      - name: Test affected Chapter 5 examples
+        if: steps.scope.outputs.mode == 'examples'
+        env:
+          PREVIEW_TARGETED_EXAMPLES: '1'
+        run: python tools/check_preview_presentation_browser.py
       - name: Test affected chapter pages
         if: steps.scope.outputs.mode == 'chapter'
         run: python Design/preview_browser_scope.py --browser

@@ -8,3 +8,15 @@ class SelectionTests(unittest.TestCase):
             self.assertEqual(choose(plan,"a","a","push"), expected)
             for retained,before,event in (("b","a","push"),("a","b","push"),("a","a","workflow_dispatch")):
                 self.assertEqual(choose(plan,retained,before,event),"full")
+
+    def test_formatting_targets(self):
+        import json
+        from preview_browser_scope import formatting_targets
+        path = "Chapter05/newtons-laws.ipynb"
+        plan = {"chapters":["Chapter05"],"notebooks":[{"path":path,"cells":[{"index":0,"verification_id":"ch05-lawnmower"}]}]}
+        def read(side,path):
+            return json.dumps({"cells":[{"source":["x=1" if side=="base" else "x = 1"]}]})
+        self.assertEqual(formatting_targets(plan,read),["example-problem-pushing-a-lawnmower"])
+        self.assertEqual(formatting_targets(plan,lambda side,path: json.dumps({"cells":[{"source":["x=1" if side=="base" else "x=2"]}]})),[])
+        plan["notebooks"][0]["cells"][0]["verification_id"]="ch05-draw-fbd-helper"
+        self.assertEqual(formatting_targets(plan,read),[])
