@@ -30,3 +30,50 @@ class ScopeTests(unittest.TestCase):
 
     def test_delete(self):
         self.assertEqual(self.scope([("D","Chapter04/motion-in-2D-3D.ipynb")])["mode"], "full")
+
+class GitIntegrationTests(unittest.TestCase):
+    def test_real_git_diff_and_inventory(self):
+        import os
+        import subprocess
+        import tempfile
+        from pathlib import Path
+        from preview_change_scope import plan, reconcile
+        with tempfile.TemporaryDirectory() as directory:
+            previous = os.getcwd()
+            try:
+                os.chdir(directory)
+                def git(*args):
+                    return subprocess.check_output(["git", *args], stderr=subprocess.STDOUT).decode().strip()
+                git("init", "-q")
+                git("config", "user.email", "test@example.invalid")
+                git("config", "user.name", "Test")
+                path = Path("Chapter04/motion-in-2D-3D.ipynb")
+                path.parent.mkdir()
+                notebook = {"cells": [{"cell_type": "code", "source": ["x=1"], "metadata": {}}]}
+                path.write_text(json.dumps(notebook))
+                git("add", ".")
+                git("commit", "-qm", "base")
+                base = git("rev-parse", "HEAD")
+                notebook["cells"][0]["source"] = ["x=2"]
+                path.write_text(json.dumps(notebook))
+                git("add", ".")
+                git("commit", "-qm", "code")
+                actual = plan(base, "HEAD")
+                self.assertEqual(actual["changes"], [("M", str(path))])
+                self.assertEqual(actual["chapters"], ["Chapter04"])
+                self.assertEqual(actual["mode"], "chapter")
+                declared = {"schema": 1, "base": base, "mode": "chapter", "paths": [str(path)]}
+                self.assertEqual(reconcile(actual, declared), actual)
+                for wrong in ({"paths": []}, {"mode": "none"}, {"base": "wrong"}):
+                    with self.assertRaises(ValueError):
+                        reconcile(actual, {**declared, **wrong})
+                Path("unknown file.txt").write_text("unknown")
+                path.unlink()
+                git("add", "-A")
+                git("commit", "-qm", "unknown and deletion")
+                actual = plan(base, "HEAD")
+                self.assertEqual(actual["mode"], "full")
+                self.assertEqual(set(actual["changes"]), {("D", str(path)), ("A", "unknown file.txt")})
+                self.assertEqual(plan("HEAD", "HEAD")["changes"], [])
+            finally:
+                os.chdir(previous)

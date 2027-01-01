@@ -54,14 +54,31 @@ def plan(base, head):
     base, head = (git("rev-parse", "--verify", ref + "^{commit}").decode().strip() for ref in (base, head))
     if subprocess.run(["git", "merge-base", "--is-ancestor", base, head]).returncode:
         raise ValueError("base is not an ancestor")
-    raw = git("diff", "--name-status", "--no-renames", "-z", base, head).decode().split("\\0")
-    changes = list(zip(raw[:-1:2], raw[1:-1:2]))
+    raw = git("diff", "--name-status", "--no-renames", "-z", base, head)
+    fields = raw.decode("utf-8").split("\0")
+    if fields[-1] != "" or (len(fields) - 1) % 2:
+        raise ValueError("malformed Git diff")
+    changes = list(zip(fields[:-1:2], fields[1:-1:2]))
+    if any(not status or not path for status, path in changes):
+        raise ValueError("empty Git diff field")
     result = classify(changes, lambda side, path: git("show", (base if side == "base" else head) + ":" + path))
     return {"schema": 1, "base": base, "head": head, "changes": changes, **result}
+
+def reconcile(actual, declared):
+    expected = {"schema": 1, "base": actual["base"], "mode": actual["mode"],
+                "paths": sorted(path for status, path in actual["changes"])}
+    if declared != expected:
+        raise ValueError("declared change inventory does not match Git diff and classification")
+    return actual
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base")
     parser.add_argument("head")
+    parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(plan(args.base, args.head), indent=2))
+    actual = plan(args.base, args.head)
+    if args.verify:
+        declared = json.loads(git("show", actual["head"] + ":Design/PREVIEW_CHANGE_PLAN.json"))
+        reconcile(actual, declared)
+    print(json.dumps(actual, indent=2))

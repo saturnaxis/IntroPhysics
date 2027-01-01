@@ -37,7 +37,9 @@ jobs:
       - name: Test advisory change scope
         run: python -m unittest discover -s Design -p test_preview_change_scope.py
       - name: Independently identify candidate changes
-        run: python Design/preview_change_scope.py HEAD^ HEAD | tee preview-change-scope.json
+        run: |
+          set -o pipefail
+          python Design/preview_change_scope.py HEAD^ HEAD --verify | tee preview-change-scope.json
       - name: Test cache invalidation
         run: PYTHONPATH=tools python -m unittest discover -s Design -p test_notebook_cache_key.py
       - name: Timing checkpoint — source_validation_complete
