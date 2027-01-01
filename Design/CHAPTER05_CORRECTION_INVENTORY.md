@@ -42,3 +42,5 @@ Acceptance requirements: preserve all 266 existing dropdown checks, 115413 scien
 Final subrelease: 323 verification checks plus 19 tip checks required. Preserve all 47 images and all existing numerical values against retained f63fbb0357fe26f9415fa16f6baffe8b5e6aeb40; pulley stream adds two signed component lines only. All five withdrawals remain unchanged.
 
 .03.01: remove legacy hide-input from pulley target; correct nested browser selectors and count, extend native fixture. C11–C16 remain pending hosted acceptance.
+
+.03.02: correct global browser inventory to distinguish 16 worked examples, one shared-class helper and one distinct tip. C11–C16 remain pending hosted acceptance.

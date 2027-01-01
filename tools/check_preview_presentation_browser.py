@@ -162,7 +162,12 @@ try:
             active_case = ({"kind": "javascript_disabled"}, time.monotonic())
             page = browser.new_page(java_script_enabled=False)
             page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
-            assert page.locator("details.etamu-verification-dropdown").count() == 16
+            # The helper shares the verification class, but is not a worked example.
+            assert page.locator("details.etamu-verification-dropdown").count() == 17
+            assert page.locator("details.etamu-verification-dropdown:not(.etamu-fbd-helper-dropdown)").count() == 16
+            assert page.locator("details.etamu-verification-dropdown.etamu-fbd-helper-dropdown").count() == 1
+            assert page.locator("details.etamu-pulley-tip").count() == 1
+            assert page.locator("details.etamu-pulley-tip.etamu-verification-dropdown").count() == 0
             helper = page.locator("details.etamu-fbd-helper-dropdown")
             assert helper.count() == 1 and helper.get_attribute("open") is None
             assert helper.locator("xpath=ancestor::section[1]").get_attribute("id") == "vector-notation-for-force"

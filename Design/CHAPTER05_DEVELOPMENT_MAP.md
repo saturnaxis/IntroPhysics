@@ -437,3 +437,8 @@ Author accepted .02 (validation 53192098706, publisher 53193453435, retained f63
 ### v1.4.04.05.04.03.01 — Pulley dropdown correction
 
 Run 53198504526 failed source association: legacy hide-input tag on ch05-pulley. Remove only that tag; preserve source and stored outputs. Audit nested summary selectors, count 16 example dropdowns separately from helper, assert signed stream outputs and native tip toggling. Extend actual MyST fixture with nested tip. Retain 323 verification and 19 tip checks, all scientific and publication gates. Retained .02 unchanged. Hosted acceptance pending.
+
+
+### v1.4.04.05.04.03.02 — Browser inventory correction
+
+Run 53202602254 passed eight presentation tests, 115413 scientific states, ten FBD tests and book build; failed JS-disabled global count at line 165. Accepted .02 notebook helper markup explicitly includes etamu-verification-dropdown and etamu-fbd-helper-dropdown. Assert 17 total verification dropdowns, 16 excluding helper, one intersection, one distinct pulley tip and no tip/verification overlap. Preserve all individual concealment and tip assertions, 323 verification and 19 tip checks. No notebook, asset, scheduler or gate changes. Full hosted validation and retained comparison pending.
