@@ -1,40 +1,40 @@
 # Chapter 5 consolidated correction inventory
 
-Version 1.4.04.05.04.01
+Version 1.4.04.05.04.02
 
-Approved correction contract C01–C30. Implemented source changes await hosted and author acceptance. The remaining active items are pending, not withdrawn.
+Approved correction contract C01–C30. C01–C04 and C17, C19, C20, C22, C24, C26–C28 and C30 have hosted and author visual acceptance. C05–C10 await hosted and author acceptance. The remaining active items are pending, not withdrawn.
 
 | Correction | State | Location and coverage |
 |---|---|---|
-| C01 | Implemented; hosted pending | Restore original upslope arrow and label (cell 46); exact executable-source comparison against retained preview source, rendered geometry pending. |
-| C02 | Implemented; hosted pending | Select upslope positive x, outward y and downslope signed acceleration (cell 45); source and scientific checks. |
-| C03 | Implemented; hosted pending | Use signed weight components and acceleration magnitude; preserve 4.1 and 3.4 m/s² (cell 45); independent arithmetic and hosted streams. |
-| C04 | Implemented; hosted pending | Clarify magnitude calculations and comments (cells 45–46); preserve executable operations apart from restored axes, schematic friction and all stored outputs. |
-| C05 | Pending | Two-block inclined-plane analysis |
-| C06 | Pending | Two-block incline Python style |
-| C07 | Pending | Two-block incline verification dropdown |
-| C08 | Pending | Contact-force analysis |
-| C09 | Pending | Contact Python style |
-| C10 | Pending | Contact verification dropdown |
+| C01 | Accepted; hosted and author | Restore original upslope arrow and label (cell 46); exact executable-source comparison against retained preview source, rendered geometry pending. |
+| C02 | Accepted; hosted and author | Select upslope positive x, outward y and downslope signed acceleration (cell 45); source and scientific checks. |
+| C03 | Accepted; hosted and author | Use signed weight components and acceleration magnitude; preserve 4.1 and 3.4 m/s² (cell 45); independent arithmetic and hosted streams. |
+| C04 | Accepted; hosted and author | Clarify magnitude calculations and comments (cells 45–46); preserve executable operations apart from restored axes, schematic friction and all stored outputs. |
+| C05 | Implemented; hosted pending | Clarify separate systems, upslope positive x, outward positive y, relative sliding and force directions; retain equal/opposite third-law pairs (cell 53). |
+| C06 | Implemented; hosted pending | Rename specialized helper and apply compact Python formatting and explicit axes construction; preserve numerical vectors, artist properties, offsets and 1080 × 480 figure (cell 54). |
+| C07 | Implemented; hosted pending | Native independent computational verification with code and graphical output; explain representative vectors and separate panel scaling (cells 53–54). |
+| C08 | Implemented; hosted pending | Clarify contact interactions and signed x components, equal magnitude and opposite directions on separate systems (cell 55). |
+| C09 | Implemented; hosted pending | Rename specialized helper and use explicit axes; preserve contact vectors, colors, offsets and 960 × 480 figure (cell 56). |
+| C10 | Implemented; hosted pending | Native independent computational verification with code and graphical output; explain representative interaction vectors and separate panel scaling (cells 55–56). |
 | C11 | Pending | Pulley Problem and Model |
 | C12 | Pending | Pulley components and symbolic solution |
 | C13 | Pending | Independent pulley component verification |
 | C14 | Pending | Pulley Python style |
 | C15 | Pending | Pulley verification dropdown |
 | C16 | Pending | Expandable one-dimensional analogy tip |
-| C17 | Implemented; hosted pending | Distinguish quantum and relativistic regimes (cell 3); editorial review. |
+| C17 | Accepted; hosted and author | Distinguish quantum and relativistic regimes (cell 3); editorial review. |
 | C18 | Withdrawn | No changes authorized. |
-| C19 | Implemented; hosted pending | Qualify constant velocity in inertial frames (cell 7); editorial review. |
-| C20 | Implemented; hosted pending | Use exact approved inertia transition (cell 11); editorial review. |
+| C19 | Accepted; hosted and author | Qualify constant velocity in inertial frames (cell 7); editorial review. |
+| C20 | Accepted; hosted and author | Use exact approved inertia transition (cell 11); editorial review. |
 | C21 | Withdrawn | No changes authorized. |
-| C22 | Implemented; hosted pending | Use 1-kg object (cell 29); editorial review. |
+| C22 | Accepted; hosted and author | Use 1-kg object (cell 29); editorial review. |
 | C23 | Withdrawn | No changes authorized. |
-| C24 | Implemented; hosted pending | Describe friction through relative sliding (cell 50); editorial review. |
+| C24 | Accepted; hosted and author | Describe friction through relative sliding (cell 50); editorial review. |
 | C25 | Withdrawn | No changes authorized. |
-| C26 | Implemented; hosted pending | Use scalar vertical force balance (cell 47); scientific and editorial review. |
-| C27 | Implemented; hosted pending | Balance vertical weight with upward tension components and horizontal components with one another (cell 47); retain 3900 N in unchanged example. |
-| C28 | Implemented; hosted pending | State ideal massless rope and frictionless pulley assumption; derive equal symmetric tensions by equilibrium (cell 47); scientific and editorial review. |
+| C26 | Accepted; hosted and author | Use scalar vertical force balance (cell 47); scientific and editorial review. |
+| C27 | Accepted; hosted and author | Balance vertical weight with upward tension components and horizontal components with one another (cell 47); retain 3900 N in unchanged example. |
+| C28 | Accepted; hosted and author | State ideal massless rope and frictionless pulley assumption; derive equal symmetric tensions by equilibrium (cell 47); scientific and editorial review. |
 | C29 | Withdrawn | No changes authorized. |
-| C30 | Implemented; hosted pending | Correct SI unit case, net external force, horizontal surface and inertia terminology (cells 3, 11, 28, 43); editorial review. |
+| C30 | Accepted; hosted and author | Correct SI unit case, net external force, horizontal surface and inertia terminology (cells 3, 11, 28, 43); editorial review. |
 
-Acceptance requirements: preserve all 266 existing dropdown checks, 115413 scientific regression states, ten canonical FBD tests, 15 existing numerical streams and 47 image elements. Verify original skier coordinate geometry against the retained source adb7e1497fc0bb727d87dca07d7a18abad92f677, unchanged physical force geometry, unrelated graphical equivalence, exact preview provenance, snapshot retention and all 27 production fingerprints. The three new dropdowns and minimum 323 checks plus separate expandable-tip checks belong to subsequent subreleases. No promotion.
+Acceptance requirements: preserve all 266 existing dropdown checks, 115413 scientific regression states, ten canonical FBD tests, 15 existing numerical streams and 47 image elements. Verify original skier coordinate geometry against the retained source adb7e1497fc0bb727d87dca07d7a18abad92f677, unchanged physical force geometry, unrelated graphical equivalence, exact preview provenance, snapshot retention and all 27 production fingerprints. This subrelease adds two dropdowns and 38 checks, requiring 304 total (270 worked-example, 18 helper, 16 JavaScript-disabled). The remaining pulley dropdown raises the minimum to 323 checks; separate expandable-tip checks belong to the next subrelease. Preserve exact rendered images and all numerical streams against retained baseline e59c0e300e07837cddfee1193a797d71c89359b8. No promotion.
