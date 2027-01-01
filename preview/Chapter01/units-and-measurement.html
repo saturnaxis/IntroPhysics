@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.05.02.04 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/524c15888b9c01ce6298ae82e5dfc2d89227338a">524c15888b9c</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.04.08.05.02.05 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/d18b8b2946f916a78d46b37b85f9df956dc10e69">d18b8b2946f9</a></aside>
 
   
   
@@ -651,13 +651,13 @@ document.write(`
 <p>The distance across the USA is about <span class="math notranslate nohighlight">\(4500\ {\rm km}\)</span> from east to west.  This seems like a long way, but the distance from the Earth to the Sun (or <strong>astronomical unit</strong>; AU) is about <span class="math notranslate nohighlight">\(149,000,000\ {\rm km}\)</span> or <span class="math notranslate nohighlight">\({\sim}33,000\times\)</span> more distant.  Light is incredibly fast and can travel 1 AU in only <span class="math notranslate nohighlight">\(8.3\ {\rm min}\)</span>.</p>
 <p><em>How far can light travel in a year?</em></p>
 <p>Instead of thinking in kilometers, it is simpler to instead describe this distance in AU, or how many Earth-Sun distances make up this proposed distance.  We have to give this distance a name, thus we call it a <a class="reference external" href="https://en.wikipedia.org/wiki/Light-year">light-year</a>, or the distance that light travels in a year.  Let’s start with what we know so far (i.e., light travels 1 AU in 8.3 min):</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7b0197fe-aa01-443a-bcf7-1c8d01fb633a">
-<span class="eqno">(1.1)<a class="headerlink" href="#equation-7b0197fe-aa01-443a-bcf7-1c8d01fb633a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4cfef917-5b30-4ca6-873a-a9952577803d">
+<span class="eqno">(1.1)<a class="headerlink" href="#equation-4cfef917-5b30-4ca6-873a-a9952577803d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{1\ {\rm AU}}{8.3\ {\rm min}} &amp;= 0.12\ {\rm AU/min}.
 \end{align}\]</div>
 <p>Therefore, light travels at a speed of about <span class="math notranslate nohighlight">\(0.12\ {\rm AU/min}\)</span>.  Now, we can work our way through if we can somehow translate this speed into a distance.  For this we can use some other knowledge, for example:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3f4af41a-d7ac-468e-9c87-2cfaf8d9132f">
-<span class="eqno">(1.2)<a class="headerlink" href="#equation-3f4af41a-d7ac-468e-9c87-2cfaf8d9132f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3a0e23b7-8bbe-48c6-8a10-b6e32c364c8d">
+<span class="eqno">(1.2)<a class="headerlink" href="#equation-3a0e23b7-8bbe-48c6-8a10-b6e32c364c8d" title="Permalink to this equation">#</a></span>\[\begin{align}
 1\ {\rm h} &amp;= 60\ {\rm min}, \\
 1\ {\rm day} &amp;= 24\ {\rm h}, \\
 1\ {\rm yr} &amp;= 365.25\ {\rm days}.
@@ -666,14 +666,14 @@ document.write(`
 <ul class="simple">
 <li><p>To understand the distance <span class="math notranslate nohighlight">\(d\)</span> in a light-year, we need to convert its speed <span class="math notranslate nohighlight">\(s\)</span> using different timescales <span class="math notranslate nohighlight">\(t\)</span> that make up a year.</p></li>
 </ul>
-<div class="amsmath math notranslate nohighlight" id="equation-e9d1c085-3f6f-406f-9a08-62ce84219a0e">
-<span class="eqno">(1.3)<a class="headerlink" href="#equation-e9d1c085-3f6f-406f-9a08-62ce84219a0e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9836472d-4328-44d1-9b4c-7d80ed1bcdcd">
+<span class="eqno">(1.3)<a class="headerlink" href="#equation-9836472d-4328-44d1-9b4c-7d80ed1bcdcd" title="Permalink to this equation">#</a></span>\[\begin{align}
 s &amp;= \frac{d}{t}, \\
 d &amp;= s \times t= st
 \end{align}\]</div>
 <p>Let’s begin with some analytical calculations, which we’ll follow up with a verification using <code class="docutils literal notranslate"><span class="pre">python</span></code>.  We just need to use our known speed of light and multiply by different time conversion factors to determine the number of <span class="math notranslate nohighlight">\(\rm AU/yr\)</span>, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-994f9eef-534b-4dde-b40d-58329e578431">
-<span class="eqno">(1.4)<a class="headerlink" href="#equation-994f9eef-534b-4dde-b40d-58329e578431" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d0e6169c-f0f1-4946-9950-7275c4e940bb">
+<span class="eqno">(1.4)<a class="headerlink" href="#equation-d0e6169c-f0f1-4946-9950-7275c4e940bb" title="Permalink to this equation">#</a></span>\[\begin{align}
 s &amp;= \frac{0.12\ {\rm AU}}{\rm min} \times \frac{60\ {\rm min}}{1\ {\rm h}} \times \frac{24\ {\rm h}}{1\ {\rm day}} \times \frac{365.25\ {\rm days}}{1\ {\rm yr}}, \\
 &amp;= 63{,}000\ \frac{\rm AU}{\rm yr}.
 \end{align}\]</div>
@@ -1564,8 +1564,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-5-conten
 <section id="percent-uncertainty">
 <h4><span class="section-number">1.5.2.1. </span>Percent uncertainty<a class="headerlink" href="#percent-uncertainty" title="Link to this heading">#</a></h4>
 <p>Another method of expressing uncertainty is to express the absolute uncertainty as a percentage of the magnitude of the measured value (when nonzero).  For a measurement <span class="math notranslate nohighlight">\(A \pm \delta A\)</span>, the <strong>percent uncertainty</strong> is:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b369b2d5-49f9-47f6-81e3-91cb7718f79e">
-<span class="eqno">(1.5)<a class="headerlink" href="#equation-b369b2d5-49f9-47f6-81e3-91cb7718f79e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b38ed8e1-fd09-493e-896d-4ab6e7b712e9">
+<span class="eqno">(1.5)<a class="headerlink" href="#equation-b38ed8e1-fd09-493e-896d-4ab6e7b712e9" title="Permalink to this equation">#</a></span>\[\begin{align}
 \text{Percent uncertainty} = \frac{\delta A}{|A|} \times 100\%.
 \end{align}\]</div>
 <div class="tip etamu-checkpoint admonition">
@@ -2172,6 +2172,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.05.02.04 · 524c15888b9c</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.04.08.05.02.05 · d18b8b2946f9</aside>
 </body>
 </html>
