@@ -98,7 +98,7 @@ def main(preflight=False):
         preview_evidence.validate(evidence, preview_evidence.snapshot(), CASES)
         (directory/"evidence.json").write_text(json.dumps(evidence, indent=2, allow_nan=False)+"\n")
         print("Verified preflight candidate", json.dumps(candidate, sort_keys=True))
-    print("18 responsive configurations; 198 worked-example checks; 18 helper checks; 12 JavaScript-disabled concealment checks passed")
+    print("18 responsive configurations; 234 worked-example checks; 18 helper checks; 14 JavaScript-disabled concealment checks passed")
     return 0
 
 if __name__ == "__main__":

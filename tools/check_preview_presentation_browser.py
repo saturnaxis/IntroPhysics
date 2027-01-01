@@ -88,7 +88,7 @@ try:
                         assert not cell.is_visible()
                         solution.locator("summary").click()
                         assert solution.evaluate("(e)=>e.open") and not verification.evaluate("(e)=>e.open")
-                    for anchor, expected, images in [["example-problem-applying-newton-s-1st-law-to-your-car","Parked car net force:",1],["example-problem-pushing-a-lawnmower","2.1 m/s^2",1],["example-problem-comparing-forces","Constant velocity horizontal force sum:",1],["example-problem-thrust-on-a-sled","2.6e+04 N",1],["example-problem-force-on-a-soccer-ball","3.05 N",1],["example-problem-mass-of-a-car","3000 kg",0],["example-problem-several-forces","0.9151",0],["example-problem-lifting-a-stone","207.523 N",1],["example-problem-forces-on-a-stationary-object","[0, 0]",0],["example-problem-force-on-the-cart-part-1","1.5 m/s^2",1]]:
+                    for anchor, expected, images in [["example-problem-applying-newton-s-1st-law-to-your-car","Parked car net force:",1],["example-problem-pushing-a-lawnmower","2.1 m/s^2",1],["example-problem-comparing-forces","Constant velocity horizontal force sum:",1],["example-problem-thrust-on-a-sled","2.6e+04 N",1],["example-problem-force-on-a-soccer-ball","3.05 N",1],["example-problem-mass-of-a-car","3000 kg",0],["example-problem-several-forces","0.9151",0],["example-problem-lifting-a-stone","207.523 N",1],["example-problem-forces-on-a-stationary-object","[0, 0]",0],["example-problem-force-on-the-cart-part-1","1.5 m/s^2",1],["example-problem-weight-on-an-incline","4.1 m/s^2",1],["example-problem-tension-in-a-tightrope","3900 N",0]]:
                         if targets is not None and anchor not in targets:
                             continue
                         example = page.locator("#"+anchor)
@@ -110,6 +110,10 @@ try:
                         assert verify.evaluate("(e)=>e.open") and not worked.evaluate("(e)=>e.open"), anchor
                         assert code.locator(".cell_input").is_visible(), anchor
                         assert expected in code.inner_text(), anchor
+                        if anchor == "example-problem-weight-on-an-incline":
+                            assert "3.4 m/s^2" in code.locator(".output.stream").inner_text(), anchor
+                        if anchor == "example-problem-tension-in-a-tightrope":
+                            assert "686.7 N; the weight is 686.7 N" in code.locator(".output.stream").inner_text(), anchor
                         for output in code.locator(".cell_output .output, .cell_output img").all():
                             assert output.is_visible(), anchor
                         summary.press("Enter")
@@ -140,13 +144,13 @@ try:
             active_case = ({"kind": "javascript_disabled"}, time.monotonic())
             page = browser.new_page(java_script_enabled=False)
             page.goto(url+"#example-problem-force-on-the-cart-part-2", wait_until="domcontentloaded")
-            assert page.locator("details.etamu-verification-dropdown").count() == 12
+            assert page.locator("details.etamu-verification-dropdown").count() == 14
             helper = page.locator("details.etamu-fbd-helper-dropdown")
             assert helper.count() == 1 and helper.get_attribute("open") is None
             assert helper.locator("xpath=ancestor::section[1]").get_attribute("id") == "vector-notation-for-force"
             assert helper.locator(".cell").count() == 1 and not helper.locator(".cell").is_visible()
             print("JavaScript-disabled reusable helper concealment passed", flush=True)
-            for anchor in ["example-problem-applying-newton-s-1st-law-to-your-car","example-problem-pushing-a-lawnmower","example-problem-comparing-forces","example-problem-thrust-on-a-sled","example-problem-force-on-a-soccer-ball","example-problem-mass-of-a-car","example-problem-force-on-the-cart-part-2","example-problem-several-forces","example-problem-lifting-a-stone","example-problem-forces-on-a-stationary-object","example-problem-force-on-the-cart-part-1"]:
+            for anchor in ["example-problem-applying-newton-s-1st-law-to-your-car","example-problem-pushing-a-lawnmower","example-problem-comparing-forces","example-problem-thrust-on-a-sled","example-problem-force-on-a-soccer-ball","example-problem-mass-of-a-car","example-problem-force-on-the-cart-part-2","example-problem-several-forces","example-problem-lifting-a-stone","example-problem-forces-on-a-stationary-object","example-problem-force-on-the-cart-part-1","example-problem-weight-on-an-incline","example-problem-tension-in-a-tightrope"]:
                 if targets is not None and anchor not in targets:
                     continue
                 section = page.locator("#"+anchor)
@@ -162,7 +166,7 @@ try:
                 print(f"JavaScript-disabled concealment passed: {anchor}", flush=True)
             page.close()
             record_case("passed")
-            print("1 additional JavaScript-disabled concealment case passed (11 examples)", flush=True)
+            print("1 additional JavaScript-disabled concealment case passed (13 examples)", flush=True)
         browser.close()
 finally:
     try:
