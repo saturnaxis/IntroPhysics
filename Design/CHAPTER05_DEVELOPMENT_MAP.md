@@ -351,3 +351,6 @@ Bounded example-level timing trial following successful 53070325539 and publishe
 ### v1.4.04.04.08.05.02.04 — Bounded whitespace browser reuse
 
 Trial 53071369002 / publisher 53072067108 retained 70fd884, 437 s versus 522 s; 47 images and 14 streams identical, 56 preview-only paths. Permit browser reuse only for known example IDs, exact retained parent, equivalent AST and token stream, unchanged line count and indentation, changed lines at most 80 characters, and preserved rendered outputs and image bytes. Other formatting retains targeted checks, now using two-worker scheduler. This is a bounded risk-based presentation policy, not proof of pixel equivalence. Scientific execution cache remains conservative: AST equivalence alone cannot guarantee execution reuse (source introspection and tracebacks). Infrastructure candidate requires full fallback; benchmark subsequent trial. Preserve comprehensive milestone and Colab gates.
+
+
+Whitespace-only trial after successful run 53072752709 and publisher 53073584286, retained 71e0dfd: add one space before the existing Mass of a Car inline comment. Require identical AST and tokens, unchanged outputs, zero browser cases, exact provenance and measured elapsed time. Preserve comprehensive milestone and Colab acceptance.
