@@ -299,3 +299,9 @@ Development verifies the same-repository push, workflow, branch, first successfu
 No changes to comprehensive checks, production, style audit, mandatory direct Colab acceptance or official VERSION.
 
 The first reuse trial authenticated run 53055997278 but development run 53057086854 stopped at the required Chapter 1 activity byte comparison. Preserve the validated pre-identification HTML in producer evidence, reconstruct and fingerprint that tree before repeating rendered checks, then reapply identification and require the exact browser-tested tree before smoke testing and upload. No gate relaxation.
+
+### v1.4.04.04.08.05.01 — Python style audit of eleven revised examples
+
+Accelerated preview verified at 871c2829b4a25864fec21409942456adc202f9e9. Preflight 53057374682 passed all 19 browser cases. Development 53058090560 authenticated the artifact, repeated rendered checks and passed both smoke cases. Publisher 53058323364 retained b282572 with 55 preview-only changes, 47 identical images and 14 identical streams. The development job took 121 s versus 401 s previously. Preflight added 365 s. The measured saving applies to the wait after issuing the subrelease.
+
+[Python style audit](CHAPTER05_PYTHON_STYLE_AUDIT.md) records six proposed cleanups and five examples to retain. No student-facing changes. Require author selection before .08.05.02, numerical and graphical equivalence in .08.05.03 and direct Colab acceptance before closure.
