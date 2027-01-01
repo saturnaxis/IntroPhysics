@@ -1,12 +1,12 @@
 # Chapter 5 consolidated correction inventory
 
-Version 1.4.04.05.04.03
+Version 1.4.04.05.05
 
-Approved correction contract C01–C30. C01–C04 and C17, C19, C20, C22, C24, C26–C28 and C30 have hosted and author visual acceptance. C05–C10 have hosted and author acceptance. C11–C16 are implemented; hosted acceptance pending.
+Approved correction contract C01–C30. C01–C04 and C17, C19, C20, C22, C24, C26–C28 and C30 have hosted and author visual acceptance. C05–C10 have hosted and author acceptance. C11–C16 have hosted and author visual acceptance. All 25 authorized corrections are accepted; five withdrawals remain unchanged.
 
 | Correction | State | Location and coverage |
 |---|---|---|
-| C01 | Accepted; hosted and author | Restore original upslope arrow and label (cell 46); exact executable-source comparison against retained preview source, rendered geometry pending. |
+| C01 | Accepted; hosted and author | Restore original upslope arrow and label (cell 46); exact executable-source comparison against retained preview source, rendered geometry accepted. |
 | C02 | Accepted; hosted and author | Select upslope positive x, outward y and downslope signed acceleration (cell 45); source and scientific checks. |
 | C03 | Accepted; hosted and author | Use signed weight components and acceleration magnitude; preserve 4.1 and 3.4 m/s² (cell 45); independent arithmetic and hosted streams. |
 | C04 | Accepted; hosted and author | Clarify magnitude calculations and comments (cells 45–46); preserve executable operations apart from restored axes, schematic friction and all stored outputs. |
@@ -16,12 +16,12 @@ Approved correction contract C01–C30. C01–C04 and C17, C19, C20, C22, C24, C
 | C08 | Accepted; hosted and author | Clarify contact interactions and signed x components, equal magnitude and opposite directions on separate systems (cell 55). |
 | C09 | Accepted; hosted and author | Rename specialized helper and use explicit axes; preserve contact vectors, colors, offsets and 960 × 480 figure (cell 56). |
 | C10 | Accepted; hosted and author | Native independent computational verification with code and graphical output; explain representative interaction vectors and separate panel scaling (cells 55–56). |
-| C11 | Implemented; hosted pending | Pulley Problem and Model |
-| C12 | Implemented; hosted pending | Pulley components and symbolic solution |
-| C13 | Implemented; hosted pending | Independent pulley component verification |
-| C14 | Implemented; hosted pending | Pulley Python style |
-| C15 | Implemented; hosted pending | Pulley verification dropdown |
-| C16 | Implemented; hosted pending | Expandable one-dimensional analogy tip |
+| C11 | Accepted; hosted and author | Pulley Problem and Model |
+| C12 | Accepted; hosted and author | Pulley components and symbolic solution |
+| C13 | Accepted; hosted and author | Independent pulley component verification |
+| C14 | Accepted; hosted and author | Pulley Python style |
+| C15 | Accepted; hosted and author | Pulley verification dropdown |
+| C16 | Accepted; hosted and author | Expandable one-dimensional analogy tip |
 | C17 | Accepted; hosted and author | Distinguish quantum and relativistic regimes (cell 3); editorial review. |
 | C18 | Withdrawn | No changes authorized. |
 | C19 | Accepted; hosted and author | Qualify constant velocity in inertial frames (cell 7); editorial review. |
@@ -37,10 +37,8 @@ Approved correction contract C01–C30. C01–C04 and C17, C19, C20, C22, C24, C
 | C29 | Withdrawn | No changes authorized. |
 | C30 | Accepted; hosted and author | Correct SI unit case, net external force, horizontal surface and inertia terminology (cells 3, 11, 28, 43); editorial review. |
 
-Acceptance requirements: preserve all 266 existing dropdown checks, 115413 scientific regression states, ten canonical FBD tests, 15 existing numerical streams and 47 image elements. Verify original skier coordinate geometry against the retained source adb7e1497fc0bb727d87dca07d7a18abad92f677, unchanged physical force geometry, unrelated graphical equivalence, exact preview provenance, snapshot retention and all 27 production fingerprints. This subrelease adds two dropdowns and 38 checks, requiring 304 total (270 worked-example, 18 helper, 16 JavaScript-disabled). The remaining pulley dropdown raises the minimum to 323 checks; separate expandable-tip checks belong to the next subrelease. Preserve exact rendered images and all numerical streams against retained baseline e59c0e300e07837cddfee1193a797d71c89359b8. No promotion.
+## Consolidated acceptance
 
-Final subrelease: 323 verification checks plus 19 tip checks required. Preserve all 47 images and all existing numerical values against retained f63fbb0357fe26f9415fa16f6baffe8b5e6aeb40; pulley stream adds two signed component lines only. All five withdrawals remain unchanged.
+25 accepted: C01–C17, C19–C20, C22, C24, C26–C28, C30. Five withdrawn: C18, C21, C23, C25, C29. Historical failed runs 53198504526 (hidden target) and 53202602254 (global selector count) resolved by .03.01 and .03.02. Author explicitly approved .03.02 and C11–C16 on 2027-01-01.
 
-.03.01: remove legacy hide-input from pulley target; correct nested browser selectors and count, extend native fixture. C11–C16 remain pending hosted acceptance.
-
-.03.02: correct global browser inventory to distinguish 16 worked examples, one shared-class helper and one distinct tip. C11–C16 remain pending hosted acceptance.
+Accepted source 77669d12ec0cdbd966fe60ac66a3415155e049ce; validation 53204924608; publisher 53206018373; retained fff7178e211d0cb637c5166e235782b2750eb017; preview tree 40105f5d2ffec032c8c17bed8230895878d913f8. Compared with f63fbb0357fe26f9415fa16f6baffe8b5e6aeb40: 323 verification checks (288 example, 18 helper, 17 JS-disabled), 19 tip checks, 115413 scientific states, ten FBD tests, eight presentation tests; 15 streams (14 identical, pulley preserves original values and adds two signed component lines); 47 identical ordered image references, 17 identical unique local image blobs, 27 identical production fingerprints. External image bytes not independently compared. Direct fresh Colab execution of final corrected chapter remains mandatory before milestone. Clear accepted review marker; require full hosted clean-preview validation before next implementation. No instructional changes or promotion.
