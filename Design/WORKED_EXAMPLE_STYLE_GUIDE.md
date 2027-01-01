@@ -41,3 +41,8 @@ Use `from matplotlib import rcParams` and `rcParams.update({'font.size': 20})` n
 ## v1.4.04.02.01 — Mathematical narrative refinement
 
 Author approved all seven review-marker design criteria. Refined only Math stages in original Markdown cells 6, 10, 12: substantive concise physical reasoning, equations integrated grammatically, symbolic-first, native align environments. All code and outputs unchanged. Permanent clarification: avoid clauses that merely announce mathematical operations; equations form part of the physical argument. Pending review inventory (not yet executable): Chapter05/newtons-laws.html, three existing example section anchors, Math stage for each, plus native verification cells for all three from v1.4.04.02; lawnmower Verification prose and Comparing Forces Verification prose also changed in .02. Marker engine deferred to .02.02. No infrastructure changes. Hosted and author acceptance pending. VERSION 1.4.00.
+
+
+## Multiple-system equation grouping and LaTeX source indentation
+
+For separate applications of Newton's second law, group each system's component equations with a labeled opening curly brace using `\left\{`, nested `aligned`, and `\right.` inside the established `align*` environment. Preserve one line per component, signed acceleration components, and meaningful narrative transitions. Use actual tabs for each nesting level in LaTeX source, align matching begin/end commands and paired delimiters, and preserve accepted content outside authorized edits. Verify hosted rendering and responsive layout.

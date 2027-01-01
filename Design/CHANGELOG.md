@@ -1457,3 +1457,8 @@ Author explicitly approved all ten final acceptance criteria for v1.4.04.02.03, 
 ## v1.4.04.03 — Newton's second law and vector calculations
 
 Clean-preview acceptance: 52891425418 and 52891598121 passed; six preview and ten FBD tests, 31-second cache hit, zero markers, identical numerical streams, exact SHA 8d1f94e and 27 production fingerprints. Migrated only original cells 14/15, 17/18, 19 (new native code immediately following), 20/21. Concise physical Math and Verification prose; canonical FBD reuse for sled and several forces; separate thrust addition and soccer resultant projections; signed scalar mass verification; actual force proportions and 20-point plotting. Twelve active review regions. Changed code outputs cleared for hosted execution. All other cells preserved including accepted examples and assignments. Student expectations follow previously reviewed private homework reference; no private solutions committed. No workflow or engine changes. Hosted execution and author acceptance pending. VERSION 1.4.00.
+
+
+## v1.4.04.06.02 — Pulley mathematical narrative and typesetting
+
+Author approved the v1.4.04.06.01 audit: retain M01, M03, M05, M06, M08, M13, M15; refine M02, M04, M07, M09, M10, M11, M12, M14 in the subsequent pass; correct M16 now. M16 Math only: coherent narrative, native align* acceleration block, labeled braced component groups, complete horizontal balance for m2, tab indentation. Preserve nested tip, conclusion, verification, code and figures. Hosted acceptance pending. Public VERSION remains 1.4.00.
