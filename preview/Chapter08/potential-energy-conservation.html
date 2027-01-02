@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
-    <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
     <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
-    <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
     <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter08/potential-energy-conservation.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.06 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/bbdcd4e02328e001fc3fe1c765086797ab15e5b4">bbdcd4e02328</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.06.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/a13de2b713f1ddbead82936815ce77d1b2d210d0">a13de2b713f1</a></aside>
 
   
   
@@ -633,13 +633,13 @@ document.write(`
 </ul>
 <p>Therefore, energy is converted from gravitational potential energy back into kinetic energy.</p>
 <p>Based on this scenario, we define the difference in potential energy from point <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span> as the negative of the work done, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9d19fb1e-0090-4b1d-91cb-32370dc920ea">
-<span class="eqno">(8.1)<a class="headerlink" href="#equation-9d19fb1e-0090-4b1d-91cb-32370dc920ea" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b4136393-8bdd-4fcb-8804-9d8e49648455">
+<span class="eqno">(8.1)<a class="headerlink" href="#equation-b4136393-8bdd-4fcb-8804-9d8e49648455" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta U_{AB} &amp;= U_B - U_A = -W_{AB}.
 \end{align}\]</div>
 <p>We call this a <strong>potential energy difference</strong>, not just an absolute potential energy.  Thus, we define the potential energy relative to a given position <span class="math notranslate nohighlight">\(\vec{r}\)</span> and initial position <span class="math notranslate nohighlight">\(\vec{r}_o\)</span>.  We do this by rewriting the potential energy function as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-60d91ee9-69e0-45d0-9a71-06ffedcace6e">
-<span class="eqno">(8.2)<a class="headerlink" href="#equation-60d91ee9-69e0-45d0-9a71-06ffedcace6e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b8bb0a1a-d806-4eaf-8b7f-e1b6c3c25e81">
+<span class="eqno">(8.2)<a class="headerlink" href="#equation-b8bb0a1a-d806-4eaf-8b7f-e1b6c3c25e81" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta U &amp;= U\left(\vec{r}\right) - U\left(\vec{r}_o \right).
 \end{align}\]</div>
 <div class="admonition note">
@@ -655,8 +655,8 @@ document.write(`
 \[\Delta U = U\left(\vec{r}\right).\]</div>
 </div>
 <p>As long as there is no friction (or air resistance), the change in kinetic energy of the football equals the negative of the change in gravitational potential energy of the football.  This can be generalized to</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c3d16bac-3eda-47fa-b405-958861e5a695">
-<span class="eqno">(8.3)<a class="headerlink" href="#equation-c3d16bac-3eda-47fa-b405-958861e5a695" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-75fbfdd4-01ec-4d78-8eaf-ae5e339734ab">
+<span class="eqno">(8.3)<a class="headerlink" href="#equation-75fbfdd4-01ec-4d78-8eaf-ae5e339734ab" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta K_{AB} &amp;= -\Delta U_{AB}.
 \end{align}\]</div>
 <div class="tip margin checkpoint admonition">
@@ -796,13 +796,13 @@ position-dependent nature of the force.</p>
 </ul>
 <p>Since the ratio of the mass of any ordinary object to Earth’s mass is vanishingly small, the motion of Earth can be completely neglected.  Therefore, we consider the particle (or a system of particles) subject to the uniform gravitational force of Earth.</p>
 <p>The work done on a body by Earth’s uniform gravitational force (near the surface) depends on the mass of the body <span class="math notranslate nohighlight">\(m\)</span>, the acceleration due to gravity <span class="math notranslate nohighlight">\(g\)</span>, and the difference in height <span class="math notranslate nohighlight">\(h\)</span> the body traveled.  By definition, this work is the negative of the difference in the gravitational potential energy or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-86fe3431-cba0-4b84-b960-bac6be3ca6bd">
-<span class="eqno">(8.4)<a class="headerlink" href="#equation-86fe3431-cba0-4b84-b960-bac6be3ca6bd" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7bf77689-932a-4305-addf-7332cb3ec9d9">
+<span class="eqno">(8.4)<a class="headerlink" href="#equation-7bf77689-932a-4305-addf-7332cb3ec9d9" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta U_{\rm grav} &amp;= -W_{{\rm grav},AB} = mg\left(y_B-y_A\right).
 \end{align}\]</div>
 <p>We define the gravitational potential energy function (near Earth’s surface) as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2354e361-1ed8-43c1-a5bb-fc6aa68ed5ce">
-<span class="eqno">(8.5)<a class="headerlink" href="#equation-2354e361-1ed8-43c1-a5bb-fc6aa68ed5ce" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-fb53051f-5a70-4c29-af7f-fb4f474cfe99">
+<span class="eqno">(8.5)<a class="headerlink" href="#equation-fb53051f-5a70-4c29-af7f-fb4f474cfe99" title="Permalink to this equation">#</a></span>\[\begin{align}
 U(y) = mgy + \text{const}.
 \end{align}\]</div>
 <p>You can choose the value of the constant, where the most convenient constant to choose is zero for when <span class="math notranslate nohighlight">\(y=0\)</span>.  This corresponds to the lowest position in the problem.</p>
@@ -881,13 +881,13 @@ confirming that the differences in potential energy correspond to the associated
 <h4><span class="section-number">8.1.3.2. </span>Elastic potential energy<a class="headerlink" href="#elastic-potential-energy" title="Link to this heading">#</a></h4>
 <p>The work done by a perfectly elastic spring (in 1D) depends only on the spring constant <span class="math notranslate nohighlight">\(k\)</span> and the squares of the displacements from the unstretched position (<span class="math notranslate nohighlight">\(x^2-x_o^2\)</span>).  This work involves only the properties of a Hooke’s law interaction and not the properties of real springs and whatever is attached to them.</p>
 <p>We define the difference of elastic potential energy for a spring force as the negative of the work done by the spring force.  Thus,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0363172e-ae10-4a58-94fb-0d43a2cba4ae">
-<span class="eqno">(8.6)<a class="headerlink" href="#equation-0363172e-ae10-4a58-94fb-0d43a2cba4ae" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-be5494e6-a700-446f-8601-b17d6e00e06a">
+<span class="eqno">(8.6)<a class="headerlink" href="#equation-be5494e6-a700-446f-8601-b17d6e00e06a" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta U &amp;= -W_{\rm AB} = \frac{1}{2}k\left(x_B^2-x_A^2\right),
 \end{align}\]</div>
 <p>where the object attached to the spring travels from point <span class="math notranslate nohighlight">\(A\)</span> to point <span class="math notranslate nohighlight">\(B\)</span>.  The potential energy function corresponding to this difference is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-19589662-4576-43eb-ad48-902cb1e8fd33">
-<span class="eqno">(8.7)<a class="headerlink" href="#equation-19589662-4576-43eb-ad48-902cb1e8fd33" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e06788f7-3b65-4e86-a705-9ddee44e77e4">
+<span class="eqno">(8.7)<a class="headerlink" href="#equation-e06788f7-3b65-4e86-a705-9ddee44e77e4" title="Permalink to this equation">#</a></span>\[\begin{align}
 U(x) &amp;= \frac{1}{2}kx^2 + \text{const}.
 \end{align}\]</div>
 <p>If the spring force is the only force, it is simplest to take the zero of potential energy at <span class="math notranslate nohighlight">\(x=0\)</span>.  This corresponds to when the spring is at its unstretched length.</p>
@@ -1160,15 +1160,15 @@ v &amp;= \sqrt{\frac{2K_B}{m}} \\
 <div class="note admonition">
 <p class="admonition-title">Conservative Force</p>
 <p>The work done by a conservative force is independent of the path, which means the work done by a conservative force is the same for any path connecting two points:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-26aeef4e-2470-4e27-9c4a-fffe4ecc7fe8">
-<span class="eqno">(8.8)<a class="headerlink" href="#equation-26aeef4e-2470-4e27-9c4a-fffe4ecc7fe8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4adcaff1-7be4-407f-ac8b-aa43159ad089">
+<span class="eqno">(8.8)<a class="headerlink" href="#equation-4adcaff1-7be4-407f-ac8b-aa43159ad089" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{{AB,\text{path 1}}} &amp;= \int_{A,\text{path 1}}^B \vec{F}_{\text{cons}}\cdot d\vec{r}, \\
 &amp;= \int_{A,\text{path 2}}^B \vec{F}_{\text{cons}}\cdot d\vec{r}. 
 \end{align}\]</div>
 <p>The work done by a non-conservative force <em>depends</em> on the path taken.</p>
 <p>A force is conservative if the work it does around any closed path is zero:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0e350c36-e235-4c6e-86cb-734285508d05">
-<span class="eqno">(8.9)<a class="headerlink" href="#equation-0e350c36-e235-4c6e-86cb-734285508d05" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8e4de4e4-f625-42b4-82f3-be1531e7c75f">
+<span class="eqno">(8.9)<a class="headerlink" href="#equation-8e4de4e4-f625-42b4-82f3-be1531e7c75f" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{\rm closed\ path} = \oint \vec{F}_{\rm cons}\cdot d\vec{r} = 0.
 \end{align}\]</div>
 <p>The notation of a circle in the middle of the integral sign denotes a line integral over a closed path. Any closed path is the sum of two paths: the first going from <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span>, and the second going from <span class="math notranslate nohighlight">\(B\)</span> to <span class="math notranslate nohighlight">\(A\)</span>.</p>
@@ -1183,8 +1183,8 @@ W_{\rm closed\ path} = \oint \vec{F}_{\rm cons}\cdot d\vec{r} = 0.
 <div class="math notranslate nohighlight">
 \[ \vec{F}\cdot d\vec{r} = F_x dx + F_ydy \]</div>
 <p>to be an exact differential is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f403c251-1fb6-45bd-bba1-517010b83017">
-<span class="eqno">(8.10)<a class="headerlink" href="#equation-f403c251-1fb6-45bd-bba1-517010b83017" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6d63a8d7-9c3a-43e7-8318-ac1b3aa09924">
+<span class="eqno">(8.10)<a class="headerlink" href="#equation-6d63a8d7-9c3a-43e7-8318-ac1b3aa09924" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{dF_x}{dy} &amp;= \frac{dF_y}{dx}.
 \end{align}\]</div>
 <p>In <a class="reference external" href="https://en.wikipedia.org/wiki/Exact_differential">Example Problem: Work Done by a Variable Force</a>, the work done by the force depended on the path.  For that force,</p>
@@ -1203,8 +1203,8 @@ W_{\rm closed\ path} = \oint \vec{F}_{\rm cons}\cdot d\vec{r} = 0.
 <div class="math notranslate nohighlight">
 \[ dU = -\vec{F}\cdot d\vec{l} = -F_l\, dl. \]</div>
 <p>We chose to represent the displacement in an arbitrary direction by <span class="math notranslate nohighlight">\(d\vec{l}\)</span>, so as not to imply any particular coordinate direction.  Since <span class="math notranslate nohighlight">\(dU\)</span>, <span class="math notranslate nohighlight">\(F_l\)</span>, and <span class="math notranslate nohighlight">\(dl\)</span> are scalars, you can divide to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a3e2724f-0fde-4546-8d56-c5b348eb9a5f">
-<span class="eqno">(8.11)<a class="headerlink" href="#equation-a3e2724f-0fde-4546-8d56-c5b348eb9a5f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9d275ebc-ea36-449d-aa13-5b15f07e56b1">
+<span class="eqno">(8.11)<a class="headerlink" href="#equation-9d275ebc-ea36-449d-aa13-5b15f07e56b1" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_l = -\frac{dU}{dl}.
 \end{align}\]</div>
 <p>This equation gives the relation between force and the potential energy associated with it.  For 1D motion along the <span class="math notranslate nohighlight">\(x\)</span>-axis, it can give the entire vector force <span class="math notranslate nohighlight">\(\vec{F} = F_x\hat{i} = -\frac{d U}{dx} \hat{i}.\)</span></p>
@@ -1380,14 +1380,14 @@ F_x &amp;= -\frac{dU}{dx} = -c x^3.
 <div class="note admonition">
 <p class="admonition-title">Conservation of Energy</p>
 <p>The mechanical energy <span class="math notranslate nohighlight">\(E\)</span> of a particle stays constant unless external or non-conservative forces do work on it.  The change in mechanical energy is equal to the work done (from <span class="math notranslate nohighlight">\(A\)</span> to <span class="math notranslate nohighlight">\(B\)</span>) by the non-conservative forces <span class="math notranslate nohighlight">\(W_{{\rm nc},AB}\)</span>: or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a26f765a-66a6-4511-ae86-04be547b18d1">
-<span class="eqno">(8.12)<a class="headerlink" href="#equation-a26f765a-66a6-4511-ae86-04be547b18d1" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-560d3829-d239-40a0-ac11-6bc7a64052e4">
+<span class="eqno">(8.12)<a class="headerlink" href="#equation-560d3829-d239-40a0-ac11-6bc7a64052e4" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{{\rm nc},AB} = \Delta(K+U)_{AB} = \Delta E_{AB}.
 \end{align}\]</div>
 </div>
 <p>This expression describes the concept of <strong>energy conservation</strong> for a classical particle, which is a point mass, moves at nonrelativistic speed, and obey’s Newton’s laws of motion.  We can recover the prior expression when there are no non-conservative forces or the non-conservative forces do no work.  In this case we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7ab3a645-30ed-4a33-8c57-71ef1ae42158">
-<span class="eqno">(8.13)<a class="headerlink" href="#equation-7ab3a645-30ed-4a33-8c57-71ef1ae42158" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8fa7b452-435a-4d26-b157-5bbc89616c6e">
+<span class="eqno">(8.13)<a class="headerlink" href="#equation-8fa7b452-435a-4d26-b157-5bbc89616c6e" title="Permalink to this equation">#</a></span>\[\begin{align}
 W_{{\rm nc},AB} &amp;= \Delta E_{AB} = 0, \\
 0 &amp;= \Delta(K+U)_{AB} = (K_B-K_A) + (U_B-U_A),\\
 K_A + U_A &amp;= K_B + U_B. \checkmark
@@ -1844,42 +1844,42 @@ input[type=range].anim-slider {
 </style>
 
 <div class="animation">
-  <img id="_anim_img2cd6b973ec484bea9f12d0121e6e8e49">
+  <img id="_anim_img26f62dd176214b6db709c6c207d91879">
   <div class="anim-controls">
-    <input id="_anim_slider2cd6b973ec484bea9f12d0121e6e8e49" type="range" class="anim-slider"
+    <input id="_anim_slider26f62dd176214b6db709c6c207d91879" type="range" class="anim-slider"
            name="points" min="0" max="1" step="1" value="0"
-           oninput="anim2cd6b973ec484bea9f12d0121e6e8e49.set_frame(parseInt(this.value));">
+           oninput="anim26f62dd176214b6db709c6c207d91879.set_frame(parseInt(this.value));">
     <div class="anim-buttons">
-      <button title="Decrease speed" aria-label="Decrease speed" onclick="anim2cd6b973ec484bea9f12d0121e6e8e49.slower()">
+      <button title="Decrease speed" aria-label="Decrease speed" onclick="anim26f62dd176214b6db709c6c207d91879.slower()">
           <i class="fa fa-minus"></i></button>
-      <button title="First frame" aria-label="First frame" onclick="anim2cd6b973ec484bea9f12d0121e6e8e49.first_frame()">
+      <button title="First frame" aria-label="First frame" onclick="anim26f62dd176214b6db709c6c207d91879.first_frame()">
         <i class="fa fa-fast-backward"></i></button>
-      <button title="Previous frame" aria-label="Previous frame" onclick="anim2cd6b973ec484bea9f12d0121e6e8e49.previous_frame()">
+      <button title="Previous frame" aria-label="Previous frame" onclick="anim26f62dd176214b6db709c6c207d91879.previous_frame()">
           <i class="fa fa-step-backward"></i></button>
-      <button title="Play backwards" aria-label="Play backwards" onclick="anim2cd6b973ec484bea9f12d0121e6e8e49.reverse_animation()">
+      <button title="Play backwards" aria-label="Play backwards" onclick="anim26f62dd176214b6db709c6c207d91879.reverse_animation()">
           <i class="fa fa-play fa-flip-horizontal"></i></button>
-      <button title="Pause" aria-label="Pause" onclick="anim2cd6b973ec484bea9f12d0121e6e8e49.pause_animation()">
+      <button title="Pause" aria-label="Pause" onclick="anim26f62dd176214b6db709c6c207d91879.pause_animation()">
           <i class="fa fa-pause"></i></button>
-      <button title="Play" aria-label="Play" onclick="anim2cd6b973ec484bea9f12d0121e6e8e49.play_animation()">
+      <button title="Play" aria-label="Play" onclick="anim26f62dd176214b6db709c6c207d91879.play_animation()">
           <i class="fa fa-play"></i></button>
-      <button title="Next frame" aria-label="Next frame" onclick="anim2cd6b973ec484bea9f12d0121e6e8e49.next_frame()">
+      <button title="Next frame" aria-label="Next frame" onclick="anim26f62dd176214b6db709c6c207d91879.next_frame()">
           <i class="fa fa-step-forward"></i></button>
-      <button title="Last frame" aria-label="Last frame" onclick="anim2cd6b973ec484bea9f12d0121e6e8e49.last_frame()">
+      <button title="Last frame" aria-label="Last frame" onclick="anim26f62dd176214b6db709c6c207d91879.last_frame()">
           <i class="fa fa-fast-forward"></i></button>
-      <button title="Increase speed" aria-label="Increase speed" onclick="anim2cd6b973ec484bea9f12d0121e6e8e49.faster()">
+      <button title="Increase speed" aria-label="Increase speed" onclick="anim26f62dd176214b6db709c6c207d91879.faster()">
           <i class="fa fa-plus"></i></button>
     </div>
-    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_select2cd6b973ec484bea9f12d0121e6e8e49"
+    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_select26f62dd176214b6db709c6c207d91879"
           class="anim-state">
-      <input type="radio" name="state" value="once" id="_anim_radio1_2cd6b973ec484bea9f12d0121e6e8e49"
+      <input type="radio" name="state" value="once" id="_anim_radio1_26f62dd176214b6db709c6c207d91879"
              >
-      <label for="_anim_radio1_2cd6b973ec484bea9f12d0121e6e8e49">Once</label>
-      <input type="radio" name="state" value="loop" id="_anim_radio2_2cd6b973ec484bea9f12d0121e6e8e49"
+      <label for="_anim_radio1_26f62dd176214b6db709c6c207d91879">Once</label>
+      <input type="radio" name="state" value="loop" id="_anim_radio2_26f62dd176214b6db709c6c207d91879"
              checked>
-      <label for="_anim_radio2_2cd6b973ec484bea9f12d0121e6e8e49">Loop</label>
-      <input type="radio" name="state" value="reflect" id="_anim_radio3_2cd6b973ec484bea9f12d0121e6e8e49"
+      <label for="_anim_radio2_26f62dd176214b6db709c6c207d91879">Loop</label>
+      <input type="radio" name="state" value="reflect" id="_anim_radio3_26f62dd176214b6db709c6c207d91879"
              >
-      <label for="_anim_radio3_2cd6b973ec484bea9f12d0121e6e8e49">Reflect</label>
+      <label for="_anim_radio3_26f62dd176214b6db709c6c207d91879">Reflect</label>
     </form>
   </div>
 </div>
@@ -1889,9 +1889,9 @@ input[type=range].anim-slider {
   /* Instantiate the Animation class. */
   /* The IDs given should match those used in the template above. */
   (function() {
-    var img_id = "_anim_img2cd6b973ec484bea9f12d0121e6e8e49";
-    var slider_id = "_anim_slider2cd6b973ec484bea9f12d0121e6e8e49";
-    var loop_select_id = "_anim_loop_select2cd6b973ec484bea9f12d0121e6e8e49";
+    var img_id = "_anim_img26f62dd176214b6db709c6c207d91879";
+    var slider_id = "_anim_slider26f62dd176214b6db709c6c207d91879";
+    var loop_select_id = "_anim_loop_select26f62dd176214b6db709c6c207d91879";
     var frames = new Array(131);
     
   frames[0] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAJ2CAYAAADlpurJAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
@@ -73760,7 +73760,7 @@ TAl4AQAAAADKlIAXAAAAAKBMCXgBAAAAAKI8/X8lGVGDo44p+QAAAABJRU5ErkJggg==\
     /* set a timeout to make sure all the above elements are created before
        the object is initialized. */
     setTimeout(function() {
-        anim2cd6b973ec484bea9f12d0121e6e8e49 = new Animation(frames, img_id, slider_id, 20.0,
+        anim26f62dd176214b6db709c6c207d91879 = new Animation(frames, img_id, slider_id, 20.0,
                                  loop_select_id);
     }, 0);
   })()
@@ -74215,42 +74215,42 @@ input[type=range].anim-slider {
 </style>
 
 <div class="animation">
-  <img id="_anim_imge08d972f69174aa5ba1434dad6a95911">
+  <img id="_anim_imgb0126607b03644e68a240f9f0e84c33b">
   <div class="anim-controls">
-    <input id="_anim_slidere08d972f69174aa5ba1434dad6a95911" type="range" class="anim-slider"
+    <input id="_anim_sliderb0126607b03644e68a240f9f0e84c33b" type="range" class="anim-slider"
            name="points" min="0" max="1" step="1" value="0"
-           oninput="anime08d972f69174aa5ba1434dad6a95911.set_frame(parseInt(this.value));">
+           oninput="animb0126607b03644e68a240f9f0e84c33b.set_frame(parseInt(this.value));">
     <div class="anim-buttons">
-      <button title="Decrease speed" aria-label="Decrease speed" onclick="anime08d972f69174aa5ba1434dad6a95911.slower()">
+      <button title="Decrease speed" aria-label="Decrease speed" onclick="animb0126607b03644e68a240f9f0e84c33b.slower()">
           <i class="fa fa-minus"></i></button>
-      <button title="First frame" aria-label="First frame" onclick="anime08d972f69174aa5ba1434dad6a95911.first_frame()">
+      <button title="First frame" aria-label="First frame" onclick="animb0126607b03644e68a240f9f0e84c33b.first_frame()">
         <i class="fa fa-fast-backward"></i></button>
-      <button title="Previous frame" aria-label="Previous frame" onclick="anime08d972f69174aa5ba1434dad6a95911.previous_frame()">
+      <button title="Previous frame" aria-label="Previous frame" onclick="animb0126607b03644e68a240f9f0e84c33b.previous_frame()">
           <i class="fa fa-step-backward"></i></button>
-      <button title="Play backwards" aria-label="Play backwards" onclick="anime08d972f69174aa5ba1434dad6a95911.reverse_animation()">
+      <button title="Play backwards" aria-label="Play backwards" onclick="animb0126607b03644e68a240f9f0e84c33b.reverse_animation()">
           <i class="fa fa-play fa-flip-horizontal"></i></button>
-      <button title="Pause" aria-label="Pause" onclick="anime08d972f69174aa5ba1434dad6a95911.pause_animation()">
+      <button title="Pause" aria-label="Pause" onclick="animb0126607b03644e68a240f9f0e84c33b.pause_animation()">
           <i class="fa fa-pause"></i></button>
-      <button title="Play" aria-label="Play" onclick="anime08d972f69174aa5ba1434dad6a95911.play_animation()">
+      <button title="Play" aria-label="Play" onclick="animb0126607b03644e68a240f9f0e84c33b.play_animation()">
           <i class="fa fa-play"></i></button>
-      <button title="Next frame" aria-label="Next frame" onclick="anime08d972f69174aa5ba1434dad6a95911.next_frame()">
+      <button title="Next frame" aria-label="Next frame" onclick="animb0126607b03644e68a240f9f0e84c33b.next_frame()">
           <i class="fa fa-step-forward"></i></button>
-      <button title="Last frame" aria-label="Last frame" onclick="anime08d972f69174aa5ba1434dad6a95911.last_frame()">
+      <button title="Last frame" aria-label="Last frame" onclick="animb0126607b03644e68a240f9f0e84c33b.last_frame()">
           <i class="fa fa-fast-forward"></i></button>
-      <button title="Increase speed" aria-label="Increase speed" onclick="anime08d972f69174aa5ba1434dad6a95911.faster()">
+      <button title="Increase speed" aria-label="Increase speed" onclick="animb0126607b03644e68a240f9f0e84c33b.faster()">
           <i class="fa fa-plus"></i></button>
     </div>
-    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_selecte08d972f69174aa5ba1434dad6a95911"
+    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_selectb0126607b03644e68a240f9f0e84c33b"
           class="anim-state">
-      <input type="radio" name="state" value="once" id="_anim_radio1_e08d972f69174aa5ba1434dad6a95911"
+      <input type="radio" name="state" value="once" id="_anim_radio1_b0126607b03644e68a240f9f0e84c33b"
              >
-      <label for="_anim_radio1_e08d972f69174aa5ba1434dad6a95911">Once</label>
-      <input type="radio" name="state" value="loop" id="_anim_radio2_e08d972f69174aa5ba1434dad6a95911"
+      <label for="_anim_radio1_b0126607b03644e68a240f9f0e84c33b">Once</label>
+      <input type="radio" name="state" value="loop" id="_anim_radio2_b0126607b03644e68a240f9f0e84c33b"
              checked>
-      <label for="_anim_radio2_e08d972f69174aa5ba1434dad6a95911">Loop</label>
-      <input type="radio" name="state" value="reflect" id="_anim_radio3_e08d972f69174aa5ba1434dad6a95911"
+      <label for="_anim_radio2_b0126607b03644e68a240f9f0e84c33b">Loop</label>
+      <input type="radio" name="state" value="reflect" id="_anim_radio3_b0126607b03644e68a240f9f0e84c33b"
              >
-      <label for="_anim_radio3_e08d972f69174aa5ba1434dad6a95911">Reflect</label>
+      <label for="_anim_radio3_b0126607b03644e68a240f9f0e84c33b">Reflect</label>
     </form>
   </div>
 </div>
@@ -74260,9 +74260,9 @@ input[type=range].anim-slider {
   /* Instantiate the Animation class. */
   /* The IDs given should match those used in the template above. */
   (function() {
-    var img_id = "_anim_imge08d972f69174aa5ba1434dad6a95911";
-    var slider_id = "_anim_slidere08d972f69174aa5ba1434dad6a95911";
-    var loop_select_id = "_anim_loop_selecte08d972f69174aa5ba1434dad6a95911";
+    var img_id = "_anim_imgb0126607b03644e68a240f9f0e84c33b";
+    var slider_id = "_anim_sliderb0126607b03644e68a240f9f0e84c33b";
+    var loop_select_id = "_anim_loop_selectb0126607b03644e68a240f9f0e84c33b";
     var frames = new Array(269);
     
   frames[0] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAJ2CAYAAADlpurJAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
@@ -190143,7 +190143,7 @@ oAS8AAAAAAAFJeAFAAAAACgoAS8AAAAAQCqm/w+FJh1xPcwUxAAAAABJRU5ErkJggg==\
     /* set a timeout to make sure all the above elements are created before
        the object is initialized. */
     setTimeout(function() {
-        anime08d972f69174aa5ba1434dad6a95911 = new Animation(frames, img_id, slider_id, 14.0,
+        animb0126607b03644e68a240f9f0e84c33b = new Animation(frames, img_id, slider_id, 14.0,
                                  loop_select_id);
     }, 0);
   })()
@@ -190221,8 +190221,8 @@ F = -\frac{dU}{dx} = -\frac{E}{x_o},
 <section id="systems-with-several-particles">
 <h3><span class="section-number">8.3.2. </span>Systems with Several Particles<a class="headerlink" href="#systems-with-several-particles" title="Link to this heading">#</a></h3>
 <p>Systems generally consist of multiple particles.  To apply conservation of energy to such a system, you just have to include the kinetic energy <span class="math notranslate nohighlight">\(K_i\)</span> and potential energy <span class="math notranslate nohighlight">\(U_i\)</span> of all the particles; and the work done by the non-conservative forces acting on them. In this case we have,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-87391416-9b46-4915-94a8-fae3c0ca4e92">
-<span class="eqno">(8.15)<a class="headerlink" href="#equation-87391416-9b46-4915-94a8-fae3c0ca4e92" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-76915c33-6fb5-4cda-a982-1bb6602530d8">
+<span class="eqno">(8.15)<a class="headerlink" href="#equation-76915c33-6fb5-4cda-a982-1bb6602530d8" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum W_{{\rm nc},AB} &amp;= \sum_{i=1}^N \Delta(K_i+U_i)_{AB}.
 \end{align}\]</div>
 </section>
@@ -191015,6 +191015,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.06 · bbdcd4e02328</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.06.01 · a13de2b713f1</aside>
 </body>
 </html>

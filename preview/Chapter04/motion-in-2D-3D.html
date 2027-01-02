@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
-    <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
     <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
-    <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
     <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter04/motion-in-2D-3D.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.06 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/bbdcd4e02328e001fc3fe1c765086797ab15e5b4">bbdcd4e02328</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.06.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/a13de2b713f1ddbead82936815ce77d1b2d210d0">a13de2b713f1</a></aside>
 
   
   
@@ -631,8 +631,8 @@ document.write(`
 <h3><span class="section-number">4.1.1. </span>Displacement Vector<a class="headerlink" href="#displacement-vector" title="Link to this heading">#</a></h3>
 <p>To describe motion in 2D and 3D, we must first define a coordinate system, including a convention of axes. <em>Recall that the sign of the acceleration due to gravity was determined by the convention that we chose.</em>  We usually use the Cartesian coordinate system to locate a particle at point <span class="math notranslate nohighlight">\(P(x,y,z)\)</span> in 3 dimensions.  If the particle is moving, the variables <span class="math notranslate nohighlight">\(x,y,z\)</span> are functions of time <span class="math notranslate nohighlight">\(t\)</span>.</p>
 <p>The position vector <span class="math notranslate nohighlight">\(\vec{r}(t)\)</span> locates the point <span class="math notranslate nohighlight">\(P\)</span> at time <span class="math notranslate nohighlight">\(t\)</span> relative to the origin, by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7a8920ff-d63b-4056-aa04-2c44747848fe">
-<span class="eqno">(4.1)<a class="headerlink" href="#equation-7a8920ff-d63b-4056-aa04-2c44747848fe" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b454e398-d471-4fe9-aec0-530283137d0f">
+<span class="eqno">(4.1)<a class="headerlink" href="#equation-b454e398-d471-4fe9-aec0-530283137d0f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r}(t) = x(t)\hat{i} + y(t)\hat{j} + z(t)\hat{k}.
 \end{align}\]</div>
 <figure class="align-default" id="d-position-fig">
@@ -652,8 +652,8 @@ document.write(`
 </div>
 </details></div>
 <p>We can now define the 3D displacement vector <span class="math notranslate nohighlight">\(\Delta \vec{r}\)</span> as the difference between the position vector <span class="math notranslate nohighlight">\(\vec{r}(t_2)\)</span> at time <span class="math notranslate nohighlight">\(t_2\)</span> and the initial position vector <span class="math notranslate nohighlight">\(\vec{r}(t_1)\)</span> at time <span class="math notranslate nohighlight">\(t_1\)</span>, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-90ec5ee5-7c63-496a-998f-10d36f1d7115">
-<span class="eqno">(4.2)<a class="headerlink" href="#equation-90ec5ee5-7c63-496a-998f-10d36f1d7115" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5f5d2946-11ba-40ef-b1f9-7b95d14df3cd">
+<span class="eqno">(4.2)<a class="headerlink" href="#equation-5f5d2946-11ba-40ef-b1f9-7b95d14df3cd" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta \vec{r} = \vec{r}(t_2) - \vec{r}(t_1).
 \end{align}\]</div>
 <p>Three-dimensional vector addition is performed in the same way as in 2D, by adding the corresponding components or graphically by using the head-to-tail method.</p>
@@ -878,8 +878,8 @@ The displacement points 67.5 degrees south of east.
 <section id="velocity-vector">
 <h3><span class="section-number">4.1.2. </span>Velocity Vector<a class="headerlink" href="#velocity-vector" title="Link to this heading">#</a></h3>
 <p>Previously, we defined the velocity in 1D through the derivative of <span class="math notranslate nohighlight">\(x(t)\)</span>.  To expand it to 2D or 3D, we simply replace <span class="math notranslate nohighlight">\(x(t) \rightarrow \vec{r}(t)\)</span> to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7f901385-84b7-4c70-890a-c8e3b123042d">
-<span class="eqno">(4.3)<a class="headerlink" href="#equation-7f901385-84b7-4c70-890a-c8e3b123042d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a1909c1d-8c9b-41c7-8d2d-ebb7c20cfdfa">
+<span class="eqno">(4.3)<a class="headerlink" href="#equation-a1909c1d-8c9b-41c7-8d2d-ebb7c20cfdfa" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}(t) &amp;= \lim_{\Delta t\rightarrow 0} \frac{\vec{r}(t+\Delta t)-
 \vec{r}(t)}{\Delta t} = \frac{d\vec{r}}{dt}.
 \end{align}\]</div>
@@ -926,19 +926,19 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-2-conten
 <p class="sd-card-text">The instantaneous velocity points tangent to the path in the direction of motion. It does not generally point from the origin to the particle.</p>
 </div>
 </details></div>
-<div class="amsmath math notranslate nohighlight" id="equation-be56338e-4939-43e6-9653-aec0f611370a">
-<span class="eqno">(4.4)<a class="headerlink" href="#equation-be56338e-4939-43e6-9653-aec0f611370a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e98b81c2-9032-4b3f-a1a4-34bd868957bc">
+<span class="eqno">(4.4)<a class="headerlink" href="#equation-e98b81c2-9032-4b3f-a1a4-34bd868957bc" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r} &amp;= x(t)\hat{i} + y(t)\hat{j} + z(t)\hat{k}, \\
 \vec{\rm v} &amp;= v_x(t)\hat{i} + v_y(t)\hat{j} + v_z(t)\hat{k},
 \end{align}\]</div>
 <p>where</p>
-<div class="amsmath math notranslate nohighlight" id="equation-fd2fee89-9915-413b-b839-895f849b98d2">
-<span class="eqno">(4.5)<a class="headerlink" href="#equation-fd2fee89-9915-413b-b839-895f849b98d2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-71b0470a-ded0-474f-81b1-820b9f2bc2d3">
+<span class="eqno">(4.5)<a class="headerlink" href="#equation-71b0470a-ded0-474f-81b1-820b9f2bc2d3" title="Permalink to this equation">#</a></span>\[\begin{align}
 v_x(t) = \frac{dx(t)}{dt}, \quad &amp; v_y(t) = \frac{dy(t)}{dt}, \quad &amp; v_z(t) = \frac{dz(t)}{dt}.
 \end{align}\]</div>
 <p>The average velocity <span class="math notranslate nohighlight">\(\bar{v}\)</span> was described as a vector in the previous chapter, and there is a 2D or 3D equivalent given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ec32bdc7-3601-49ac-b0e9-c9e87d4281b5">
-<span class="eqno">(4.6)<a class="headerlink" href="#equation-ec32bdc7-3601-49ac-b0e9-c9e87d4281b5" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-5351768b-d7ab-4994-ba26-f86660acbdb7">
+<span class="eqno">(4.6)<a class="headerlink" href="#equation-5351768b-d7ab-4994-ba26-f86660acbdb7" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}_{\rm avg}(t_2,t_1) = \frac{\vec{r}(t_2)-\vec{r}(t_1)}{t_2-t_1}.
 \end{align}\]</div>
 <div class="note admonition">
@@ -1119,13 +1119,13 @@ Animation</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content"
 <section id="instantaneous-acceleration">
 <h3><span class="section-number">4.2.1. </span>Instantaneous Acceleration<a class="headerlink" href="#instantaneous-acceleration" title="Link to this heading">#</a></h3>
 <p>The <strong>acceleration vector</strong> <span class="math notranslate nohighlight">\(\vec{a}(t)\)</span> is the instantaneous acceleration at any point in time along an object’s trajectory.  It can be obtained in a similar way as was the velocity vector.  Taking the derivative of <span class="math notranslate nohighlight">\(\vec{\rm v}(t)\)</span> with respect to time, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-559019be-1868-43af-9a98-6276c2cc3795">
-<span class="eqno">(4.7)<a class="headerlink" href="#equation-559019be-1868-43af-9a98-6276c2cc3795" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-dd3a384e-513d-4802-be21-8244331ef139">
+<span class="eqno">(4.7)<a class="headerlink" href="#equation-dd3a384e-513d-4802-be21-8244331ef139" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a}(t) &amp;= \lim_{\Delta t\to 0}\frac{\vec{\rm v}(t+\Delta t)-\vec{\rm v}(t)}{\Delta t} = \frac{d\vec{\rm v}(t)}{dt}.
 \end{align}\]</div>
 <p>In terms of components we have the following form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-423c5405-a11a-4c39-9197-165f140916cb">
-<span class="eqno">(4.8)<a class="headerlink" href="#equation-423c5405-a11a-4c39-9197-165f140916cb" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3e7c7af3-5d87-4f8f-aa9b-853f0aab2a31">
+<span class="eqno">(4.8)<a class="headerlink" href="#equation-3e7c7af3-5d87-4f8f-aa9b-853f0aab2a31" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a}(t) &amp;= \frac{dv_x(t)}{dt}\ \hat{i} + \frac{dv_y(t)}{dt}\ \hat{j} + \frac{dv_z(t)}{dt}\ \hat{k},\\
 &amp;= \frac{d^2x(t)}{dt^2}\ \hat{i} + \frac{d^2y(t)}{dt^2}\ \hat{j} + \frac{d^2z(t)}{dt^2}\ \hat{k}.
 \end{align}\]</div>
@@ -1384,9 +1384,9 @@ Return to x = 0 at 10 s.
 </details>
 <div class="cell_output docutils container">
 <div class="output text_html"><div style="height:500px; width:100%;">                        <script>window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
-        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.4.0.min.js" integrity="sha256-SykJdFShghKpPIB5RvR1cUu8GMVMraiuBiWJFWMwAT8=" crossorigin="anonymous"></script>                <div id="940742b2-4d2a-46b0-a9eb-df999290c135" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("940742b2-4d2a-46b0-a9eb-df999290c135")) {                    Plotly.newPlot(                        "940742b2-4d2a-46b0-a9eb-df999290c135",                        [{"marker":{"cmax":10,"cmin":0,"color":{"dtype":"f8","bdata":"AAAAAAAAAADQcFL35bHFP9BwUvflsdU\u002fnNR9eWxF4D\u002fQcFL35bHlPwQNJ3VfHus\u002fnNR9eWxF8D+2Img4qfvyP9BwUvflsfU\u002f6r48tiJo+D8EDSd1Xx77Px5bETSc1P0\u002fnNR9eWxFAECp+\u002fLYiqABQLYiaDip+wJAw0ndl8dWBEDQcFL35bEFQN2Xx1YEDQdA6r48tiJoCED35bEVQcMJQAQNJ3VfHgtAETSc1H15DEAeWxE0nNQNQCuChpO6Lw9AnNR9eWxFEEAiaDip+\u002fIQQKn78tiKoBFAMI+tCBpOEkC2Img4qfsSQDy2Img4qRNAw0ndl8dWFEBK3ZfHVgQVQNBwUvflsRVAVgQNJ3VfFkDdl8dWBA0XQGQrgoaTuhdA6r48tiJoGEBwUvflsRUZQPflsRVBwxlAfnlsRdBwGkAEDSd1Xx4bQIqg4aTuyxtAETSc1H15HECYx1YEDScdQB5bETSc1B1ApO7LYyuCHkArgoaTui8fQLIVQcNJ3R9AnNR9eWxFIEBfHlsRNJwgQCJoOKn78iBA5rEVQcNJIUCp+\u002fLYiqAhQGxF0HBS9yFAMI+tCBpOIkDz2Iqg4aQiQLYiaDip+yJAeWxF0HBSI0A8tiJoOKkjQAAAAAAAACRA"},"colorbar":{"len":0.85,"thickness":18,"tickfont":{"size":14},"title":{"text":"time (s)"},"x":0.98,"xanchor":"right"},"colorscale":[[0,"#0099bb"],[1,"#cc0088"]],"opacity":0.9,"showscale":true,"size":7},"mode":"markers","name":"","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAAAAAAABJho6etKj6P4\u002f\u002f9ccJMwpAnxoGNQdOE0AZ8sQatEcZQDaGN5WLBh9Ae+su0kZFIkAt8hsk3ekkQC\u002fXYsAIcSdAgpoDp8naKUAnPP7XHycsQB+8UlMLVi5AM42ADMYzMECAq4QU0S0xQPa4tcEmGTJAlLUTFMf1MkBaoZ4LssMzQEl8VqjngjRAYEY76mczNUCh\u002f0zRMtU1QAqoi11IaDZAnj\u002f3jqjsNkBYxo9lU2I3QDw8VeFIyTdAR6FHAokhOEB69WbIE2s4QNk4szPppThAX2ssRAnSOEAPjdL5c+84QOWdpVQp\u002fjhA5p2lVCn+OEANjdL5c+84QF9rLEQJ0jhA2jizM+mlOEB89WbIE2s4QEihRwKJIThAOjxV4UjJN0BYxo9lU2I3QJw\u002f946o7DZADKiLXUhoNkCg\u002f0zRMtU1QGJGO+pnMzVATHxWqOeCNEBaoZ4LssMzQJS1ExTH9TJA9Li1wSYZMkCCq4QU0S0xQDKNgAzGMzBAILxSUwtWLkAwPP7XHycsQICaA6fJ2ilAMNdiwAhxJ0Aw8hsk3ekkQIDrLtJGRSJAMIY3lYsGH0Ag8sQatEcZQLAaBjUHThNAoP\u002f1xwkzCkCAho6etKj6PwAAAAAAAAAA"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAEDSd1Xx7rPwQNJ3VfHvs\u002fw0ndl8dWBEAEDSd1Xx4LQCJoOKn78hBAw0ndl8dWFEBkK4KGk7oXQAQNJ3VfHhtApO7LYyuCHkAiaDip+\u002fIgQPPYiqDhpCJAw0ndl8dWJECTui+PrQgmQGQrgoaTuidANJzUfXlsKUAEDSd1Xx4rQNR9eWxF0CxApO7LYyuCLkC6L4+tCBowQCJoOKn78jBAi6DhpO7LMUDz2Iqg4aQyQFsRNJzUfTNAw0ndl8dWNEAqgoaTui81QJO6L4+tCDZA\u002fPLYiqDhNkBkK4KGk7o3QMtjK4KGkzhANJzUfXlsOUCc1H15bEU6QAQNJ3VfHjtAbEXQcFL3O0DUfXlsRdA8QD22Img4qT1ApO7LYyuCPkAMJ3VfHls\u002fQLovj60IGkBA78tjK4KGQEAiaDip+\u002fJAQFYEDSd1X0FAi6DhpO7LQUC\u002fPLYiaDhCQPPYiqDhpEJAJnVfHlsRQ0BbETSc1H1DQI+tCBpO6kNAw0ndl8dWRED35bEVQcNEQCqChpO6L0VAYB5bETScRUCTui+PrQhGQMdWBA0ndUZA\u002fPLYiqDhRkAwj60IGk5HQGQrgoaTukdAl8dWBA0nSEDLYyuChpNIQAAAAAAAAElA"},"z":{"dtype":"f8","bdata":"AAAAAAAAAAAEDSd1Xx7rPwQNJ3VfHvs\u002fw0ndl8dWBEAEDSd1Xx4LQCJoOKn78hBAw0ndl8dWFEBkK4KGk7oXQAQNJ3VfHhtApO7LYyuCHkAiaDip+\u002fIgQPPYiqDhpCJAw0ndl8dWJECTui+PrQgmQGQrgoaTuidANJzUfXlsKUAEDSd1Xx4rQNR9eWxF0CxApO7LYyuCLkC6L4+tCBowQCJoOKn78jBAi6DhpO7LMUDz2Iqg4aQyQFsRNJzUfTNAw0ndl8dWNEAqgoaTui81QJO6L4+tCDZA\u002fPLYiqDhNkBkK4KGk7o3QMtjK4KGkzhANJzUfXlsOUCc1H15bEU6QAQNJ3VfHjtAbEXQcFL3O0DUfXlsRdA8QD22Img4qT1ApO7LYyuCPkAMJ3VfHls\u002fQLovj60IGkBA78tjK4KGQEAiaDip+\u002fJAQFYEDSd1X0FAi6DhpO7LQUC\u002fPLYiaDhCQPPYiqDhpEJAJnVfHlsRQ0BbETSc1H1DQI+tCBpO6kNAw0ndl8dWRED35bEVQcNEQCqChpO6L0VAYB5bETScRUCTui+PrQhGQMdWBA0ndUZA\u002fPLYiqDhRkAwj60IGk5HQGQrgoaTukdAl8dWBA0nSEDLYyuChpNIQAAAAAAAAElA"},"type":"scatter3d"},{"hoverinfo":"skip","line":{"color":"black","width":6},"mode":"lines","name":"","showlegend":false,"x":[-55,55],"y":[0,0],"z":[0,0],"type":"scatter3d"},{"hoverinfo":"skip","line":{"color":"black","width":6},"mode":"lines","name":"","showlegend":false,"x":[0,0],"y":[-55,55],"z":[0,0],"type":"scatter3d"},{"hoverinfo":"skip","line":{"color":"black","width":6},"mode":"lines","name":"","showlegend":false,"x":[0,0],"y":[0,0],"z":[-55,55],"type":"scatter3d"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[9.9],"v":[0],"w":[0],"x":[55],"y":[0],"z":[0],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[-9.9],"v":[0],"w":[0],"x":[-55],"y":[0],"z":[0],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[0],"v":[9.9],"w":[0],"x":[0],"y":[55],"z":[0],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[0],"v":[-9.9],"w":[0],"x":[0],"y":[-55],"z":[0],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[0],"v":[0],"w":[9.9],"x":[0],"y":[0],"z":[55],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[0],"v":[0],"w":[-9.9],"x":[0],"y":[0],"z":[-55],"type":"cone"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["x"],"textfont":{"color":"black","size":16},"x":[61.60000000000001],"y":[0],"z":[0],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["-x"],"textfont":{"color":"black","size":16},"x":[-61.60000000000001],"y":[0],"z":[0],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["y"],"textfont":{"color":"black","size":16},"x":[0],"y":[61.60000000000001],"z":[0],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["-y"],"textfont":{"color":"black","size":16},"x":[0],"y":[-61.60000000000001],"z":[0],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["z"],"textfont":{"color":"black","size":16},"x":[0],"y":[0],"z":[61.60000000000001],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["-z"],"textfont":{"color":"black","size":16},"x":[0],"y":[0],"z":[-61.60000000000001],"type":"scatter3d"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternarygl":[{"type":"scatterternarygl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"quiver":[{"type":"quiver","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"map":{"style":"light"}}},"margin":{"l":8,"r":65,"b":12,"t":12},"scene":{"camera":{"eye":{"x":0.35,"y":-1.65,"z":1.25},"projection":{"type":"orthographic"}},"xaxis":{"range":[-66.0,66.0],"showbackground":false,"showticklabels":false,"showgrid":false,"zeroline":false,"title":{"text":""}},"yaxis":{"range":[-66.0,66.0],"showbackground":false,"showticklabels":false,"showgrid":false,"zeroline":false,"title":{"text":""}},"zaxis":{"range":[-66.0,66.0],"showbackground":false,"showticklabels":false,"showgrid":false,"zeroline":false,"title":{"text":""}},"aspectmode":"cube"},"autosize":true,"height":500,"showlegend":false},                        {"responsive": true}                    ).then(function(){
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-4.4.0.min.js" integrity="sha256-SykJdFShghKpPIB5RvR1cUu8GMVMraiuBiWJFWMwAT8=" crossorigin="anonymous"></script>                <div id="54b2c4c9-da9d-4495-a00a-cee49defdec9" class="plotly-graph-div" style="height:100%; width:100%;"></div>            <script>                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("54b2c4c9-da9d-4495-a00a-cee49defdec9")) {                    Plotly.newPlot(                        "54b2c4c9-da9d-4495-a00a-cee49defdec9",                        [{"marker":{"cmax":10,"cmin":0,"color":{"dtype":"f8","bdata":"AAAAAAAAAADQcFL35bHFP9BwUvflsdU\u002fnNR9eWxF4D\u002fQcFL35bHlPwQNJ3VfHus\u002fnNR9eWxF8D+2Img4qfvyP9BwUvflsfU\u002f6r48tiJo+D8EDSd1Xx77Px5bETSc1P0\u002fnNR9eWxFAECp+\u002fLYiqABQLYiaDip+wJAw0ndl8dWBEDQcFL35bEFQN2Xx1YEDQdA6r48tiJoCED35bEVQcMJQAQNJ3VfHgtAETSc1H15DEAeWxE0nNQNQCuChpO6Lw9AnNR9eWxFEEAiaDip+\u002fIQQKn78tiKoBFAMI+tCBpOEkC2Img4qfsSQDy2Img4qRNAw0ndl8dWFEBK3ZfHVgQVQNBwUvflsRVAVgQNJ3VfFkDdl8dWBA0XQGQrgoaTuhdA6r48tiJoGEBwUvflsRUZQPflsRVBwxlAfnlsRdBwGkAEDSd1Xx4bQIqg4aTuyxtAETSc1H15HECYx1YEDScdQB5bETSc1B1ApO7LYyuCHkArgoaTui8fQLIVQcNJ3R9AnNR9eWxFIEBfHlsRNJwgQCJoOKn78iBA5rEVQcNJIUCp+\u002fLYiqAhQGxF0HBS9yFAMI+tCBpOIkDz2Iqg4aQiQLYiaDip+yJAeWxF0HBSI0A8tiJoOKkjQAAAAAAAACRA"},"colorbar":{"len":0.85,"thickness":18,"tickfont":{"size":14},"title":{"text":"time (s)"},"x":0.98,"xanchor":"right"},"colorscale":[[0,"#0099bb"],[1,"#cc0088"]],"opacity":0.9,"showscale":true,"size":7},"mode":"markers","name":"","showlegend":false,"x":{"dtype":"f8","bdata":"AAAAAAAAAABJho6etKj6P4\u002f\u002f9ccJMwpAnxoGNQdOE0AZ8sQatEcZQDaGN5WLBh9Ae+su0kZFIkAt8hsk3ekkQC\u002fXYsAIcSdAgpoDp8naKUAnPP7XHycsQB+8UlMLVi5AM42ADMYzMECAq4QU0S0xQPa4tcEmGTJAlLUTFMf1MkBaoZ4LssMzQEl8VqjngjRAYEY76mczNUCh\u002f0zRMtU1QAqoi11IaDZAnj\u002f3jqjsNkBYxo9lU2I3QDw8VeFIyTdAR6FHAokhOEB69WbIE2s4QNk4szPppThAX2ssRAnSOEAPjdL5c+84QOWdpVQp\u002fjhA5p2lVCn+OEANjdL5c+84QF9rLEQJ0jhA2jizM+mlOEB89WbIE2s4QEihRwKJIThAOjxV4UjJN0BYxo9lU2I3QJw\u002f946o7DZADKiLXUhoNkCg\u002f0zRMtU1QGJGO+pnMzVATHxWqOeCNEBaoZ4LssMzQJS1ExTH9TJA9Li1wSYZMkCCq4QU0S0xQDKNgAzGMzBAILxSUwtWLkAwPP7XHycsQICaA6fJ2ilAMNdiwAhxJ0Aw8hsk3ekkQIDrLtJGRSJAMIY3lYsGH0Ag8sQatEcZQLAaBjUHThNAoP\u002f1xwkzCkCAho6etKj6PwAAAAAAAAAA"},"y":{"dtype":"f8","bdata":"AAAAAAAAAAAEDSd1Xx7rPwQNJ3VfHvs\u002fw0ndl8dWBEAEDSd1Xx4LQCJoOKn78hBAw0ndl8dWFEBkK4KGk7oXQAQNJ3VfHhtApO7LYyuCHkAiaDip+\u002fIgQPPYiqDhpCJAw0ndl8dWJECTui+PrQgmQGQrgoaTuidANJzUfXlsKUAEDSd1Xx4rQNR9eWxF0CxApO7LYyuCLkC6L4+tCBowQCJoOKn78jBAi6DhpO7LMUDz2Iqg4aQyQFsRNJzUfTNAw0ndl8dWNEAqgoaTui81QJO6L4+tCDZA\u002fPLYiqDhNkBkK4KGk7o3QMtjK4KGkzhANJzUfXlsOUCc1H15bEU6QAQNJ3VfHjtAbEXQcFL3O0DUfXlsRdA8QD22Img4qT1ApO7LYyuCPkAMJ3VfHls\u002fQLovj60IGkBA78tjK4KGQEAiaDip+\u002fJAQFYEDSd1X0FAi6DhpO7LQUC\u002fPLYiaDhCQPPYiqDhpEJAJnVfHlsRQ0BbETSc1H1DQI+tCBpO6kNAw0ndl8dWRED35bEVQcNEQCqChpO6L0VAYB5bETScRUCTui+PrQhGQMdWBA0ndUZA\u002fPLYiqDhRkAwj60IGk5HQGQrgoaTukdAl8dWBA0nSEDLYyuChpNIQAAAAAAAAElA"},"z":{"dtype":"f8","bdata":"AAAAAAAAAAAEDSd1Xx7rPwQNJ3VfHvs\u002fw0ndl8dWBEAEDSd1Xx4LQCJoOKn78hBAw0ndl8dWFEBkK4KGk7oXQAQNJ3VfHhtApO7LYyuCHkAiaDip+\u002fIgQPPYiqDhpCJAw0ndl8dWJECTui+PrQgmQGQrgoaTuidANJzUfXlsKUAEDSd1Xx4rQNR9eWxF0CxApO7LYyuCLkC6L4+tCBowQCJoOKn78jBAi6DhpO7LMUDz2Iqg4aQyQFsRNJzUfTNAw0ndl8dWNEAqgoaTui81QJO6L4+tCDZA\u002fPLYiqDhNkBkK4KGk7o3QMtjK4KGkzhANJzUfXlsOUCc1H15bEU6QAQNJ3VfHjtAbEXQcFL3O0DUfXlsRdA8QD22Img4qT1ApO7LYyuCPkAMJ3VfHls\u002fQLovj60IGkBA78tjK4KGQEAiaDip+\u002fJAQFYEDSd1X0FAi6DhpO7LQUC\u002fPLYiaDhCQPPYiqDhpEJAJnVfHlsRQ0BbETSc1H1DQI+tCBpO6kNAw0ndl8dWRED35bEVQcNEQCqChpO6L0VAYB5bETScRUCTui+PrQhGQMdWBA0ndUZA\u002fPLYiqDhRkAwj60IGk5HQGQrgoaTukdAl8dWBA0nSEDLYyuChpNIQAAAAAAAAElA"},"type":"scatter3d"},{"hoverinfo":"skip","line":{"color":"black","width":6},"mode":"lines","name":"","showlegend":false,"x":[-55,55],"y":[0,0],"z":[0,0],"type":"scatter3d"},{"hoverinfo":"skip","line":{"color":"black","width":6},"mode":"lines","name":"","showlegend":false,"x":[0,0],"y":[-55,55],"z":[0,0],"type":"scatter3d"},{"hoverinfo":"skip","line":{"color":"black","width":6},"mode":"lines","name":"","showlegend":false,"x":[0,0],"y":[0,0],"z":[-55,55],"type":"scatter3d"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[9.9],"v":[0],"w":[0],"x":[55],"y":[0],"z":[0],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[-9.9],"v":[0],"w":[0],"x":[-55],"y":[0],"z":[0],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[0],"v":[9.9],"w":[0],"x":[0],"y":[55],"z":[0],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[0],"v":[-9.9],"w":[0],"x":[0],"y":[-55],"z":[0],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[0],"v":[0],"w":[9.9],"x":[0],"y":[0],"z":[55],"type":"cone"},{"anchor":"tip","colorscale":[[0,"black"],[1,"black"]],"hoverinfo":"skip","name":"","showlegend":false,"showscale":false,"sizemode":"absolute","sizeref":6,"u":[0],"v":[0],"w":[-9.9],"x":[0],"y":[0],"z":[-55],"type":"cone"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["x"],"textfont":{"color":"black","size":16},"x":[61.60000000000001],"y":[0],"z":[0],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["-x"],"textfont":{"color":"black","size":16},"x":[-61.60000000000001],"y":[0],"z":[0],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["y"],"textfont":{"color":"black","size":16},"x":[0],"y":[61.60000000000001],"z":[0],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["-y"],"textfont":{"color":"black","size":16},"x":[0],"y":[-61.60000000000001],"z":[0],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["z"],"textfont":{"color":"black","size":16},"x":[0],"y":[0],"z":[61.60000000000001],"type":"scatter3d"},{"hoverinfo":"skip","mode":"text","name":"","showlegend":false,"text":["-z"],"textfont":{"color":"black","size":16},"x":[0],"y":[0],"z":[-61.60000000000001],"type":"scatter3d"}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternarygl":[{"type":"scatterternarygl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"quiver":[{"type":"quiver","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"map":{"style":"light"}}},"margin":{"l":8,"r":65,"b":12,"t":12},"scene":{"camera":{"eye":{"x":0.35,"y":-1.65,"z":1.25},"projection":{"type":"orthographic"}},"xaxis":{"range":[-66.0,66.0],"showbackground":false,"showticklabels":false,"showgrid":false,"zeroline":false,"title":{"text":""}},"yaxis":{"range":[-66.0,66.0],"showbackground":false,"showticklabels":false,"showgrid":false,"zeroline":false,"title":{"text":""}},"zaxis":{"range":[-66.0,66.0],"showbackground":false,"showticklabels":false,"showgrid":false,"zeroline":false,"title":{"text":""}},"aspectmode":"cube"},"autosize":true,"height":500,"showlegend":false},                        {"responsive": true}                    ).then(function(){
                             
-const plot = document.getElementById('940742b2-4d2a-46b0-a9eb-df999290c135');
+const plot = document.getElementById('54b2c4c9-da9d-4495-a00a-cee49defdec9');
 const container = plot.parentElement;
 container.style.cssText = 'width:100%;max-width:100%;min-width:0';
 let previousWidth = 0;
@@ -1418,14 +1418,14 @@ observer.observe(container);
 <p class="sd-card-text">The elapsed time is the same for both motions. Each component can be solved separately, but both describe the object at the same time.</p>
 </div>
 </details></div>
-<div class="amsmath math notranslate nohighlight" id="equation-0a865a98-e45a-4358-96e6-75967953478e">
-<span class="eqno">(4.9)<a class="headerlink" href="#equation-0a865a98-e45a-4358-96e6-75967953478e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-a1e45332-8e7a-442a-9d0c-e5dba7da8428">
+<span class="eqno">(4.9)<a class="headerlink" href="#equation-a1e45332-8e7a-442a-9d0c-e5dba7da8428" title="Permalink to this equation">#</a></span>\[\begin{align}
 x(t) &amp;= x_o + \left(v_x\right)_{\rm avg} t, \quad &amp; v_x(t) &amp;= v_{ox} + a_x t, \\
 x(t) &amp;= x_o + v_{ox}t + \frac{1}{2}a_x t^2, \quad &amp; v_x^2(t) &amp;= v_{ox}^2 + 2a_x(x-x_o).
 \end{align}\]</div>
 <p>and</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a9383b91-10c5-4dda-9970-5c9dd5590e5f">
-<span class="eqno">(4.10)<a class="headerlink" href="#equation-a9383b91-10c5-4dda-9970-5c9dd5590e5f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-02a5a6cf-c497-40c2-b635-7f64ea682dac">
+<span class="eqno">(4.10)<a class="headerlink" href="#equation-02a5a6cf-c497-40c2-b635-7f64ea682dac" title="Permalink to this equation">#</a></span>\[\begin{align}
 y(t) &amp;= y_o + \left(v_y\right)_{\rm avg} t, \quad &amp; v_y(t) &amp;= v_{oy} + a_y t, \\
 y(t) &amp;= y_o + v_{oy}t + \frac{1}{2}a_y t^2, \quad &amp; v_y^2(t) &amp;= v_{oy}^2 + 2a_y(y-y_o).
 \end{align}\]</div>
@@ -1665,8 +1665,8 @@ At t = 10.0 s, the skier's velocity is (24.4 i-hat -6.54 j-hat) m/s.
 <div class="math notranslate nohighlight">
 \[ a_y = -g = -9.81\ {\rm m/s^2} \quad (-32.2\ {\rm ft/s^2}). \]</div>
 <p>Because gravity is vertical, <span class="math notranslate nohighlight">\(a_x = 0\)</span> and <span class="math notranslate nohighlight">\(v_x = v_{ox}\)</span>.  We can then write the kinematic equations for motion in a uniform gravitational field as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-899e40a4-5c3a-42e4-811d-34441c120414">
-<span class="eqno">(4.11)<a class="headerlink" href="#equation-899e40a4-5c3a-42e4-811d-34441c120414" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-44e03ca6-af2e-4216-aa64-5a4acae31dec">
+<span class="eqno">(4.11)<a class="headerlink" href="#equation-44e03ca6-af2e-4216-aa64-5a4acae31dec" title="Permalink to this equation">#</a></span>\[\begin{align}
 x &amp;= x_o + v_{ox} t, \quad &amp; y &amp;= y_o + v_{oy} t - \frac{1}{2}gt^2, \\
 v_x &amp;= v_{ox}, \quad &amp; v_y &amp;= v_{oy} - gt,\\
 &amp;  &amp; v_y^2 &amp;= v_{oy}^2 - 2g(y-y_o).
@@ -1971,8 +1971,8 @@ y-y_o &amp;= v_{oy}t - \frac{1}{2}gt^2, \\
 &amp;= \left(v_o\sin{\theta_o}\right)t - \frac{1}{2}gt^2 = 0.
 \end{align*}\]</div>
 <p>We can solve for <span class="math notranslate nohighlight">\(t\)</span> and set it equal to the time of flight <span class="math notranslate nohighlight">\(t=T_{\rm tof}\)</span> to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-0aa57c62-6c45-4a5b-aaea-c1887dc906b7">
-<span class="eqno">(4.12)<a class="headerlink" href="#equation-0aa57c62-6c45-4a5b-aaea-c1887dc906b7" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ffd825b8-f166-46f3-afb4-ce2ab5617519">
+<span class="eqno">(4.12)<a class="headerlink" href="#equation-ffd825b8-f166-46f3-afb4-ce2ab5617519" title="Permalink to this equation">#</a></span>\[\begin{align}
 t\left(v_o\sin{\theta_o} - \frac{gt}{2}\right) &amp;= 0, \\
 v_o\sin{\theta_o} &amp;= \frac{gt}{2}, \\
 T_{\rm tof} &amp;= \frac{2v_o\sin{\theta_o}}{g}.
@@ -2014,8 +2014,8 @@ y &amp;= \frac{v_{oy}}{v_{ox}}x - \frac{g}{2}\left(\frac{x}{v_{ox}}\right)^2, \\
 &amp;= \frac{x\sin{\theta_o}}{\cos{\theta_o}} - \frac{g}{2}\left(\frac{x}{v_o\cos{\theta_o}}\right)^2.
 \end{align*}\]</div>
 <p>Rearranging terms, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5511b84e-ddc8-4bec-8004-27c849b5bed3">
-<span class="eqno">(4.13)<a class="headerlink" href="#equation-5511b84e-ddc8-4bec-8004-27c849b5bed3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b9b55d52-dbca-462e-8951-60dfb59b9f19">
+<span class="eqno">(4.13)<a class="headerlink" href="#equation-b9b55d52-dbca-462e-8951-60dfb59b9f19" title="Permalink to this equation">#</a></span>\[\begin{align}
 y &amp;= \left(\tan{\theta_o}\right)x - \left[\frac{g}{2\left(v_o\cos{\theta_o}\right)^2} \right]x^2.
 \end{align} \]</div>
 <p>This trajectory equation is an equation of a parabola (<span class="math notranslate nohighlight">\(y = c + bx + ax^2\)</span>) with coefficients</p>
@@ -2047,8 +2047,8 @@ x &amp;= \frac{\sin{\theta_o}}{\cos{\theta_o}} \frac{2\left(v_o \cos{\theta_o}\r
 </div>
 </details></div>
 <p>Using the <a class="reference external" href="https://en.wikipedia.org/wiki/List_of_trigonometric_identities#Double-angle_formulae"><strong>trig identity</strong></a> <span class="math notranslate nohighlight">\(\sin{2\theta_o} (= 2\sin{\theta_o}\cos{\theta_o})\)</span> and setting <span class="math notranslate nohighlight">\(x=R\)</span> for range, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4270a36c-a2d6-4b72-a5d7-d0fc6a6852d4">
-<span class="eqno">(4.14)<a class="headerlink" href="#equation-4270a36c-a2d6-4b72-a5d7-d0fc6a6852d4" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e311a87e-19ed-4e78-a3f6-c7150626c324">
+<span class="eqno">(4.14)<a class="headerlink" href="#equation-e311a87e-19ed-4e78-a3f6-c7150626c324" title="Permalink to this equation">#</a></span>\[\begin{align}
 R &amp;= \frac{v_o^2\sin{2\theta_o}}{g}.
 \end{align}\]</div>
 <p>The range is directly proportional to the square of the initial speed <span class="math notranslate nohighlight">\(v_o\)</span>, depends on the launch angle through <span class="math notranslate nohighlight">\(\sin{2\theta_o}\)</span>, and inversely proportional to the acceleration due to gravity <span class="math notranslate nohighlight">\(g\)</span>.</p>
@@ -2354,8 +2354,8 @@ Interactive</label><div class="sd-tab-content docutils" id="sd-tab-item-14-conte
 &amp;= \left(\frac{v}{r}\right) v = \frac{v^2}{r}.
 \end{align*}\]</div>
 <p>A particle moving in a circle at a constant speed has an acceleration with magnitude</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4ba44e3c-a65d-4a76-abba-bacaa407e2a8">
-<span class="eqno">(4.15)<a class="headerlink" href="#equation-4ba44e3c-a65d-4a76-abba-bacaa407e2a8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-60eada0e-7829-4967-8955-6672deca353a">
+<span class="eqno">(4.15)<a class="headerlink" href="#equation-60eada0e-7829-4967-8955-6672deca353a" title="Permalink to this equation">#</a></span>\[\begin{align}
 a_c = \frac{v^2}{r}.
 \end{align}\]</div>
 <div class="tip etamu-checkpoint admonition">
@@ -2474,8 +2474,8 @@ This turning radius is 1.83 km.
 <section id="equations-of-motion-for-uniform-circular-motion">
 <h3><span class="section-number">4.3.2. </span>Equations of Motion for Uniform Circular Motion<a class="headerlink" href="#equations-of-motion-for-uniform-circular-motion" title="Link to this heading">#</a></h3>
 <p>A particle undergoing circular motion can be described using its position vector <span class="math notranslate nohighlight">\(\vec{r}\)</span>.  As the particle moves on the circle, its position vector sweeps out the angle <span class="math notranslate nohighlight">\(\theta\)</span> (measured relative to the <span class="math notranslate nohighlight">\(+\hat{i}\)</span> direction).  The vector <span class="math notranslate nohighlight">\(\vec{r}(t)\)</span> can be represented in terms of its components by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ce19fa94-e076-43f2-8dad-300689dfe728">
-<span class="eqno">(4.16)<a class="headerlink" href="#equation-ce19fa94-e076-43f2-8dad-300689dfe728" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-8cf2ecb8-4920-4ba9-9d7b-479fe04659e2">
+<span class="eqno">(4.16)<a class="headerlink" href="#equation-8cf2ecb8-4920-4ba9-9d7b-479fe04659e2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r}(t) = A\cos{\omega t}\, \hat{i} + A \sin{\omega t}\, \hat{j},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\omega\)</span> represents the angular frequency in units of <span class="math notranslate nohighlight">\(\rm rad/s\)</span>.  Similar to linear motion with constant velocity, we can describe circular motion with constant angular velocity using an analogous kinematic equation:</p>
@@ -2488,8 +2488,8 @@ x &amp;= x_o+{\rm v}_x t &amp;&amp;\text{(linear motion)}\\
 <div class="math notranslate nohighlight">
 \[ \omega = \frac{2\pi}{T}. \]</div>
 <p>Velocity and acceleration can be found by differentiation of the position function, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e8e9878c-d35c-4f81-808b-55387846f267">
-<span class="eqno">(4.17)<a class="headerlink" href="#equation-e8e9878c-d35c-4f81-808b-55387846f267" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b1c7dc4b-4f74-4d6e-a6b8-d8d72f50d3f4">
+<span class="eqno">(4.17)<a class="headerlink" href="#equation-b1c7dc4b-4f74-4d6e-a6b8-d8d72f50d3f4" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}(t) &amp;= \frac{d\vec{r}}{dt}, \\
 &amp;= -A\omega\sin{\omega t}\, \hat{i} + A\omega \cos{\omega t}\, \hat{j},\\
 \vec{a}(t) &amp;= \frac{d\vec{\rm v}}{dt}, \\
@@ -2592,13 +2592,13 @@ At t = 2.0e-07 s, the proton is at (0.15 i-hat -0.094 j-hat) m.
 <h3><span class="section-number">4.3.3. </span>Nonuniform Circular Motion<a class="headerlink" href="#nonuniform-circular-motion" title="Link to this heading">#</a></h3>
 <p>Circular motion does not have to be at a constant speed, where a particle can accelerate in the normal fashion (e.g., speed up or slow down).</p>
 <p>If the particle is changing speed (as well as direction), then we introduce another acceleration in the direction tangential to the circle (i.e., transverse acceleration).  The centripetal acceleration is the time rate of change of the <em>direction</em> of the velocity vector, where the <strong>tangential acceleration</strong> <span class="math notranslate nohighlight">\(a_T\)</span> is the time rate of change of the <em>magnitude</em> of the velocity vector.  This is given by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-6dd90c2f-bd01-4ea4-abfd-cb4b7350f811">
-<span class="eqno">(4.18)<a class="headerlink" href="#equation-6dd90c2f-bd01-4ea4-abfd-cb4b7350f811" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e7cb46de-8741-4384-b7c2-dd4e8f265646">
+<span class="eqno">(4.18)<a class="headerlink" href="#equation-e7cb46de-8741-4384-b7c2-dd4e8f265646" title="Permalink to this equation">#</a></span>\[\begin{align}
 a_T = \frac{d|\vec{\rm v}|}{dt}.
 \end{align}\]</div>
 <p>The direction of the tangential acceleration is tangent to the circle, where the centripetal acceleration is radially inward toward the center.  Thus the two vectors are components of the total acceleration vector <span class="math notranslate nohighlight">\(\vec{a}\)</span>, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ee0af848-5bd6-40a5-91eb-30b7678537e3">
-<span class="eqno">(4.19)<a class="headerlink" href="#equation-ee0af848-5bd6-40a5-91eb-30b7678537e3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9c696b22-504d-4d8e-bdc3-31efd4d02bdc">
+<span class="eqno">(4.19)<a class="headerlink" href="#equation-9c696b22-504d-4d8e-bdc3-31efd4d02bdc" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} = \vec{a}_c + \vec{a}_T.
 \end{align}\]</div>
 <p>Note that the component vectors are perpendicular to each other like how the Cartesian unit vectors are also perpendicular to each other.</p>
@@ -2750,8 +2750,8 @@ The total acceleration is 3.5 m/s^2 at 64 degrees inward from the tangent.
 <div class="math notranslate nohighlight">
 \[ \vec{\rm v}_{PT} = -2\ {\rm m/s}\, \hat{i}. \]</div>
 <p>We can add these two vectors together to find the velocity of the person with respect to the Earth (i.e., <span class="math notranslate nohighlight">\(PE\)</span>).  This <strong>relative velocity</strong> is written as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-08823b04-956a-446a-9cbe-d528aa510746">
-<span class="eqno">(4.20)<a class="headerlink" href="#equation-08823b04-956a-446a-9cbe-d528aa510746" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-33fe51ae-5e8a-4443-bb88-a4ecf5df653a">
+<span class="eqno">(4.20)<a class="headerlink" href="#equation-33fe51ae-5e8a-4443-bb88-a4ecf5df653a" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}_{PE} = \vec{\rm v}_{PT} + \vec{\rm v}_{\rm TE}.
 \end{align}\]</div>
 <div class="admonition note">
@@ -2780,24 +2780,24 @@ The total acceleration is 3.5 m/s^2 at 64 degrees inward from the tangent.
 </figcaption>
 </figure>
 <p>From Fig. <a class="reference internal" href="#fig-vector-2d"><span class="std std-numref">4.14</span></a> we see that the relative positions and velocities are given by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f78a03bc-f20b-4298-ba54-57b6ba990d3f">
-<span class="eqno">(4.21)<a class="headerlink" href="#equation-f78a03bc-f20b-4298-ba54-57b6ba990d3f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9f196701-f281-4049-962a-3d580518f170">
+<span class="eqno">(4.21)<a class="headerlink" href="#equation-9f196701-f281-4049-962a-3d580518f170" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r}_{PS} &amp;= \vec{r}_{PS^\prime} + \vec{r}_{S^\prime S}, \\
 \vec{\rm v}_{PS} &amp;= \vec{\rm v}_{PS^\prime} + \vec{\rm v}_{S^\prime S}.
 \end{align}\]</div>
 <p>We can extend this method of vector addition to any number of reference frames.  For particle <span class="math notranslate nohighlight">\(P\)</span>, its velocity can be computed relative to frames <span class="math notranslate nohighlight">\(A\)</span>, <span class="math notranslate nohighlight">\(B\)</span>, and <span class="math notranslate nohighlight">\(C\)</span> as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-59e5618c-d67c-43de-9aa7-713dc1fc42f5">
-<span class="eqno">(4.22)<a class="headerlink" href="#equation-59e5618c-d67c-43de-9aa7-713dc1fc42f5" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-546bdf7d-c976-41ec-9c3a-fe26d92f5c8d">
+<span class="eqno">(4.22)<a class="headerlink" href="#equation-546bdf7d-c976-41ec-9c3a-fe26d92f5c8d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}_{PC} = \vec{\rm v}_{PA} + \vec{\rm v}_{\rm AB} + \vec{\rm v}_{BC}.
 \end{align}\]</div>
 <p>We can also see how the accelerations are related in two reference frames by differentiating to get</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9644d7bd-d396-4c2f-a40c-8887ddfa38d6">
-<span class="eqno">(4.23)<a class="headerlink" href="#equation-9644d7bd-d396-4c2f-a40c-8887ddfa38d6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e1337c9e-a28b-4009-acb4-b2f53834c2f4">
+<span class="eqno">(4.23)<a class="headerlink" href="#equation-e1337c9e-a28b-4009-acb4-b2f53834c2f4" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a}_{PS} &amp;= \vec{a}_{PS^\prime} + \vec{a}_{S^\prime S}.
 \end{align}\]</div>
 <p>Suppose that the velocity of <span class="math notranslate nohighlight">\(S^\prime\)</span> relative to <span class="math notranslate nohighlight">\(S\)</span> is a constant, then <span class="math notranslate nohighlight">\(\vec{a}_{S^\prime S} = 0\)</span> and</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e62baeb9-7697-4b3a-afc2-d8407cfdf2a0">
-<span class="eqno">(4.24)<a class="headerlink" href="#equation-e62baeb9-7697-4b3a-afc2-d8407cfdf2a0" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7dd54d90-89f7-4648-9d4b-ec5d840b3d32">
+<span class="eqno">(4.24)<a class="headerlink" href="#equation-7dd54d90-89f7-4648-9d4b-ec5d840b3d32" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a}_{PS} = \vec{a}_{PS^\prime},
 \end{align}\]</div>
 <p>which means that the acceleration of a particle is the same as measured by two observers moving at a constant velocity relative to each other.</p>
@@ -3380,6 +3380,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.06 · bbdcd4e02328</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.06.01 · a13de2b713f1</aside>
 </body>
 </html>
