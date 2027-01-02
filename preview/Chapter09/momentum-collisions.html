@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.07.03 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/5952a19ca0d6ccaea1e661cc7ffcf5f9bf5b8ac7">5952a19ca0d6</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.07.03.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/424134347bdaa7577741ee5463653033bb33728c">424134347bda</a></aside>
 
   
   
@@ -630,8 +630,8 @@ document.write(`
 <div class="note admonition">
 <p class="admonition-title">Momentum</p>
 <p>The momentum <span class="math notranslate nohighlight">\(p\)</span> of an object is the product of its mass and its velocity:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-106d42ea-88c5-49f4-924f-a2f95c34961b">
-<span class="eqno">(9.1)<a class="headerlink" href="#equation-106d42ea-88c5-49f4-924f-a2f95c34961b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-40581708-6ea7-4d1c-a4ba-fcd6563f4c02">
+<span class="eqno">(9.1)<a class="headerlink" href="#equation-40581708-6ea7-4d1c-a4ba-fcd6563f4c02" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{p} &amp;= m\vec{\rm v}.
 \end{align}\]</div>
 </div>
@@ -657,14 +657,14 @@ document.write(`
 <div class="note admonition">
 <p class="admonition-title">Impulse</p>
 <p>Let <span class="math notranslate nohighlight">\(\vec{F}(t)\)</span> be the force applied to an object over some differential time interval <span class="math notranslate nohighlight">\(dt\)</span>.  The resulting impulse on the object is defined as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-27eec6e4-1c1c-43d9-9cdc-4d7db133383f">
-<span class="eqno">(9.2)<a class="headerlink" href="#equation-27eec6e4-1c1c-43d9-9cdc-4d7db133383f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b5d5287b-4767-4504-b312-aa4371c78839">
+<span class="eqno">(9.2)<a class="headerlink" href="#equation-b5d5287b-4767-4504-b312-aa4371c78839" title="Permalink to this equation">#</a></span>\[\begin{align}
 d\vec{J} &amp;\equiv \vec{F}(t)dt.
 \end{align}\]</div>
 </div>
 <p>The total impulse over the interval <span class="math notranslate nohighlight">\(t_f-t_i\)</span> is given by</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3f3e7247-45df-4ce8-8dea-1af7d435ad55">
-<span class="eqno">(9.3)<a class="headerlink" href="#equation-3f3e7247-45df-4ce8-8dea-1af7d435ad55" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-3188df42-cde0-4ec7-8cbd-2dc82f053562">
+<span class="eqno">(9.3)<a class="headerlink" href="#equation-3188df42-cde0-4ec7-8cbd-2dc82f053562" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{J} &amp;= \int_{t_i}^{t_f} d\vec{J} = \int_{t_i}^{t_f}\vec{F}dt.
 \end{align}\]</div>
 <p>When a force is applied for an infinitesimal time interval <span class="math notranslate nohighlight">\(dt\)</span>, then it causes an infinitesimal impulse <span class="math notranslate nohighlight">\(d\vec{J}\)</span>, and the total impulse is the sum over all of these infinitesimal impulses.</p>
@@ -672,13 +672,13 @@ d\vec{J} &amp;\equiv \vec{F}(t)dt.
 <div class="math notranslate nohighlight">
 \[ f(x)_{\rm ave} = \frac{1}{x_f-x_i}\int_{x_i}^{x_f}f(x)dx. \]</div>
 <p>Applying this to the time-dependent force function, we find</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2b3b7bc2-886c-42ab-bca2-b7d3c7a5143d">
-<span class="eqno">(9.4)<a class="headerlink" href="#equation-2b3b7bc2-886c-42ab-bca2-b7d3c7a5143d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-24cfaeb0-3973-4291-a0ca-88a35815dc9a">
+<span class="eqno">(9.4)<a class="headerlink" href="#equation-24cfaeb0-3973-4291-a0ca-88a35815dc9a" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm ave} &amp;= \frac{1}{t_f-t_i}\int_{t_i}^{t_f} \vec{F}(t)dt,
 \end{align}\]</div>
 <p>which we can rewrite in terms of the impulse as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e2d9d17f-7018-4da6-a171-c1422fca631c">
-<span class="eqno">(9.5)<a class="headerlink" href="#equation-e2d9d17f-7018-4da6-a171-c1422fca631c" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4d5ba994-37bd-4171-9508-d98276ebcb74">
+<span class="eqno">(9.5)<a class="headerlink" href="#equation-4d5ba994-37bd-4171-9508-d98276ebcb74" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{J} &amp;= \vec{F}_{\rm ave}\Delta t.
 \end{align}\]</div>
 <div class="admonition note">
@@ -1103,8 +1103,8 @@ m &amp;= \frac{W}{g} = \frac{860\ {\rm N}}{9.81\ {\rm m/s^2}} \\
 <div class="note admonition">
 <p class="admonition-title">Impulse-Momentum Theorem</p>
 <p>An impulse applied to a system changes the system’s momentum, and that change of momentum is <em>exactly</em> equal to the impulse that was applied:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8969d790-b3ca-4de4-93b5-2944a2c7046d">
-<span class="eqno">(9.6)<a class="headerlink" href="#equation-8969d790-b3ca-4de4-93b5-2944a2c7046d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-1c684a89-d742-4fa4-9573-80fd42e4060d">
+<span class="eqno">(9.6)<a class="headerlink" href="#equation-1c684a89-d742-4fa4-9573-80fd42e4060d" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{J} &amp;= \Delta\vec{p}.
 \end{align}\]</div>
 </div>
@@ -1326,8 +1326,8 @@ W &amp;= mg \\
 <section id="momentum-and-force">
 <h3><span class="section-number">9.2.4. </span>Momentum and Force<a class="headerlink" href="#momentum-and-force" title="Link to this heading">#</a></h3>
 <p>We can rewrite the average force in terms of the momentum, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f43db2fb-ab81-4ae2-af27-c7a2b846aadc">
-<span class="eqno">(9.7)<a class="headerlink" href="#equation-f43db2fb-ab81-4ae2-af27-c7a2b846aadc" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b2fd6ed9-0c04-4d76-bafe-fc655b0037fa">
+<span class="eqno">(9.7)<a class="headerlink" href="#equation-b2fd6ed9-0c04-4d76-bafe-fc655b0037fa" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm ave} &amp;= \frac{\Delta \vec{p}}{\Delta t}.
 \end{align}\]</div>
 <blockquote class="epigraph">
@@ -1335,8 +1335,8 @@ W &amp;= mg \\
 </div></blockquote>
 <p>This relationship is useful in situations where the collision time <span class="math notranslate nohighlight">\(\Delta t\)</span> is small, but measurable (e.g., <span class="math notranslate nohighlight">\({\sim}0.1\ {\rm s}\)</span> or even <span class="math notranslate nohighlight">\(0.001\ {\rm s}\)</span>).  Car crashes, punting a football, or collisions of subatomic particles would meet this criterion.</p>
 <p>In the limit <span class="math notranslate nohighlight">\(\Delta t \rightarrow dt\)</span>, the force can be written as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-96ea70e6-57da-4200-8955-13aab874c9f8">
-<span class="eqno">(9.8)<a class="headerlink" href="#equation-96ea70e6-57da-4200-8955-13aab874c9f8" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9e0145b1-eae0-425a-bf68-4b44204854c6">
+<span class="eqno">(9.8)<a class="headerlink" href="#equation-9e0145b1-eae0-425a-bf68-4b44204854c6" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} &amp;= \frac{d\vec{p}}{dt},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{p}\)</span> represents a <em>continuously</em> changing momentum.</p>
@@ -1442,8 +1442,8 @@ F_{\rm ave} &amp;= \frac{\Delta p}{\Delta t} \\
 <li><p><span class="math notranslate nohighlight">\(\vec{F}_{21} = \text{the force on }m_2\ \text{from } m_1\)</span>.</p></li>
 </ul>
 <p>Then, Newton’s 3rd law says</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b7e2289a-31ca-492e-aa31-1d8dfb54e72e">
-<span class="eqno">(9.9)<a class="headerlink" href="#equation-b7e2289a-31ca-492e-aa31-1d8dfb54e72e" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-23db67ed-d5b0-49a7-a619-77a82fdfd481">
+<span class="eqno">(9.9)<a class="headerlink" href="#equation-23db67ed-d5b0-49a7-a619-77a82fdfd481" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{12} &amp;=-\vec{F}_{21},\\
 m_1\vec{a}_1 &amp;= -m_2\vec{a}_2.
 \end{align}\]</div>
@@ -1455,13 +1455,13 @@ m_1\vec{a}_1 &amp;= -m_2\vec{a}_2.
 <div class="math notranslate nohighlight">
 \[\frac{d\vec{\rm v}_1}{dt} \neq \frac{d\vec{\rm v}_2}{dt}. \]</div>
 <p>The products of the mass <strong>and</strong> the change in velocity are equal (in magnitude):</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a905c0e2-2447-4eab-9586-9c35c3dfbc73">
-<span class="eqno">(9.10)<a class="headerlink" href="#equation-a905c0e2-2447-4eab-9586-9c35c3dfbc73" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ec6a97bb-2fe7-4530-b684-e7a506e6afbe">
+<span class="eqno">(9.10)<a class="headerlink" href="#equation-ec6a97bb-2fe7-4530-b684-e7a506e6afbe" title="Permalink to this equation">#</a></span>\[\begin{align}
 m_1\frac{d\vec{\rm v}_1}{dt} = - m_2\frac{d\vec{\rm v}_2}{dt}.
 \end{align}\]</div>
 <p>Let’s assume that the masses of the objects do not change during the interaction.  In that case, we can pull the masses inside the derivatives to get:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5df47520-c1d4-47ac-8246-88eafd121210">
-<span class="eqno">(9.11)<a class="headerlink" href="#equation-5df47520-c1d4-47ac-8246-88eafd121210" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9f196850-b410-4bf6-99bf-8ea6bcc12b57">
+<span class="eqno">(9.11)<a class="headerlink" href="#equation-9f196850-b410-4bf6-99bf-8ea6bcc12b57" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{d}{dt}\left(m_1\vec{\rm v}_1\right) &amp;= -\frac{d}{dt}\left(m_2\vec{\rm v}_2\right),\\
 \frac{d\vec{p}_1}{dt} &amp;= -\frac{d\vec{p}_2}{dt}.
 \end{align}  \]</div>
@@ -1472,14 +1472,14 @@ m_1\frac{d\vec{\rm v}_1}{dt} = - m_2\frac{d\vec{\rm v}_2}{dt}.
 <li><p>the momentum of object 2 decreases by exactly the same amount.</p></li>
 </ul>
 <p>If the total combined momentum of the two objects never changes, we can write</p>
-<div class="amsmath math notranslate nohighlight" id="equation-7e983efd-8e55-4922-bc03-288023cc5082">
-<span class="eqno">(9.12)<a class="headerlink" href="#equation-7e983efd-8e55-4922-bc03-288023cc5082" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ecd2eda6-b2ee-43a6-95c7-6a62367f94c2">
+<span class="eqno">(9.12)<a class="headerlink" href="#equation-ecd2eda6-b2ee-43a6-95c7-6a62367f94c2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \frac{d\vec{p}_1}{dt}  + \frac{d\vec{p}_2}{dt} &amp;= 0, \\
 \frac{d}{dt}\left(\vec{p}_1 + \vec{p}_2\right) &amp;= 0,
 \end{align}\]</div>
 <p>which implies that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-3549578a-4bae-4569-8adb-24e52be41f03">
-<span class="eqno">(9.13)<a class="headerlink" href="#equation-3549578a-4bae-4569-8adb-24e52be41f03" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-905b1c4c-1858-468b-acee-468c72a0d158">
+<span class="eqno">(9.13)<a class="headerlink" href="#equation-905b1c4c-1858-468b-acee-468c72a0d158" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{p}_1 + \vec{p}_2 &amp;= \text{constant},
 \end{align}\]</div>
 <p>using the identity that the derivative of a constant is zero.</p>
@@ -1490,8 +1490,8 @@ m_1\frac{d\vec{\rm v}_1}{dt} = - m_2\frac{d\vec{\rm v}_2}{dt}.
 </figcaption>
 </figure>
 <p>As shown in Figure <a class="reference internal" href="#momentum-collision-fig"><span class="std std-numref">9.2</span></a>, the total momentum of the system before and after the collision remains the same.  Generalizing this result to <span class="math notranslate nohighlight">\(N\)</span> objects, we obtain</p>
-<div class="amsmath math notranslate nohighlight" id="equation-714d4735-1eb8-42b8-be92-0115c5301654">
-<span class="eqno">(9.14)<a class="headerlink" href="#equation-714d4735-1eb8-42b8-be92-0115c5301654" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-dcf4d8e9-512c-4fb0-8ab8-cb824b248a8e">
+<span class="eqno">(9.14)<a class="headerlink" href="#equation-dcf4d8e9-512c-4fb0-8ab8-cb824b248a8e" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum_{i=1}^N \vec{p}_i &amp;= \vec{p}_1 + \vec{p}_2 + \ldots + \vec{p}_N = \text{constant}.
 \end{align} \]</div>
 <p>This is the definition of the total (or net) momentum of a system of <span class="math notranslate nohighlight">\(N\)</span> interacting objects, along with the statement that the total momentum of a system of objects is constant in time or conserved.</p>
@@ -2214,8 +2214,8 @@ F_z &amp;= \frac{dp_z}{dt}.
 \end{align*}\]</div>
 <p>Remember, these equations are Newton’s 2nd law in vector and component form.  Since Newton’s 2nd law is true in each direction individually, it follows that conservation of momentum is true in each direction independently, via Newton’s 3rd law.</p>
 <p>We can now write down the expression for conservation of momentum following the same procedure (i.e., decompose it into components):</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b1887371-277b-454b-9a75-dee633952d7d">
-<span class="eqno">(9.15)<a class="headerlink" href="#equation-b1887371-277b-454b-9a75-dee633952d7d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4e7f883c-6bc7-4276-a5e4-a5296480f7a2">
+<span class="eqno">(9.15)<a class="headerlink" href="#equation-4e7f883c-6bc7-4276-a5e4-a5296480f7a2" title="Permalink to this equation">#</a></span>\[\begin{align}
 p_x^f &amp;= p_{1x}^i + p_{2x}^i,\\
 p_y^f &amp;= p_{1y}^i + p_{2y}^i.
 \end{align}\]</div>
@@ -2544,42 +2544,42 @@ input[type=range].anim-slider {
 </style>
 
 <div class="animation">
-  <img id="_anim_img4587a77d6aff40eaa6e55ec0c974ff4d">
+  <img id="_anim_img505ae481d5444e3498a6164f2670d01b">
   <div class="anim-controls">
-    <input id="_anim_slider4587a77d6aff40eaa6e55ec0c974ff4d" type="range" class="anim-slider"
+    <input id="_anim_slider505ae481d5444e3498a6164f2670d01b" type="range" class="anim-slider"
            name="points" min="0" max="1" step="1" value="0"
-           oninput="anim4587a77d6aff40eaa6e55ec0c974ff4d.set_frame(parseInt(this.value));">
+           oninput="anim505ae481d5444e3498a6164f2670d01b.set_frame(parseInt(this.value));">
     <div class="anim-buttons">
-      <button title="Decrease speed" aria-label="Decrease speed" onclick="anim4587a77d6aff40eaa6e55ec0c974ff4d.slower()">
+      <button title="Decrease speed" aria-label="Decrease speed" onclick="anim505ae481d5444e3498a6164f2670d01b.slower()">
           <i class="fa fa-minus"></i></button>
-      <button title="First frame" aria-label="First frame" onclick="anim4587a77d6aff40eaa6e55ec0c974ff4d.first_frame()">
+      <button title="First frame" aria-label="First frame" onclick="anim505ae481d5444e3498a6164f2670d01b.first_frame()">
         <i class="fa fa-fast-backward"></i></button>
-      <button title="Previous frame" aria-label="Previous frame" onclick="anim4587a77d6aff40eaa6e55ec0c974ff4d.previous_frame()">
+      <button title="Previous frame" aria-label="Previous frame" onclick="anim505ae481d5444e3498a6164f2670d01b.previous_frame()">
           <i class="fa fa-step-backward"></i></button>
-      <button title="Play backwards" aria-label="Play backwards" onclick="anim4587a77d6aff40eaa6e55ec0c974ff4d.reverse_animation()">
+      <button title="Play backwards" aria-label="Play backwards" onclick="anim505ae481d5444e3498a6164f2670d01b.reverse_animation()">
           <i class="fa fa-play fa-flip-horizontal"></i></button>
-      <button title="Pause" aria-label="Pause" onclick="anim4587a77d6aff40eaa6e55ec0c974ff4d.pause_animation()">
+      <button title="Pause" aria-label="Pause" onclick="anim505ae481d5444e3498a6164f2670d01b.pause_animation()">
           <i class="fa fa-pause"></i></button>
-      <button title="Play" aria-label="Play" onclick="anim4587a77d6aff40eaa6e55ec0c974ff4d.play_animation()">
+      <button title="Play" aria-label="Play" onclick="anim505ae481d5444e3498a6164f2670d01b.play_animation()">
           <i class="fa fa-play"></i></button>
-      <button title="Next frame" aria-label="Next frame" onclick="anim4587a77d6aff40eaa6e55ec0c974ff4d.next_frame()">
+      <button title="Next frame" aria-label="Next frame" onclick="anim505ae481d5444e3498a6164f2670d01b.next_frame()">
           <i class="fa fa-step-forward"></i></button>
-      <button title="Last frame" aria-label="Last frame" onclick="anim4587a77d6aff40eaa6e55ec0c974ff4d.last_frame()">
+      <button title="Last frame" aria-label="Last frame" onclick="anim505ae481d5444e3498a6164f2670d01b.last_frame()">
           <i class="fa fa-fast-forward"></i></button>
-      <button title="Increase speed" aria-label="Increase speed" onclick="anim4587a77d6aff40eaa6e55ec0c974ff4d.faster()">
+      <button title="Increase speed" aria-label="Increase speed" onclick="anim505ae481d5444e3498a6164f2670d01b.faster()">
           <i class="fa fa-plus"></i></button>
     </div>
-    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_select4587a77d6aff40eaa6e55ec0c974ff4d"
+    <form title="Repetition mode" aria-label="Repetition mode" action="#n" name="_anim_loop_select505ae481d5444e3498a6164f2670d01b"
           class="anim-state">
-      <input type="radio" name="state" value="once" id="_anim_radio1_4587a77d6aff40eaa6e55ec0c974ff4d"
+      <input type="radio" name="state" value="once" id="_anim_radio1_505ae481d5444e3498a6164f2670d01b"
              >
-      <label for="_anim_radio1_4587a77d6aff40eaa6e55ec0c974ff4d">Once</label>
-      <input type="radio" name="state" value="loop" id="_anim_radio2_4587a77d6aff40eaa6e55ec0c974ff4d"
+      <label for="_anim_radio1_505ae481d5444e3498a6164f2670d01b">Once</label>
+      <input type="radio" name="state" value="loop" id="_anim_radio2_505ae481d5444e3498a6164f2670d01b"
              checked>
-      <label for="_anim_radio2_4587a77d6aff40eaa6e55ec0c974ff4d">Loop</label>
-      <input type="radio" name="state" value="reflect" id="_anim_radio3_4587a77d6aff40eaa6e55ec0c974ff4d"
+      <label for="_anim_radio2_505ae481d5444e3498a6164f2670d01b">Loop</label>
+      <input type="radio" name="state" value="reflect" id="_anim_radio3_505ae481d5444e3498a6164f2670d01b"
              >
-      <label for="_anim_radio3_4587a77d6aff40eaa6e55ec0c974ff4d">Reflect</label>
+      <label for="_anim_radio3_505ae481d5444e3498a6164f2670d01b">Reflect</label>
     </form>
   </div>
 </div>
@@ -2589,9 +2589,9 @@ input[type=range].anim-slider {
   /* Instantiate the Animation class. */
   /* The IDs given should match those used in the template above. */
   (function() {
-    var img_id = "_anim_img4587a77d6aff40eaa6e55ec0c974ff4d";
-    var slider_id = "_anim_slider4587a77d6aff40eaa6e55ec0c974ff4d";
-    var loop_select_id = "_anim_loop_select4587a77d6aff40eaa6e55ec0c974ff4d";
+    var img_id = "_anim_img505ae481d5444e3498a6164f2670d01b";
+    var slider_id = "_anim_slider505ae481d5444e3498a6164f2670d01b";
+    var loop_select_id = "_anim_loop_select505ae481d5444e3498a6164f2670d01b";
     var frames = new Array(138);
     
   frames[0] = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABXgAAAJYCAYAAADYAI6PAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90\
@@ -83204,7 +83204,7 @@ ACCjBLwAAAAAABkl4AUAAAAAiGz6/y+UXSyeJLnIAAAAAElFTkSuQmCC\
     /* set a timeout to make sure all the above elements are created before
        the object is initialized. */
     setTimeout(function() {
-        anim4587a77d6aff40eaa6e55ec0c974ff4d = new Animation(frames, img_id, slider_id, 29.0,
+        anim505ae481d5444e3498a6164f2670d01b = new Animation(frames, img_id, slider_id, 29.0,
                                  loop_select_id);
     }, 0);
   })()
@@ -83467,19 +83467,19 @@ v_3 &amp;= \frac{|\vec{p}_3|}{m_3} \approx \frac{710}{6.7}\ {\rm m/s} = 110\ {\r
 <div class="math notranslate nohighlight">
 \[ \vec{\rm f}_j^{\rm int} = \text{the net internal force that the }j\text{th particle experiences}. \]</div>
 <p>The <em>net force</em> (internal + external) on the <span class="math notranslate nohighlight">\(j\)</span>th particle is the vector sum, or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-ed40a71c-3dcd-4be2-91ea-f59021b5ffe0">
-<span class="eqno">(9.17)<a class="headerlink" href="#equation-ed40a71c-3dcd-4be2-91ea-f59021b5ffe0" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d663a45a-9600-4037-b7c4-3e4e540f9742">
+<span class="eqno">(9.17)<a class="headerlink" href="#equation-d663a45a-9600-4037-b7c4-3e4e540f9742" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm f}_j &amp;= \vec{\rm f}_j^{\rm int} + \vec{\rm f}_j^{\rm ext}.
 \end{align}\]</div>
 <p>As a result of the fractional force, the momentum of each particle is changed:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e7782c4c-f509-466c-b58c-41e934b9d6e6">
-<span class="eqno">(9.18)<a class="headerlink" href="#equation-e7782c4c-f509-466c-b58c-41e934b9d6e6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-373f785a-33c2-4056-baf3-1de0950595a5">
+<span class="eqno">(9.18)<a class="headerlink" href="#equation-373f785a-33c2-4056-baf3-1de0950595a5" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm f}_j &amp;= \frac{d\vec{p}_j}{dt},\\
 \vec{\rm f}_j^{\rm int} + \vec{\rm f}_j^{\rm ext} &amp;= \frac{d\vec{p}_j}{dt}.
 \end{align}\]</div>
 <p>The net force <span class="math notranslate nohighlight">\(\vec{F}\)</span> on the <em>object</em> is the vector sum of these forces:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-df19bbae-b99f-40fa-afb6-0ab1f4bf789b">
-<span class="eqno">(9.19)<a class="headerlink" href="#equation-df19bbae-b99f-40fa-afb6-0ab1f4bf789b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-ded6d6cf-886f-4964-8f0a-3334cb0e4c62">
+<span class="eqno">(9.19)<a class="headerlink" href="#equation-ded6d6cf-886f-4964-8f0a-3334cb0e4c62" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} &amp;= \sum_{j=1}^N \left( \vec{\rm f}_j^{\rm int} + \vec{\rm f}_j^{\rm ext}\right), \\
 &amp;= \sum_{j=1}^N \vec{\rm f}_j^{\rm int} + \sum_{j=1}^N  \vec{\rm f}_j^{\rm ext}, \\
 &amp;= \sum_{j=1}^N \frac{d\vec{p}_j}{dt}.
@@ -83491,8 +83491,8 @@ v_3 &amp;= \frac{|\vec{p}_3|}{m_3} \approx \frac{710}{6.7}\ {\rm m/s} = 110\ {\r
 <div class="math notranslate nohighlight">
 \[ \sum_{j=1}^N \vec{\rm f}_j^{\rm ext} = \vec{F}_{\rm ext}. \]</div>
 <p>As a result,</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a09ae906-88a6-493f-abfb-ea3c07333946">
-<span class="eqno">(9.20)<a class="headerlink" href="#equation-a09ae906-88a6-493f-abfb-ea3c07333946" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e07c0257-ac32-4ca4-beb4-8397be0f4eeb">
+<span class="eqno">(9.20)<a class="headerlink" href="#equation-e07c0257-ac32-4ca4-beb4-8397be0f4eeb" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm ext} = \sum_{j=1}^N \frac{d\vec{p}_j}{dt}.
 \end{align}\]</div>
 <p>This tells us that the total change in momentum of the entire object is due only to the external forces.  The internal forces do not change the momentum of the object as a whole.</p>
@@ -83503,8 +83503,8 @@ F_{\rm ext} = \sum_{j=1}^N \frac{d\vec{p}_j}{dt}.
 <div class="math notranslate nohighlight">
 \[ \vec{p}_{\rm CoM} \equiv \sum_{j=1}^N \vec{p}_j, \]</div>
 <p>and the net external force applied on the system is written as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f15ec634-5215-47fc-a41e-d7ce7efe1e6a">
-<span class="eqno">(9.21)<a class="headerlink" href="#equation-f15ec634-5215-47fc-a41e-d7ce7efe1e6a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9f8728de-08f0-4351-986c-07fb510a3499">
+<span class="eqno">(9.21)<a class="headerlink" href="#equation-9f8728de-08f0-4351-986c-07fb510a3499" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm ext} &amp;= \frac{d \vec{p}_{\rm CoM}}{dt}.
 \end{align}\]</div>
 <p>The change of momentum is caused by only the net external force, so we can safely drop the <span class="math notranslate nohighlight">\(\rm ext\)</span> subscript.</p>
@@ -83513,8 +83513,8 @@ F_{\rm ext} = \sum_{j=1}^N \frac{d\vec{p}_j}{dt}.
 <section id="center-of-mass-discrete-objects">
 <h3><span class="section-number">9.6.3. </span>Center of Mass: Discrete Objects<a class="headerlink" href="#center-of-mass-discrete-objects" title="Link to this heading">#</a></h3>
 <p>Our next task is to find where in the system to place the single particle so that it obeys Newton’s 2nd law like we expect (i.e., measure).  We can write the Newton’s 2nd law using the single particle that contains the mass of the system (Eq. <a class="reference internal" href="#equation-eq-com">(9.16)</a>), or</p>
-<div class="amsmath math notranslate nohighlight" id="equation-f77b3b91-f900-4691-aabf-5de5215eae14">
-<span class="eqno">(9.22)<a class="headerlink" href="#equation-f77b3b91-f900-4691-aabf-5de5215eae14" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-70d84878-d3d0-4092-8721-d8ad73d99360">
+<span class="eqno">(9.22)<a class="headerlink" href="#equation-70d84878-d3d0-4092-8721-d8ad73d99360" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} &amp;= M\vec{a}, \\
 &amp;= \frac{d \vec{p}_{\rm CoM}}{dt}.
 \end{align}\]</div>
@@ -83532,8 +83532,8 @@ M\vec{a} &amp;= \frac{d}{dt}\sum_{j=1}^N m_j\frac{d\vec{r}_j}{dt},\\
 &amp;= \frac{d^2}{dt^2} \sum_{j=1}^N m_j\vec{r}_j.
 \end{align*}\]</div>
 <p>We can find the acceleration of the extended object (i.e., center-of-mass) as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d45fd2ff-305a-41b1-9957-edd115ca1df6">
-<span class="eqno">(9.23)<a class="headerlink" href="#equation-d45fd2ff-305a-41b1-9957-edd115ca1df6" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-354a4ef1-ba54-4aeb-9daf-892973c751dd">
+<span class="eqno">(9.23)<a class="headerlink" href="#equation-354a4ef1-ba54-4aeb-9daf-892973c751dd" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} = \frac{d^2}{dt^2} \left(\frac{1}{M} \sum_{j=1}^N m_j\vec{r}_j\right).
 \end{align}\]</div>
 <p>Thus, the point in the object that traces out the trajectory dictated by Newton’s 2nd law is inside the parentheses.</p>
@@ -83541,8 +83541,8 @@ M\vec{a} &amp;= \frac{d}{dt}\sum_{j=1}^N m_j\frac{d\vec{r}_j}{dt},\\
 <div class="math notranslate nohighlight">
 \[ \bar{r} = \frac{\sum_{j=1}^N m_j\vec{r}_j}{M} = \sum_{j=1}^N \left(\frac{m_j}{M}\right)\vec{r}_j = \sum_{j=1}^N w_j \vec{r}_j. \]</div>
 <p>This is actually called the <strong>center-of-mass</strong> of the object, where it’s formally defined as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-85aa5b6a-6375-4f00-a1df-97151b4140da">
-<span class="eqno">(9.24)<a class="headerlink" href="#equation-85aa5b6a-6375-4f00-a1df-97151b4140da" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-92cd79f4-1f62-4cda-ad18-3cc3fc9440c2">
+<span class="eqno">(9.24)<a class="headerlink" href="#equation-92cd79f4-1f62-4cda-ad18-3cc3fc9440c2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r}_{\rm CoM} \equiv \frac{1}{M} \sum_{j=1}^N m_j\vec{r}_j.
 \end{align}\]</div>
 <div class="admonition note">
@@ -83689,21 +83689,21 @@ M\vec{a} &amp;= \frac{d}{dt}\sum_{j=1}^N m_j\frac{d\vec{r}_j}{dt},\\
 </div>
 <p>The procedure to find the center-of-mass is illustrated above, where the <span class="math notranslate nohighlight">\(x\)</span> and <span class="math notranslate nohighlight">\(y\)</span> scales show how the position vectors are scaled by the mass.</p>
 <p>In general we express a position vector as <span class="math notranslate nohighlight">\(\vec{r}_j = x_j\hat{i} + y_j\hat{j}+z_j\hat{k}\)</span>. Then, it follows that:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a2cd196f-ed34-4bba-8a38-c5bb9a88b81d">
-<span class="eqno">(9.25)<a class="headerlink" href="#equation-a2cd196f-ed34-4bba-8a38-c5bb9a88b81d" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-b690acbd-3cc1-4320-a5b4-f1d23210ea1a">
+<span class="eqno">(9.25)<a class="headerlink" href="#equation-b690acbd-3cc1-4320-a5b4-f1d23210ea1a" title="Permalink to this equation">#</a></span>\[\begin{align}
 r_{\rm CoM,x} &amp;= \frac{1}{M} \sum_{j=1}^N m_jx_j, \
 r_{\rm CoM,y} &amp;= \frac{1}{M} \sum_{j=1}^N m_jy_j, \
 r_{\rm CoM,z} &amp;= \frac{1}{M} \sum_{j=1}^N m_jz_j,
 \end{align}\]</div>
 <p>and thus, we can write the center-of-mass vector <span class="math notranslate nohighlight">\(\vec{r}_{\rm CoM}\)</span> and magnitude <span class="math notranslate nohighlight">\(r_{\rm CoM}\)</span> as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-1eef2291-a970-4e3e-a532-bdc015b84c23">
-<span class="eqno">(9.26)<a class="headerlink" href="#equation-1eef2291-a970-4e3e-a532-bdc015b84c23" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-350bfca6-80cd-4d89-989e-7077b5a60b47">
+<span class="eqno">(9.26)<a class="headerlink" href="#equation-350bfca6-80cd-4d89-989e-7077b5a60b47" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r}_{\rm CoM} &amp;= r_{\rm CoM,x} \hat{i} + r_{\rm CoM,y}\hat{j} + r_{\rm CoM,z}\hat{k}, \\
 r_{\rm CoM} &amp;= \sqrt{r_{\rm CoM,x}^2 + r_{\rm CoM,y}^2 +r_{\rm CoM,z}^2}.
 \end{align}\]</div>
 <p>The same procedure can be applied to the instantaneous velocity, as you might expect, where we have:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-9d04de94-4bab-4f2b-a73d-524949cf5b0b">
-<span class="eqno">(9.27)<a class="headerlink" href="#equation-9d04de94-4bab-4f2b-a73d-524949cf5b0b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-21291aae-e8a2-4ffa-a31a-b918a8f9e6af">
+<span class="eqno">(9.27)<a class="headerlink" href="#equation-21291aae-e8a2-4ffa-a31a-b918a8f9e6af" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v}_{\rm CoM} = \frac{d}{dt} \left(\frac{1}{M} \sum_{j=1}^N m_j\vec{r}_j\right) = \frac{1}{M} \sum_{j=1}^N m_j\vec{\rm v}_j,
 \end{align}\]</div>
 <p>which has <span class="math notranslate nohighlight">\(v_x\)</span>-, <span class="math notranslate nohighlight">\(v_y\)</span>-, and <span class="math notranslate nohighlight">\(v_z\)</span>-components.</p>
@@ -83930,8 +83930,8 @@ r_{{\rm CoM},z} &amp;= \frac{a}{2}.
 <section id="center-of-mass-continuous-objects">
 <h3><span class="section-number">9.6.4. </span>Center of Mass: Continuous Objects<a class="headerlink" href="#center-of-mass-continuous-objects" title="Link to this heading">#</a></h3>
 <p>If the object has its mass uniformly distributed in space, rather as a collection of discrete (equal mass) particles, then <span class="math notranslate nohighlight">\(m_j\rightarrow dm\)</span>, and the summation becomes an integral:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2328023f-bf59-4b1c-b6eb-3499f8d98423">
-<span class="eqno">(9.28)<a class="headerlink" href="#equation-2328023f-bf59-4b1c-b6eb-3499f8d98423" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-07948b7c-8a16-4d91-bb29-a5f16617d4a9">
+<span class="eqno">(9.28)<a class="headerlink" href="#equation-07948b7c-8a16-4d91-bb29-a5f16617d4a9" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{r}_{\rm CoM} = \frac{1}{M} \int \vec{r}\,dm.
 \end{align}\]</div>
 <p>Typically, <span class="math notranslate nohighlight">\(r\)</span> is a characteristic dimension of an object (e.g., sphere, rod).  To generate an integrand that can actually be calculated, you need to express the mass element <span class="math notranslate nohighlight">\(dm\)</span> as a function of the mass density of the continuous object and the dimension <span class="math notranslate nohighlight">\(r\)</span>.</p>
@@ -84047,8 +84047,8 @@ M\vec{\rm v}_{\rm CoM}^i = \sum_{j=1}^N m_j\vec{\rm v}_{j}^i.
 <div class="math notranslate nohighlight">
 \[M\vec{\rm v}_{\rm CoM}^f = \sum_{j=1}^N m_j\vec{\rm v}_{j}^f.\]</div>
 <p>But conservation of momentum tells us that</p>
-<div class="amsmath math notranslate nohighlight" id="equation-fab0c8b4-2af4-4043-a4b4-4e5000f17fe9">
-<span class="eqno">(9.29)<a class="headerlink" href="#equation-fab0c8b4-2af4-4043-a4b4-4e5000f17fe9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-efe3ac5d-b7e6-46fd-8e03-7ae0777984d2">
+<span class="eqno">(9.29)<a class="headerlink" href="#equation-efe3ac5d-b7e6-46fd-8e03-7ae0777984d2" title="Permalink to this equation">#</a></span>\[\begin{align}
 M\vec{\rm v}_{\rm CoM}^f &amp;= M\vec{\rm v}_{\rm CoM}^i, \\
 \vec{\rm v}_{\rm CoM}^f &amp;= \vec{\rm v}_{\rm CoM}^i.
 \end{align}\]</div>
@@ -84128,8 +84128,8 @@ dv &amp;= -u \left(\frac{dm}{m}\right).
 v-v_i &amp;= u\ln{\left(\frac{m_o}{m}\right)}.
 \end{align*}\]</div>
 <p>This result is called the rocket equation and is typically given as a difference equation</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4b3305d8-a913-4947-b0af-adf96dc29804">
-<span class="eqno">(9.30)<a class="headerlink" href="#equation-4b3305d8-a913-4947-b0af-adf96dc29804" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7338f142-d05f-423c-b8c1-3a76ed539adf">
+<span class="eqno">(9.30)<a class="headerlink" href="#equation-7338f142-d05f-423c-b8c1-3a76ed539adf" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta v = u\ln{\left(\frac{m_o}{m}\right)}.
 \end{align}\]</div>
 <p>It was originally derived by the Russian rocket scientist <a class="reference external" href="https://en.wikipedia.org/wiki/Konstantin_Tsiolkovsky">Konstantin Tsiolkovsky</a> in 1897.  It gives us the change in velocity that the rocket obtains from burning a mass of fuel that decreases the total rocket mass from <span class="math notranslate nohighlight">\(m_o\)</span> to <span class="math notranslate nohighlight">\(m\)</span>.</p>
@@ -84261,8 +84261,8 @@ mdv &amp;= -dm u - mgdt.
 <div class="math notranslate nohighlight">
 \[ dv = -u \frac{dm}{m} - gdt\]</div>
 <p>and integrating, we have</p>
-<div class="amsmath math notranslate nohighlight" id="equation-cc5a2645-6cd7-4780-8c69-8b6585bdab65">
-<span class="eqno">(9.31)<a class="headerlink" href="#equation-cc5a2645-6cd7-4780-8c69-8b6585bdab65" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7d8261da-7dc0-4bf1-8e81-27edeae1e3fe">
+<span class="eqno">(9.31)<a class="headerlink" href="#equation-7d8261da-7dc0-4bf1-8e81-27edeae1e3fe" title="Permalink to this equation">#</a></span>\[\begin{align}
 \Delta v &amp;= u\ln{\left(\frac{m_o}{m}\right)} - g\Delta t.
 \end{align}\]</div>
 <p>Unsurprisingly, the rocket’s velocity is affected by the (constant) acceleration of gravity.</p>
@@ -84539,6 +84539,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.07.03 · 5952a19ca0d6</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.07.03.01 · 424134347bda</aside>
 </body>
 </html>
