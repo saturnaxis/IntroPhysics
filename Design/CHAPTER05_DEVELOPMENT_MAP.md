@@ -465,3 +465,7 @@ Development pushes run a 5-case browser sample (every width, zoom and theme, plu
 
 ### v1.4.04.06.03 — Math narrative refinements
 Eight bounded prose refinements M02, M04, M07, M09, M10, M11, M12 and M14. Equations and executable cells unchanged. Explicit regression acceptance deferred to v1.4.04.06.04.
+
+
+### v1.4.04.06.04 — Consolidated Math acceptance
+Author accepted M02, M04, M07, M09, M10, M11, M12, M14 and the Block on the Table equation layout. Hosted editorial run 53236968444 and publisher 53237350157 passed for 07a94bcf6cec6c92c349403d7518659e5444312b; eight targets, five sampled cases, exact cache hit, 115413 scientific states, 27 unchanged production fingerprints. Build 155 to 50 s (67.7% reduction); preview 349 to 224 s (35.8% reduction). Full 19-case manual development dispatch and final equivalence acceptance remain required before v1.4.05. No instructional or workflow changes in this consolidation.
