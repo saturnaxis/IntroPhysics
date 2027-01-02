@@ -1,6 +1,5 @@
 """Development preview only. Restore native records under audited shared inputs."""
 import ast
-import copy
 import json
 import os
 import re
@@ -54,20 +53,51 @@ REPORT = Path("notebook-dependencies.json")
 MANIFEST = "preview-records.json"
 
 
-def shape(payload):
-    """Compare with reviewed code. Keep literals used in paths and all metadata."""
-    result = copy.deepcopy(payload)
-    for cell in result["cells"]:
+# Names that can read or write files, run programs or hide such a call.
+IO_NAMES = frozenset("""
+open system popen run exec eval compile call check_call check_output Popen getattr globals vars
+get post urlopen urlretrieve request chdir mkdir makedirs touch unlink remove rename
+rmtree copy2 copyfile copytree move symlink exists is_file glob rglob iterdir listdir walk
+genfromtxt fromfile tofile dump environ putenv
+""".split())
+IO_PREFIXES = ("read_", "write", "load", "save", "imread", "imsave", "to_", "print_", "__import__", "import_module")
+FILE_NAME = re.compile(r"\.[A-Za-z][A-Za-z0-9]{1,5}$")
+
+
+def is_io(name):
+    return name in IO_NAMES or name.startswith(IO_PREFIXES)
+
+
+def footprint(payload):
+    """Everything in a notebook that could affect, or depend on, another file.
+
+    Notebooks run in separate kernels, so they can only interact through files.
+    A notebook whose footprint is unchanged is isolated: its own record is
+    evicted by its content hash and every other record stays valid.
+    """
+    found = set()
+    for cell in payload["cells"]:
         source = "".join(cell["source"])
         try:
             tree = ast.parse(source)
         except SyntaxError:
-            continue  # Magics and unfamiliar syntax stay byte-specific.
+            found.add("opaque " + source)  # Magics and unfamiliar syntax stay byte-specific.
+            continue
         for node in ast.walk(tree):
-            if isinstance(node, ast.Constant) and type(node.value) in (float, int):
-                node.value = (type(node.value).__name__,)
-        cell["source"] = ast.dump(tree)
-    return result
+            if isinstance(node, (ast.Import, ast.ImportFrom)):
+                found.add(ast.unparse(node))
+            elif isinstance(node, ast.Call):
+                target = node.func
+                name = target.attr if isinstance(target, ast.Attribute) else getattr(target, "id", "")
+                if is_io(name):
+                    found.add(ast.unparse(node))
+            elif isinstance(node, (ast.Name, ast.Attribute)):
+                name = node.id if isinstance(node, ast.Name) else node.attr
+                if is_io(name):
+                    found.add("name " + name)
+            elif isinstance(node, ast.Constant) and isinstance(node.value, str) and FILE_NAME.search(node.value.strip()):
+                found.add("file " + node.value)
+    return sorted(found)
 
 
 def inspect_notebook(nb):
@@ -107,11 +137,11 @@ def plan(overrides=None):
             if name in changed:
                 unknown.append(name)
             return nb
-        signature = shape(payload)
+        signature = footprint(payload)
         if name in changed:
             reviewed = "3ed1c39667dbd0e59e0ee81f9a40d285b2e1d62b" if name == "Chapter05/newtons-laws.ipynb" else BASE
             prior = json.loads(subprocess.check_output(["git", "show", reviewed + ":" + name]))
-            if shape(execution_payload(prior)) != signature:
+            if footprint(execution_payload(prior)) != signature:
                 unknown.append(name)
         info["policy"] = "regenerate" if name in GENERATORS else "native"
         return signature
@@ -127,7 +157,7 @@ def prepare():
     for name, info in data["inventory"].items():
         io = [c for c in info["calls"] if c.split(".")[-1].startswith(("open", "load", "read", "imread", "save", "write", "get", "exists", "mkdir", "to_csv", "system", "run", "exec", "url"))]
         print(name, info["policy"], info["code"], "IO", io, "opaque", info["opaque"], "references", info["consumes"])
-    print("Unreviewed dependencies (disable restoration):", data["unknown"])
+    print("Changed file dependencies (disable restoration):", data["unknown"])
     run_trial = not data["unknown"] and subprocess.call(["git", "diff", "--quiet", "HEAD^", "HEAD", "--", "tools/preview_notebook_cache.py", "tools/notebook_cache_key.py"]) != 0
     if run_trial:
         candidate, nb = trial_inputs(data)

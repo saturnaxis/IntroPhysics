@@ -157,13 +157,34 @@ class CacheKeyTests(unittest.TestCase):
 
 class PreviewCacheTests(unittest.TestCase):
     def test_review_boundary(self):
-        from preview_notebook_cache import shape
+        from preview_notebook_cache import footprint
         def signature(source):
-            return shape({"cells": [{"source": source}]})
-        self.assertEqual(signature("x = 1"), signature("x=2 # trial"))
-        for source in ("x = open('file')", "x = 'int'", "x = 1.0", "%run other.ipynb"):
-            self.assertNotEqual(signature("x=1"), signature(source))
-        self.assertNotEqual(signature("read('a')"), signature("read('b')"))
+            return footprint({"cells": [{"source": source}]})
+        plain = signature("x = 1")
+        for source in ("x = 2", "x = 1.0 # note", "def f(a):\n    return a\nprint(f(3), '4.1 m/s^2')", "ax.get_xlim()"):
+            self.assertEqual(plain, signature(source), source)
+        for source in ("x = open('file')", "%run other.ipynb", "import os", "name = 'data.csv'",
+                       "fig.savefig(name)", "np.loadtxt(name)", "Path(name).write_text('a')", "f = open",
+                       "requests.get(url)", "getattr(x, y)()"):
+            self.assertNotEqual(plain, signature(source), source)
+        self.assertNotEqual(signature("read_csv(a)"), signature("read_csv(b)"))
+
+    def test_changed_notebook_keeps_other_records(self):
+        import preview_notebook_cache as cache
+        name = "Chapter05/newtons-laws.ipynb"
+        original = json.loads(Path(name).read_text())
+        def edited(source):
+            nb = json.loads(json.dumps(original))
+            nb["cells"].append({"cell_type": "code", "metadata": {}, "source": [source]})
+            return cache.plan({name: nb})
+        before = cache.plan()
+        after = edited("mass_check = 3.0\nprint(mass_check)")
+        self.assertEqual(after["unknown"], [])
+        self.assertEqual(after["namespace"], before["namespace"])
+        self.assertEqual({n for n, v in after["notebooks"].items() if v != before["notebooks"][n]}, {name})
+        writes = edited("plt.savefig('other.png')")
+        self.assertEqual(writes["unknown"], [name])
+        self.assertNotEqual(writes["namespace"], before["namespace"])
 
     def test_bad_manifest_discards_cache(self):
         from preview_notebook_cache import prune, MANIFEST

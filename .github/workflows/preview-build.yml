@@ -10,6 +10,8 @@ jobs:
         with:
           ref: ${{ github.sha }}
           fetch-depth: 0
+          # History without file contents; Git fetches older files only when a step reads them.
+          filter: blob:none
       - name: Timing checkpoint — checkout_complete
         run: python3 Design/preview_timing.py checkout_complete
       - name: Verify exact source
@@ -136,13 +138,17 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Timing checkpoint — browser_dependencies_ready
         run: python3 Design/preview_timing.py browser_dependencies_ready
-      - name: Test full Chapter 5 preview matrix
+      # Pushes run the 5-case sample. Manual runs and promotion to main run all 19 cases.
+      - name: Test Chapter 5 preview
         if: steps.scope.outputs.mode == 'full'
+        env:
+          PREVIEW_CASE_SAMPLE: ${{ github.event_name == 'push' && '1' || '' }}
         run: python tools/run_preview_browser.py
       - name: Test affected Chapter 5 examples
         if: steps.scope.outputs.mode == 'examples'
         env:
           PREVIEW_TARGETED_EXAMPLES: '1'
+          PREVIEW_CASE_SAMPLE: ${{ github.event_name == 'push' && '1' || '' }}
         run: python tools/run_preview_browser.py
       - name: Test affected chapter pages
         if: steps.scope.outputs.mode == 'chapter'

@@ -46,6 +46,11 @@ jobs:
           python tools/check_reading_validation.py
           python tools/check_chapter03_publication.py _build/html
           python tools/review_markers.py _build/html Design/ACTIVE_REVIEW.json
+      # Runs last because identification adds the preview header to the built pages.
+      - name: Full Chapter 5 preview matrix
+        run: |
+          python tools/preview_site.py identify _build/html "$GITHUB_SHA" --review Design/ACTIVE_REVIEW.json
+          python tools/run_preview_browser.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -55,3 +60,5 @@ jobs:
             source-check.json
             rendered-check.json
             _build/reading-parsed-audit.json
+            preview-case-timing.json
+            preview-browser-diagnostics/
