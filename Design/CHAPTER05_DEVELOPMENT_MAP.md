@@ -505,3 +505,23 @@ Author-approved bundle: M01a original, M01b purple text correction (solid result
 ## v1.4.06.01 — M01 animation label correction
 
 Author authorized relocation of the resultant force label to eliminate overlap. Original layered generator unavailable; exact v1.4.06 M01c GIF retained as the pinned reconstruction input. Recreated the occluded lettering and restored its original location using the same shaft and static background, then placed the label upper-left of the resultant. No change to vector endpoints, motion, timing, dimensions, captions, notebook, remaining assets, worked examples or assignments. Local verification: 45/45 frames and durations, 11 opening frames pixel-identical, 15,269 changed pixels confined to old/new label patches, minimum measured clearance 9.63 px. Source, independent verifier and provenance retained under Design/media/v1.4.06.01/. Corrected GIF SHA-256 57d67f9bff04d06de66f4320998c21dc653767ee604173a174527ed00122abb5. Hosted preview and author visual acceptance pending; comprehensive milestone validation unchanged. No promotion.
+
+
+## v1.4.07.01 — Force, inertia and third-law figure audit
+
+Author authorized progression and closure of v1.4.06.01. Hosted acceptance reported development 53332442957, publisher 53333042818, retained 5c6054f636f0eb92f781998a223643341a7576d4, 27 unchanged production fingerprints, five sampled browser cases and exact corrected GIF. Prior local 45-frame evidence retained; hosted frame verifier not rerun. Author progression is acceptance to proceed, not a new independent visual inspection. Full 19-case matrix remains required before promotion.
+
+Source inventory at a13de2b713f1ddbead82936815ce77d1b2d210d0, zero-based notebook cells. Proposals only; no image or notebook edits. Remote image pixels were not inspected in this audit; geometry and visual quality require inspection before author approval of replacement.
+
+| Target | Cell / anchor | Proposed treatment |
+|---|---|---|
+| F07-A | 3 / student-force-fig | Clarify full student system versus reduced torso model; distinguish contact and gravitational forces; retain donor until geometry inspected. |
+| F07-B | 7 / hockey-puck-fig | Retain contextual image; propose separate inertia comparison showing reduced friction, not a forward sustaining force; animation deferred to v1.4.09. |
+| F07-C | 7 / car-net-force-fig | Compare parked and constant-velocity states with zero net force; distinguish velocity arrows from force arrows. |
+| F07-D | 11 / car-ext-force-fig | Inspect force/acceleration directions; propose explicit system boundary and meaningful caption (currently attribution only). |
+| F07-E | 11 / fbd-force-fig | Equal applied horizontal force, different masses and accelerations; distinguish horizontal-only model from complete FBD; consistent arrow scale. |
+| F07-F | 34 / runner-reaction-fig | Separate runner-on-ground and ground-on-runner arrows on distinct bodies; equal lengths, opposite directions, clear labels. |
+| F07-G | 35 / scale-reaction-fig | Inspect only; protected worked example. Any future approved redraw must distinguish scale/package and Earth/package pairs from balanced forces on package. |
+| F07-H | 37 / cart-reaction-fig | Inspect only; protected worked example and coupled-system scope reserved for v1.4.08. Preserve system boundaries and givens. |
+
+Preserve Figure 5.1 tabs, wagon, swimmer and normal-force donor assets; preserve all other example figures (mower, car comparison, sled, four forces), computational outputs, assignments and figure anchors. Common forces, incline, tension, spring and coupled-system artwork deferred to v1.4.08; JS to v1.4.10. Proposed next batch v1.4.07.02: inspect actual six non-example remote images, then submit bounded visual proposals with attribution, alt text, responsive sizing, vector geometry and source retention for author approval. No replacement authorized by this audit. Public VERSION unchanged; no gate changes or promotion.
