@@ -1478,3 +1478,7 @@ Standardized eight existing video placements as Watch admonitions; recorded v1.4
 
 ### v1.4.05.03
 Registered Chapter 5 revision date and added bounded assignment guidance; recorded v1.4.05.02 acceptance.
+
+
+### v1.4.05.03.01
+Withdraw Chapter 5 assignment guidance at author direction; retain reading revision registration.

@@ -481,3 +481,7 @@ Author accepted v1.4.05.01; preview 53241272958, publisher 53241612504, retained
 
 ## v1.4.05.03 — Reading metadata and assignment instructions
 Author accepted v1.4.05.02; preview 53241945027, publisher 53242357193, retained 0571e928b99d058c672fb5674cceae66b13e9430. Eight Watch containers, 14 identical Checkpoints, 15 identical numerical blocks, 47 identical image references, unchanged media bytes, 27 production fingerprints, 5 sampled browser cases, 115413 scientific states and ten FBD tests; exact cache hit, 47 s build, 236 s preview. Existing published reading estimates 50/45 minutes and 16 examples; preserve native metadata and parsed classification policy. Register verified Chapter 5 source revision 2027-01-02. Add concise learning guidance under In-class Problems and Homework, preserving all 15 problem blocks and all other cells; no submission policies added. Existing classifier conservatively selects full scope; push sampling retained. Hosted acceptance pending; full regression deferred to v1.4.05.04.
+
+
+## v1.4.05.03.01 — Assignment guidance withdrawal
+Author directed that assignment instructions appear only in Chapter 1. Withdraw both newly added paragraphs; Chapter 5 notebook restored byte-for-byte to accepted v1.4.05.02. Preserve Chapter 5 revision registry entry and all 15 assigned problems. Supersedes assignment guidance addition in v1.4.05.03. Hosted acceptance pending.
