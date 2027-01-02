@@ -60,7 +60,7 @@ def isolation_identity(audit=None, overrides=None):
         if not name:
             continue
         path = Path(name)
-        if path.suffix != ".ipynb" and (name.startswith("Design/") or name in PRESENTATION_ONLY):
+        if path.suffix != ".ipynb" and (name.startswith(("Design/", ".github/")) or name in PRESENTATION_ONLY):
             continue
         if path.suffix == ".ipynb":
             nb = overrides.get(name) or json.loads(path.read_text(encoding="utf-8"))

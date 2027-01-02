@@ -12,6 +12,8 @@ import tempfile
 
 CASES = [{"kind": "responsive", "width": w, "height": h, "zoom": z, "theme": t}
          for (w,h),z,t in itertools.product(((1440,900),(768,1024),(390,844)), (1,1.2,2), ("light","dark"))] + [{"kind":"javascript_disabled"}]
+# Every width, zoom and theme appears at least once, plus the JavaScript-disabled case.
+SAMPLE = (0, 9, 14, 17, 18)
 ROOT = Path(__file__).resolve().parent.parent
 
 def run_case(index, directory, identity):
@@ -70,8 +72,9 @@ def main(preflight=False):
     priority = [21.402446,21.836976,22.214736,22.642014,24.061232,24.18316,22.010363,22.041325,22.244696,22.399251,22.663298,22.68204,21.915519,21.884306,22.154559,22.067367,25.188855,25.329,0.960748]
     order = sorted(range(len(CASES)), key=lambda i:(-priority[i],i)) if workers == 2 else list(range(len(CASES)))
     editorial = not preflight and os.environ.get("PREVIEW_TARGETED_EXAMPLES") == "1" and json.loads((ROOT/"preview-browser-scope.json").read_text()).get("editorial") is True
-    if editorial:
-        order = [i for i in order if i in (0, 9, 14, 17, 18)]
+    sample = editorial or (not preflight and os.environ.get("PREVIEW_CASE_SAMPLE") == "1")
+    if sample:
+        order = [i for i in order if i in SAMPLE]
     started = time.monotonic()
     results = {}
     with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
@@ -101,7 +104,7 @@ def main(preflight=False):
         preview_evidence.validate(evidence, preview_evidence.snapshot(), CASES)
         (directory/"evidence.json").write_text(json.dumps(evidence, indent=2, allow_nan=False)+"\n")
         print("Verified preflight candidate", json.dumps(candidate, sort_keys=True))
-    print(f"Editorial preview: {len(records)} selected cases passed; full acceptance deferred" if editorial else "18 responsive configurations; full scheduled browser matrix passed")
+    print(f"Sampled preview: {len(records)} of {len(CASES)} cases passed; full matrix runs before promotion" if sample else "18 responsive configurations; full scheduled browser matrix passed")
     return 0
 
 if __name__ == "__main__":

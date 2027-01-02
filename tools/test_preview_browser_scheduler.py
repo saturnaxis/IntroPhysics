@@ -116,6 +116,20 @@ class SchedulerSafety(unittest.TestCase):
     def test_aggregate_failure(self):
         self.exercise_scheduler(2, fail=True)
 
+    def test_push_sample(self):
+        path = self.root/"_build/html"
+        path.mkdir(parents=True)
+        (path/"preview-source.json").write_text(json.dumps(self.identity))
+        def case(index, directory, identity):
+            return {**scheduler.CASES[index], "index":index, "seconds":0.001, "status":"passed", "error":None}
+        with patch.object(scheduler, "ROOT", self.root), patch.object(scheduler, "run_case", side_effect=case), patch.dict(os.environ, {"PREVIEW_CASE_SAMPLE":"1", "GITHUB_RUN_ID":"123"}), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(scheduler.main(), 0)
+        report = json.loads((self.root/"preview-case-timing.json").read_text())
+        self.assertEqual([r["index"] for r in report["cases"]], list(scheduler.SAMPLE))
+        for field in ("width", "zoom", "theme", "kind"):
+            full, sample = ({c.get(field) for c in cases} for cases in (scheduler.CASES, report["cases"]))
+            self.assertEqual(sample, full, field)
+
     def test_preflight_identity(self):
         (self.root/"Design").mkdir()
         (self.root/"Design/DEVELOPMENT_VERSION").write_text("test\n")
