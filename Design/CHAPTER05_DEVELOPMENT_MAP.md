@@ -469,3 +469,7 @@ Eight bounded prose refinements M02, M04, M07, M09, M10, M11, M12 and M14. Equat
 
 ### v1.4.04.06.04 — Consolidated Math acceptance
 Author accepted M02, M04, M07, M09, M10, M11, M12, M14 and the Block on the Table equation layout. Hosted editorial run 53236968444 and publisher 53237350157 passed for 07a94bcf6cec6c92c349403d7518659e5444312b; eight targets, five sampled cases, exact cache hit, 115413 scientific states, 27 unchanged production fingerprints. Build 155 to 50 s (67.7% reduction); preview 349 to 224 s (35.8% reduction). Full 19-case manual development dispatch and final equivalence acceptance remain required before v1.4.05. No instructional or workflow changes in this consolidation.
+
+
+## v1.4.05.01 — Checkpoint audit and roadmap reconciliation
+The original release table is authoritative; conflicting historical handoff sequences are superseded. v1.4.05 covers Checkpoints, Watch, reading metadata and assignment instructions; v1.4.06 covers CollegePhysics media reuse. Donor inventory closed without separate release: all six assets already listed, donor e6ca1a8358290ffcaf5d1cc5b2a404c8ec623590. v1.4.04.06.04 accepted: manual run 53239231525, publisher 53240108321, 19 browser cases, 115413 scientific states, 27 production fingerprints. Audited 14 Checkpoints; refined ten, retained four; all non-Checkpoint content and code unchanged. Existing classifier conservatively selects full scope for non-Math Markdown; retain safeguards and existing push sampling. Explicit full regression acceptance at v1.4.05.04.
