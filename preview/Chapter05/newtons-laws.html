@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.04.06.04 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/dc74b2e4d94b51256500b7ea42d3b949c08d0913">dc74b2e4d94b</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.05.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/c9bb00de8fe47c368b5f6f88dec13372bdde5925">c9bb00de8fe4</a></aside>
 
   
   
@@ -648,7 +648,7 @@ document.write(`
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
 <p>A book is sliding across a table and slowing down.</p>
-<p>Does the book need a force in the direction of motion to keep moving? Explain briefly.</p>
+<p>Does the book need a forward force to keep moving? What does its decreasing speed tell you about the direction of the net force?</p>
 </div>
 <figure class="align-default" id="force-vectors-fig">
 <img alt="force as vectors" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/ef522becb2dc30c8800db5a3271e355fd727d0df" />
@@ -768,7 +768,7 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 </ul>
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
-<p>Classify each force as a contact force or a field force: gravity, tension, normal force, friction.</p>
+<p>Classify gravity, tension, normal force, and friction as contact or field forces. Which require direct contact between objects?</p>
 </div>
 <div class="tip admonition">
 <p class="admonition-title"><a class="reference external" href="https://www.youtube.com/&#64;khanacademy"><strong>Khan Academy</strong></a></p>
@@ -797,8 +797,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 \end{align*}\]</div>
 <p>In Fig. <a class="reference internal" href="#force-vectors-fig"><span class="std std-numref">5.1</span></a>, let’s suppose that ice skater 1 (on the left) pushes horizontally with a force of <span class="math notranslate nohighlight">\(30\ {\rm N}\)</span> to the right (or <span class="math notranslate nohighlight">\(\vec{F}_1 = 30 \hat{i}\ {\rm N}\)</span>).  Similarly, if ice skater 2 (on the bottom) pushes with a force of <span class="math notranslate nohighlight">\(40\ {\rm N}\)</span> in the positive vertical direction, we would write <span class="math notranslate nohighlight">\(\vec{F}_2 = 40\hat{j}\ {\rm N}\)</span>.</p>
 <p>The resultant force causes the third ice skater to accelerate.  The <strong>net external force</strong> <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span> is found by taking the vector sum of <strong>all external forces</strong> acting on an object or system.  We can then represent the net external force (in general) as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d364b4c4-59e6-41c5-ac4b-d05d31811b9a">
-<span class="eqno">(5.1)<a class="headerlink" href="#equation-d364b4c4-59e6-41c5-ac4b-d05d31811b9a" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-925353a4-305b-4d57-8126-35b8d72a1b10">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-925353a4-305b-4d57-8126-35b8d72a1b10" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} &amp;= \sum \vec{F}_{\rm ext}, \\
 &amp;= \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_N, \\
 &amp; = F_{{\rm net},x}\hat{i} + F_{{\rm net},y}\hat{j} + F_{{\rm net},z}\hat{k}, \\
@@ -814,7 +814,7 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
 <p>Two forces act on an object: <span class="math notranslate nohighlight">\(\vec{F}_1 = 4\,\hat{i}\ {\rm N}\)</span> and <span class="math notranslate nohighlight">\(\vec{F}_2 = -4\,\hat{i}\ {\rm N}\)</span>.</p>
-<p>What is the net force?</p>
+<p>What is the net force? What can you infer about the object’s acceleration?</p>
 </div>
 <hr class="docutils" />
 <p>Let’s suppose the ice skaters now push the third ice skater with <span class="math notranslate nohighlight">\(\vec{F}_1
@@ -941,7 +941,7 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 <p>Consider an air hockey table (Fig. <a class="reference internal" href="#hockey-puck-fig"><span class="std std-numref">5.4</span></a>).  When the air is turned off, the puck slides only a short distance before friction slows it to a stop.  However, with the air turned on, it creates a <em>nearly</em> frictionless surface, and the puck glides a long distance without slowing down.  If we know enough about the friction, we can accurately predict how quickly the object slows down.</p>
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
-<p>Can an object be moving if the net force on it is zero? Explain using Newton’s first law.</p>
+<p>Can an object be moving if the net force on it is zero? Describe its velocity using Newton’s first law.</p>
 </div>
 <p>Newton’s 1st law is general and can be applied to anything from an object sliding on table, a satellite in orbit, or even blood pumped from the heart.  Experiments have verified that any change in velocity (speed or direction) must be caused by an external force.</p>
 <p>Aristotle had claimed that objects had a natural state and needed little “angels” to keep the objects moving.  It was Galileo who questioned this idea, which led him to ask the fundamental question: “What is the cause?”  Thinking in terms of <em>cause and effect</em> is fundamentally different from the typical ancient Greek approach.</p>
@@ -989,8 +989,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 &amp;= -30\hat{i} - 40\hat{j}\, {\rm N}.
 \end{align*}\]</div>
 <p>Newton’s 1st law in vector form is given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-c1ca9e62-4439-4f16-adb5-77fe603d6226">
-<span class="eqno">(5.2)<a class="headerlink" href="#equation-c1ca9e62-4439-4f16-adb5-77fe603d6226" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-821f6f5a-fdf0-4c64-8425-088d72efcbe2">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-821f6f5a-fdf0-4c64-8425-088d72efcbe2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v} = \text{constant, when } \vec{F}_{\rm net} = \vec{0}\ {\rm N}.
 \end{align}\]</div>
 <p>For the net force to equal zero, the velocity vector <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span> of the object is a constant.</p>
@@ -1162,7 +1162,7 @@ Moving car net force: [0. 0.]
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
 <p>The same net force is applied to two carts. Cart B has twice the mass of cart A.</p>
-<p>Which cart has the larger acceleration?</p>
+<p>Which cart has the larger acceleration, and by what factor?</p>
 </div>
 <div class="note admonition">
 <p class="admonition-title">Newton’s 2nd Law of Motion</p>
@@ -1173,14 +1173,14 @@ Moving car net force: [0. 0.]
 <li><p>inversely proportional to its mass.</p></li>
 </ul>
 <p>In equation form, Newton’s 2nd law is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-551735b4-8e78-4bec-bada-3bd6bb691bdf">
-<span class="eqno">(5.3)<a class="headerlink" href="#equation-551735b4-8e78-4bec-bada-3bd6bb691bdf" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-baa70d74-fd9e-4497-a8bb-a42bc33031bb">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-baa70d74-fd9e-4497-a8bb-a42bc33031bb" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} &amp;= \frac{\vec{F}_{\rm net}}{m}, \\ \\
 \vec{F}_{\rm net} &amp;= \sum \vec{F} = m\vec{a}.
 \end{align}\]</div>
 <p>Since the mass <span class="math notranslate nohighlight">\(m\)</span> is a scalar, we can see that it scales the vector <span class="math notranslate nohighlight">\(\vec{a}\)</span> to give the net external force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>.  Also we can use the properties of vectors to write the scalar equivalent as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-8c312718-d666-498f-88e7-09d4f9c30377">
-<span class="eqno">(5.4)<a class="headerlink" href="#equation-8c312718-d666-498f-88e7-09d4f9c30377" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-d52b19d9-ebfe-40a1-a344-be34b09c2d13">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-d52b19d9-ebfe-40a1-a344-be34b09c2d13" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm net} = ma.
 \end{align}\]</div>
 </div>
@@ -1472,15 +1472,15 @@ The thrust required from each rocket is 2.6e+04 N.
 <div class="math notranslate nohighlight">
 \[ \sum \vec{F}_{\rm ext} = m\vec{a}. \]</div>
 <p>Writing this equation in component form gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5441e9d0-621b-40bd-97ff-adf07ea2d5ee">
-<span class="eqno">(5.5)<a class="headerlink" href="#equation-5441e9d0-621b-40bd-97ff-adf07ea2d5ee" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-2e932ebd-ae5c-47e7-8860-2a7573cfb56f">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-2e932ebd-ae5c-47e7-8860-2a7573cfb56f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum F_x &amp;= m a_x, \\
 \sum F_y &amp;= m a_y, \\
 \sum F_z &amp;= m a_z .
 \end{align}\]</div>
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
-<p>In the equation <span class="math notranslate nohighlight">\(\sum F_x = ma_x\)</span>, are <span class="math notranslate nohighlight">\(F_x\)</span> and <span class="math notranslate nohighlight">\(a_x\)</span> vectors or scalars?</p>
+<p>In the equation <span class="math notranslate nohighlight">\(\sum F_x = ma_x\)</span>, are <span class="math notranslate nohighlight">\(F_x\)</span> and <span class="math notranslate nohighlight">\(a_x\)</span> vectors or scalars? What does a negative component indicate?</p>
 </div>
 <p>Once we write Newton’s 2nd law in component form, the quantities <span class="math notranslate nohighlight">\(F_x\)</span>, <span class="math notranslate nohighlight">\(F_y\)</span>, <span class="math notranslate nohighlight">\(F_z\)</span>, <span class="math notranslate nohighlight">\(a_x\)</span>, <span class="math notranslate nohighlight">\(a_y\)</span>, and <span class="math notranslate nohighlight">\(a_z\)</span> are scalars, so vector notation is no longer used.  Each component equation relates forces and acceleration along a single axis and can be analyzed independently.</p>
 <p>The second law is a description of how a body responds <em>mechanically</em> to its environment.  The influence of the environment is the net force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>, the body’s response is the acceleration <span class="math notranslate nohighlight">\(\vec{a}\)</span>, and the strength of the response is inversely proportional to the mass <span class="math notranslate nohighlight">\(m\)</span>.  The larger the mass of an object, the smaller its acceleration to a given net force.</p>
@@ -1754,8 +1754,8 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 <div><p>“The instantaneous rate at which a body’s momentum changes is equal to the net force acting on the body.”</p>
 </div></blockquote>
 <p>This is written by the vector equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-5826e50e-b613-4aa1-a0f8-6795f5d10b16">
-<span class="eqno">(5.6)<a class="headerlink" href="#equation-5826e50e-b613-4aa1-a0f8-6795f5d10b16" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-7001ce72-cadd-4c50-ab09-d3dc2809ee8a">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-7001ce72-cadd-4c50-ab09-d3dc2809ee8a" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} = \frac{d\vec{p}}{dt}.
 \end{align}\]</div>
 <p>Momentum was described by Newton as “quantity of motion,” or a way of combining both the velocity and mass of an object.  For now, it’s sufficient to define <em>momentum</em> <span class="math notranslate nohighlight">\(\vec{p}\)</span> as the product of the mass of the object <span class="math notranslate nohighlight">\(m\)</span> and its velocity <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span>:</p>
@@ -2013,7 +2013,7 @@ The required upward force applied by the farmer is 207.523 N (210 N to two signi
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
 <p>A swimmer pushes backward on a wall.</p>
-<p>What is the Newton’s third-law partner to this force, and which object does it act on?</p>
+<p>What is the Newton’s third-law partner to this force? Identify the object exerting each force and the object on which it acts.</p>
 </div>
 <p>A person who is walking or running applies Newton’s 3rd law instinctively.  For example, a runner pushes backward on the ground so that it pushes him forward (see Fig. <a class="reference internal" href="#runner-reaction-fig"><span class="std std-numref">5.13</span></a>).</p>
 <figure class="align-default" id="runner-reaction-fig">
@@ -2304,8 +2304,8 @@ The professor's force on the cart is 52.5 N (53 N to two significant figures).
 </figcaption>
 </figure>
 <p>Whatever supports a load must supply an upward force <em>equal</em> to the weight of the load.  If the force supporting the weight of an object is perpendicular to the surface of contact, this is defined as a <strong>normal force</strong> <span class="math notranslate nohighlight">\(\vec{N}\)</span>.  This means that the normal force experienced by an object resting on a horizontal surface can be expressed in vector form and scalar form as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-130607aa-aec1-491e-a6e8-ce5df6502fab">
-<span class="eqno">(5.7)<a class="headerlink" href="#equation-130607aa-aec1-491e-a6e8-ce5df6502fab" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-641934ec-9e0a-4253-b086-3fbe2feb8f0c">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-641934ec-9e0a-4253-b086-3fbe2feb8f0c" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{N} &amp;= m\vec{g}, \\
 N &amp;= mg.
 \end{align}\]</div>
@@ -2353,7 +2353,7 @@ w_y &amp;= w\cos{\theta}.
 \end{align*}\]</div>
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
-<p>An object rests on an incline.</p>
+<p>An object rests on an incline with no additional forces perpendicular to the surface.</p>
 <p>Is the normal force usually equal to the object’s full weight <span class="math notranslate nohighlight">\(w\)</span>, or only to one component of the weight?</p>
 </div>
 <p>We can sum the forces along the <span class="math notranslate nohighlight">\(y\)</span>-axis to write the magnitude of the normal force experienced by an object resting on an inclined plane:</p>
@@ -2718,7 +2718,7 @@ The skier's acceleration with friction is 3.4 m/s^2 down the slope.
 <p>If we cut the rope and insert a spring, the spring would extend a length corresponding to a force of <span class="math notranslate nohighlight">\(49\ {\rm N}\)</span>, providing a direct observation and measure of the tension force in the rope.</p>
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
-<p>If a light rope is cut and a spring scale is inserted, what force does the scale measure?</p>
+<p>A spring scale is inserted into a light rope held in equilibrium. What force does the scale measure?</p>
 <p>Does it measure the sum of the pulls from both sides, or the tension in the rope?</p>
 </div>
 <figure class="align-default" id="tension-tightrope-fig">
@@ -2837,7 +2837,7 @@ The combined upward force is 686.7 N; the weight is 686.7 N.
 <div class="tip margin checkpoint admonition">
 <p class="admonition-title">Checkpoint</p>
 <p>A block remains at rest on a rough incline.</p>
-<p>What force prevents the block from sliding down the incline?</p>
+<p>What type of friction prevents the block from sliding down the incline, and in which direction does it act?</p>
 </div>
 <ul class="simple">
 <li><p>If the surface is tilted, the normal force balances the component of the weight perpendicular to the surface (i.e., <span class="math notranslate nohighlight">\(N = w_y\)</span>).</p></li>
@@ -2848,14 +2848,14 @@ The combined upward force is 686.7 N; the weight is 686.7 N.
 <h3><span class="section-number">5.6.4. </span>Spring Force<a class="headerlink" href="#spring-force" title="Link to this heading">#</a></h3>
 <p>A spring is a special medium that has the ability to restore its shape.  To restore its shape, a spring exerts a restoring force that is proportional to and in the opposite direction in which it is stretched or compressed.</p>
 <p>The spring force is also known as <a class="reference external" href="https://en.wikipedia.org/wiki/Hooke%27s_law"><strong>Hooke’s law</strong></a>, which has a mathematical form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-b2d0a0b6-c8d2-46a7-9868-0eee6ce8ea8b">
-<span class="eqno">(5.8)<a class="headerlink" href="#equation-b2d0a0b6-c8d2-46a7-9868-0eee6ce8ea8b" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-707121a1-4988-4d0d-9191-92beb9806efc">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-707121a1-4988-4d0d-9191-92beb9806efc" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} = -k\vec{x},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{x}\)</span> measures the position relative to the rest (relaxed) position <span class="math notranslate nohighlight">\(x_o = 0\)</span> and the constant <span class="math notranslate nohighlight">\(k\)</span> measures the spring’s stiffness (an intrinsic property).</p>
 <p>The line of action is parallel to the spring axis, which means we can use the scalar form:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-cd9e1c12-f472-4a0b-aa5e-99e8f0278de5">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-cd9e1c12-f472-4a0b-aa5e-99e8f0278de5" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-0f8ba97c-aa1e-4ef0-81c3-6362ffc08705">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-0f8ba97c-aa1e-4ef0-81c3-6362ffc08705" title="Permalink to this equation">#</a></span>\[\begin{align}
 F = -k(x-x_o),
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(x\)</span> is measured along the spring axis.  We can now see that the restoring force is:</p>
@@ -3679,6 +3679,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.04.06.04 · dc74b2e4d94b</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.05.01 · c9bb00de8fe4</aside>
 </body>
 </html>
