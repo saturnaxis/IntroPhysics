@@ -513,3 +513,8 @@ Use v3 native notebook execution cache restoration only within the audited share
 ### Preserve instructional progression and purposeful reinforcement
 
 Preserve the progression from physical intuition to formal mathematical reasoning. Retain approachable explanations unless a substantive edit has a demonstrable scientific, computational or pedagogical benefit. Purposeful reinforcement supports new applications, representations or levels of understanding; consolidate unnecessary repetition of an established procedure. Establish canonical procedures before applying them to increasingly sophisticated systems. Redundancy consolidation remains a separate development phase.
+
+
+## Preview-first development and batched implementation (permanent)
+
+Separate instructional refinement from repository implementation. Present approximate in-chat previews of proposed prose, mathematics, code, figures and interactive layouts as appropriate. Maintain a pending change inventory with stable identifiers; incorporate author corrections without individual commits, version increments or hosted builds. After author approval, bundle approved changes into one development cycle immediately before hosted acceptance. Approximate previews never substitute for executable, scientific, graphical, responsive or publication validation. Preserve existing acceptance gates, protected assets and production isolation. Record approved changes and evidence during bundled implementation. Additional cycles are warranted only for unresolved implementation defects requiring correction. General assignment instructions appear only in Chapter 1; do not repeat them in later chapters.

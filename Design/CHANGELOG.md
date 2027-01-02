@@ -1482,3 +1482,7 @@ Registered Chapter 5 revision date and added bounded assignment guidance; record
 
 ### v1.4.05.03.01
 Withdraw Chapter 5 assignment guidance at author direction; retain reading revision registration.
+
+
+### v1.4.05.04
+Consolidate author-approved C01–C04: cache and Pillow reconciliation, 13 pixel-identical PNG pairs, reading metadata and Chapter 1-only assignment guidance, permanent batched preview-first policy. C05 comprehensive hosted acceptance pending.

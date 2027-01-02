@@ -485,3 +485,14 @@ Author accepted v1.4.05.02; preview 53241945027, publisher 53242357193, retained
 
 ## v1.4.05.03.01 — Assignment guidance withdrawal
 Author directed that assignment instructions appear only in Chapter 1. Withdraw both newly added paragraphs; Chapter 5 notebook restored byte-for-byte to accepted v1.4.05.02. Preserve Chapter 5 revision registry entry and all 15 assigned problems. Supersedes assignment guidance addition in v1.4.05.03. Hosted acceptance pending.
+
+
+## v1.4.05.04 — Consolidated acceptance preparation
+
+Author approved C01–C04 and graphical equivalence. Accepted v1.4.05.02 source 05e60a57d9819a642b8bd96589e87b2ff7cc7fc4, retained 0571e928b99d058c672fb5674cceae66b13e9430; corrected v1.4.05.03.01 source d6f10c89dcb8a9d443cad083cec641b4e03703a4, retained 4d3d4f20f72fdce1f59e6421178631ccf73e6029, preview 53299483527, publisher 53299893415. Notebook byte-identical, 15 assigned problems, 14 Checkpoints, eight Watch admonitions, 15 numerical blocks preserved; 27 production fingerprints identical. Reading estimates 50/45 minutes, 16 examples, revision January 2 2027; repeated assignment guidance withdrawn (Chapter 1 only).
+
+C01: package logs show Pillow 13.0.0 to 13.1.0, unchanged listed other package versions. Registry under Design/ excluded from execution identity; exact notebook payload hash 50d72f82bf04b281b0058f54fb9cdb44bf25d6117b86190d33e0f8dc9294c2b8 unchanged. Shared namespace 861249bc… to eafb1c70…; pip freeze participates in identity. Runs 53241945027, 53298480832, 53299483527: hit/miss/hit, build 47/136/36 s. No dependency or cache policy changes.
+
+C02: read-only comparison of actual retained PNG bytes, paired by ordered HTML image references, deduplicated 14 changed references to 13 assets. DEFLATE decoding and PNG row-filter reconstruction yielded identical 8-bit RGBA arrays for every pair, zero differing channel values and zero maximum deviation. Dimensions in reference order: 1134x552, 1080x552, 1152x414, 824x424, 292x464, 396x453, 552x464, 552x464, 468x468, 468x468, 993x468, 939x468, 828x417. Non-IDAT chunk bytes compared for G10–G13 only, identical; G01–G09 chunk types and lengths identical, payload equivalence not checked. Browser visual inspection not repeated. Pixel equivalence author-approved; encoding-related differences accepted, exact encoder causality not independently isolated.
+
+C03/C04: reading metadata and Chapter 1-only assignment instructions accepted; permanent preview-first batched policy recorded in DESIGN_PRINCIPLES.md. Documentation-only cycle; no instructional, dependency or validation changes. C05 pending: explicit development workflow_dispatch comprehensive Chapter 5 matrix (19 configurations), scientific states, canonical FBD tests, numerical and graphical equivalence, exact artifact provenance, retention and 27 production fingerprints. Routine push is not comprehensive acceptance. No promotion or official release.
