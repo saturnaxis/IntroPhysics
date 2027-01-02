@@ -75,29 +75,29 @@
     <script src="../_static/code-wrap.js?v=4011d325"></script>
     <script src="../_static/audio-player.js?v=6b2f6f59"></script>
     <script src="../_static/init-plyr.js?v=6b2f6f59"></script>
-    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
-    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
-    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
-    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
-    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
-    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
-    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
-    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
     <script src="../_static/interactives/displacement-tangent.js?v=bcdee1e6"></script>
-    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
-    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
-    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
+    <script src="../_static/interactives/bridge.js?v=338ad2a5"></script>
     <script src="../_static/interactives/order-of-magnitude.js?v=b1a65b30"></script>
-    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
-    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
-    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
     <script src="../_static/interactives/kinematics-slope.js?v=b36d5187"></script>
     <script src="../_static/interactives/uniform-circular.js?v=1f19b46b"></script>
-    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
-    <script src="../_static/interactives/ruler-reading.js?v=18566a21"></script>
+    <script src="../_static/interactives/vector-components.js?v=44269f3b"></script>
+    <script src="../_static/interactives/vector-addition.js?v=921ecd3e"></script>
     <script src="../_static/interactives/vector-products.js?v=dadf83dd"></script>
-    <script src="../_static/interactives/dimensional-analysis.js?v=d25e1217"></script>
+    <script src="../_static/interactives/projectile-range.js?v=a96d1d11"></script>
+    <script src="../_static/interactives/accuracy-precision.js?v=5221a41f"></script>
+    <script src="../_static/interactives/chapter04-bridge.js?v=c05f8aee"></script>
+    <script src="../_static/interactives/si-prefixes.js?v=30d4f568"></script>
+    <script src="../_static/interactives/significant-figures.js?v=85b7e0d9"></script>
+    <script src="../_static/interactives/unit-conversion.js?v=6d68c68f"></script>
     <script src="../_static/interactives/free-fall.js?v=2994512d"></script>
+    <script src="../_static/interactives/signed-area.js?v=dd7306fa"></script>
+    <script src="../_static/interactives/distance-displacement.js?v=5a698312"></script>
+    <script src="../_static/interactives/projectile-components.js?v=e7d807e4"></script>
+    <script src="../_static/interactives/falling-models.js?v=6abe1e65"></script>
+    <script src="../_static/interactives/signed-motion.js?v=2fda0b5d"></script>
+    <script src="../_static/interactives/relative-frames.js?v=81d78fe4"></script>
     <link rel="canonical" href="https://saturnaxis.github.io/IntroPhysics/preview/Chapter05/newtons-laws.html" />
     <link rel="icon" href="../_static/IntroPhysics_Icon.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
@@ -111,7 +111,7 @@
   
   
   <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
-<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.06.01 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/a13de2b713f1ddbead82936815ce77d1b2d210d0">a13de2b713f1</a></aside>
+<aside id="development-preview-header" aria-label="Development preview provenance" style="position:sticky;top:0;z-index:1100;background:var(--pst-color-background,#fff);color:var(--pst-color-text-base,#222);border-bottom:1px solid currentColor;padding:0.25rem 0.75rem;text-align:center;font-size:0.85rem;overflow-wrap:anywhere">Development preview · v1.4.07.03 · <a href="https://github.com/saturnaxis/IntroPhysics/commit/5952a19ca0d6ccaea1e661cc7ffcf5f9bf5b8ac7">5952a19ca0d6</a></aside>
 
   
   
@@ -771,9 +771,9 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 <h3><span class="section-number">5.1.4. </span>Contact and Field Forces<a class="headerlink" href="#contact-and-field-forces" title="Link to this heading">#</a></h3>
 <p>Let’s analyze force more deeply.  Suppose a physics student sits at a table (see Fig. <a class="reference internal" href="#student-force-fig"><span class="std std-numref">5.3</span></a>), working diligently on his homework :wink:.</p>
 <figure class="align-default" id="student-force-fig">
-<img alt="forces on student" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/3f9b177acfaad90a9d421131f9897b34c2c84454" />
+<img alt="Seated student with upward contact forces from chair, table and floor and downward weight; an equivalent reduced torso model." src="../_images/force-student.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.3 </span><span class="caption-text">(a) The forces acting on the student are due to the chair, the table, the floor, and Earth’s gravitational attraction. (b) In solving a problem involving the student, we may want to consider only the forces acting along the line running through his torso. A free-body diagram for this situation is shown. Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-1-forces">Forces</a></span><a class="headerlink" href="#student-force-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5.3 </span><span class="caption-text">(a) The chair, table and floor exert contact forces on the seated student, and Earth exerts the gravitational force. (b) An equivalent reduced vertical torso model balances effective support and torso weight; it is not the complete free-body diagram of the student. Concept adapted from OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-1-forces">Forces</a>.</span><a class="headerlink" href="#student-force-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <ul class="simple">
@@ -816,8 +816,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 \end{align*}\]</div>
 <p>In Fig. <a class="reference internal" href="#force-vectors-fig"><span class="std std-numref">5.1</span></a>, let’s suppose that ice skater 1 (on the left) pushes horizontally with a force of <span class="math notranslate nohighlight">\(30\ {\rm N}\)</span> to the right (or <span class="math notranslate nohighlight">\(\vec{F}_1 = 30 \hat{i}\ {\rm N}\)</span>).  Similarly, if ice skater 2 (on the bottom) pushes with a force of <span class="math notranslate nohighlight">\(40\ {\rm N}\)</span> in the positive vertical direction, we would write <span class="math notranslate nohighlight">\(\vec{F}_2 = 40\hat{j}\ {\rm N}\)</span>.</p>
 <p>The resultant force causes the third ice skater to accelerate.  The <strong>net external force</strong> <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span> is found by taking the vector sum of <strong>all external forces</strong> acting on an object or system.  We can then represent the net external force (in general) as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a83f9ebb-93ee-4e33-b50f-1b7df1bb8ef2">
-<span class="eqno">(5.1)<a class="headerlink" href="#equation-a83f9ebb-93ee-4e33-b50f-1b7df1bb8ef2" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-336a08c4-ef99-4b01-8937-915b590c440b">
+<span class="eqno">(5.1)<a class="headerlink" href="#equation-336a08c4-ef99-4b01-8937-915b590c440b" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} &amp;= \sum \vec{F}_{\rm ext}, \\
 &amp;= \vec{F}_1 + \vec{F}_2 + \cdots + \vec{F}_N, \\
 &amp; = F_{{\rm net},x}\hat{i} + F_{{\rm net},y}\hat{j} + F_{{\rm net},z}\hat{k}, \\
@@ -952,9 +952,9 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 <p>Note the expression “constant velocity”, which means that the object maintains a path along a straight line (since neither the magnitude nor direction changes).  Also the verb “remains” tells us that it keeps on moving (or not moving) as part of the status quo.</p>
 <p>Newton’s 1st law says that there must be a cause for any change in velocity (i.e., acceleration) to occur.  The cause is a net external force.  An object sliding across a table or floor slows down due to the net force of friction acting on the object.  <strong>If friction disappears, will the object slow down?</strong></p>
 <figure class="align-default" id="hockey-puck-fig">
-<img alt="hockey puck on table" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/a10f74ff3c6e6e34a0dff1d9e25a93a6c3ed1303" />
+<img alt="Air hockey puck positions at equal time intervals with decreasing spacing when air is off and constant spacing in the idealized air-on case." src="../_images/inertia-air-hockey.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.4 </span><span class="caption-text">An air hockey table is useful in illustrating Newton’s laws. When the air is off, friction quickly slows the puck; but when the air is on, it minimizes contact between the puck and the hockey table, and the puck glides far down the table.  Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law">Newton’s First Law</a></span><a class="headerlink" href="#hockey-puck-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5.4 </span><span class="caption-text">The puck starts with the same velocity in both cases. With the air off, friction reduces its velocity and the spacing between positions recorded at equal time intervals. With the air on, resistance is much smaller; the illustrated frictionless limit has constant spacing and requires no forward force. Concept adapted from OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law">Newton’s First Law</a>.</span><a class="headerlink" href="#hockey-puck-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Consider an air hockey table (Fig. <a class="reference internal" href="#hockey-puck-fig"><span class="std std-numref">5.4</span></a>).  When the air is turned off, the puck slides only a short distance before friction slows it to a stop.  However, with the air turned on, it creates a <em>nearly</em> frictionless surface, and the puck glides a long distance without slowing down.  If we know enough about the friction, we can accurately predict how quickly the object slows down.</p>
@@ -1008,8 +1008,8 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 &amp;= -30\hat{i} - 40\hat{j}\, {\rm N}.
 \end{align*}\]</div>
 <p>Newton’s 1st law in vector form is given as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-e276d0f9-eab9-48ab-b1ac-5bc7c42851f3">
-<span class="eqno">(5.2)<a class="headerlink" href="#equation-e276d0f9-eab9-48ab-b1ac-5bc7c42851f3" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-e5a2ac0b-fe76-40e3-91ca-3e00df1c6cb2">
+<span class="eqno">(5.2)<a class="headerlink" href="#equation-e5a2ac0b-fe76-40e3-91ca-3e00df1c6cb2" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{\rm v} = \text{constant, when } \vec{F}_{\rm net} = \vec{0}\ {\rm N}.
 \end{align}\]</div>
 <p>For the net force to equal zero, the velocity vector <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span> of the object is a constant.</p>
@@ -1029,9 +1029,9 @@ a_x=(9.81\ {\rm m/s^2})\sin30^\circ\approx4.9\ {\rm m/s^2}.
 </div>
 <p>If a car is at rest, the only forces acting on the car are: weight and the contact force pushing up on the car (see Fig. <a class="reference internal" href="#car-net-force-fig"><span class="std std-numref">5.5</span></a>).  A nonzero net force is required to change the state of motion of the car.  As a car moves with constant velocity, the friction force propels the car forward and opposes the drag force against it.</p>
 <figure class="align-default" id="car-net-force-fig">
-<img alt="net force on car" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/df9027af005f61f7f579a4107ffb3e976b7af639" />
+<img alt="A parked car and the same car moving steadily right; weight and support balance in both, while traction and resistance balance in the moving case." src="../_images/car-equilibrium.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.5 </span><span class="caption-text">A car is shown (a) parked and (b) moving at constant velocity. How do Newton’s laws apply to the parked car? What does the knowledge that the car is moving at constant velocity tell us about the net horizontal force on the car? Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law">Newton’s First Law</a></span><a class="headerlink" href="#car-net-force-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5.5 </span><span class="caption-text">A car is shown parked and moving at constant velocity. In the latter case, forward traction and backward resistance balance. How do Newton’s laws apply to the parked car? What does the knowledge that the car is moving at constant velocity tell us about the net horizontal force on the car? Concept adapted from OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-2-newtons-first-law">Newton’s First Law</a>.</span><a class="headerlink" href="#car-net-force-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <div class="tip admonition">
@@ -1147,9 +1147,9 @@ Moving car net force: [0. 0.]
 <li><p>An internal force acts between elements of the system.  Thus the force the person exerts holding onto the steering wheel is an internal force.</p></li>
 </ul>
 <figure class="align-default" id="car-ext-force-fig">
-<img alt="external force on car" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/f46a0117dbe1644ffa4bb198eed333839ddacc67" />
+<img alt="Two rows show students pushing a car and a tow truck pulling it, progressing from the realistic scene to the isolated car-and-driver system and free-body diagram." src="../_images/external-car-forces.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.6 </span><span class="caption-text">Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law">Newton’s Second Law</a></span><a class="headerlink" href="#car-ext-force-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5.6 </span><span class="caption-text">Each row progresses from the physical scene to the isolated car-and-driver system and its free-body diagram. (a) Two students push the car; (b) a tow truck exerts a greater net force on the same system, producing a larger acceleration. Blue arrows indicate acceleration separately from the forces; the dashed boundary excludes the students and tow truck. Concept adapted from OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law">Newton’s Second Law</a>.</span><a class="headerlink" href="#car-ext-force-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Only external forces affect the motion of a system, according to Newton’s 1st law.  Therefore, we must define the boundaries of the system to separate the internal from external forces.</p>
@@ -1160,8 +1160,8 @@ Moving car net force: [0. 0.]
 <li><p>The friction <span class="math notranslate nohighlight">\(f\)</span> resists the motion and must be oriented opposite (to the left).</p></li>
 <li><p>The forces from each student pushing (<span class="math notranslate nohighlight">\(\vec{F}_1\)</span> and <span class="math notranslate nohighlight">\(\vec{F}_2\)</span>) are applied to accelerate the car to the right.</p></li>
 </ul>
-<p>All the forces add together to produce the net force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span> (see Fig. <a class="reference internal" href="#car-ext-force-fig"><span class="std std-numref">5.6</span></a>b).  The free-body diagram (Fig. <a class="reference internal" href="#car-ext-force-fig"><span class="std std-numref">5.6</span></a>a) shows all of the forces acting on the system, where the dot at the center represents the center-of-mass.  Forces in the same direction are shown collinearly.</p>
-<p>In Fig. <a class="reference internal" href="#car-ext-force-fig"><span class="std std-numref">5.6</span></a>c, a larger net external force produces a larger acceleration <span class="math notranslate nohighlight">\(\left(\vec{a}^\prime &gt; \vec{a}\right)\)</span> when the tow truck pulls the car.  The acceleration is proportional to and in the same direction as the <strong>net external force</strong> acting on a system.  Mathematically this is written as</p>
+<p>All the forces add together to produce the net force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>.  The right-hand panel in each row shows all of the forces acting on the system, where the dot at the center represents the center-of-mass.  Forces in the same direction are shown collinearly.</p>
+<p>In Fig. <a class="reference internal" href="#car-ext-force-fig"><span class="std std-numref">5.6</span></a>b, a larger net external force produces a larger acceleration <span class="math notranslate nohighlight">\(\left(\vec{a}^\prime &gt; \vec{a}\right)\)</span> when the tow truck pulls the car.  The acceleration is proportional to and in the same direction as the <strong>net external force</strong> acting on a system.  Mathematically this is written as</p>
 <div class="math notranslate nohighlight">
 \[ \vec{a} \propto \vec{F}_{\rm net}, \]</div>
 <p>where the symbol <span class="math notranslate nohighlight">\(\propto\)</span> (or <code class="docutils literal notranslate"><span class="pre">\propto</span></code>) means “proportional to.”</p>
@@ -1169,9 +1169,9 @@ Moving car net force: [0. 0.]
 <p>Recall that inertia is the resistance to changes in motion and is related to an object’s mass. Therefore, it seems reasonable that a more massive object is harder to accelerate.</p>
 <p>In Fig. <a class="reference internal" href="#fbd-force-fig"><span class="std std-numref">5.7</span></a>, the same net external force applied to a basketball produces a much smaller acceleration when it is applied to an SUV.</p>
 <figure class="align-default" id="fbd-force-fig">
-<img alt="free-body diagrams for force" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/44230a76249c989838ed3776b13f50f15a74690c" />
+<img alt="Two rows show a player pushing a basketball and a stalled SUV, then isolated objects and equal horizontal force arrows with different accelerations." src="../_images/force-mass-comparison.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.7 </span><span class="caption-text">The same force exerted on systems of different masses produces different accelerations. (a) A basketball player pushes on a basketball to make a pass. (Ignore the effect of gravity on the ball.) (b) The same player exerts an identical force on a stalled SUV and produces far less acceleration. (c) The free-body diagrams are identical, permitting direct comparison of the two situations. Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law">Newton’s Second Law</a></span><a class="headerlink" href="#fbd-force-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5.7 </span><span class="caption-text">(a) A basketball player pushes on a basketball to make a pass. (b) The same player exerts the same net horizontal force on a much more massive stalled SUV, producing much less acceleration. Each row progresses from the physical scene to the isolated object and a horizontal-only free-body diagram. Vertical forces are omitted; the acceleration arrows are schematic, not a quantitative mass ratio. Concept adapted from OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-3-newtons-second-law">Newton’s Second Law</a>.</span><a class="headerlink" href="#fbd-force-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <p>Therefore, we can write the proportional relationship between acceleration and mass as</p>
@@ -1192,14 +1192,14 @@ Moving car net force: [0. 0.]
 <li><p>inversely proportional to its mass.</p></li>
 </ul>
 <p>In equation form, Newton’s 2nd law is</p>
-<div class="amsmath math notranslate nohighlight" id="equation-a0902b3e-44be-4e40-90dd-ac32879caa66">
-<span class="eqno">(5.3)<a class="headerlink" href="#equation-a0902b3e-44be-4e40-90dd-ac32879caa66" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-9e2b2f43-e253-4c1e-b462-7122b91fd385">
+<span class="eqno">(5.3)<a class="headerlink" href="#equation-9e2b2f43-e253-4c1e-b462-7122b91fd385" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{a} &amp;= \frac{\vec{F}_{\rm net}}{m}, \\ \\
 \vec{F}_{\rm net} &amp;= \sum \vec{F} = m\vec{a}.
 \end{align}\]</div>
 <p>Since the mass <span class="math notranslate nohighlight">\(m\)</span> is a scalar, we can see that it scales the vector <span class="math notranslate nohighlight">\(\vec{a}\)</span> to give the net external force <span class="math notranslate nohighlight">\(\vec{F}_{\rm net}\)</span>.  Also we can use the properties of vectors to write the scalar equivalent as</p>
-<div class="amsmath math notranslate nohighlight" id="equation-76ced596-73f6-4f82-8549-038da27f3213">
-<span class="eqno">(5.4)<a class="headerlink" href="#equation-76ced596-73f6-4f82-8549-038da27f3213" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-398799e2-5f3b-405c-ba2a-48b7024e7058">
+<span class="eqno">(5.4)<a class="headerlink" href="#equation-398799e2-5f3b-405c-ba2a-48b7024e7058" title="Permalink to this equation">#</a></span>\[\begin{align}
 F_{\rm net} = ma.
 \end{align}\]</div>
 </div>
@@ -1491,8 +1491,8 @@ The thrust required from each rocket is 2.6e+04 N.
 <div class="math notranslate nohighlight">
 \[ \sum \vec{F}_{\rm ext} = m\vec{a}. \]</div>
 <p>Writing this equation in component form gives</p>
-<div class="amsmath math notranslate nohighlight" id="equation-86effe80-b636-4f57-b8f1-dce0b7fd800f">
-<span class="eqno">(5.5)<a class="headerlink" href="#equation-86effe80-b636-4f57-b8f1-dce0b7fd800f" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6c581206-4676-4956-98b1-1e3de0ae3dd6">
+<span class="eqno">(5.5)<a class="headerlink" href="#equation-6c581206-4676-4956-98b1-1e3de0ae3dd6" title="Permalink to this equation">#</a></span>\[\begin{align}
 \sum F_x &amp;= m a_x, \\
 \sum F_y &amp;= m a_y, \\
 \sum F_z &amp;= m a_z .
@@ -1774,8 +1774,8 @@ The acceleration is (0.9151 i-hat -8.25 j-hat) m/s^2.
 <div><p>“The instantaneous rate at which a body’s momentum changes is equal to the net force acting on the body.”</p>
 </div></blockquote>
 <p>This is written by the vector equation:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-87ab0bfd-2448-4011-8437-4266da38a990">
-<span class="eqno">(5.6)<a class="headerlink" href="#equation-87ab0bfd-2448-4011-8437-4266da38a990" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-1b414652-22fa-444f-bcff-a83b1bc365c4">
+<span class="eqno">(5.6)<a class="headerlink" href="#equation-1b414652-22fa-444f-bcff-a83b1bc365c4" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F}_{\rm net} = \frac{d\vec{p}}{dt}.
 \end{align}\]</div>
 <p>Momentum was described by Newton as “quantity of motion,” or a way of combining both the velocity and mass of an object.  For now, it’s sufficient to define <em>momentum</em> <span class="math notranslate nohighlight">\(\vec{p}\)</span> as the product of the mass of the object <span class="math notranslate nohighlight">\(m\)</span> and its velocity <span class="math notranslate nohighlight">\(\vec{\rm v}\)</span>:</p>
@@ -2039,9 +2039,9 @@ The required upward force applied by the farmer is 207.523 N (210 N to two signi
 </div>
 <p>A person who is walking or running applies Newton’s 3rd law instinctively.  For example, a runner pushes backward on the ground so that it pushes him forward (see Fig. <a class="reference internal" href="#runner-reaction-fig"><span class="std std-numref">5.13</span></a>).</p>
 <figure class="align-default" id="runner-reaction-fig">
-<img alt="runner reaction force" src="https://openstax.org/apps/image-cdn/v1/f=webp/apps/archive/20251118.192121/resources/492804affb8ecf3ba4a3f9901029b20914a9f7c2" />
+<img alt="Two identical runner push-off scenes with an equal backward force on the ground and forward force on the runner at shoe contact." src="../_images/runner-third-law.png" />
 <figcaption>
-<p><span class="caption-number">Fig. 5.13 </span><span class="caption-text">The runner experiences Newton’s third law. (a) A force is exerted by the runner on the ground. (b) The reaction force of the ground on the runner pushes him forward. Figure Credit: OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law">Newton’s Third Law</a></span><a class="headerlink" href="#runner-reaction-fig" title="Link to this image">#</a></p>
+<p><span class="caption-number">Fig. 5.13 </span><span class="caption-text">During propulsive stance, (a) the runner exerts a backward horizontal force on the ground, and (b) the ground exerts an equal forward horizontal force on the runner. The horizontal interaction components act on different bodies. Concept adapted from OpenStax: <a class="reference external" href="https://openstax.org/books/university-physics-volume-1/pages/5-5-newtons-third-law">Newton’s Third Law</a>.</span><a class="headerlink" href="#runner-reaction-fig" title="Link to this image">#</a></p>
 </figcaption>
 </figure>
 <section id="example-problem-forces-on-a-stationary-object">
@@ -2325,8 +2325,8 @@ The professor's force on the cart is 52.5 N (53 N to two significant figures).
 </figcaption>
 </figure>
 <p>Whatever supports a load must supply an upward force <em>equal</em> to the weight of the load.  If the force supporting the weight of an object is perpendicular to the surface of contact, this is defined as a <strong>normal force</strong> <span class="math notranslate nohighlight">\(\vec{N}\)</span>.  This means that the normal force experienced by an object resting on a horizontal surface can be expressed in vector form and scalar form as:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-d5ce1e60-360b-4944-b413-3c3106c1f692">
-<span class="eqno">(5.7)<a class="headerlink" href="#equation-d5ce1e60-360b-4944-b413-3c3106c1f692" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-6bb34124-b45c-4c61-b844-5d4d8a917b9f">
+<span class="eqno">(5.7)<a class="headerlink" href="#equation-6bb34124-b45c-4c61-b844-5d4d8a917b9f" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{N} &amp;= m\vec{g}, \\
 N &amp;= mg.
 \end{align}\]</div>
@@ -2869,14 +2869,14 @@ The combined upward force is 686.7 N; the weight is 686.7 N.
 <h3><span class="section-number">5.6.4. </span>Spring Force<a class="headerlink" href="#spring-force" title="Link to this heading">#</a></h3>
 <p>A spring is a special medium that has the ability to restore its shape.  To restore its shape, a spring exerts a restoring force that is proportional to and in the opposite direction in which it is stretched or compressed.</p>
 <p>The spring force is also known as <a class="reference external" href="https://en.wikipedia.org/wiki/Hooke%27s_law"><strong>Hooke’s law</strong></a>, which has a mathematical form</p>
-<div class="amsmath math notranslate nohighlight" id="equation-4e89c0dd-35f1-4296-9bad-fea8745903b9">
-<span class="eqno">(5.8)<a class="headerlink" href="#equation-4e89c0dd-35f1-4296-9bad-fea8745903b9" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-4339ba9d-4dc9-4e7d-94b9-044618ebabd0">
+<span class="eqno">(5.8)<a class="headerlink" href="#equation-4339ba9d-4dc9-4e7d-94b9-044618ebabd0" title="Permalink to this equation">#</a></span>\[\begin{align}
 \vec{F} = -k\vec{x},
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(\vec{x}\)</span> measures the position relative to the rest (relaxed) position <span class="math notranslate nohighlight">\(x_o = 0\)</span> and the constant <span class="math notranslate nohighlight">\(k\)</span> measures the spring’s stiffness (an intrinsic property).</p>
 <p>The line of action is parallel to the spring axis, which means we can use the scalar form:</p>
-<div class="amsmath math notranslate nohighlight" id="equation-2d275f47-d6b3-42ff-b3c6-7621966dac70">
-<span class="eqno">(5.9)<a class="headerlink" href="#equation-2d275f47-d6b3-42ff-b3c6-7621966dac70" title="Permalink to this equation">#</a></span>\[\begin{align}
+<div class="amsmath math notranslate nohighlight" id="equation-54936440-f763-497c-84a1-ca7ce8a818ee">
+<span class="eqno">(5.9)<a class="headerlink" href="#equation-54936440-f763-497c-84a1-ca7ce8a818ee" title="Permalink to this equation">#</a></span>\[\begin{align}
 F = -k(x-x_o),
 \end{align}\]</div>
 <p>where <span class="math notranslate nohighlight">\(x\)</span> is measured along the spring axis.  We can now see that the restoring force is:</p>
@@ -3703,6 +3703,6 @@ By Billy Quarles
 
   <footer class="bd-footer">
   </footer>
-  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.06.01 · a13de2b713f1</aside>
+  <aside style="padding:0.5rem;text-align:center">Development preview · v1.4.07.03 · 5952a19ca0d6</aside>
 </body>
 </html>
